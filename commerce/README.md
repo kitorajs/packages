@@ -7,7 +7,7 @@ Kitora's commerce kit: pricing tables with a billing toggle and comparison matri
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/commerce" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/commerce" "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

@@ -7,7 +7,7 @@ Kitora's developer views: a terminal emulator view (ANSI colours, cursor, scroll
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/terminal" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/terminal" "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

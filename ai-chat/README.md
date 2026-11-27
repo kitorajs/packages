@@ -7,7 +7,7 @@ Kitora's AI chat UI: a framework-free chat core (message tree with branches, str
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/ai-chat" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ai-chat" "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
