@@ -7,7 +7,7 @@ Kitora's date, time and colour pickers: typed-segment date and time fields, cale
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-3&path:/pickers" "github:kitorajs/packages#snap-20261127-29ac36d-3&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-4&path:/pickers" "github:kitorajs/packages#snap-20261127-29ac36d-4&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
