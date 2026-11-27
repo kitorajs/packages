@@ -66,11 +66,11 @@
   },
   "dependencies": {
     "lucide-react": "^0.545.0",
-    "@kitora/dock": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dock",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
-    "@kitora/sidebar": "github:kitorajs/packages#snap-20261127-29ac36d&path:/sidebar",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui"
+    "@kitora/dock": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/dock",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/overlay",
+    "@kitora/sidebar": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/sidebar",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/ui",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/keyboard"
   },
   "peerDependencies": {
     "react": "^19.2.0",

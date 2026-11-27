@@ -7,7 +7,7 @@ Kitora's whiteboard: an SVG infinite canvas (shapes, freehand, select / move / r
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d&path:/whiteboard" "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/whiteboard" "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

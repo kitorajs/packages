@@ -52,9 +52,9 @@
   },
   "dependencies": {
     "lucide-react": "^0.545.0",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
-    "@kitora/i18n": "github:kitorajs/packages#snap-20261127-29ac36d&path:/i18n",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives"
+    "@kitora/i18n": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/i18n",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/ui",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/primitives"
   },
   "peerDependencies": {
     "@tanstack/react-router": "^1.132.0",

@@ -71,9 +71,9 @@
   },
   "dependencies": {
     "lucide-react": "^0.545.0",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dnd"
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/dnd",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/keyboard",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/ui"
   },
   "peerDependencies": {
     "react": "^19.2.0",

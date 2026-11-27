@@ -82,7 +82,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0",
     "tailwind-merge": "^3.5.0",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives"
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-2&path:/primitives"
   },
   "peerDependencies": {
     "react": "^19.2.0",
