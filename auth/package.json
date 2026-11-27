@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, and roles and members.",
+  "description": "Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, roles and members, and creating a workspace (a form on the form engine, a dialog for the sidebar's workspace switcher, a first-run page).",
   "keywords": [
     "kitora",
     "react",
@@ -72,14 +72,15 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/collections",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/overlay",
-    "@kitora/pickers": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/pickers",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives",
-    "@kitora/shell": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/shell",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ui",
-    "lucide-react": "^0.545.0"
+    "@kitora/collections": "github:kitorajs/packages#snap-20261127-ace15d0&path:/collections",
+    "@kitora/form": "github:kitorajs/packages#snap-20261127-ace15d0&path:/form",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-ace15d0&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-ace15d0&path:/overlay",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261127-ace15d0&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives",
+    "@kitora/shell": "github:kitorajs/packages#snap-20261127-ace15d0&path:/shell",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-ace15d0&path:/ui",
+    "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {
     "react": "^19.2.0",

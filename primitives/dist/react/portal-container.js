@@ -11,6 +11,8 @@ function mergePortalAttributes(parent, own) {
 	for (const [name, value] of Object.entries(own ?? {})) if (value !== void 0) out[name] = value;
 	const classes = [parent?.class, own?.class].filter(Boolean).join(" ");
 	if (classes) out.class = classes;
+	const styles = [parent?.style, own?.style].filter((s) => Boolean(s)).map((s) => s.trim().replace(/;$/, "")).join("; ");
+	if (styles) out.style = styles;
 	return Object.keys(out).length > 0 ? out : void 0;
 }
 function useScopeValue(container, fixedContainer, attributes) {

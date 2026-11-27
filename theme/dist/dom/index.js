@@ -1,4 +1,6 @@
 import { parseColor } from "../core/color.js";
+import { DENSITIES } from "../core/scales.js";
+import { DEFAULT_THEME_CONFIG } from "../core/theme.js";
 import { resolveDirection } from "../core/direction.js";
 import { CODE_COLOR_KINDS, CODE_PALETTE_COLORS } from "./code.js";
 import { BASE_SHADOW_STEPS, LANGUAGE_ATTRIBUTE, LANGUAGE_BOOT_STYLE_ID, LANGUAGE_BOUNDARY, LANGUAGE_CSS_SUFFIX, LANGUAGE_LAYERS, LANGUAGE_STYLE_ID, SLOT_VAR_PREFIX, TRANSLUCENT_PANEL_OPACITY, applyLanguageToElement, baseDeclarations, languageBootScript, languageColors, languageCss, languageCssRecord, languageDeclarations, languageSelectors, slotDeclarations } from "./language.js";
@@ -61,6 +63,27 @@ function fixedSchemeSource(scheme) {
 }
 /** The class src/styles.css keys dark tokens and the `dark:` variant on. */
 const DARK_CLASS = "dark";
+/** The storage key prefix the providers use unless given one. */
+const DEFAULT_STORAGE_KEY = "kitora:theme-kit";
+/** Storage suffix (after the provider's `storageKey`) of the mode: `light`, `dark` or `system`. */
+const MODE_SUFFIX = ":mode";
+/** Storage suffix (after the provider's `storageKey`) of the density. */
+const DENSITY_SUFFIX = ":density";
+/** Storage suffix (after the provider's `storageKey`) of the design language's id. */
+const LANGUAGE_SUFFIX = ":language";
+/**
+* A dependency-free script for a raw `<script>` at the top of `<head>` that puts the stored mode, density and design
+* language on `<html>` before the first paint, as the `ThemeProvider` with the same options would (the `dark` class,
+* `color-scheme`, `data-theme`, `data-density`, `data-language`): a user who chose dark sees no white first frame on a
+* hard load. Built from the provider's own storage keys, mode names and "system" query, so the two cannot drift.
+* Storage that throws (a private window, blocked cookies) leaves the defaults.
+*/
+function themeInitScript(options = {}) {
+	const { storageKey = DEFAULT_STORAGE_KEY, defaultMode = "system", defaultDensity = DEFAULT_THEME_CONFIG.density, density = true, language = true } = options;
+	const j = JSON.stringify;
+	const mode = `(function(){var d=document.documentElement,m=null,n=null;try{m=localStorage.getItem(${j(storageKey + MODE_SUFFIX)});n=localStorage.getItem(${j(storageKey + DENSITY_SUFFIX)})}catch(e){}if(${j(THEME_MODES)}.indexOf(m)<0)m=${j(defaultMode)};if(${j(DENSITIES)}.indexOf(n)<0)n=${j(defaultDensity)};var k=m===${j("dark")}||m===${j("system")}&&!!window.matchMedia&&matchMedia(${j(DARK_QUERY)}).matches,s=k?${j("dark")}:${j("light")};d.classList.toggle(${j(DARK_CLASS)},k);d.style.colorScheme=s;d.setAttribute("data-theme",s);${density ? "d.setAttribute(\"data-density\",n)" : ""}})();`;
+	return language ? mode + languageBootScript(storageKey + LANGUAGE_SUFFIX) : mode;
+}
 /**
 * The scheme the page SHOWS, read from the `dark` class on an element (`<html>` by default) and
 * watched with a MutationObserver, so a toggle from any source (this kit's provider, next-themes, a
@@ -160,4 +183,4 @@ function observeDirection(root, onChange) {
 	return () => observer.disconnect();
 }
 //#endregion
-export { BASE_SHADOW_STEPS, CODE_COLOR_KINDS, CODE_PALETTE_COLORS, DARK_CLASS, LANGUAGE_ATTRIBUTE, LANGUAGE_BOOT_STYLE_ID, LANGUAGE_BOUNDARY, LANGUAGE_CSS_SUFFIX, LANGUAGE_LAYERS, LANGUAGE_STYLE_ID, ROOT_STYLE_ID, SLOT_VAR_PREFIX, THEME_MODES, TRANSLUCENT_PANEL_OPACITY, applyDirection, applyLanguageToElement, applyThemeToElement, baseDeclarations, browserExportActions, classSchemeSource, fixedSchemeSource, isThemeMode, languageBootScript, languageColors, languageCss, languageCssRecord, languageDeclarations, languageSelectors, localThemeStorage, mediaSchemeSource, memoryThemeStorage, observeDirection, readDirection, readTokens, slotDeclarations };
+export { BASE_SHADOW_STEPS, CODE_COLOR_KINDS, CODE_PALETTE_COLORS, DARK_CLASS, DEFAULT_STORAGE_KEY, DENSITY_SUFFIX, LANGUAGE_ATTRIBUTE, LANGUAGE_BOOT_STYLE_ID, LANGUAGE_BOUNDARY, LANGUAGE_CSS_SUFFIX, LANGUAGE_LAYERS, LANGUAGE_STYLE_ID, LANGUAGE_SUFFIX, MODE_SUFFIX, ROOT_STYLE_ID, SLOT_VAR_PREFIX, THEME_MODES, TRANSLUCENT_PANEL_OPACITY, applyDirection, applyLanguageToElement, applyThemeToElement, baseDeclarations, browserExportActions, classSchemeSource, fixedSchemeSource, isThemeMode, languageBootScript, languageColors, languageCss, languageCssRecord, languageDeclarations, languageSelectors, localThemeStorage, mediaSchemeSource, memoryThemeStorage, observeDirection, readDirection, readTokens, slotDeclarations, themeInitScript };

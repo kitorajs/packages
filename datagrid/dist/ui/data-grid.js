@@ -407,21 +407,20 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 											"aria-sort": sortable ? ariaSortOf(dir) : void 0,
 											className: cn("group/colhead relative border-b px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_RULE, HEAD_HEIGHT, HEAD_WEIGHT, COLUMN_ALIGN_CLASS[col.meta?.align ?? "start"], draggableCol && "cursor-grab active:cursor-grabbing", colDrop === "before" && "border-s-2 border-s-primary", colDrop === "after" && "border-e-2 border-e-primary", pin && "sticky z-20 bg-surface-1", pin && (col.id === lastPinnedLeftId || col.id === firstPinnedRightId) && PIN_EDGE_HEAD[pin], col.meta?.className),
 											style: stickyStyle,
-											children: [/* @__PURE__ */ jsxs("span", {
-												className: "inline-flex items-center gap-1",
-												children: [
-													draggableCol ? /* @__PURE__ */ jsx(DragHandle, {
-														for: col.id,
-														label: `Reorder column ${headerLabel}`,
-														className: "-ms-1.5 h-4 w-3 opacity-0 transition-opacity group-hover/colhead:opacity-60 hover:opacity-100 focus-visible:opacity-100"
-													}) : null,
-													sortable ? /* @__PURE__ */ jsxs("button", {
+											children: [
+												draggableCol ? /* @__PURE__ */ jsx(DragHandle, {
+													for: col.id,
+													label: `Reorder column ${headerLabel}`,
+													className: "absolute start-0 top-1/2 h-4 w-3 -translate-y-1/2 opacity-0 transition-opacity group-hover/colhead:opacity-60 hover:opacity-100 focus-visible:opacity-100"
+												}) : null,
+												/* @__PURE__ */ jsxs("span", {
+													className: "inline-flex items-center gap-1",
+													children: [sortable ? /* @__PURE__ */ jsxs("button", {
 														type: "button",
 														onClick: () => onHeaderSort(col),
 														className: "inline-flex items-center gap-1.5 transition-colors hover:text-foreground",
 														children: [typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(SortIcon, { dir })]
-													}) : typeof col.header === "function" ? col.header() : col.header,
-													/* @__PURE__ */ jsx(ColumnHeaderMenu, {
+													}) : typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(ColumnHeaderMenu, {
 														col,
 														currentDir: dir,
 														onSortAsc: () => col.meta?.sortFieldId && setSort([{
@@ -437,13 +436,14 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 														bulkEditCount: selectedIds?.length ?? 0,
 														onFilter: () => col.meta?.filterFieldId && openFilterFor(col.meta.filterFieldId),
 														onHide: () => toggleColumn(col.id)
-													})
-												]
-											}), resizable ? /* @__PURE__ */ jsx("span", {
-												onMouseDown: startResize(col.id, width ?? 160),
-												className: cn("absolute end-0 top-0 z-10 h-full w-1.5 cursor-col-resize select-none", "after:absolute after:inset-y-0 after:end-0 after:w-px after:bg-transparent after:transition-colors", "hover:after:bg-primary", isResizing && "after:bg-primary"),
-												"aria-hidden": true
-											}) : null]
+													})]
+												}),
+												resizable ? /* @__PURE__ */ jsx("span", {
+													onMouseDown: startResize(col.id, width ?? 160),
+													className: cn("absolute end-0 top-0 z-10 h-full w-1.5 cursor-col-resize select-none", "after:absolute after:inset-y-0 after:end-0 after:w-px after:bg-transparent after:transition-colors", "hover:after:bg-primary", isResizing && "after:bg-primary"),
+													"aria-hidden": true
+												}) : null
+											]
 										}, col.id);
 									}),
 									hasRightSlot ? /* @__PURE__ */ jsx("th", {

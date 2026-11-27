@@ -6,8 +6,8 @@ import { SidebarModeOverride, useForcedMode, useSidebar, useSidebarContext, useS
 import { useSidebarAppearance, useSidebarOverlay } from "../react/layout.js";
 import { NavTree } from "../react/nav-tree.js";
 import { ROVING_ITEM_ATTR, ROVING_LABEL_ATTR, useListRoving } from "../react/roving.js";
-import { SIDEBAR_THEME_TOKENS } from "./styles.js";
 import { Glyph, NavBadgeView, NavIconView, PresenceDot } from "./parts.js";
+import { carriedProps, readTheme, useCarriedTheme } from "./carry.js";
 import { NavRowView } from "./nav-row.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
@@ -16,28 +16,6 @@ import { Sheet } from "@kitora/overlay";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 //#region src/ui/sidebar.tsx
-/** The tokens whose defaults read the design tokens, so they resolve where the sidebar sits (styles.ts). */
-const SOURCED_TOKENS = /* @__PURE__ */ new Set([
-	"--sb-bg",
-	"--sb-fg",
-	"--sb-border",
-	"--sb-accent",
-	"--sb-content-bg"
-]);
-/** Reads `anchor`'s computed `--sb-*` tokens and dark ancestor (see the file header). */
-function readTheme(anchor) {
-	const computed = getComputedStyle(anchor);
-	const style = {};
-	for (const token of SIDEBAR_THEME_TOKENS) {
-		const value = computed.getPropertyValue(SOURCED_TOKENS.has(token) ? token.replace("--sb-", "--sbc-") : token).trim();
-		if (value !== "") style[token] = value;
-	}
-	const root = anchor.ownerDocument.documentElement;
-	return {
-		style,
-		dark: anchor.closest(".dark") !== null && !root.classList.contains("dark")
-	};
-}
 function Panel({ header, pinned, footer, children, className, id, translucent = false }) {
 	const { label } = useSidebarContext();
 	const mode = useSidebarMode();
@@ -265,6 +243,7 @@ function RailItem({ item, active, activeId, labels, onNavigate }) {
 	const { messages } = useSidebarContext();
 	const { activeRow } = useSidebarAppearance();
 	const [open, setOpen] = useState(false);
+	const carry = useCarriedTheme();
 	const badge = (hasChildren(item) ? rollupItem(item) : item.badge) ?? {};
 	const words = badgeText(badge, messages.badge);
 	const name = words ? `${item.label}, ${words}` : item.label;
@@ -304,33 +283,44 @@ function RailItem({ item, active, activeId, labels, onNavigate }) {
 	};
 	if (hasChildren(item)) return /* @__PURE__ */ jsxs(Popover, {
 		open,
-		onOpenChange: setOpen,
-		children: [/* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
-			render: /* @__PURE__ */ jsx(PopoverTrigger, { render: /* @__PURE__ */ jsx("button", { type: "button" }) }),
-			...rovingProps,
-			"aria-label": name,
-			"aria-haspopup": "menu",
-			"data-rail-item": item.id,
-			className: cls,
-			children: body
-		}), /* @__PURE__ */ jsx(TooltipContent, {
-			side: "right",
-			children: item.label
-		})] }), /* @__PURE__ */ jsx(PopoverContent, {
-			side: "right",
-			align: "start",
-			sideOffset: 10,
-			"data-sidebar-flyout": "",
-			className: "w-60 p-1.5",
-			children: /* @__PURE__ */ jsx(Flyout, {
-				item,
-				activeId,
-				onNavigate: (it, e) => {
-					setOpen(false);
-					onNavigate(it, e);
-				}
+		onOpenChange: (next) => {
+			carry.onOpenChange(next);
+			setOpen(next);
+		},
+		children: [
+			/* @__PURE__ */ jsx("span", {
+				ref: carry.anchor,
+				hidden: true,
+				"data-sidebar-anchor": ""
+			}),
+			/* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
+				render: /* @__PURE__ */ jsx(PopoverTrigger, { render: /* @__PURE__ */ jsx("button", { type: "button" }) }),
+				...rovingProps,
+				"aria-label": name,
+				"aria-haspopup": "menu",
+				"data-rail-item": item.id,
+				className: cls,
+				children: body
+			}), /* @__PURE__ */ jsx(TooltipContent, {
+				side: "right",
+				children: item.label
+			})] }),
+			/* @__PURE__ */ jsx(PopoverContent, {
+				side: "right",
+				align: "start",
+				sideOffset: 10,
+				"data-sidebar-flyout": "",
+				...carriedProps(carry.theme, "w-60 p-1.5"),
+				children: /* @__PURE__ */ jsx(Flyout, {
+					item,
+					activeId,
+					onNavigate: (it, e) => {
+						setOpen(false);
+						onNavigate(it, e);
+					}
+				})
 			})
-		})]
+		]
 	});
 	return /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
 		render: /* @__PURE__ */ jsx("a", {

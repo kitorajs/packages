@@ -37,7 +37,7 @@ export interface TokenGridProps {
   readonly tokens: ColorTokens;
   /**
    * Which tokens to show, in order; every colour token ({@link COLOR_TOKENS}) unless given.
-   * @default ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "border-strong", "input", "ring", "surface-1", "surface-2", "surface-3"]
+   * @default ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "border-strong", "input", "ring", "surface-1", "surface-2", "surface-3", "sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring"]
    */
   readonly only?: readonly ColorToken[];
   /** Classes for the grid root. */

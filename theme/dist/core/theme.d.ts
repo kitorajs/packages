@@ -6,7 +6,15 @@ export declare const SCHEMES: readonly ["light", "dark"];
 /** One of {@link SCHEMES}: `light` or `dark`. */
 export type Scheme = (typeof SCHEMES)[number];
 /** Every colour token a theme sets, by its CSS variable name without `--` (the src/styles.css set). */
-export declare const COLOR_TOKENS: readonly ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "border-strong", "input", "ring", "surface-1", "surface-2", "surface-3"];
+export declare const COLOR_TOKENS: readonly ["background", "foreground", "card", "card-foreground", "popover", "popover-foreground", "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "destructive", "destructive-foreground", "border", "border-strong", "input", "ring", "surface-1", "surface-2", "surface-3", "sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring"];
+/**
+ * The sidebar's tokens (`@kitora/sidebar` reads `--sidebar`, `--sidebar-foreground` and `--sidebar-border`; the rest
+ * keep the shadcn names an app's own sidebar classes use). Each is derived from the theme's own surfaces, so a brand,
+ * a tinted neutral or a language that paints its own surfaces reaches the sidebar; an override sets one directly.
+ */
+export declare const SIDEBAR_TOKENS: readonly ["sidebar", "sidebar-foreground", "sidebar-primary", "sidebar-primary-foreground", "sidebar-accent", "sidebar-accent-foreground", "sidebar-border", "sidebar-ring"];
+/** One of {@link SIDEBAR_TOKENS}. */
+export type SidebarToken = (typeof SIDEBAR_TOKENS)[number];
 /** One colour token name, a CSS variable name without `--`. */
 export type ColorToken = (typeof COLOR_TOKENS)[number];
 /** One colour per token: a whole scheme's palette. */
@@ -45,6 +53,11 @@ export declare const DEFAULT_BRAND: Oklch;
 export declare const DEFAULT_BRAND_DARK: Oklch;
 /** The config that reproduces src/styles.css. */
 export declare const DEFAULT_THEME_CONFIG: ThemeConfig;
+/**
+ * How much of `muted` the sidebar's surface carries over the page background: a step off the content, in the theme's
+ * own neutrals (the mix an app wrote by hand before the theme emitted it: `color-mix(in oklab, var(--muted) 55%, var(--background))`).
+ */
+export declare const SIDEBAR_MUTED_MIX = 0.55;
 /**
  * The strongest tint of the destructive colour that carries destructive text, per scheme: light mode's
  * soft button hover (`bg-destructive/15`), dark mode's badge and menu-item highlight (`dark:bg-destructive/20`).

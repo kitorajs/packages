@@ -2,12 +2,12 @@
 
 # @kitora/auth
 
-Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, and roles and members.
+Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, roles and members, and creating a workspace (a form on the form engine, a dialog for the sidebar's workspace switcher, a first-run page).
 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/auth" "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/auth" "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -20,7 +20,7 @@ The components carry Tailwind v4 class names, so your Tailwind generates their C
 @import "@kitora/auth/tailwind.css";
 ```
 
-The classes read the design tokens (`--background`, `--primary`, `--radius`, …) through Tailwind theme variables. Generate them with `@kitora/theme`: `toTailwindV4(buildTheme({ … }))` from `@kitora/theme/core` writes a stylesheet that starts with `@import "tailwindcss"`, so it replaces that line; or define the variables yourself.
+The classes read the design tokens (`--background`, `--primary`, `--radius`, …) through Tailwind theme variables. Generate them with `@kitora/theme`: `toTailwindV4(buildTheme({ … }))` from `@kitora/theme/core` writes a stylesheet that starts with `@import "tailwindcss"`, so it replaces that line; with no options it is the Kitora site's theme, set in Geist (load it, e.g. `@fontsource-variable/geist`); or define the variables yourself.
 
 ## Entries
 

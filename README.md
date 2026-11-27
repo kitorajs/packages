@@ -18,7 +18,7 @@ Then import as usual, `import { Button } from "@kitora/ui/button"`. pnpm records
 Pin a snapshot instead of taking the newest one by putting its tag before `&path:`:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ui"
+pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/ui"
 ```
 
 Inside a snapshot every `@kitora/*` package depends on the others at that same snapshot, so one install never mixes two builds of a package. Add every `@kitora/*` package of an app from the same snapshot: either all without a tag (then update them together, below), or all with the same tag.
@@ -52,7 +52,7 @@ With pinned tags, replace the tag in every `@kitora/*` entry of `package.json` w
 ## Packages
 
 - [`@kitora/ai-chat`](ai-chat/) · [docs](https://kitorajs.github.io/docs/packages/ai-chat): Kitora's AI chat UI: a framework-free chat core (message tree with branches, stream folding, streaming-safe markdown, a pluggable adapter seam with a scripted fake) with React bindings and styled parts: transcript, composer with attachments and slash commands, tool-call cards, agent step traces, a context-usage meter, a model selector, citations, reasoning, artifacts panel, conversation list.
-- [`@kitora/auth`](auth/) · [docs](https://kitorajs.github.io/docs/packages/auth): Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, and roles and members.
+- [`@kitora/auth`](auth/) · [docs](https://kitorajs.github.io/docs/packages/auth): Kitora's auth and account UI: a framework-free core (adapter contract with a fake, password strength and policy, OTP model, backup codes, TOTP URIs, a QR encoder, sessions, roles and permissions, invites), a browser-behaviour layer (clipboard and file-save adapters), headless React hooks, and styled presets for sign in, sign up, password reset, two-step verification, email verification, account and security settings, roles and members, and creating a workspace (a form on the form engine, a dialog for the sidebar's workspace switcher, a first-run page).
 - [`@kitora/charts`](charts/) · [docs](https://kitorajs.github.io/docs/packages/charts): Kitora's charts on plain SVG: line, area, bar (grouped, stacked, horizontal), combined, pie and donut, radar, radial bar, gauge, funnel, scatter, sparkline and heatmap, plus a ranked bars list in HTML, with axes, legends, crosshair tooltips, a table fallback, keyboard reading, SVG and PNG export and light and dark palettes.
 - [`@kitora/chat`](chat/) · [docs](https://kitorajs.github.io/docs/packages/chat): Kitora's messaging and collaboration kit: a framework-free chat core (timeline grouping, reactions, mentions, receipts, a pluggable realtime adapter with a fake one for demos), anchored comment threads, an activity feed and an audit log with diffs, plus compact styled React parts.
 - [`@kitora/collab`](collab/) · [docs](https://kitorajs.github.io/docs/packages/collab): Kitora's real-time collaboration primitives: presence with idle and away, live cursors, shared selection highlights, follow mode and an undo/redo history with time travel, over a transport-agnostic adapter (BroadcastChannel, in-memory, Yjs awareness).
@@ -96,8 +96,8 @@ These packages install with **pnpm** only: checked with pnpm 9.15, 10.33, 11.29 
 
 ## This snapshot
 
-- Snapshot: `snap-20261127-29ac36d-7`
-- Built from Kitora source commit `29ac36d`
+- Snapshot: `snap-20261127-ace15d0`
+- Built from Kitora source commit `ace15d0`
 
 ## Licence
 

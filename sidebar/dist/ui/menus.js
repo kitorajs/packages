@@ -1,10 +1,11 @@
 "use client";
 import { useSidebarContext, useSidebarMode, useSidebarSelector } from "../react/context.js";
 import { Glyph, NavIconView, PresenceDot } from "./parts.js";
+import { SidebarMenu, SidebarMenuContent } from "./carry.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 //#region src/ui/menus.tsx
 function MenuActions({ actions }) {
 	return actions.map((a) => /* @__PURE__ */ jsxs(Fragment, { children: [a.separatorBefore ? /* @__PURE__ */ jsx(DropdownMenuSeparator, {}) : null, /* @__PURE__ */ jsxs(DropdownMenuItem, {
@@ -24,7 +25,7 @@ function WorkspaceSwitcher({ workspaces, current, onSelect, actions = [], traili
 	const rail = mode === "rail";
 	return /* @__PURE__ */ jsxs("div", {
 		className: "flex w-full items-center gap-1",
-		children: [/* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
+		children: [/* @__PURE__ */ jsxs(SidebarMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
 			"aria-label": messages.switchWorkspace(ws.name),
 			"data-sidebar-switcher": "",
 			className: cn("flex min-w-0 items-center gap-2 rounded-md text-start outline-none hover:bg-[var(--sbc-hover)] focus-visible:ring-2 focus-visible:ring-[var(--sbc-accent)]", rail ? "size-9 justify-center" : "h-8 flex-1 px-1.5"),
@@ -39,7 +40,7 @@ function WorkspaceSwitcher({ workspaces, current, onSelect, actions = [], traili
 				size: 12,
 				className: "shrink-0 text-[var(--sbc-muted)]"
 			})] })]
-		}), /* @__PURE__ */ jsxs(DropdownMenuContent, {
+		}), /* @__PURE__ */ jsxs(SidebarMenuContent, {
 			align: "start",
 			className: "w-64",
 			children: [
@@ -81,7 +82,7 @@ function UserMenu({ name, email, avatar, presence, status, actions = [] }) {
 	const mode = useSidebarMode();
 	const { messages } = useSidebarContext();
 	const rail = mode === "rail";
-	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
+	return /* @__PURE__ */ jsxs(SidebarMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
 		"aria-label": messages.account(name),
 		"data-sidebar-user": "",
 		className: cn("flex min-w-0 items-center gap-2 rounded-md text-start outline-none hover:bg-[var(--sbc-hover)] focus-visible:ring-2 focus-visible:ring-[var(--sbc-accent)]", rail ? "size-9 justify-center" : "h-9 w-full px-1.5"),
@@ -102,7 +103,7 @@ function UserMenu({ name, email, avatar, presence, status, actions = [] }) {
 				children: status
 			}) : null]
 		})]
-	}), /* @__PURE__ */ jsxs(DropdownMenuContent, {
+	}), /* @__PURE__ */ jsxs(SidebarMenuContent, {
 		align: "start",
 		side: rail ? "right" : "top",
 		className: "w-60",
@@ -159,7 +160,7 @@ function CustomiseSidebarMenu({ nav, locked = [], className }) {
 	const hidden = useSidebarSelector((s) => s.hiddenSections);
 	const rail = mode === "rail";
 	const sections = nav.filter((s) => s.label !== "");
-	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
+	return /* @__PURE__ */ jsxs(SidebarMenu, { children: [/* @__PURE__ */ jsxs(DropdownMenuTrigger, {
 		"aria-label": messages.customise,
 		"data-sidebar-customise": "",
 		className: cn("flex items-center gap-2 rounded-md text-[13px] text-[var(--sbc-muted)] outline-none hover:bg-[var(--sbc-hover)] hover:text-[var(--sbc-fg)] focus-visible:ring-2 focus-visible:ring-[var(--sbc-accent)]", rail ? "size-9 justify-center" : "h-7 w-full px-1.5", className),
@@ -170,7 +171,7 @@ function CustomiseSidebarMenu({ nav, locked = [], className }) {
 			className: "flex-1 truncate text-start",
 			children: messages.customise
 		})]
-	}), /* @__PURE__ */ jsx(DropdownMenuContent, {
+	}), /* @__PURE__ */ jsx(SidebarMenuContent, {
 		align: "start",
 		side: rail ? "right" : "top",
 		className: "w-56",

@@ -28,7 +28,30 @@ const COLOR_TOKENS = [
 	"ring",
 	"surface-1",
 	"surface-2",
-	"surface-3"
+	"surface-3",
+	"sidebar",
+	"sidebar-foreground",
+	"sidebar-primary",
+	"sidebar-primary-foreground",
+	"sidebar-accent",
+	"sidebar-accent-foreground",
+	"sidebar-border",
+	"sidebar-ring"
+];
+/**
+* The sidebar's tokens (`@kitora/sidebar` reads `--sidebar`, `--sidebar-foreground` and `--sidebar-border`; the rest
+* keep the shadcn names an app's own sidebar classes use). Each is derived from the theme's own surfaces, so a brand,
+* a tinted neutral or a language that paints its own surfaces reaches the sidebar; an override sets one directly.
+*/
+const SIDEBAR_TOKENS = [
+	"sidebar",
+	"sidebar-foreground",
+	"sidebar-primary",
+	"sidebar-primary-foreground",
+	"sidebar-accent",
+	"sidebar-accent-foreground",
+	"sidebar-border",
+	"sidebar-ring"
 ];
 /**
 * The brand accent, Kitora's cobalt (`#4767D3`, oklch(0.549 0.17 268)), at the light-mode L that clears AA as text on
@@ -209,16 +232,25 @@ const NEUTRALS = {
 		}
 	}
 };
+/**
+* How much of `muted` the sidebar's surface carries over the page background: a step off the content, in the theme's
+* own neutrals (the mix an app wrote by hand before the theme emitted it: `color-mix(in oklab, var(--muted) 55%, var(--background))`).
+*/
+const SIDEBAR_MUTED_MIX = .55;
 /** Dark mode fills are light (dark text on them), the scheme src/styles.css argues for; this is the fill's lightness floor. */
 const DARK_FILL_L = .78;
-/** The destructive seed per scheme (src/styles.css: L 0.52 C 0.20 light, L 0.70 C 0.18 dark). */
+/**
+* The destructive seed per scheme (src/styles.css: L 0.52 C 0.20 light, L 0.705 C 0.18 dark). Each is made for its
+* scheme, so the dark one is not raised to the dark fill floor ({@link DARK_FILL_L}, a brand colour's): raised, it
+* came out at L 0.78, lighter than the site's tuned red.
+*/
 const DESTRUCTIVE_SEED = {
 	light: {
 		l: .52,
 		c: .2
 	},
 	dark: {
-		l: .7,
+		l: .705,
 		c: .18
 	}
 };
@@ -371,8 +403,8 @@ function schemeTokens(config, scheme, log, overrides = {}) {
 	}, scheme, {
 		surfaces,
 		tint: DESTRUCTIVE_SOFT_TINT[scheme]
-	}, config.contrast, ["destructive", "destructive-foreground"], log);
-	const tokens = {
+	}, config.contrast, ["destructive", "destructive-foreground"], log, !overrides.destructive);
+	const base = {
 		background,
 		foreground: n("foreground"),
 		card: n("card"),
@@ -402,11 +434,45 @@ function schemeTokens(config, scheme, log, overrides = {}) {
 		"surface-3": n("surface-3")
 	};
 	const given = (token) => overrides[token] ? { [token]: overrides[token] } : {};
-	return {
-		...tokens,
+	const tokens = {
+		...base,
 		...given("primary-foreground"),
 		...given("destructive-foreground"),
 		...given("ring")
+	};
+	return {
+		...tokens,
+		...sidebarTokens(tokens, scheme, config.contrast, log, overrides)
+	};
+}
+/**
+* The sidebar's tokens from a scheme's finished tokens: its surface is {@link SIDEBAR_MUTED_MIX} of `muted` over the
+* background, its text the page's text (moved, and reported, only if it no longer reads there), and its fill, accent,
+* border and ring the page's own. Each override wins as given.
+*/
+function sidebarTokens(tokens, scheme, target, log, overrides) {
+	const sidebar = overrides.sidebar ?? toGamut(composite({
+		...tokens.muted,
+		alpha: .55
+	}, tokens.background));
+	const fgStart = tokens.foreground;
+	const foreground = overrides["sidebar-foreground"] ?? ensureContrast(fgStart, sidebar, target);
+	if (!overrides["sidebar-foreground"] && !same(fgStart, foreground)) log.push({
+		scheme,
+		token: "sidebar-foreground",
+		from: fgStart,
+		to: foreground,
+		reason: `${target}:1 on sidebar`
+	});
+	return {
+		sidebar,
+		"sidebar-foreground": foreground,
+		"sidebar-primary": overrides["sidebar-primary"] ?? tokens.primary,
+		"sidebar-primary-foreground": overrides["sidebar-primary-foreground"] ?? tokens["primary-foreground"],
+		"sidebar-accent": overrides["sidebar-accent"] ?? tokens.accent,
+		"sidebar-accent-foreground": overrides["sidebar-accent-foreground"] ?? tokens["accent-foreground"],
+		"sidebar-border": overrides["sidebar-border"] ?? tokens.border,
+		"sidebar-ring": overrides["sidebar-ring"] ?? tokens.ring
 	};
 }
 /**
@@ -454,4 +520,4 @@ function pairRatio(theme, scheme, fg, bg) {
 	return contrastRatio(theme[scheme][fg], theme[scheme][bg]);
 }
 //#endregion
-export { COLOR_TOKENS, DEFAULT_BRAND, DEFAULT_BRAND_DARK, DEFAULT_THEME_CONFIG, DESTRUCTIVE_SOFT_TINT, PRIMARY_SOFT_TINT, SCHEMES, brandFrom, buildTheme, pairRatio, tokenMap };
+export { COLOR_TOKENS, DEFAULT_BRAND, DEFAULT_BRAND_DARK, DEFAULT_THEME_CONFIG, DESTRUCTIVE_SOFT_TINT, PRIMARY_SOFT_TINT, SCHEMES, SIDEBAR_MUTED_MIX, SIDEBAR_TOKENS, brandFrom, buildTheme, pairRatio, tokenMap };

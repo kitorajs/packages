@@ -244,6 +244,12 @@ const DEFAULT_CONTRAST_PAIRS = [
 		bg: "background",
 		use: "ui",
 		label: "Strong border (decorative unless it is the only boundary)"
+	},
+	{
+		fg: "sidebar-foreground",
+		bg: "sidebar",
+		use: "text",
+		label: "Sidebar text"
 	}
 ];
 /**

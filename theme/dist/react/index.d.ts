@@ -6,7 +6,7 @@ import { ThemeExporter } from "../core/export.js";
 import { Direction } from "../core/direction.js";
 import { DesignLanguage, LanguageChoice, LanguageRegistry } from "../core/language.js";
 import { LayoutPreset } from "../core/layout.js";
-import { ExportActions, SchemeSource, ThemeMode, ThemeStorage } from "../dom/index.js";
+import { DEFAULT_STORAGE_KEY, ExportActions, LANGUAGE_SUFFIX, SchemeSource, ThemeMode, ThemeStorage } from "../dom/index.js";
 import { ParsedSavedLanguages, SAVED_LANGUAGES_SUFFIX, SavedLanguages, SavedLanguagesOptions, SavedLanguagesProvider, parseSavedLanguages, savedLanguageProblems, useOptionalSavedLanguages, useSavedLanguages } from "./saved-languages.js";
 import { CSSProperties, ReactNode, RefObject } from "react";
 //#region src/react/index.d.ts
@@ -77,8 +77,6 @@ export declare function useLanguage(): LanguageContextValue;
  * {@link useLanguage}.
  */
 export declare function useLayout(): LayoutPreset;
-/** Storage suffix a language choice persists under (after the provider's `storageKey`). */
-export declare const LANGUAGE_SUFFIX = ":language";
 /** The language props {@link LanguageProvider} and {@link ThemeProvider} share. */
 export interface LanguageOptions {
   /** Controlled language id. */
@@ -161,8 +159,6 @@ export interface ThemeContextValue {
 export declare function useOptionalTheme(): ThemeContextValue | null;
 /** The nearest provider's state; throws outside one, since a silent default would hide a wiring bug. */
 export declare function useTheme(): ThemeContextValue;
-/** The storage key prefix the providers use unless given one. */
-export declare const DEFAULT_STORAGE_KEY = "kitora:theme-kit";
 export interface ThemeProviderProps extends LanguageOptions {
   /** Controlled mode: `light`, `dark` or `system`. */
   readonly mode?: ThemeMode;
@@ -303,4 +299,4 @@ export declare function useDirectionState(): DirectionState;
  */
 export declare function useDirection(ref?: RefObject<Element | null>): Direction;
 //#endregion
-export { ParsedSavedLanguages, SAVED_LANGUAGES_SUFFIX, SavedLanguages, SavedLanguagesOptions, SavedLanguagesProvider, parseSavedLanguages, savedLanguageProblems, useOptionalSavedLanguages, useSavedLanguages };
+export { DEFAULT_STORAGE_KEY, LANGUAGE_SUFFIX, ParsedSavedLanguages, SAVED_LANGUAGES_SUFFIX, SavedLanguages, SavedLanguagesOptions, SavedLanguagesProvider, parseSavedLanguages, savedLanguageProblems, useOptionalSavedLanguages, useSavedLanguages };

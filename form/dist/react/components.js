@@ -111,13 +111,20 @@ function submitterIntent(e) {
 	const submitter = "submitter" in e ? e.submitter : null;
 	return submitter instanceof HTMLElement ? submitter.getAttribute("data-submit-intent") ?? void 0 : void 0;
 }
-/** `<fieldset>` that is disabled while the form is busy; `display: contents` + no group role so layout and a11y tree are unchanged. */
+/**
+* `<fieldset>` that is disabled while the form is busy; `display: contents` + no group role so layout and a11y tree are
+* unchanged, and `border-radius: inherit` so a child that inherits its corners (a dialog footer's band) still gets the
+* form's.
+*/
 function BusyFieldset({ children }) {
 	const busy = useFormState((f) => BUSY_STATUSES.has(f.getStatus()));
 	return /* @__PURE__ */ jsx("fieldset", {
 		disabled: busy,
 		role: "presentation",
-		style: { display: "contents" },
+		style: {
+			display: "contents",
+			borderRadius: "inherit"
+		},
 		children
 	});
 }

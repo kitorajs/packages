@@ -5,12 +5,12 @@ import { VariantProps } from "class-variance-authority";
 //#region src/item.d.ts
 /** The item row's class names for a variant and size. */
 declare const itemVariants: (props?: ({
-  variant?: "default" | "outline" | "muted" | null | undefined;
-  size?: "xs" | "sm" | "default" | null | undefined;
+  variant?: "default" | "muted" | "outline" | null | undefined;
+  size?: "default" | "xs" | "sm" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /** The item media's class names for a variant. */
 declare const itemMediaVariants: (props?: ({
-  variant?: "image" | "default" | "icon" | "avatar" | null | undefined;
+  variant?: "default" | "image" | "icon" | "avatar" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type ItemProps = useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants> & {
   /** Mark the row as the selected one (`data-selected`, the list slot's fill). A selectable list sets it for you. */

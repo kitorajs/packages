@@ -78,10 +78,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.545.0",
+    "lucide-react": "^0.545.0 || ^1.0.0",
     "tailwind-merge": "^3.5.0"
   },
   "peerDependencies": {

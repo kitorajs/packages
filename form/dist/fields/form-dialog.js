@@ -76,11 +76,11 @@ function DialogForm({ title, description, form, onSubmit, onSuccess, children, s
 	const store = useForm(form);
 	useCloseGuard(confirmDiscard === false ? null : discardGuard(store, msg.t));
 	return /* @__PURE__ */ jsx("div", {
-		className: "contents",
+		className: "contents rounded-[inherit]",
 		onSubmit: (e) => e.stopPropagation(),
 		children: /* @__PURE__ */ jsxs(Form, {
 			form: store,
-			className: "flex min-h-0 flex-1 flex-col",
+			className: "flex min-h-0 flex-1 flex-col rounded-[inherit]",
 			onSubmit: async (payload, ctx) => {
 				const result = await onSubmit(payload, ctx);
 				onSuccess?.(result);

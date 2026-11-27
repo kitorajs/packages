@@ -40,6 +40,8 @@ function Glyph({ name, className, size = 14 }) {
 		className
 	});
 }
+/** An initials tile's colour: the sidebar's accent, else (outside any sidebar scope) the host's accent or the brand colour. */
+const INITIALS_BACKGROUND = "var(--sbc-accent, var(--sb-accent, var(--primary, oklch(0.55 0.2 260))))";
 /** Draws `NavIcon` data: a registry icon, an emoji, an initials tile or an image. */
 function NavIconView({ icon, color, size = 16, className }) {
 	const { icons } = useSidebarContext();
@@ -62,7 +64,7 @@ function NavIconView({ icon, color, size = 16, className }) {
 			width: size,
 			height: size,
 			fontSize: Math.max(9, Math.round(size * .55)),
-			background: icon.color ?? color ?? "var(--sbc-accent)"
+			background: icon.color ?? color ?? "var(--sbc-accent, var(--sb-accent, var(--primary, oklch(0.55 0.2 260))))"
 		},
 		children: icon.initials.slice(0, 2)
 	});
@@ -151,4 +153,4 @@ function PresenceDot({ presence, className }) {
 */
 const SIDEBAR_MARK_CLASS = "rounded-[2px] bg-[color-mix(in_oklab,var(--sbc-accent)_28%,transparent)] text-inherit";
 //#endregion
-export { GLYPHS, Glyph, NavBadgeView, NavIconView, PresenceDot, SIDEBAR_MARK_CLASS, SidebarStyles };
+export { GLYPHS, Glyph, INITIALS_BACKGROUND, NavBadgeView, NavIconView, PresenceDot, SIDEBAR_MARK_CLASS, SidebarStyles };

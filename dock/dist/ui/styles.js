@@ -9,12 +9,8 @@ const SASH_HOVER_DELAY_MS = 300;
 const SASH_HIT_COARSE_PX = 24;
 /** The densities `data-density` on the dock (or any ancestor) selects (DK110); `comfortable` is the default look. */
 const DOCK_DENSITIES = ["comfortable", "compact"];
-/** The styled dock's stylesheet: tokens, sashes, tabs, borders and densities; `DockStyles` renders it. */
-const DOCK_UI_CSS = `
-/* Tokens (DK109) at zero specificity, so any plain rule on the dock element wins: a host re-themes with
-   <Dock className> plus a rule such as ".my-theme[data-dock] { --dock-accent: … }". (Utility classes inside a
-   cascade layer, such as Tailwind's, lose to this unlayered sheet whatever their specificity.) */
-:where([data-dock]) {
+/** The dock's tokens (DK109) with their design-token defaults; also defined on a dragged tab's preview (below). */
+const DOCK_TOKENS = `
   --dock-bg: var(--background, #fff);
   --dock-fg: var(--foreground, #1f2328);
   --dock-muted: var(--muted-foreground, #6b7280);
@@ -26,10 +22,21 @@ const DOCK_UI_CSS = `
   --dock-ring: var(--ring, #2563eb);
   --dock-sash-active: var(--primary, #2563eb);
   --dock-strip-height: 30px;
-  --dock-tab-max: 220px;
+  --dock-tab-max: 220px;`;
+/** The styled dock's stylesheet: tokens, sashes, tabs, borders and densities; `DockStyles` renders it. */
+const DOCK_UI_CSS = `
+/* Tokens (DK109) at zero specificity, so any plain rule on the dock element wins: a host re-themes with
+   <Dock className> plus a rule such as ".my-theme[data-dock] { --dock-accent: … }". (Utility classes inside a
+   cascade layer, such as Tailwind's, lose to this unlayered sheet whatever their specificity.) */
+:where([data-dock]) {${DOCK_TOKENS}
   font-size: 12.5px;
   color: var(--dock-fg);
   background: var(--dock-border);
+}
+/* A dragged tab's preview is a clone under <body>, outside [data-dock]: the tokens are defined on it too, so the active
+   tab keeps its background, border and width while it moves (the dock's own theme stays on the dock). */
+:where([data-dnd-preview]:has(> [data-dock-tab])) {${DOCK_TOKENS}
+  font-size: 12.5px;
 }
 [data-dock] [data-dock-pane] { background: var(--dock-bg); }
 

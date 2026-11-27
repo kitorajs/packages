@@ -76,11 +76,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ui",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-ace15d0&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-ace15d0&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-ace15d0&path:/ui",
     "@types/geojson": "^7946.0.16",
-    "lucide-react": "^0.545.0"
+    "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {
     "maplibre-gl": "6.11.2",

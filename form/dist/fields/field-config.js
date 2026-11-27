@@ -3,6 +3,7 @@ import { MessagesProvider } from "../react/messages.js";
 import { createContext, useContext, useMemo } from "react";
 import { jsx } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { PortalContainerProvider } from "@kitora/primitives/react";
 import { FIELD_OVERLAY_PREFERENCES } from "@kitora/overlay";
 //#region src/fields/field-config.tsx
 /**
@@ -27,6 +28,22 @@ const FieldConfigContext = /* @__PURE__ */ createContext(DEFAULT_FIELD_CONFIG);
 /** The nearest field config (class slots and messages), or the default. */
 function useFieldConfig() {
 	return useContext(FieldConfigContext);
+}
+/** The attributes a popup's portal node takes from a provider: its token overrides as a `style` and its own `dir`. */
+function popupScopeAttributes(tokens, dir) {
+	const style = Object.entries(tokens ?? {}).map(([name, v]) => `${name}: ${v}`).join("; ");
+	const out = {
+		...style ? { style } : {},
+		...dir ? { dir } : {}
+	};
+	return Object.keys(out).length > 0 ? out : void 0;
+}
+function usePopupScope(tokens, dir) {
+	const key = JSON.stringify([tokens ?? null, dir ?? null]);
+	return useMemo(() => {
+		const [t, d] = JSON.parse(key);
+		return popupScopeAttributes(t ?? void 0, d ?? void 0);
+	}, [key]);
 }
 /**
 * Provide field presentation config to everything below. Nests: only the props
@@ -65,6 +82,11 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		...tokens,
 		...style
 	};
+	const portal = usePopupScope(tokens, dir);
+	const body = messages === void 0 ? children : /* @__PURE__ */ jsx(MessagesProvider, {
+		messages,
+		children
+	});
 	return /* @__PURE__ */ jsx(FieldConfigContext.Provider, {
 		value,
 		children: /* @__PURE__ */ jsx("div", {
@@ -72,10 +94,10 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 			style: mergedStyle,
 			className: cn(className),
 			"data-density": value.density,
-			children: messages === void 0 ? children : /* @__PURE__ */ jsx(MessagesProvider, {
-				messages,
-				children
-			})
+			children: portal ? /* @__PURE__ */ jsx(PortalContainerProvider, {
+				attributes: portal,
+				children: body
+			}) : body
 		})
 	});
 }
@@ -136,4 +158,4 @@ const CONTROL_SIZE_CLASS = {
 	lg: "[&_[data-slot=input]]:h-9 [&_[data-slot=input]]:text-sm [&_[data-slot=textarea]]:text-sm [&_[data-slot=input-group]]:h-9"
 };
 //#endregion
-export { CONTROL_SIZE_CLASS, DEFAULT_FIELD_CONFIG, FIELD_GAP, FIELD_GAP_VAR, FieldConfigProvider, OVERLAY_SURFACE_PREFS, ReadOnlyValue, densityClasses, useFieldConfig };
+export { CONTROL_SIZE_CLASS, DEFAULT_FIELD_CONFIG, FIELD_GAP, FIELD_GAP_VAR, FieldConfigProvider, OVERLAY_SURFACE_PREFS, ReadOnlyValue, densityClasses, popupScopeAttributes, useFieldConfig };

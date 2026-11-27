@@ -7,7 +7,7 @@ Kitora's docking engine: an n-ary layout model with a pure reducer and size solv
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/dock" "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/dock" "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `@kitora/keyboard`.
@@ -22,7 +22,7 @@ The components carry Tailwind v4 class names, so your Tailwind generates their C
 @import "@kitora/dock/tailwind.css";
 ```
 
-The classes read the design tokens (`--background`, `--primary`, `--radius`, …) through Tailwind theme variables. Generate them with `@kitora/theme`: `toTailwindV4(buildTheme({ … }))` from `@kitora/theme/core` writes a stylesheet that starts with `@import "tailwindcss"`, so it replaces that line; or define the variables yourself.
+The classes read the design tokens (`--background`, `--primary`, `--radius`, …) through Tailwind theme variables. Generate them with `@kitora/theme`: `toTailwindV4(buildTheme({ … }))` from `@kitora/theme/core` writes a stylesheet that starts with `@import "tailwindcss"`, so it replaces that line; with no options it is the Kitora site's theme, set in Geist (load it, e.g. `@fontsource-variable/geist`); or define the variables yourself.
 
 ## Entries
 

@@ -16,6 +16,16 @@ const MAX_WIDTH = {
 	wide: "max-w-6xl",
 	narrow: "max-w-3xl"
 };
+/**
+* The body's cap: the header's plus the body's own side padding (px-4, sm:px-5), because the body pads the box it caps
+* while the header pads outside its capped box. With the same cap the body's content started one padding further in
+* than the title above it.
+*/
+const BODY_MAX_WIDTH = {
+	full: "",
+	wide: "max-w-[calc(72rem+2rem)] sm:max-w-[calc(72rem+2.5rem)]",
+	narrow: "max-w-[calc(48rem+2rem)] sm:max-w-[calc(48rem+2.5rem)]"
+};
 /** The page's outer column: the header above the body, at least the full height of the main region. */
 function PageRoot({ children, className }) {
 	return /* @__PURE__ */ jsx("div", {
@@ -73,7 +83,7 @@ function PageDescription({ children, className }) {
 function PageBody({ children, className, maxWidth = "full", flush = false }) {
 	return /* @__PURE__ */ jsx("div", {
 		"data-shell-page-body": "",
-		className: cn("w-full flex-1", flush ? "flex min-h-0 flex-col" : cn("mx-auto px-4 py-4 sm:px-5", MAX_WIDTH[maxWidth]), className),
+		className: cn("w-full flex-1", flush ? "flex min-h-0 flex-col" : cn("mx-auto px-4 py-4 sm:px-5", BODY_MAX_WIDTH[maxWidth]), className),
 		children
 	});
 }

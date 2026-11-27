@@ -40,11 +40,11 @@ const SIDEBAR_CSS = `
   --sb-row-h: 28px;
   --sb-radius: 6px;
 }
-/* Resolved tokens, computed where the sidebar renders (the layout, the phone sheet, the rail flyout, and a dragged row's
-   preview in the body): a theme's --sb-* wins, else the design tokens in scope here (not at the root, so a nested token
-   scope applies). The derived ones follow; a theme may still set --sb-muted, --sb-faint,
-   --sb-hover or --sb-active-bg itself. */
-[data-sidebar-layout], [data-sidebar-sheet], [data-sidebar-flyout], [data-dnd-preview] {
+/* Resolved tokens, computed where the sidebar renders (the layout, the phone sheet, the rail flyout, its menus, and a
+   dragged row's preview in the body): a theme's --sb-* wins, else the design tokens in scope here (not at the root, so a
+   nested token scope applies). The portaled ones also carry the host's --sb-* values (carry.tsx). The derived ones
+   follow; a theme may still set --sb-muted, --sb-faint, --sb-hover or --sb-active-bg itself. */
+[data-sidebar-layout], [data-sidebar-sheet], [data-sidebar-flyout], [data-sidebar-menu], [data-dnd-preview] {
   --sbc-bg: var(--sb-bg, var(--sidebar, oklch(0.985 0 0)));
   --sbc-fg: var(--sb-fg, var(--sidebar-foreground, oklch(0.2 0 0)));
   --sbc-border: var(--sb-border, var(--sidebar-border, oklch(0.92 0 0)));

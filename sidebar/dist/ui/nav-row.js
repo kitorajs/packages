@@ -4,11 +4,12 @@ import { useSidebarContext } from "../react/context.js";
 import { useSidebarAppearance } from "../react/layout.js";
 import { NAV_CONTROL_ATTR, NAV_MENU_TRIGGER_ATTR, NAV_TOGGLE_ATTR } from "../react/nav-tree.js";
 import { Glyph, NavBadgeView, NavIconView, PresenceDot, SIDEBAR_MARK_CLASS } from "./parts.js";
+import { SidebarMenu, SidebarMenuContent } from "./carry.js";
 import { Fragment, useEffect, useRef } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@kitora/ui/context-menu";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { Highlight } from "@kitora/ui/highlight";
 //#region src/ui/nav-row.tsx
 const CONTROL = { [NAV_CONTROL_ATTR]: "" };
@@ -38,7 +39,7 @@ function ActionItems({ actions, kind }) {
 function MoreMenu({ actions, label }) {
 	const { messages } = useSidebarContext();
 	if (actions.length === 0) return null;
-	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
+	return /* @__PURE__ */ jsxs(SidebarMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
 		...CONTROL,
 		tabIndex: -1,
 		"aria-label": messages.moreActions(label),
@@ -47,7 +48,7 @@ function MoreMenu({ actions, label }) {
 			name: "more",
 			size: 14
 		})
-	}), /* @__PURE__ */ jsx(DropdownMenuContent, {
+	}), /* @__PURE__ */ jsx(SidebarMenuContent, {
 		align: "start",
 		className: "w-auto min-w-44",
 		children: /* @__PURE__ */ jsx(ActionItems, {
@@ -90,6 +91,7 @@ function WithContextMenu({ actions, label, children }) {
 		children
 	}), /* @__PURE__ */ jsx(ContextMenuContent, {
 		"aria-label": messages.actionsFor(label),
+		"data-sidebar-menu": "",
 		className: "min-w-48",
 		children: /* @__PURE__ */ jsx(ActionItems, {
 			actions,

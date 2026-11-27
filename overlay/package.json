@@ -51,10 +51,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/i18n": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/i18n",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d-7&path:/ui",
-    "lucide-react": "^0.545.0"
+    "@kitora/i18n": "github:kitorajs/packages#snap-20261127-ace15d0&path:/i18n",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-ace15d0&path:/ui",
+    "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {
     "@tanstack/react-router": "^1.132.0",

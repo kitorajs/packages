@@ -5,6 +5,7 @@
      @import "@kitora/auth/tailwind.css";
    It scans this package's dist/ and, through their own files, the Kitora packages and ui modules it depends on. */
 @import "@kitora/collections/tailwind.css";
+@import "@kitora/form/tailwind.css";
 @import "@kitora/keyboard/tailwind.css";
 @import "@kitora/overlay/tailwind.css";
 @import "@kitora/pickers/tailwind.css";
@@ -13,6 +14,7 @@
 @import "@kitora/ui/tailwind/badge.css";
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/checkbox.css";
+@import "@kitora/ui/tailwind/dialog.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
 @import "@kitora/ui/tailwind/input.css";
 @import "@kitora/ui/tailwind/link.css";

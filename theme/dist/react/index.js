@@ -1,12 +1,13 @@
 "use client";
 import { contrastLevel, wcag2 } from "../core/contrast.js";
+import { DENSITIES } from "../core/scales.js";
 import { DEFAULT_THEME_CONFIG, brandFrom, buildTheme } from "../core/theme.js";
 import { DEFAULT_EXPORTERS, toCss } from "../core/export.js";
 import { flipDirection } from "../core/direction.js";
 import { builtinLanguageRegistry } from "../core/languages.js";
 import { layoutFor } from "../core/layout.js";
 import { LANGUAGE_ATTRIBUTE, LANGUAGE_BOOT_STYLE_ID, LANGUAGE_CSS_SUFFIX, LANGUAGE_STYLE_ID, applyLanguageToElement, languageCss, languageCssRecord } from "../dom/language.js";
-import { applyDirection, applyThemeToElement, browserExportActions, classSchemeSource, isThemeMode, localThemeStorage, mediaSchemeSource, observeDirection, readDirection } from "../dom/index.js";
+import { DEFAULT_STORAGE_KEY, DENSITY_SUFFIX, LANGUAGE_SUFFIX, MODE_SUFFIX, applyDirection, applyThemeToElement, browserExportActions, classSchemeSource, isThemeMode, localThemeStorage, mediaSchemeSource, observeDirection, readDirection } from "../dom/index.js";
 import { SAVED_LANGUAGES_SUFFIX, SavedLanguagesProvider, parseSavedLanguages, savedLanguageProblems, useOptionalSavedLanguages, useSavedLanguages } from "./saved-languages.js";
 import { createContext, startTransition, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DirectionProvider as DirectionProvider$1, PortalContainerProvider, PortalHost } from "@kitora/primitives/react";
@@ -119,8 +120,6 @@ function useLanguage() {
 function useLayout() {
 	return layoutFor(useLanguage().language);
 }
-/** Storage suffix a language choice persists under (after the provider's `storageKey`). */
-const LANGUAGE_SUFFIX = ":language";
 /** The {@link LanguageOptions.linkedLanguages} of the nearest provider that set them. */
 const LinkedLanguagesContext = /* @__PURE__ */ createContext([]);
 /** The linked language ids in effect: the provider's own, else the ones it sits in. */
@@ -363,14 +362,8 @@ function useTheme() {
 	if (!value) throw new Error("useTheme() needs a <ThemeProvider> above it");
 	return value;
 }
-/** Storage keys a provider persists under, suffixed to `storageKey`. */
-const MODE_SUFFIX = ":mode";
-const DENSITY_SUFFIX = ":density";
-/** The storage key prefix the providers use unless given one. */
-const DEFAULT_STORAGE_KEY = "kitora:theme-kit";
 const CONTENTS = { display: "contents" };
-const DENSITY_VALUES = ["compact", "comfortable"];
-const isDensity = (v) => typeof v === "string" && DENSITY_VALUES.some((d) => d === v);
+const isDensity = (v) => typeof v === "string" && DENSITIES.some((d) => d === v);
 const defaultStorage = localThemeStorage();
 /**
 * Light, dark or system; compact or comfortable; optionally a generated theme. Each choice is
@@ -408,8 +401,9 @@ function ThemeProvider({ mode: modeProp, defaultMode = "system", onModeChange, d
 		setDensity
 	]);
 	const scheme = resolveScheme(mode, useSystemScheme(schemeSource));
+	const restored = storage === null || restoredFrom !== null;
 	useEffect(() => {
-		if (target !== "root" || typeof document === "undefined") return;
+		if (target !== "root" || !restored || typeof document === "undefined") return;
 		const effective = theme && theme.config.density !== density ? buildTheme({
 			...theme.config,
 			density
@@ -421,6 +415,7 @@ function ThemeProvider({ mode: modeProp, defaultMode = "system", onModeChange, d
 		});
 	}, [
 		target,
+		restored,
 		theme,
 		scheme,
 		density

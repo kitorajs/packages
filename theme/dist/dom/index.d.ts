@@ -1,4 +1,5 @@
 import { Oklch } from "../core/color.js";
+import { DensityName } from "../core/scales.js";
 import { Scheme } from "../core/theme.js";
 import { Direction } from "../core/direction.js";
 import { BASE_SHADOW_STEPS, BaseShadowStep, Declaration, LANGUAGE_ATTRIBUTE, LANGUAGE_BOOT_STYLE_ID, LANGUAGE_BOUNDARY, LANGUAGE_CSS_SUFFIX, LANGUAGE_LAYERS, LANGUAGE_STYLE_ID, LanguageTarget, SLOT_VAR_PREFIX, TRANSLUCENT_PANEL_OPACITY, applyLanguageToElement, baseDeclarations, languageBootScript, languageColors, languageCss, languageCssRecord, languageDeclarations, languageSelectors, slotDeclarations } from "./language.js";
@@ -30,6 +31,35 @@ export declare function mediaSchemeSource(): SchemeSource;
 export declare function fixedSchemeSource(scheme: Scheme): SchemeSource;
 /** The class src/styles.css keys dark tokens and the `dark:` variant on. */
 export declare const DARK_CLASS = "dark";
+/** The storage key prefix the providers use unless given one. */
+export declare const DEFAULT_STORAGE_KEY = "kitora:theme-kit";
+/** Storage suffix (after the provider's `storageKey`) of the mode: `light`, `dark` or `system`. */
+export declare const MODE_SUFFIX = ":mode";
+/** Storage suffix (after the provider's `storageKey`) of the density. */
+export declare const DENSITY_SUFFIX = ":density";
+/** Storage suffix (after the provider's `storageKey`) of the design language's id. */
+export declare const LANGUAGE_SUFFIX = ":language";
+/** What {@link themeInitScript} reads; the same options the `ThemeProvider` takes, with its defaults. */
+export interface ThemeInitScriptOptions {
+  /** The provider's `storageKey`. @default "kitora:theme-kit" */
+  readonly storageKey?: string;
+  /** The provider's `defaultMode`, used when nothing is stored. @default "system" */
+  readonly defaultMode?: ThemeMode;
+  /** The provider's `defaultDensity`. @default "compact" */
+  readonly defaultDensity?: DensityName;
+  /** Also put the density on `<html>` (`data-density`, as the provider does); off for a page whose provider leaves it alone. @default true */
+  readonly density?: boolean;
+  /** Also restore the stored design language (and its stylesheet) before paint ({@link languageBootScript}). @default true */
+  readonly language?: boolean;
+}
+/**
+ * A dependency-free script for a raw `<script>` at the top of `<head>` that puts the stored mode, density and design
+ * language on `<html>` before the first paint, as the `ThemeProvider` with the same options would (the `dark` class,
+ * `color-scheme`, `data-theme`, `data-density`, `data-language`): a user who chose dark sees no white first frame on a
+ * hard load. Built from the provider's own storage keys, mode names and "system" query, so the two cannot drift.
+ * Storage that throws (a private window, blocked cookies) leaves the defaults.
+ */
+export declare function themeInitScript(options?: ThemeInitScriptOptions): string;
 /**
  * The scheme the page SHOWS, read from the `dark` class on an element (`<html>` by default) and
  * watched with a MutationObserver, so a toggle from any source (this kit's provider, next-themes, a
