@@ -7,7 +7,7 @@ Kitora's form engine: a framework-free core, React bindings, the field catalog, 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/form" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/form" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `y-protocols`, `yjs`.
@@ -41,7 +41,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/form/demos/basics/text-field.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/form/demos/basics/text-field.tsx):
+From the gallery demo `src/kit/form/demos/basics/text-field.tsx`:
 
 ```tsx
 import { TextField } from "@kitora/form/fields"
@@ -65,7 +65,7 @@ export function TextFieldBasic() {
 ## Docs
 
 - The gallery page `/kits/form` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/form) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/form) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

@@ -7,7 +7,7 @@ Kitora's real-time collaboration primitives: presence with idle and away, live c
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/collab" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/collab" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `y-protocols`, `yjs`.
@@ -39,7 +39,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/collab/demos/basics/undo-redo.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/collab/demos/basics/undo-redo.tsx):
+From the gallery demo `src/kit/collab/demos/basics/undo-redo.tsx`:
 
 ```tsx
 import { useRef, useState } from "react"
@@ -68,7 +68,7 @@ export function BasicUndoRedo() {
 ## Docs
 
 - The gallery page `/kits/collab` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/collab) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/collab) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

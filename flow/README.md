@@ -7,7 +7,7 @@ Kitora's node and flow editor: a framework-free graph core (ports, edges, viewpo
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/flow" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/flow" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/flow/demos/basics/first-flow.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/flow/demos/basics/first-flow.tsx):
+From the gallery demo `src/kit/flow/demos/basics/first-flow.tsx`:
 
 ```tsx
 import { FlowCanvas, FlowControls, useFlow, type FlowNode, type Graph } from "@kitora/flow"
@@ -77,7 +77,7 @@ export function BasicFirstFlow() {
 ## Docs
 
 - The gallery page `/kits/flow` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/flow) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/flow) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

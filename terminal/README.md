@@ -7,7 +7,7 @@ Kitora's developer views: a terminal emulator view (ANSI colours, cursor, scroll
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/terminal" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/terminal" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/terminal/demos/basics/terminal-shell.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/terminal/demos/basics/terminal-shell.tsx):
+From the gallery demo `src/kit/terminal/demos/basics/terminal-shell.tsx`:
 
 ```tsx
 import { useState } from "react"
@@ -52,7 +52,7 @@ export function BasicTerminalShell() {
 ## Docs
 
 - The gallery page `/kits/terminal` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/terminal) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/terminal) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

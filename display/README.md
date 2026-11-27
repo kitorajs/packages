@@ -7,7 +7,7 @@ Kitora's data display components: code blocks with a built-in highlighter, descr
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/display" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/display" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `shiki`.
@@ -38,7 +38,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/display/demos/basics/code-block.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/display/demos/basics/code-block.tsx):
+From the gallery demo `src/kit/display/demos/basics/code-block.tsx`:
 
 ```tsx
 import { CodeBlock } from "@kitora/display"
@@ -58,7 +58,7 @@ export function BasicCodeBlock() {
 ## Docs
 
 - The gallery page `/kits/display` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/display) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/display) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

@@ -7,7 +7,7 @@ Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, ded
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/feedback" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/feedback" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/feedback/demos/basics/toast-default.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/feedback/demos/basics/toast-default.tsx):
+From the gallery demo `src/kit/feedback/demos/basics/toast-default.tsx`:
 
 ```tsx
 import { Button } from "@kitora/ui/button"
@@ -81,7 +81,7 @@ export function BasicToastDefault() {
 ## Docs
 
 - The gallery page `/kits/feedback` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/feedback) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/feedback) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

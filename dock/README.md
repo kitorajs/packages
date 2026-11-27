@@ -7,7 +7,7 @@ Kitora's docking engine: an n-ary layout model with a pure reducer and size solv
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/dock" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/dock" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `@kitora/keyboard`.
@@ -37,7 +37,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/dock/demos/basics/split-view.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/dock/demos/basics/split-view.tsx):
+From the gallery demo `src/kit/dock/demos/basics/split-view.tsx`:
 
 ```tsx
 import { DockStyles, SplitView } from "@kitora/dock"
@@ -61,7 +61,7 @@ export function BasicSplitView() {
 ## Docs
 
 - The gallery page `/kits/dock` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/dock) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/dock) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

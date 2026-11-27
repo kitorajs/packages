@@ -7,7 +7,7 @@ Kitora's application shell: a thin composition of @kitora/sidebar with a header 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/shell" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/shell" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -35,7 +35,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/shell/demos/basics/minimal.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/shell/demos/basics/minimal.tsx):
+From the gallery demo `src/kit/shell/demos/basics/minimal.tsx`:
 
 ```tsx
 import { useState } from "react"
@@ -75,7 +75,7 @@ export function BasicMinimal() {
 ## Docs
 
 - The gallery page `/kits/shell` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/shell) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/shell) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

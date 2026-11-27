@@ -7,7 +7,7 @@ Kitora's charts on plain SVG: line, area, bar (grouped, stacked, horizontal), co
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/charts" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/charts" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/charts/demos/basics/sparkline.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/charts/demos/basics/sparkline.tsx):
+From the gallery demo `src/kit/charts/demos/basics/sparkline.tsx`:
 
 ```tsx
 import { Sparkline } from "@kitora/charts"
@@ -60,7 +60,7 @@ export function BasicSparkline() {
 ## Docs
 
 - The gallery page `/kits/charts` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/charts) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/charts) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

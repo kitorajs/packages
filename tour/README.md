@@ -7,7 +7,7 @@ Kitora's onboarding kit: a framework-free tour machine (steps, progress, resume,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/tour" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/tour" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/tour/demos/basics/first-tour.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/tour/demos/basics/first-tour.tsx):
+From the gallery demo `src/kit/tour/demos/basics/first-tour.tsx`:
 
 ```tsx
 import { Plus } from "lucide-react"
@@ -80,7 +80,7 @@ export function BasicFirstTour() {
 ## Docs
 
 - The gallery page `/kits/tour` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/tour) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/tour) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

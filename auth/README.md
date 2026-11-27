@@ -7,7 +7,7 @@ Kitora's auth and account UI: a framework-free core (adapter contract with a fak
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/auth" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/auth" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/auth/demos/basics/forgot.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/auth/demos/basics/forgot.tsx):
+From the gallery demo `src/kit/auth/demos/basics/forgot.tsx`:
 
 ```tsx
 import { createFakeAuthAdapter, ForgotPasswordForm } from "@kitora/auth"
@@ -52,7 +52,7 @@ export function BasicForgot() {
 ## Docs
 
 - The gallery page `/kits/auth` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/auth) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/auth) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

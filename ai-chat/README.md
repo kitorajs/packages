@@ -7,7 +7,7 @@ Kitora's AI chat UI: a framework-free chat core (message tree with branches, str
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/ai-chat" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/ai-chat" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/ai-chat/demos/basics/minimal-chat.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/ai-chat/demos/basics/minimal-chat.tsx):
+From the gallery demo `src/kit/ai-chat/demos/basics/minimal-chat.tsx`:
 
 ```tsx
 import { ChatMessages, ChatProvider, Composer, createScriptedAdapter, useChat } from "@kitora/ai-chat"
@@ -65,7 +65,7 @@ export function BasicMinimalChat() {
 ## Docs
 
 - The gallery page `/kits/ai-chat` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/ai-chat) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/ai-chat) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

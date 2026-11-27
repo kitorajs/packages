@@ -7,7 +7,7 @@ Kitora's maps and location kit: a framework-free geo core (bounds, distance, clu
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/maps" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" maplibre-gl react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/maps" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" maplibre-gl react react-dom tailwindcss
 ```
 
 ## CSS
@@ -37,7 +37,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/maps/demos/basics/map.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/maps/demos/basics/map.tsx):
+From the gallery demo `src/kit/maps/demos/basics/map.tsx`:
 
 ```tsx
 import { MapView } from "@kitora/maps"
@@ -51,7 +51,7 @@ export function BasicMap() {
 ## Docs
 
 - The gallery page `/kits/maps` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/maps) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/maps) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

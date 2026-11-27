@@ -7,7 +7,7 @@ Kitora's application sidebar: a framework-free nav model (tree, sections, badges
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/sidebar" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/sidebar" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -34,7 +34,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/sidebar/demos/basics/plain-list.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/sidebar/demos/basics/plain-list.tsx):
+From the gallery demo `src/kit/sidebar/demos/basics/plain-list.tsx`:
 
 ```tsx
 import { useState } from "react"
@@ -73,7 +73,7 @@ export function BasicNavList() {
 ## Docs
 
 - The gallery page `/kits/sidebar` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/sidebar) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/sidebar) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

@@ -7,7 +7,7 @@ Kitora's spreadsheet grid in layers: a framework-free sheet model (addresses, a 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/spreadsheet" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/spreadsheet" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/spreadsheet/demos/basics/minimal.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/spreadsheet/demos/basics/minimal.tsx):
+From the gallery demo `src/kit/spreadsheet/demos/basics/minimal.tsx`:
 
 ```tsx
 import { Spreadsheet, useSpreadsheet } from "@kitora/spreadsheet"
@@ -70,7 +70,7 @@ export function BasicSpreadsheet() {
 ## Docs
 
 - The gallery page `/kits/spreadsheet` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/spreadsheet) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/spreadsheet) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

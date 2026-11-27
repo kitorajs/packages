@@ -7,7 +7,7 @@ Kitora's commerce kit: pricing tables with a billing toggle and comparison matri
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/commerce" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/commerce" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/commerce/demos/basics/plan-card.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/commerce/demos/basics/plan-card.tsx):
+From the gallery demo `src/kit/commerce/demos/basics/plan-card.tsx`:
 
 ```tsx
 import { type Plan, PricingTable, money } from "@kitora/commerce"
@@ -58,7 +58,7 @@ export function BasicPlanCards() {
 ## Docs
 
 - The gallery page `/kits/commerce` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/commerce) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/commerce) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

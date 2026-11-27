@@ -7,7 +7,7 @@ Kitora's overlay stack: a headless core, React bindings, styled presets, a route
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/overlay" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" @tanstack/react-router react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/overlay" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" @tanstack/react-router react react-dom tailwindcss
 ```
 
 ## CSS
@@ -32,7 +32,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/overlay/demos/basics/modal.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/overlay/demos/basics/modal.tsx):
+From the gallery demo `src/kit/overlay/demos/basics/modal.tsx`:
 
 ```tsx
 import { Button } from "@kitora/ui/button"
@@ -61,7 +61,7 @@ export function BasicModal() {
 ## Docs
 
 - The gallery page `/kits/overlay` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/overlay) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/overlay) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

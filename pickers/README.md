@@ -7,7 +7,7 @@ Kitora's date, time and colour pickers: typed-segment date and time fields, cale
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/pickers" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/pickers" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/pickers/demos/basics/date-picker.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/pickers/demos/basics/date-picker.tsx):
+From the gallery demo `src/kit/pickers/demos/basics/date-picker.tsx`:
 
 ```tsx
 import { useState } from "react"
@@ -57,7 +57,7 @@ export function BasicDatePicker() {
 ## Docs
 
 - The gallery page `/kits/pickers` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/pickers) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/pickers) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

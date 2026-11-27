@@ -7,7 +7,7 @@ Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/form-builder" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/form-builder" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/form-builder/demos/basics/empty-builder.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/form-builder/demos/basics/empty-builder.tsx):
+From the gallery demo `src/kit/form-builder/demos/basics/empty-builder.tsx`:
 
 ```tsx
 import { FormBuilder } from "@kitora/form-builder"
@@ -51,7 +51,7 @@ export function BasicEmptyBuilder() {
 ## Docs
 
 - The gallery page `/kits/form-builder` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/form-builder) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/form-builder) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

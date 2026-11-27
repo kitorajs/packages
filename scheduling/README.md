@@ -7,7 +7,7 @@ Kitora's scheduling kit: an event calendar (month, week, day, agenda, resource t
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/scheduling" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/scheduling" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/scheduling/demos/basics/month-view.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/scheduling/demos/basics/month-view.tsx):
+From the gallery demo `src/kit/scheduling/demos/basics/month-view.tsx`:
 
 ```tsx
 import { useMemo } from "react"
@@ -74,7 +74,7 @@ export function BasicMonthView() {
 ## Docs
 
 - The gallery page `/kits/scheduling` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/scheduling) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/scheduling) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

@@ -7,7 +7,7 @@ Kitora's shared message catalog: typed per-kit namespaces with English defaults,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/i18n" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/i18n" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/i18n/demos/basics/translate.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/i18n/demos/basics/translate.tsx):
+From the gallery demo `src/kit/i18n/demos/basics/translate.tsx`:
 
 ```tsx
 import { createBundle, createTranslator, defineMessages, messagesFor } from "@kitora/i18n"
@@ -86,7 +86,7 @@ export function BasicTranslate() {
 ## Docs
 
 - The gallery page `/kits/i18n` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/i18n) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/i18n) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 

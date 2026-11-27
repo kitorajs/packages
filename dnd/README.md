@@ -7,7 +7,7 @@ Kitora's drag-and-drop kit: a framework-free engine, DOM sensors and presentatio
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/dnd" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/dnd" "github:kitorajs/packages#snap-20261127-29ac36d-6&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -34,7 +34,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 ## Example
 
-From the gallery demo [`src/kit/dnd/demos/basics/horizontal-list.tsx`](https://github.com/ubgo/kitora/blob/main/src/kit/dnd/demos/basics/horizontal-list.tsx):
+From the gallery demo `src/kit/dnd/demos/basics/horizontal-list.tsx`:
 
 ```tsx
 import { SortableList } from "@kitora/dnd"
@@ -50,7 +50,7 @@ export function BasicHorizontalList() {
 ## Docs
 
 - The gallery page `/kits/dnd` in the Kitora app shows every feature with its code.
-- [Source](https://github.com/ubgo/kitora/tree/main/packages/dnd) · [Issues](https://github.com/kitorajs/packages/issues)
+- [Docs](https://kitorajs.github.io/docs/packages/dnd) · [Issues](https://github.com/kitorajs/packages/issues)
 
 ## License
 
