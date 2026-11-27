@@ -7,7 +7,7 @@ Kitora's form engine: a framework-free core, React bindings, the field catalog, 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-4&path:/form" "github:kitorajs/packages#snap-20261127-29ac36d-4&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/form" "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `y-protocols`, `yjs`.

@@ -18,7 +18,7 @@ Then import as usual, `import { Button } from "@kitora/ui/button"`. pnpm records
 Pin a snapshot instead of taking the newest one by putting its tag before `&path:`:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-4&path:/ui"
+pnpm add "github:kitorajs/packages#snap-20261127-29ac36d-5&path:/ui"
 ```
 
 Inside a snapshot every `@kitora/*` package depends on the others at that same snapshot, so one install never mixes two builds of a package. Add every `@kitora/*` package of an app from the same snapshot: either all without a tag (then update them together, below), or all with the same tag.
@@ -26,6 +26,14 @@ Inside a snapshot every `@kitora/*` package depends on the others at that same s
 **pnpm 11 and later** refuse git dependencies inside git dependencies unless the app allows it. Put this in the app's `pnpm-workspace.yaml` (create the file if there is none; pnpm 9 and 10 need nothing):
 
 ```yaml
+blockExoticSubdeps: false
+```
+
+If the same app must also install with pnpm 9, which refuses a `pnpm-workspace.yaml` without a `packages` list, write the file as below and add `ignore-workspace-root-check=true` to `.npmrc` (else pnpm 9 asks for `-w` on every `pnpm add`). The starter ships both files.
+
+```yaml
+packages:
+  - .
 blockExoticSubdeps: false
 ```
 
@@ -84,13 +92,12 @@ Each package's README has its install line, its CSS imports and its entries. The
 
 ## Package managers
 
-These packages install with **pnpm** (9.15 and later; 11 and later with the setting above). npm, Yarn and Bun cannot install them from here: each needs the folder inside the repository (`&path:`), which only pnpm supports for git dependencies. Use pnpm until the packages are on npm.
+These packages install with **pnpm** only: checked with pnpm 9.15, 10.33, 11.29 and 12.23 (11 and later with the setting above). npm, Yarn and Bun cannot install them from here, because each package is a folder inside the repository (`&path:/<folder>`) and only pnpm installs a folder of a git repository: npm 11 looks for a `package.json` at the repository root, Yarn 1 and Bun 1.4 read `path:/ui` as a branch name, and Yarn 4 blocks git repositories by default and, once allowed, can only install a workspace of a Yarn project. Use pnpm until the packages are on npm.
 
 ## This snapshot
 
-- Snapshot: `snap-20261127-29ac36d-4`
+- Snapshot: `snap-20261127-29ac36d-5`
 - Built from Kitora source commit `29ac36d`
-- Note: Same packages as snap-20261127-29ac36d-3, pushed to check that an app updates to a new snapshot as a whole.
 
 ## Licence
 
