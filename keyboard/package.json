@@ -1,0 +1,84 @@
+{
+  "name": "@kitora/keyboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's keyboard kit: a framework-free command registry, keybinding layers with user overrides, when-clauses, chords and sequences, conflict analysis, DOM dispatch, roving focus, React bindings, a VS Code-style shortcuts editor, a cheatsheet, palette rows and key hints.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "keyboard",
+    "shortcuts",
+    "hotkeys",
+    "keybindings",
+    "commands"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/keyboard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "keyboard"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./roving": {
+      "types": "./dist/roving/index.d.ts",
+      "import": "./dist/roving/index.js",
+      "default": "./dist/roving/index.js"
+    },
+    "./devtools": {
+      "types": "./dist/devtools/index.d.ts",
+      "import": "./dist/devtools/index.js",
+      "default": "./dist/devtools/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

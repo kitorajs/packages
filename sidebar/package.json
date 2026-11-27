@@ -1,0 +1,75 @@
+{
+  "name": "@kitora/sidebar",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's application sidebar: a framework-free nav model (tree, sections, badges, active matching, moves, persisted state) with React bindings, resize on the dock's SplitView, drag reorder on the dnd kit, and styled ClickUp / Slack / Linear / VS Code / Notion-grade presets.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "sidebar",
+    "navigation",
+    "nav",
+    "layout"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/sidebar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "sidebar"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./keyboard": {
+      "types": "./dist/keyboard/index.d.ts",
+      "import": "./dist/keyboard/index.js",
+      "default": "./dist/keyboard/index.js"
+    },
+    "./devtools": {
+      "types": "./dist/devtools/index.d.ts",
+      "import": "./dist/devtools/index.js",
+      "default": "./dist/devtools/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dnd",
+    "@kitora/dock": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dock",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

@@ -1,0 +1,176 @@
+"use client";
+import { useControllableState } from "../react/controllable.js";
+import { useShellLink } from "../react/link.js";
+import { Fragment } from "react";
+import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { cn } from "@kitora/ui/utils";
+//#region src/ui/page.tsx
+/** Width caps for the page header and body. */
+const PAGE_WIDTHS = [
+	"full",
+	"wide",
+	"narrow"
+];
+const MAX_WIDTH = {
+	full: "",
+	wide: "max-w-6xl",
+	narrow: "max-w-3xl"
+};
+/** The page's outer column: the header above the body, at least the full height of the main region. */
+function PageRoot({ children, className }) {
+	return /* @__PURE__ */ jsx("div", {
+		"data-shell-page": "",
+		className: cn("flex min-h-full flex-col", className),
+		children
+	});
+}
+/** The bordered header block; `tabs` drops the bottom padding so the tab underline sits on the border. */
+function PageHeader({ children, className, maxWidth = "full", tabs = false }) {
+	return /* @__PURE__ */ jsx("div", {
+		"data-shell-page-header": "",
+		className: cn("border-b px-4 pt-3 sm:px-5", tabs ? "" : "pb-3", className),
+		children: /* @__PURE__ */ jsx("div", {
+			className: cn("mx-auto flex w-full flex-col gap-1", MAX_WIDTH[maxWidth]),
+			children
+		})
+	});
+}
+/** The small line above the title: breadcrumbs or a label. */
+function PageKicker({ children, className }) {
+	return /* @__PURE__ */ jsx("div", {
+		className: cn("text-[12px] text-muted-foreground", className),
+		children
+	});
+}
+/** The title row: title (and description) on the left, actions on the right. */
+function PageHeading({ children, actions, className }) {
+	return /* @__PURE__ */ jsxs("div", {
+		className: cn("flex flex-wrap items-start justify-between gap-x-4 gap-y-2", className),
+		children: [/* @__PURE__ */ jsx("div", {
+			className: "flex min-w-0 flex-col gap-0.5",
+			children
+		}), actions ? /* @__PURE__ */ jsx("div", {
+			className: "flex shrink-0 items-center gap-1.5",
+			children: actions
+		}) : null]
+	});
+}
+/** The page's `h1`. */
+function PageTitle({ children, className }) {
+	return /* @__PURE__ */ jsx("h1", {
+		className: cn("truncate text-[17px] leading-6 font-semibold tracking-tight", className),
+		children
+	});
+}
+/** The muted line under the title. */
+function PageDescription({ children, className }) {
+	return /* @__PURE__ */ jsx("p", {
+		className: cn("text-[13px] text-muted-foreground", className),
+		children
+	});
+}
+/** The page's content under the header, padded and width-capped unless `flush`. */
+function PageBody({ children, className, maxWidth = "full", flush = false }) {
+	return /* @__PURE__ */ jsx("div", {
+		"data-shell-page-body": "",
+		className: cn("w-full flex-1", flush ? "flex min-h-0 flex-col" : cn("mx-auto px-4 py-4 sm:px-5", MAX_WIDTH[maxWidth]), className),
+		children
+	});
+}
+const TAB_LINK = "flex h-8 shrink-0 items-center gap-1.5 border-b-2 border-transparent px-0.5 text-[13px] whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:border-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground";
+/** The page-tab row: a `<nav>` of tab links that scrolls sideways when it does not fit. */
+function TabsRoot({ children, className, label = "Page sections" }) {
+	return /* @__PURE__ */ jsx("nav", {
+		"aria-label": label,
+		"data-shell-page-tabs": "",
+		className: cn("-mb-px flex gap-3 overflow-x-auto [scrollbar-width:none]", className),
+		children
+	});
+}
+/** One page-tab link, underlined and `aria-current` when current, with its count after the label. */
+function TabLink({ tab, current, onSelect, renderLink, className, countClassName }) {
+	return useShellLink(renderLink)({
+		href: tab.href ?? `#${tab.id}`,
+		"aria-current": current ? "page" : void 0,
+		"data-current": current ? "" : void 0,
+		onClick: onSelect,
+		className: cn(TAB_LINK, className),
+		children: /* @__PURE__ */ jsxs(Fragment$1, { children: [tab.label, tab.count === void 0 ? null : /* @__PURE__ */ jsx("span", {
+			className: cn("rounded-full bg-muted px-1.5 text-[11px] leading-4 text-muted-foreground tabular-nums", countClassName),
+			children: tab.count
+		})] })
+	});
+}
+/** The page compound parts (`Tabs` and `Tab` are the page-tab row). */
+const Page = {
+	Root: PageRoot,
+	Header: PageHeader,
+	Kicker: PageKicker,
+	Heading: PageHeading,
+	Title: PageTitle,
+	Description: PageDescription,
+	Body: PageBody,
+	Tabs: TabsRoot,
+	Tab: TabLink
+};
+/** A row of sub-page links with an underline on the current one; scrolls sideways when it does not fit. */
+function PageTabs({ tabs, active, defaultActive, onSelect, renderLink, label, className, classNames = {} }) {
+	const [current, setCurrent] = useControllableState({
+		value: active,
+		defaultValue: defaultActive ?? tabs[0]?.id ?? "",
+		onChange: void 0
+	});
+	return /* @__PURE__ */ jsx(Page.Tabs, {
+		label,
+		className: cn(className, classNames.root),
+		children: tabs.map((tab) => /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(Page.Tab, {
+			tab,
+			current: tab.id === current,
+			renderLink,
+			className: classNames.tab,
+			countClassName: classNames.count,
+			onSelect: (e) => {
+				onSelect?.(tab, e);
+				setCurrent(tab.id);
+			}
+		}) }, tab.id))
+	});
+}
+/** The preset page: header and body. The title is the page's `h1`. */
+function ShellPage({ title, kicker, description, actions, tabs, children, maxWidth = "full", flush = false, className, classNames = {} }) {
+	return /* @__PURE__ */ jsxs(Page.Root, {
+		className: cn(className, classNames.root),
+		children: [/* @__PURE__ */ jsxs(Page.Header, {
+			maxWidth,
+			tabs: tabs !== void 0 && tabs !== null,
+			className: classNames.header,
+			children: [
+				kicker ? /* @__PURE__ */ jsx(Page.Kicker, {
+					className: classNames.kicker,
+					children: kicker
+				}) : null,
+				/* @__PURE__ */ jsxs(Page.Heading, {
+					actions,
+					children: [/* @__PURE__ */ jsx(Page.Title, {
+						className: classNames.title,
+						children: title
+					}), description ? /* @__PURE__ */ jsx(Page.Description, {
+						className: classNames.description,
+						children: description
+					}) : null]
+				}),
+				tabs ? /* @__PURE__ */ jsx("div", {
+					className: "mt-2",
+					children: tabs
+				}) : null
+			]
+		}), /* @__PURE__ */ jsx(Page.Body, {
+			maxWidth,
+			flush,
+			className: classNames.body,
+			children
+		})]
+	});
+}
+//#endregion
+export { PAGE_WIDTHS, Page, PageTabs, ShellPage };

@@ -1,0 +1,84 @@
+{
+  "name": "@kitora/whiteboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's whiteboard: an SVG infinite canvas (shapes, freehand, select / move / resize / rotate, groups, z-order, undo, SVG / PNG / JSON) on a framework-free pointer engine, plus a mind map and an org chart on the same camera and tree layout.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "whiteboard",
+    "canvas",
+    "drawing",
+    "svg"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/whiteboard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "whiteboard"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js",
+      "default": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui/index.js",
+      "default": "./dist/ui/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261127-29ac36d&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

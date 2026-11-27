@@ -1,0 +1,2 @@
+import { MENU_ITEM_KINDS, MENU_SUBMENU_DELAY_MS, MenuFocusOnOpen, MenuItemKind, MenuKeyCommand, closesOnActivate, menuItemRole, menuKeyCommand, menuTriggerKey } from "@kitora/primitives/core";
+export { MENU_ITEM_KINDS, MENU_SUBMENU_DELAY_MS, type MenuFocusOnOpen, type MenuItemKind, type MenuKeyCommand, closesOnActivate, menuItemRole, menuKeyCommand, menuTriggerKey };

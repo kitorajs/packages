@@ -1,0 +1,5 @@
+import { DialogHandle, DialogRootActions, DialogRootChangeEventDetails, DialogRootChangeEventReason, DialogRootProps, DialogRootState, createDialogHandle } from "./DialogRoot.js";
+import { DialogContextValue } from "./context.js";
+import { DialogBackdropProps, DialogBackdropState, DialogCloseProps, DialogCloseState, DialogDescriptionProps, DialogPopupProps, DialogPopupState, DialogPortalProps, DialogTitleProps, DialogTriggerProps, DialogTriggerState, DialogViewportProps, DialogViewportState } from "./parts.js";
+export { type DialogBackdropProps, type DialogBackdropState, type DialogCloseProps, type DialogCloseState, type DialogContextValue, type DialogDescriptionProps, DialogHandle, type DialogPopupProps, type DialogPopupState, type DialogPortalProps, type DialogRootActions, type DialogRootChangeEventDetails, type DialogRootChangeEventReason, type DialogRootProps, type DialogRootState, type DialogTitleProps, type DialogTriggerProps, type DialogTriggerState, type DialogViewportProps, type DialogViewportState, createDialogHandle };
+export * as Dialog from "./index.parts.js";

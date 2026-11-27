@@ -1,0 +1,6 @@
+import { PopoverArrow, PopoverBackdrop, PopoverClose, PopoverDescription, PopoverHandle, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverRoot, PopoverTitle, PopoverTrigger, PopoverViewport, createPopoverHandle } from "./popover.js";
+declare namespace index_parts_d_exports {
+  export { PopoverArrow as Arrow, PopoverBackdrop as Backdrop, PopoverClose as Close, PopoverDescription as Description, PopoverHandle as Handle, PopoverPopup as Popup, PopoverPortal as Portal, PopoverPositioner as Positioner, PopoverRoot as Root, PopoverTitle as Title, PopoverTrigger as Trigger, PopoverViewport as Viewport, createPopoverHandle as createHandle };
+}
+//#endregion
+export { PopoverArrow as Arrow, PopoverBackdrop as Backdrop, PopoverClose as Close, PopoverDescription as Description, PopoverHandle as Handle, PopoverPopup as Popup, PopoverPortal as Portal, PopoverPositioner as Positioner, PopoverRoot as Root, PopoverTitle as Title, PopoverTrigger as Trigger, PopoverViewport as Viewport, createPopoverHandle as createHandle, index_parts_d_exports };

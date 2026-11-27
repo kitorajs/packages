@@ -1,0 +1,11 @@
+import { ComboboxRoot } from "./root.js";
+import { ComboboxClear, ComboboxIcon, ComboboxInput, ComboboxInputGroup, ComboboxLabel, ComboboxTrigger, ComboboxValue } from "./input.js";
+import { ComboboxArrow, ComboboxBackdrop, ComboboxEmpty, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxStatus } from "./popup.js";
+import { ComboboxCollection, ComboboxGroup, ComboboxGroupLabel, ComboboxItem, ComboboxItemIndicator, ComboboxRow, ComboboxSeparator } from "./list-parts.js";
+import { ComboboxChip, ComboboxChipRemove, ComboboxChips } from "./chips.js";
+import { useComboboxFilter, useFilteredItems } from "./use-filter.js";
+declare namespace index_parts_d_exports {
+  export { ComboboxArrow as Arrow, ComboboxBackdrop as Backdrop, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChips as Chips, ComboboxClear as Clear, ComboboxCollection as Collection, ComboboxEmpty as Empty, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxIcon as Icon, ComboboxInput as Input, ComboboxInputGroup as InputGroup, ComboboxItem as Item, ComboboxItemIndicator as ItemIndicator, ComboboxLabel as Label, ComboboxList as List, ComboboxPopup as Popup, ComboboxPortal as Portal, ComboboxPositioner as Positioner, ComboboxRoot as Root, ComboboxRow as Row, ComboboxSeparator as Separator, ComboboxStatus as Status, ComboboxTrigger as Trigger, ComboboxValue as Value, useComboboxFilter as useFilter, useFilteredItems };
+}
+//#endregion
+export { ComboboxArrow as Arrow, ComboboxBackdrop as Backdrop, ComboboxChip as Chip, ComboboxChipRemove as ChipRemove, ComboboxChips as Chips, ComboboxClear as Clear, ComboboxCollection as Collection, ComboboxEmpty as Empty, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxIcon as Icon, ComboboxInput as Input, ComboboxInputGroup as InputGroup, ComboboxItem as Item, ComboboxItemIndicator as ItemIndicator, ComboboxLabel as Label, ComboboxList as List, ComboboxPopup as Popup, ComboboxPortal as Portal, ComboboxPositioner as Positioner, ComboboxRoot as Root, ComboboxRow as Row, ComboboxSeparator as Separator, ComboboxStatus as Status, ComboboxTrigger as Trigger, ComboboxValue as Value, index_parts_d_exports, useComboboxFilter as useFilter, useFilteredItems };

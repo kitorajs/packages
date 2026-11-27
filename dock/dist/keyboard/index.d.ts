@@ -1,0 +1,3 @@
+import { DEFAULT_DOCK_KEYBINDINGS, DEFAULT_DOCK_KEYBOARD_MESSAGES, DOCK_COMMANDS, DOCK_CONTEXT_KEYS, DOCK_NUMBERED_COMMANDS, DOCK_PLUGIN, DOCK_RESIZE_STEP, DockCommandId, DockKeyboardMessages, DockKeyboardOptions, dockKeyboardPlugin, focusGroupCommand, toggleToolPanelCommand } from "./plugin.js";
+import { UseDockKeyboardOptions, useDockKeyboard } from "./hook.js";
+export { DEFAULT_DOCK_KEYBINDINGS, DEFAULT_DOCK_KEYBOARD_MESSAGES, DOCK_COMMANDS, DOCK_CONTEXT_KEYS, DOCK_NUMBERED_COMMANDS, DOCK_PLUGIN, DOCK_RESIZE_STEP, type DockCommandId, type DockKeyboardMessages, type DockKeyboardOptions, type UseDockKeyboardOptions, dockKeyboardPlugin, focusGroupCommand, toggleToolPanelCommand, useDockKeyboard };

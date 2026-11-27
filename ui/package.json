@@ -1,0 +1,92 @@
+{
+  "name": "@kitora/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwind v4, one entry per component, and the cn helper.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "components",
+    "ui",
+    "shadcn",
+    "tailwindcss",
+    "design-system"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "ui"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "tailwind",
+    "LICENSE"
+  ],
+  "exports": {
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.js",
+      "default": "./dist/utils.js"
+    },
+    "./choice-label": {
+      "types": "./dist/choice-label.d.ts",
+      "import": "./dist/choice-label.js",
+      "default": "./dist/choice-label.js"
+    },
+    "./choice-styles": {
+      "types": "./dist/choice-styles.d.ts",
+      "import": "./dist/choice-styles.js",
+      "default": "./dist/choice-styles.js"
+    },
+    "./menu-styles": {
+      "types": "./dist/menu-styles.d.ts",
+      "import": "./dist/menu-styles.js",
+      "default": "./dist/menu-styles.js"
+    },
+    "./portal-container": {
+      "types": "./dist/portal-container.d.ts",
+      "import": "./dist/portal-container.js",
+      "default": "./dist/portal-container.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./tailwind.css": "./tailwind.css",
+    "./tailwind/*": "./tailwind/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.545.0",
+    "tailwind-merge": "^3.5.0",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

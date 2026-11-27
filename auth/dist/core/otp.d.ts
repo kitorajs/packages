@@ -1,0 +1,2 @@
+import { OTP_PATTERNS, OtpCharset, OtpEdit, backspaceOtp, insertOtp, otpComplete, sanitizeOtp } from "@kitora/pickers/core";
+export { OTP_PATTERNS, type OtpCharset, type OtpEdit, backspaceOtp, insertOtp, otpComplete, sanitizeOtp };

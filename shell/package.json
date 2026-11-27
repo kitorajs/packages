@@ -1,0 +1,80 @@
+{
+  "name": "@kitora/shell",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's application shell: a thin composition of @kitora/sidebar with a header (breadcrumbs, search, notifications, user menu), page header with tabs, a resizable inspector on the dock's SplitView, a status bar, a mobile drawer, and layout presets (sidebar, double sidebar, top nav, settings).",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "app-shell",
+    "layout",
+    "header",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/shell",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "shell"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js",
+      "default": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@kitora/dock": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dock",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/sidebar": "github:kitorajs/packages#snap-20261127-29ac36d&path:/sidebar",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

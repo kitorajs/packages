@@ -1,0 +1,89 @@
+{
+  "name": "@kitora/chat",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's messaging and collaboration kit: a framework-free chat core (timeline grouping, reactions, mentions, receipts, a pluggable realtime adapter with a fake one for demos), anchored comment threads, an activity feed and an audit log with diffs, plus compact styled React parts.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "chat",
+    "messaging",
+    "mentions",
+    "reactions",
+    "realtime"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/chat",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "chat"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js",
+      "default": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui/index.js",
+      "default": "./dist/ui/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/display": "github:kitorajs/packages#snap-20261127-29ac36d&path:/display",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261127-29ac36d&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/sidebar": "github:kitorajs/packages#snap-20261127-29ac36d&path:/sidebar",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
+    "@kitora/upload": "github:kitorajs/packages#snap-20261127-29ac36d&path:/upload"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

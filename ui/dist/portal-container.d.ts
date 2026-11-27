@@ -1,0 +1,2 @@
+import { PortalContainerProvider, PortalContainerProviderProps, PortalHost, PortalHostProps, PortalScopeAttributes, PortalTarget, PortalTargetOptions, portalAttributeProps, usePortalContainer, usePortalTarget } from "@kitora/primitives/react";
+export { PortalContainerProvider, type PortalContainerProviderProps, PortalHost, type PortalHostProps, type PortalScopeAttributes, type PortalTarget, type PortalTargetOptions, portalAttributeProps, usePortalContainer, usePortalTarget };

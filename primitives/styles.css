@@ -1,0 +1,306 @@
+/*
+  @kitora/primitives/styles.css: the behaviour stylesheet every styled Kitora package relies on.
+  A host's CSS entry imports it once, right after Tailwind itself ("tailwindcss" first, then
+  "@kitora/primitives/styles.css").
+
+  This file never contains the at-rule name for importing, not even in a comment: Tailwind's browser build
+  (@tailwindcss/browser, the no-build recipe) adds Tailwind's own import only when no style block it reads
+  contains that text anywhere, so one mention here left a no-build page without any utilities.
+
+  It holds exactly what the package and gallery class strings use:
+    1. Tailwind custom variants over Kitora's state attribute vocabulary (`data-open:`, `data-checked:`…),
+       the list `STATE_VARIANTS` in src/core/contract.ts (a test pins the two together);
+    2. the `no-scrollbar` utility;
+    3. the accordion keyframes, animating to the `--accordion-panel-height` a disclosure panel writes;
+    4. the enter / exit animation utilities Kitora uses (`animate-in`, `fade-in-0`, `zoom-in-95`,
+       `slide-in-from-top-2`…) with the registered properties and the percentage scale they read, and
+       Kitora's own `animate-shimmer` text sweep (4d).
+  Before this file the app imported `shadcn/tailwind.css` and `tw-animate-css` for the same rules, so a host
+  that installed the packages without those imports silently lost every `data-open:` style.
+
+  Provenance: sections 1–3 are taken from shadcn's `tailwind.css` (shadcn 4.7.0, MIT, (c) 2023 shadcn), and
+  section 4 is the used subset of tw-animate-css 1.4.0 (MIT, (c) 2025 Wombosvideo), both unchanged except
+  that the accordion keyframes drop the `--radix-accordion-content-height` fallback (no Radix accordion
+  exists in Kitora, and the unset variable resolved to the same `--accordion-panel-height` value). Their
+  licences are in THIRD_PARTY_NOTICES.md beside this file.
+
+  Adding an animation utility: copy its `@utility` block from tw-animate-css (or write one) into section 4,
+  and only when a class string in packages/ or src/ uses it.
+*/
+
+/* 1. State variants. Each matches Kitora's own boolean attribute only (`data-open`, `data-checked`…): present
+   and not `"false"`, so `data-open=""` and `data-open="true"` match and `data-open="false"` does not. Radix's
+   `data-state` is not part of the contract; an element that wants a variant writes the attribute. */
+@custom-variant data-open {
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected]:not([data-selected="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+/* 2. Hide a scroll container's scrollbar while keeping it scrollable. */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 4a. The animation properties, registered so they do not inherit: a parent's `fade-in-0` must not leak
+   into a child's own `animate-in`. */
+@property --tw-animation-delay { syntax: "*"; inherits: false; initial-value: 0s; }
+@property --tw-animation-direction { syntax: "*"; inherits: false; initial-value: normal; }
+@property --tw-animation-duration { syntax: "*"; inherits: false; }
+@property --tw-animation-fill-mode { syntax: "*"; inherits: false; initial-value: none; }
+@property --tw-animation-iteration-count { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-blur { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-opacity { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-rotate { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-scale { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-blur { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-opacity { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-exit-rotate { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-scale { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-exit-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+
+/* 4b. The `animate-in` / `animate-out` / `animate-accordion-*` utilities (Tailwind's `animate-*` theme
+   namespace), their keyframes and the percentage scale `fade-*`, `zoom-*` and `slide-*` read
+   (`zoom-in-95` → `.95`). 3. The accordion keyframes sit here too. */
+@theme inline {
+  --percentage-0: 0;
+  --percentage-5: 0.05;
+  --percentage-10: 0.1;
+  --percentage-15: 0.15;
+  --percentage-20: 0.2;
+  --percentage-25: 0.25;
+  --percentage-30: 0.3;
+  --percentage-35: 0.35;
+  --percentage-40: 0.4;
+  --percentage-45: 0.45;
+  --percentage-50: 0.5;
+  --percentage-55: 0.55;
+  --percentage-60: 0.6;
+  --percentage-65: 0.65;
+  --percentage-70: 0.7;
+  --percentage-75: 0.75;
+  --percentage-80: 0.8;
+  --percentage-85: 0.85;
+  --percentage-90: 0.9;
+  --percentage-95: 0.95;
+  --percentage-100: 1;
+  --percentage-translate-full: 1;
+
+  --animate-in: enter var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-out: exit var(--tw-animation-duration, var(--tw-duration, 0.15s)) var(--tw-ease, ease) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-accordion-down: accordion-down var(--tw-animation-duration, var(--tw-duration, 0.2s)) var(--tw-ease, ease-out) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-accordion-up: accordion-up var(--tw-animation-duration, var(--tw-duration, 0.2s)) var(--tw-ease, ease-out) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1) var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+
+  @keyframes enter {
+    from {
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1)) rotate(var(--tw-enter-rotate, 0));
+      filter: blur(var(--tw-enter-blur, 0));
+    }
+  }
+
+  @keyframes exit {
+    to {
+      opacity: var(--tw-exit-opacity, 1);
+      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0) scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1)) rotate(var(--tw-exit-rotate, 0));
+      filter: blur(var(--tw-exit-blur, 0));
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--accordion-panel-height, auto);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--accordion-panel-height, auto);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* 4c. The enter / exit modifiers in use. `fade-in-0` → enter from opacity 0, `zoom-in-95` → from scale .95,
+   `slide-in-from-top-2` → from 2 spacing units above. Not copied, because no class string uses them:
+   tw-animate's bare `zoom-in` / `zoom-out` (scale from 0), `paused` / `running`, `spin-*`, `blur-*`, the
+   `slide-*-start/end` and bare `slide-*` forms, `delay-*`, `repeat-*`, `direction-*`, `fill-mode-*` and
+   the collapsible and caret-blink keyframes. (Tailwind used to emit `.zoom-in`, `.paused` and `.running`
+   only because those words appear in source as map-control ids and status values, never as classes.) */
+@utility fade-in {
+  --tw-enter-opacity: 0;
+}
+
+@utility fade-in-* {
+  --tw-enter-opacity: calc(--value(number) / 100);
+  --tw-enter-opacity: --value(--percentage-*, [*]);
+}
+
+@utility fade-out-* {
+  --tw-exit-opacity: calc(--value(number) / 100);
+  --tw-exit-opacity: --value(--percentage-*, [*]);
+}
+
+@utility zoom-in-* {
+  --tw-enter-scale: calc(--value(number) * 1%);
+  --tw-enter-scale: calc(--value(ratio));
+  --tw-enter-scale: --value(--percentage-*, [*]);
+}
+
+@utility slide-in-from-top-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing) * -1);
+  --tw-enter-translate-y: calc(--value(--percentage-*, --percentage-translate-*) * -100%);
+  --tw-enter-translate-y: calc(--value(ratio) * -100%);
+  --tw-enter-translate-y: calc(--value(--translate-*, [percentage], [length]) * -1);
+}
+
+@utility slide-in-from-bottom-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing));
+  --tw-enter-translate-y: calc(--value(--percentage-*, --percentage-translate-*) * 100%);
+  --tw-enter-translate-y: calc(--value(ratio) * 100%);
+  --tw-enter-translate-y: --value(--translate-*, [percentage], [length]);
+}
+
+@utility slide-in-from-left-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  --tw-enter-translate-x: calc(--value(--percentage-*, --percentage-translate-*) * -100%);
+  --tw-enter-translate-x: calc(--value(ratio) * -100%);
+  --tw-enter-translate-x: calc(--value(--translate-*, [percentage], [length]) * -1);
+}
+
+@utility slide-in-from-right-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  --tw-enter-translate-x: calc(--value(--percentage-*, --percentage-translate-*) * 100%);
+  --tw-enter-translate-x: calc(--value(ratio) * 100%);
+  --tw-enter-translate-x: --value(--translate-*, [percentage], [length]);
+}
+
+/* Logical slides (Kitora's own, not from tw-animate): from the inline start or end, so a popup on the
+   `inline-end` side slides in from the start in LTR and from the right in RTL. Only the integer form
+   (`slide-in-from-start-2` → 2 spacing units) is used. */
+@utility slide-in-from-start-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  }
+}
+
+@utility slide-in-from-end-* {
+  --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  }
+}
+
+@utility slide-out-to-top-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing) * -1);
+  --tw-exit-translate-y: calc(--value(--percentage-*, --percentage-translate-*) * -100%);
+  --tw-exit-translate-y: calc(--value(ratio) * -100%);
+  --tw-exit-translate-y: calc(--value(--translate-*, [percentage], [length]) * -1);
+}
+
+@utility slide-out-to-bottom-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing));
+  --tw-exit-translate-y: calc(--value(--percentage-*, --percentage-translate-*) * 100%);
+  --tw-exit-translate-y: calc(--value(ratio) * 100%);
+  --tw-exit-translate-y: --value(--translate-*, [percentage], [length]);
+}
+
+/* 4d. `animate-shimmer` (Kitora's own, for `@kitora/ui/shimmer`): a light band sweeps across the text, the
+   "working on it" look of a running step. The text keeps its own `color` (the base of the gradient is
+   `currentColor`), and only the fill is made transparent, behind `@supports`, so a browser that cannot clip a
+   background to text still shows solid text. The band is the foreground mixed in by the motion slot's
+   `--dk-motion-time` (1 by default, 0 for a design language with motion `none`), so with no motion the band is
+   the text colour itself and the text reads as plain; the clamp keeps a `spring` language (1.25) a valid mix.
+   Under `prefers-reduced-motion: reduce` there is no sweep and no clip at all. Hosts usually write it as
+   `motion-safe:animate-shimmer` on top of a solid colour class (`text-muted-foreground`). */
+@utility animate-shimmer {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background-image: linear-gradient(90deg, currentColor 0%, currentColor 35%, color-mix(in oklab, var(--foreground) calc(min(var(--dk-motion-time, 1), 1) * 100%), currentColor) 50%, currentColor 65%, currentColor 100%);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: kitora-shimmer calc(2s * max(var(--dk-motion-time, 1), 0.5)) linear infinite;
+  }
+  /* The band travels in reading order: start to end, so right to left in right-to-left text. */
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    animation-direction: reverse;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+}
+
+@keyframes kitora-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}

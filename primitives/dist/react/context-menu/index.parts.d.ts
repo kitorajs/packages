@@ -1,0 +1,9 @@
+import { Separator } from "../separator.js";
+import { MenuArrow, MenuBackdrop, MenuCheckboxItem, MenuCheckboxItemIndicator, MenuGroup, MenuGroupLabel, MenuItem, MenuLinkItem, MenuPopup, MenuPortal, MenuPositioner, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator, MenuSubmenuRoot, MenuSubmenuTrigger } from "../menu/menu.js";
+import { MenuClear, MenuEmpty, MenuFilterProvider, MenuInput, useMenuFilter } from "../menu/filter.js";
+import { ContextMenuRoot, ContextMenuTrigger } from "./context-menu.js";
+declare namespace index_parts_d_exports {
+  export { MenuArrow as Arrow, MenuBackdrop as Backdrop, MenuCheckboxItem as CheckboxItem, MenuCheckboxItemIndicator as CheckboxItemIndicator, MenuClear as Clear, MenuEmpty as Empty, MenuFilterProvider as FilterProvider, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuInput as Input, MenuItem as Item, MenuLinkItem as LinkItem, MenuPopup as Popup, MenuPortal as Portal, MenuPositioner as Positioner, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuRadioItemIndicator as RadioItemIndicator, ContextMenuRoot as Root, Separator, MenuSubmenuRoot as SubmenuRoot, MenuSubmenuTrigger as SubmenuTrigger, ContextMenuTrigger as Trigger, useMenuFilter as useFilter };
+}
+//#endregion
+export { MenuArrow as Arrow, MenuBackdrop as Backdrop, MenuCheckboxItem as CheckboxItem, MenuCheckboxItemIndicator as CheckboxItemIndicator, MenuClear as Clear, MenuEmpty as Empty, MenuFilterProvider as FilterProvider, MenuGroup as Group, MenuGroupLabel as GroupLabel, MenuInput as Input, MenuItem as Item, MenuLinkItem as LinkItem, MenuPopup as Popup, MenuPortal as Portal, MenuPositioner as Positioner, MenuRadioGroup as RadioGroup, MenuRadioItem as RadioItem, MenuRadioItemIndicator as RadioItemIndicator, ContextMenuRoot as Root, Separator, MenuSubmenuRoot as SubmenuRoot, MenuSubmenuTrigger as SubmenuTrigger, ContextMenuTrigger as Trigger, index_parts_d_exports, useMenuFilter as useFilter };

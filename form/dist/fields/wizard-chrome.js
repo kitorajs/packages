@@ -1,0 +1,138 @@
+"use client";
+import { useMessages } from "../react/messages.js";
+import { Form } from "../react/components.js";
+import { SUMMARY_MASK, Wizard, useWizard } from "../react/wizard.js";
+import { jsx, jsxs } from "react/jsx-runtime";
+import { cn } from "@kitora/ui/utils";
+import { Check, Minus } from "lucide-react";
+import { Button, buttonVariants } from "@kitora/ui/button";
+//#region src/fields/wizard-chrome.tsx
+/**
+* Numbered progress list; completed steps (passed in this session, or recorded by the server
+* through `<Wizard completed>`, G7) show a check mark, reachable steps are buttons (forward too,
+* once every earlier step is complete), the current one is marked `aria-current="step"`. Below
+* `sm` only the current step keeps its label (the others stay as numbered dots) so a 4-step list
+* fits a 390px phone without sideways scroll.
+*/
+function WizardProgress({ className }) {
+	const w = useWizard();
+	const msg = useMessages();
+	return /* @__PURE__ */ jsx("ol", {
+		className: cn("mb-4 flex flex-wrap in-data-[form-layout=stack]:mb-1 items-center gap-x-2 gap-y-2", className),
+		"aria-label": w.labels.progress,
+		children: w.progressSteps.map((s, i) => {
+			const current = s.id === w.current?.id;
+			const before = w.steps.findIndex((x) => x.id === s.id) < w.index;
+			const complete = !current && (w.order === "linear" && before || w.isComplete(s.id));
+			const skipped = !current && w.isSkipped(s.id);
+			const reachable = !current && w.canGoTo(s.id);
+			return /* @__PURE__ */ jsxs("li", {
+				className: "flex items-center gap-2",
+				children: [/* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => w.goTo(s.id),
+					disabled: !current && !reachable,
+					"aria-current": current ? "step" : void 0,
+					className: cn("flex items-center gap-2 text-[13px] disabled:cursor-default", current ? "font-medium text-foreground" : "text-muted-foreground", reachable && "hover:text-foreground"),
+					children: [
+						/* @__PURE__ */ jsx("span", {
+							className: cn("grid size-5 shrink-0 place-items-center rounded-full text-[11px] tabular-nums", complete ? "bg-primary text-primary-foreground" : current ? "border border-primary text-primary" : "border border-border"),
+							children: skipped ? /* @__PURE__ */ jsx(Minus, {
+								className: "size-3",
+								"aria-hidden": true
+							}) : complete ? /* @__PURE__ */ jsx(Check, {
+								className: "size-3",
+								"aria-hidden": true
+							}) : i + 1
+						}),
+						/* @__PURE__ */ jsx("span", {
+							className: cn(!current && "sr-only sm:not-sr-only"),
+							"data-skipped": skipped || void 0,
+							children: s.label
+						}),
+						complete ? /* @__PURE__ */ jsx("span", {
+							className: "sr-only",
+							children: ` (${msg.t(skipped ? "wizard.skipped" : "wizard.complete")})`
+						}) : null
+					]
+				}), i < w.progressSteps.length - 1 ? /* @__PURE__ */ jsx("span", {
+					className: "h-px w-4 bg-border sm:w-6",
+					"aria-hidden": true
+				}) : null]
+			}, s.id);
+		})
+	});
+}
+/**
+* Back / Next, and `Form.Submit` on the last step (legacy wizards: a completing button). All three share the default button height.
+* While a step commit runs (`onStepComplete`) Next is busy and both buttons are disabled; a failed commit shows its message
+* under the buttons (`useWizard().stepError`), so a per-step save needs no route glue.
+*/
+function WizardNav({ className, disableUntilComplete = false, skip }) {
+	const w = useWizard();
+	const msg = useMessages();
+	const blocked = disableUntilComplete && !w.stepComplete;
+	return /* @__PURE__ */ jsxs("div", {
+		className: cn("mt-4 flex flex-wrap items-center gap-2 border-t pt-3 in-data-[form-layout=stack]:mt-1", className),
+		children: [
+			/* @__PURE__ */ jsx(Button, {
+				type: "button",
+				variant: "outline",
+				size: "sm",
+				onClick: w.back,
+				disabled: w.isFirst || w.pending,
+				children: w.labels.back
+			}),
+			skip && !w.legacy ? /* @__PURE__ */ jsx(Button, {
+				type: "button",
+				variant: "ghost",
+				size: "sm",
+				onClick: () => w.skip(),
+				disabled: w.pending,
+				children: skip === true ? msg.t("wizard.skip") : skip
+			}) : null,
+			w.isLast && !w.legacy ? /* @__PURE__ */ jsx(Form.Submit, {
+				className: buttonVariants({ size: "sm" }),
+				disableUntilComplete,
+				children: w.labels.submit
+			}) : /* @__PURE__ */ jsx(Button, {
+				type: "button",
+				size: "sm",
+				onClick: () => void w.next(),
+				disabled: w.pending || blocked,
+				"aria-busy": w.pending || void 0,
+				children: w.isLast ? w.labels.submit : w.labels.next
+			}),
+			w.stepError ? /* @__PURE__ */ jsx("p", {
+				role: "alert",
+				className: "basis-full text-[12px] text-destructive",
+				children: w.stepError.message
+			}) : null
+		]
+	});
+}
+/**
+* The review summary styled as one bordered block per step: a header line with the step name and
+* its Edit link, then a two-column label/value list. Styles target the headless markup
+* (`section > h3 > button`, `dl > div > dt + dd`), so the summary's behaviour stays react/'s.
+*/
+const WIZARD_SUMMARY_CLASS = /* @__PURE__ */ cn("space-y-3 text-[13px]", "[&_section]:overflow-hidden [&_section]:rounded-md [&_section]:border", "[&_h3]:flex [&_h3]:items-center [&_h3]:justify-between [&_h3]:border-b [&_h3]:bg-muted/40 [&_h3]:px-3 [&_h3]:py-1.5 [&_h3]:text-[12px] [&_h3]:font-medium", "[&_h3_button]:text-[12px] [&_h3_button]:font-normal [&_h3_button]:text-primary [&_h3_button:hover]:underline", "[&_dl]:divide-y [&_dl>div]:grid [&_dl>div]:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] [&_dl>div]:gap-3 [&_dl>div]:px-3 [&_dl>div]:py-1.5", "[&_dt]:text-muted-foreground [&_dd]:break-words");
+/** A secret row with a value: the headless default masks it, but a caller `format` would not. */
+function isFilledSecret(r) {
+	return r.secret && r.value !== void 0 && r.value !== null && r.value !== "";
+}
+/**
+* Styled `<Wizard.Summary>`; `className` merges after {@link WIZARD_SUMMARY_CLASS}. A caller
+* `format` never sees a filled password / `sensitive` row: those always render {@link SUMMARY_MASK},
+* so a value formatter (dates, currency) cannot leak a secret onto the review step by accident.
+*/
+function WizardSummary({ className, format, ...rest }) {
+	const safeFormat = format ? (r) => isFilledSecret(r) ? SUMMARY_MASK : format(r) : void 0;
+	return /* @__PURE__ */ jsx(Wizard.Summary, {
+		...rest,
+		format: safeFormat,
+		className: cn(WIZARD_SUMMARY_CLASS, className)
+	});
+}
+//#endregion
+export { WIZARD_SUMMARY_CLASS, WizardNav, WizardProgress, WizardSummary };

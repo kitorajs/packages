@@ -1,0 +1,2 @@
+import { AnchorRect, POPUP_PLACEMENTS, PlacedPopup, PlacementRequest, PopupPlacement, PopupPoint, PopupPositioner, placePopup } from "@kitora/primitives/core";
+export { type AnchorRect, POPUP_PLACEMENTS, type PlacedPopup, type PlacementRequest, type PopupPlacement, type PopupPoint, type PopupPositioner, placePopup };

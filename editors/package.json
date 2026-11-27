@@ -1,0 +1,140 @@
+{
+  "name": "@kitora/editors",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's editors: a Tiptap rich-text editor (compact toolbar, bubble menu, slash commands, mentions, links, tables, code blocks, images, markdown import and export), a markdown editor with live preview, and a CodeMirror 6 code editor, with shortcuts on the keyboard kit.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "rich-text",
+    "editor",
+    "tiptap",
+    "markdown",
+    "code-editor"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/editors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "editors"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js",
+      "default": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui/index.js",
+      "default": "./dist/ui/index.js"
+    },
+    "./rich-text": {
+      "types": "./dist/rich-text/index.d.ts",
+      "import": "./dist/rich-text/index.js",
+      "default": "./dist/rich-text/index.js"
+    },
+    "./rich-text/lazy": {
+      "types": "./dist/rich-text/lazy.d.ts",
+      "import": "./dist/rich-text/lazy.js",
+      "default": "./dist/rich-text/lazy.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown/index.d.ts",
+      "import": "./dist/markdown/index.js",
+      "default": "./dist/markdown/index.js"
+    },
+    "./code": {
+      "types": "./dist/code/index.d.ts",
+      "import": "./dist/code/index.js",
+      "default": "./dist/code/index.js"
+    },
+    "./code/lazy": {
+      "types": "./dist/code/lazy.d.ts",
+      "import": "./dist/code/lazy.js",
+      "default": "./dist/code/lazy.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.3",
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/lang-markdown": "6.5.2",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/lang-sql": "6.10.0",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.2",
+    "@codemirror/lint": "6.9.7",
+    "@codemirror/search": "6.7.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.14",
+    "@lezer/highlight": "1.2.5",
+    "@tiptap/core": "3.31.4",
+    "@tiptap/extension-image": "3.31.4",
+    "@tiptap/extension-list": "3.31.4",
+    "@tiptap/extension-mention": "3.31.4",
+    "@tiptap/extension-table": "3.31.4",
+    "@tiptap/extensions": "3.31.4",
+    "@tiptap/markdown": "3.31.4",
+    "@tiptap/pm": "3.31.4",
+    "@tiptap/react": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4",
+    "@tiptap/suggestion": "3.31.4",
+    "lucide-react": "^0.545.0",
+    "marked": "17.0.6",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261127-29ac36d&path:/collections",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/display": "github:kitorajs/packages#snap-20261127-29ac36d&path:/display",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/upload": "github:kitorajs/packages#snap-20261127-29ac36d&path:/upload"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

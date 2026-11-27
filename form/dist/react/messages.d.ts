@@ -1,0 +1,23 @@
+import { MessageCatalog, Translator } from "../core/messages.js";
+import "../core/index.js";
+import { ReactNode } from "react";
+//#region src/react/messages.d.ts
+export interface MessagesProviderProps {
+  /** A locale for everything below (`createTranslator(MESSAGE_BUNDLES.de)`); inherits the parent's when omitted. */
+  translator?: Translator;
+  /** Replace single keys (a product's wording); merged over the parent provider's overrides. */
+  messages?: Partial<MessageCatalog>;
+  /** The subtree whose forms and fields use these messages. */
+  children: ReactNode;
+}
+/** Set the locale and/or override single catalog keys for every form and field below. */
+export declare function MessagesProvider({ translator, messages, children }: MessagesProviderProps): import("react/jsx-runtime").JSX.Element;
+/**
+ * The translator the provider tree hands a new store (`useForm` uses it when its
+ * config has no `messages`), overrides included, so the store's validation
+ * issues use the same wording as the chrome. Undefined with no provider.
+ */
+export declare function useProvidedTranslator(): Translator | undefined;
+/** The translator for built-in texts here: the form's locale (or the provider's, or the shared catalog's, or English) with the provider overrides on top. */
+export declare function useMessages(): Translator;
+//#endregion

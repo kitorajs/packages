@@ -1,0 +1,91 @@
+{
+  "name": "@kitora/maps",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's maps and location kit: a framework-free geo core (bounds, distance, clustering, routes, a geocoder adapter, an autocomplete state machine), a MapLibre engine seam, React parts (map, markers, popups, clusters, routes) and styled presets (location picker, address autocomplete). Each layer is its own entry (`/core`, `/dom`, `/react`, `/ui`), plus opt-in `/samples` data. No API keys.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "maps",
+    "geo",
+    "maplibre",
+    "location",
+    "geocoding"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/maps",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "maps"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "default": "./dist/core/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js",
+      "default": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui/index.js",
+      "default": "./dist/ui/index.js"
+    },
+    "./samples": {
+      "types": "./dist/samples/index.d.ts",
+      "import": "./dist/samples/index.js",
+      "default": "./dist/samples/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@types/geojson": "^7946.0.16",
+    "lucide-react": "^0.545.0",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "6.11.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}

@@ -1,0 +1,71 @@
+//#region src/core/keys.ts
+/** Every command the board answers, beyond pointer gestures. */
+const BOARD_COMMANDS = [
+	"undo",
+	"redo",
+	"delete",
+	"duplicate",
+	"selectAll",
+	"group",
+	"ungroup",
+	"toFront",
+	"forward",
+	"backward",
+	"toBack",
+	"copy",
+	"cut",
+	"paste",
+	"zoomIn",
+	"zoomOut",
+	"zoomReset",
+	"zoomFit",
+	"escape",
+	"tool:select",
+	"tool:hand",
+	"tool:rect",
+	"tool:ellipse",
+	"tool:diamond",
+	"tool:line",
+	"tool:arrow",
+	"tool:text",
+	"tool:sticky",
+	"tool:draw"
+];
+/** The board's built-in key bindings. */
+const DEFAULT_KEYMAP = {
+	undo: ["Mod+Z"],
+	redo: ["Mod+Shift+Z", "Mod+Y"],
+	delete: ["Delete", "Backspace"],
+	duplicate: ["Mod+D"],
+	selectAll: ["Mod+A"],
+	group: ["Mod+G"],
+	ungroup: ["Mod+Shift+G"],
+	toFront: ["Mod+Shift+]"],
+	forward: ["Mod+]"],
+	backward: ["Mod+["],
+	toBack: ["Mod+Shift+["],
+	copy: ["Mod+C"],
+	cut: ["Mod+X"],
+	paste: ["Mod+V"],
+	zoomIn: [
+		"=",
+		"+",
+		"Mod+="
+	],
+	zoomOut: ["-", "Mod+-"],
+	zoomReset: ["Mod+0"],
+	zoomFit: ["Shift+1", "Shift+!"],
+	escape: ["Escape"],
+	"tool:select": ["V", "1"],
+	"tool:hand": ["H"],
+	"tool:rect": ["R", "2"],
+	"tool:ellipse": ["O", "3"],
+	"tool:diamond": ["D", "4"],
+	"tool:line": ["L"],
+	"tool:arrow": ["A"],
+	"tool:text": ["T"],
+	"tool:sticky": ["S"],
+	"tool:draw": ["P", "X"]
+};
+//#endregion
+export { BOARD_COMMANDS, DEFAULT_KEYMAP };

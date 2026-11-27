@@ -1,0 +1,21 @@
+/* Tabster — the stylesheet beside the dock's own (<DockStyles>, rendered by
+ * <Tabster>): the host fill and the arrange-mode dim. Colours come from the
+ * dock's `--dock-*` variables over the Kitora tokens; override those to
+ * re-theme. */
+
+/* The dock fills the space under any toolbar and above the footer. */
+.tabster-dock {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* Arrange mode — caller passes className="tabster-arrange-mode" to the
+ * Tabster root (or <TabsterArrangeOverlay> sets it). We dim the panels'
+ * content so the user is clearly editing layout structure, not content.
+ * The tab strip stays bright so they can still see the group label chip. */
+.tabster-arrange-mode [data-dock-group-panels] {
+  filter: grayscale(0.55) brightness(0.92);
+  opacity: 0.55;
+  pointer-events: none;
+}

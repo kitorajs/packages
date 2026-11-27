@@ -1,0 +1,10 @@
+import { ComboboxClear, ComboboxIcon, ComboboxInput, ComboboxInputGroup, ComboboxTrigger } from "../combobox/input.js";
+import { ComboboxArrow, ComboboxBackdrop, ComboboxEmpty, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxStatus } from "../combobox/popup.js";
+import { ComboboxCollection, ComboboxGroup, ComboboxGroupLabel, ComboboxItem, ComboboxRow, ComboboxSeparator } from "../combobox/list-parts.js";
+import { useCoreFilter, useFilteredItems } from "../combobox/use-filter.js";
+import { AutocompleteRoot, AutocompleteValue } from "./root.js";
+declare namespace index_parts_d_exports {
+  export { ComboboxArrow as Arrow, ComboboxBackdrop as Backdrop, ComboboxClear as Clear, ComboboxCollection as Collection, ComboboxEmpty as Empty, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxIcon as Icon, ComboboxInput as Input, ComboboxInputGroup as InputGroup, ComboboxItem as Item, ComboboxList as List, ComboboxPopup as Popup, ComboboxPortal as Portal, ComboboxPositioner as Positioner, AutocompleteRoot as Root, ComboboxRow as Row, ComboboxSeparator as Separator, ComboboxStatus as Status, ComboboxTrigger as Trigger, AutocompleteValue as Value, useCoreFilter as useFilter, useFilteredItems };
+}
+//#endregion
+export { ComboboxArrow as Arrow, ComboboxBackdrop as Backdrop, ComboboxClear as Clear, ComboboxCollection as Collection, ComboboxEmpty as Empty, ComboboxGroup as Group, ComboboxGroupLabel as GroupLabel, ComboboxIcon as Icon, ComboboxInput as Input, ComboboxInputGroup as InputGroup, ComboboxItem as Item, ComboboxList as List, ComboboxPopup as Popup, ComboboxPortal as Portal, ComboboxPositioner as Positioner, AutocompleteRoot as Root, ComboboxRow as Row, ComboboxSeparator as Separator, ComboboxStatus as Status, ComboboxTrigger as Trigger, AutocompleteValue as Value, index_parts_d_exports, useCoreFilter as useFilter, useFilteredItems };

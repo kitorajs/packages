@@ -1,0 +1,71 @@
+{
+  "name": "@kitora/datagrid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kitora's headless, adapter-driven datagrid: providers, filters, sort, pagination, infinite scroll, layouts (table, cards, kanban, media grid), saved views, row reorder and the styled parts.",
+  "keywords": [
+    "kitora",
+    "react",
+    "typescript",
+    "datagrid",
+    "table",
+    "filters",
+    "pagination",
+    "kanban"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Aman Bansal",
+    "url": "https://github.com/khanakia"
+  },
+  "homepage": "https://kitorajs.github.io/docs/packages/datagrid",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kitorajs/packages.git",
+    "directory": "datagrid"
+  },
+  "bugs": {
+    "url": "https://github.com/kitorajs/packages/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "tailwind.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.24",
+    "lucide-react": "^0.545.0",
+    "@kitora/collab": "github:kitorajs/packages#snap-20261127-29ac36d&path:/collab",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261127-29ac36d&path:/dnd",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261127-29ac36d&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261127-29ac36d&path:/overlay",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261127-29ac36d&path:/pickers",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261127-29ac36d&path:/collections",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261127-29ac36d&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261127-29ac36d&path:/ui",
+    "@kitora/spreadsheet": "github:kitorajs/packages#snap-20261127-29ac36d&path:/spreadsheet"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  }
+}
