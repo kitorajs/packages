@@ -1,7 +1,7 @@
 "use client";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
-import { ReadOnlyValue } from "./field-config.js";
+import { ReadOnlyValue, useFieldConfig } from "./field-config.js";
 import { FieldShell, TextChrome, describedBy, labelIdOf, useAdornments } from "./field-shell.js";
 import "./option-select.js";
 import { fieldOptions, nativeAttrs } from "./field-options.js";
@@ -12,18 +12,23 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Combobox } from "@kitora/collections/ui";
 import { OtpField } from "@kitora/pickers/ui";
 import { PasswordInput } from "@kitora/ui/password-input";
+import { SecretInput } from "@kitora/ui/secret-input";
 import { RadioGroup, RadioGroupItem } from "@kitora/ui/radio-group";
 import { Slider } from "@kitora/ui/slider";
 //#region src/fields/fields-extra.tsx
 /** Longest run of mask dots the read-only view shows (never reveals the real length beyond it). */
 const PASSWORD_MASK_MAX = 12;
 /**
-* A password. `autoComplete` defaults to `current-password`, or `new-password`
+* The user's own login password. `autoComplete` defaults to `current-password`, or `new-password`
 * with `new` (signup / change-password), so password managers save and fill
-* the right credential.
+* the right credential. For a secret that is not a login password (an API token, an app
+* secret, a signing key) use {@link SecretField}: password managers take this field for a
+* credential and may open over a pasted token. Sensitive by default (`sensitive` = `true`):
+* redacted in logs, never in drafts or other tabs.
 */
 function PasswordField({ name, new: isNew = false, ref, inputProps, ...rest }) {
-	const f = useField(name, fieldOptions(rest, "password"));
+	const f = useField(name, fieldOptions(secretDefaults(rest), "password"));
+	const msg = useMessages();
 	const text = typeof f.value === "string" ? f.value : "";
 	const adorn = useAdornments(f.name, f.value, rest.prefix, rest.suffix);
 	return /* @__PURE__ */ jsx(FieldShell, {
@@ -55,12 +60,94 @@ function PasswordField({ name, new: isNew = false, ref, inputProps, ...rest }) {
 				ref,
 				name: f.name,
 				...nativeAttrs(rest, isNew ? "new-password" : "current-password"),
+				dir: rest.dir ?? "ltr",
+				labels: {
+					show: msg.t("password.show"),
+					hide: msg.t("password.hide")
+				},
 				value: f.value ?? "",
 				placeholder: rest.placeholder,
 				disabled: rest.disabled || f.disabled,
 				"aria-invalid": f.error ? true : void 0,
 				"aria-describedby": describedBy(f.id, f.error, rest.description),
 				onChange: (e) => f.setValue(e.target.value),
+				onBlur: f.onBlur,
+				onFocus: f.onFocus,
+				...inputProps
+			})
+		})
+	});
+}
+/** A secret field is sensitive unless the author classed it (`"pii"`, `"pci"`, …): redacted in logs, never in drafts or other tabs. */
+function secretDefaults(props) {
+	return props.sensitive === void 0 ? {
+		...props,
+		sensitive: true
+	} : props;
+}
+/**
+* A secret that is not a login password: an API token, an app secret, a signing key. Masked with the
+* show / hide eye (the same parts as {@link PasswordField}), never presented to password managers as a
+* credential (`autocomplete="off"` and the managers' ignore hints, `NOT_A_CREDENTIAL_ATTRS` in
+* `@kitora/ui/secret-input`), typed verbatim (no spell check, autocorrect or capitalisation), with no
+* strength meter. `pasteButton` adds a button that reads the clipboard and sets the value through the
+* form; when the browser refuses or the clipboard is empty it says so under the field. Every word comes
+* from the messages catalog (`secret.*`). Sensitive by default, like the password field. Left-to-right
+* in every language unless `dir` says otherwise.
+*/
+function SecretField({ name, ref, inputProps, pasteButton = false, readClipboard, masking, ...rest }) {
+	const f = useField(name, fieldOptions(secretDefaults(rest), "secret"));
+	const msg = useMessages();
+	const config = useFieldConfig();
+	const text = typeof f.value === "string" ? f.value : "";
+	const adorn = useAdornments(f.name, f.value, rest.prefix, rest.suffix);
+	return /* @__PURE__ */ jsx(FieldShell, {
+		hidden: !f.active,
+		readOnly: f.readOnly,
+		htmlFor: f.id,
+		error: f.error,
+		warning: f.warning,
+		validating: f.validating,
+		label: rest.label,
+		description: rest.description,
+		required: f.required,
+		span: rest.span,
+		readOnlyContent: /* @__PURE__ */ jsx(ReadOnlyValue, { value: text ? "•".repeat(Math.min(text.length, PASSWORD_MASK_MAX)) : void 0 }),
+		submitAs: {
+			name: f.name,
+			value: f.value,
+			native: true
+		},
+		children: /* @__PURE__ */ jsx(TextChrome, {
+			prefix: adorn.prefix,
+			suffix: adorn.suffix,
+			counter: rest.counter,
+			length: text.length,
+			maxLength: rest.maxLength,
+			children: /* @__PURE__ */ jsx(SecretInput, {
+				id: f.id,
+				"aria-labelledby": f.labelledBy,
+				ref,
+				name: f.name,
+				...nativeAttrs(rest, "off"),
+				dir: rest.dir ?? "ltr",
+				value: text,
+				onValueChange: (v) => f.setValue(v),
+				masking: masking ?? config.secretMasking,
+				pasteButton,
+				readClipboard,
+				labels: {
+					show: msg.t("secret.show"),
+					hide: msg.t("secret.hide"),
+					paste: msg.t("secret.paste"),
+					pasteRefused: msg.t("secret.pasteRefused"),
+					pasteEmpty: msg.t("secret.pasteEmpty"),
+					maskingHint: msg.t("secret.maskingHint")
+				},
+				placeholder: rest.placeholder,
+				disabled: rest.disabled || f.disabled,
+				"aria-invalid": f.error ? true : void 0,
+				"aria-describedby": describedBy(f.id, f.error, rest.description),
 				onBlur: f.onBlur,
 				onFocus: f.onFocus,
 				...inputProps
@@ -318,4 +405,4 @@ function PickerCombobox({ name, options, ...rest }) {
 	});
 }
 //#endregion
-export { ComboboxField, OTPField, PasswordField, RadioGroupField, SliderField };
+export { ComboboxField, OTPField, PasswordField, RadioGroupField, SecretField, SliderField };

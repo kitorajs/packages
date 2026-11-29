@@ -2,6 +2,7 @@
 import { EN_MESSAGES } from "../core/messages.js";
 import { deepEqual, getIn } from "../core/path.js";
 import { SUBMIT_ERROR_CODES, SubmitError, isSubmitError } from "../core/submit-error.js";
+import { SECRET_FIELD_TYPES } from "../core/model/types.js";
 import { resolveRef, truthy } from "../core/model/expr.js";
 import { textOf } from "../core/model/runtime.js";
 import { clean } from "../core/model/builders.js";
@@ -592,7 +593,7 @@ function summaryRows(store, nodes, scopes) {
 	const out = [];
 	for (const n of nodes) if (n.kind === "field") {
 		const path = resolveRef(n.name, scopes);
-		const secret = n.type === "password" || n.sensitive !== void 0;
+		const secret = SECRET_FIELD_TYPES.includes(n.type) || n.sensitive !== void 0;
 		if (store.getState(path).active) out.push({
 			path,
 			label: n.label === void 0 ? path : textOf(n.label),

@@ -21,6 +21,7 @@
 @import "@kitora/ui/tailwind/popover.css";
 @import "@kitora/ui/tailwind/radio-group.css";
 @import "@kitora/ui/tailwind/search-input.css";
+@import "@kitora/ui/tailwind/secret-input.css";
 @import "@kitora/ui/tailwind/segmented-control.css";
 @import "@kitora/ui/tailwind/slider.css";
 @import "@kitora/ui/tailwind/switch.css";

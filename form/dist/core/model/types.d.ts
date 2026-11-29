@@ -201,6 +201,12 @@ export interface RuleProps {
 export declare const NODE_KINDS: readonly ["field", "group", "array", "variant", "scope", "step", "display", "section", "use", "composite"];
 /** A model node kind, the `kind` discriminant of {@link Node} (see {@link NODE_KINDS}). */
 export type NodeKind = (typeof NODE_KINDS)[number];
+/**
+ * Field types that hold a secret: the user's login password and any other secret (an API token, a key). A field of one of
+ * these types is sensitive unless its node says how (`sensitive: "pii"` …): redacted by `serialize({ redact: true })`, left
+ * out of drafts and other tabs, masked in a wizard's review.
+ */
+export declare const SECRET_FIELD_TYPES: readonly string[];
 /** One value at a path, rendered by the registry widget named by `type`. */
 export interface FieldNode extends RuleProps {
   kind: "field";

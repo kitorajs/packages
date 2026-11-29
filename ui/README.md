@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/ui" "github:kitorajs/packages#snap-20261129-a72ecb9&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/ui" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -98,6 +98,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/rating` | 14.6 kB |
 | `@kitora/ui/scroll-area` | 17.3 kB |
 | `@kitora/ui/search-input` | 14.6 kB |
+| `@kitora/ui/secret-input` | 16.5 kB |
 | `@kitora/ui/segmented-control` | 22.0 kB |
 | `@kitora/ui/select` | 63.7 kB |
 | `@kitora/ui/separator` | 11.6 kB |

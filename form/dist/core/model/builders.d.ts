@@ -289,7 +289,7 @@ export interface CompositeOpts<S> {
   props?: JsonObject;
 }
 /** Field-type helpers shipped by name. Every one is `field(type, name, opts)`; third-party types use `field` directly. */
-export declare const FIELD_TYPES: readonly ["text", "email", "password", "number", "textarea", "select", "radio", "checkbox", "switch", "date", "dateRange", "tags", "file", "money", "phone", "address", "segmented", "matrix", "cardExpiry", "combobox", "slider", "otp", "measure", "multiSelect", "checkboxGroup", "radioCards", "checkboxCards", "time", "datetime", "timezone", "stepper", "asyncMultiSelect", "permissionMatrix", "cardNumber", "recurrence", "richText", "location", "color", "captcha", "weeklyAvailability", "signature"];
+export declare const FIELD_TYPES: readonly ["text", "email", "password", "secret", "number", "textarea", "select", "radio", "checkbox", "switch", "date", "dateRange", "tags", "file", "money", "phone", "address", "segmented", "matrix", "cardExpiry", "combobox", "slider", "otp", "measure", "multiSelect", "checkboxGroup", "radioCards", "checkboxCards", "time", "datetime", "timezone", "stepper", "asyncMultiSelect", "permissionMatrix", "cardNumber", "recurrence", "richText", "location", "color", "captcha", "weeklyAvailability", "signature"];
 /** A field type with a builder helper shipped by name (see {@link FIELD_TYPES}). */
 export type FieldTypeName = (typeof FIELD_TYPES)[number];
 type FieldHelpers<S> = { [K in FieldTypeName]: (name: FieldPath<S>, opts?: FieldOpts<S>) => FieldNode; };

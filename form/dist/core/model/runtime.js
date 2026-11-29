@@ -1,7 +1,7 @@
 import { EN_MESSAGES, EN_TRANSLATOR } from "../messages.js";
 import { deepEqual, getIn } from "../path.js";
 import { inScope } from "../validate.js";
-import { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FormModelError, isRule } from "./types.js";
+import { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FormModelError, SECRET_FIELD_TYPES, isRule } from "./types.js";
 import { contextKeyOf, evaluate, isEmptyValue, resolveRef, truthy } from "./expr.js";
 import { compile, depsIn, imperativeDerived, isResourceRef, overlaps, replaces, resolveName, scopeOfTrigger, segments, validatorDeps } from "./compile.js";
 import { compositeKey } from "./composite.js";
@@ -386,7 +386,8 @@ function createModelRuntime(initial, host, registry, loaders) {
 				return r.rules.length > 0 || r.warn.length > 0 || i.node.kind === "field" && (i.node.required !== void 0 || i.node.options !== void 0);
 			});
 			pi.checkDeps = pi.checked ? depsOfPath(pi) : [];
-			if (field?.sensitive) host.setSensitive(path, field.sensitive);
+			const sensitive = field?.sensitive ?? (field !== void 0 && SECRET_FIELD_TYPES.includes(field.type) ? true : void 0);
+			if (sensitive) host.setSensitive(path, sensitive);
 			if (field?.emptyPolicy) host.setEmptyPolicy(path, field.emptyPolicy);
 		}
 	}

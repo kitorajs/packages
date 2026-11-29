@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 //#region src/core/time.ts
 const ISO_TIME = /^(\d{2}):(\d{2})(?::(\d{2}))?$/;
 const MINUTES_PER_DAY = 1440;
@@ -34,14 +35,14 @@ const minutesToTime = (m) => {
 };
 /** True when the locale shows a 12-hour clock with a day period (en-US yes, de-DE no). */
 function localeUses12Hour(locale) {
-	const cycle = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
+	const cycle = dateFormatter(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
 	return cycle === "h11" || cycle === "h12";
 }
 /** Formats a time with Intl: "2:30 PM" / "14:30". */
 function formatIsoTime(iso, locale, opts = {}) {
 	const t = parseIsoTime(iso);
 	if (!t) return "";
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		hour: "numeric",
 		minute: "2-digit",
 		second: opts.seconds ? "2-digit" : void 0,
@@ -103,7 +104,7 @@ function formatIsoDateTime(value, locale) {
 	const t = parseIsoTime(time);
 	const m = date ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
 	if (!t || !m) return "";
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		dateStyle: "medium",
 		timeStyle: "short",
 		timeZone: "UTC"
@@ -259,7 +260,7 @@ const DEFAULT_TIME_PRESETS = [
 ];
 /** The host clock's wall time as `HH:mm:ss` (in `timeZone` when given). */
 function nowIsoTime(timeZone, now = /* @__PURE__ */ new Date()) {
-	const parts = new Intl.DateTimeFormat("en-US", {
+	const parts = dateFormatter("en-US", {
 		timeZone,
 		hourCycle: "h23",
 		hour: "2-digit",
@@ -289,7 +290,7 @@ function formatTimeAt(iso, precision, locale, hourCycle) {
 		timeZone: "UTC"
 	};
 	if (hourCycle !== void 0) opts.hour12 = hourCycle === 12;
-	return new Intl.DateTimeFormat(locale, opts).format(new Date(Date.UTC(2e3, 0, 1, t.hour, t.minute, t.second)));
+	return dateFormatter(locale, opts).format(new Date(Date.UTC(2e3, 0, 1, t.hour, t.minute, t.second)));
 }
 /** A boolean `hour12` (the older props) as an hour cycle; undefined stays the locale's. */
 const hourCycleOf = (hour12) => hour12 === void 0 ? void 0 : hour12 ? 12 : 24;

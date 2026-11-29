@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 import { addDays, addMonths, compareIso, endOfMonth, endOfYear, startOfMonth, startOfQuarter, startOfWeek, startOfYear } from "./date.js";
 //#region src/core/range.ts
 /** A range with neither end picked, the value of an empty range picker. */
@@ -151,7 +152,7 @@ function formatDateRange(format, start, end) {
 /** "15 – 21 Oct 2026" with Intl's range formatter (shares the common parts). */
 function formatRange(range, locale, options = { dateStyle: "medium" }) {
 	if (!range.start) return "";
-	const fmt = new Intl.DateTimeFormat(locale, {
+	const fmt = dateFormatter(locale, {
 		...options,
 		timeZone: "UTC"
 	});

@@ -53,6 +53,12 @@ const NODE_KINDS = [
 	"use",
 	"composite"
 ];
+/**
+* Field types that hold a secret: the user's login password and any other secret (an API token, a key). A field of one of
+* these types is sensitive unless its node says how (`sensitive: "pii"` …): redacted by `serialize({ redact: true })`, left
+* out of drafts and other tabs, masked in a wizard's review.
+*/
+const SECRET_FIELD_TYPES = ["password", "secret"];
 /** Per-row controls a repeater renders; the canonical list is {@link ROW_ACTIONS}. */
 const ROW_ACTIONS = [
 	"move",
@@ -83,4 +89,4 @@ var FormModelError = class extends Error {
 	}
 };
 //#endregion
-export { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FORM_DEF_VERSION, FormModelError, NODE_KINDS, ON_STALE, ROW_ACTIONS, WHEN_DISABLED, WHEN_HIDDEN, isRule };
+export { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FORM_DEF_VERSION, FormModelError, NODE_KINDS, ON_STALE, ROW_ACTIONS, SECRET_FIELD_TYPES, WHEN_DISABLED, WHEN_HIDDEN, isRule };

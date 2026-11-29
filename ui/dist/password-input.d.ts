@@ -27,6 +27,12 @@ export declare const PASSWORD_INPUT_LABELS: {
 };
 /** The reveal toggle's names, one per state (`show`, `hide`); `labels` takes any of them. */
 export type PasswordInputLabels = { [K in keyof typeof PASSWORD_INPUT_LABELS]: string; };
+/**
+ * For a part of your own under the input (a hint, a status line): returns an id to put on its element, registered with the
+ * surrounding `PasswordInputRoot` while `active`, so the input is described by it (`aria-describedby`). The Caps Lock hint,
+ * the strength words and `SecretInput`'s paste message use it.
+ */
+export declare function usePasswordInputDescription(active: boolean): string;
 export interface PasswordInputRootProps extends React.ComponentProps<'div'> {
   /** Whether the password is shown as text. Set it to control the reveal state; leave it unset for an uncontrolled toggle. */
   revealed?: boolean;
@@ -41,9 +47,44 @@ export interface PasswordInputRootProps extends React.ComponentProps<'div'> {
  * `data-caps-lock` for host styling.
  */
 declare function PasswordInputRoot({ revealed: revealedProp, defaultRevealed, onRevealedChange, className, ...props }: PasswordInputRootProps): import("react/jsx-runtime").JSX.Element;
+/**
+ * How a masked input hides its value while it is not revealed:
+ *
+ * - `password`: a `type="password"` input. Every browser masks it and a screen reader announces it as protected, but
+ *   browsers and password managers take any password input for a credential.
+ * - `text`: a `type="text"` input whose characters are drawn as discs by CSS (`-webkit-text-security`, and the standard
+ *   `text-security` where a browser has it), so no password manager sees a credential. A screen reader is not told the
+ *   value is protected and can read it aloud. Where the browser cannot mask a text input (see {@link supportsTextMasking})
+ *   the input falls back to `password` at run time, so the value never shows in clear while the eye is off.
+ */
+export declare const MASKING_MODES: readonly ["password", "text"];
+/** One masking mode (see {@link MASKING_MODES}). */
+export type MaskingMode = (typeof MASKING_MODES)[number];
+/**
+ * Whether this browser can draw a text input's characters as discs (`-webkit-text-security` or `text-security`). False on
+ * the server and where `CSS.supports` is missing, so the `text` masking mode falls back to a password input there.
+ */
+export declare function supportsTextMasking(): boolean;
+/**
+ * What a text-masked input adds to its description for a screen reader (a CSS-masked text input is not announced as
+ * protected, so its characters can be read aloud). Pass `textMaskingHint` to translate it.
+ */
+export declare const TEXT_MASKING_HINT = "Hidden on screen only. A screen reader can read this value aloud.";
 export interface PasswordInputInputProps extends Omit<InputProps, 'type'> {
   /** Classes for the positioning box around the input and its end adornments (the toggle). */
   wrapperClassName?: string;
+  /**
+   * How the value is hidden while not revealed: `password` (a password input) or `text` (a text input masked with CSS,
+   * which password managers do not take for a credential; falls back to `password` where the browser cannot mask it).
+   * See {@link MASKING_MODES}. A login password keeps `password`.
+   * @default "password"
+   */
+  masking?: MaskingMode;
+  /**
+   * Added to the input's description while a `text` masking hides the value ({@link TEXT_MASKING_HINT}).
+   * @default "Hidden on screen only. A screen reader can read this value aloud."
+   */
+  textMaskingHint?: string;
 }
 /**
  * The input, masked unless revealed, inside a positioning box whose `children` (the toggle) sit at the inline end. The value
@@ -51,7 +92,7 @@ export interface PasswordInputInputProps extends Omit<InputProps, 'type'> {
  * learns the text for the meter. Its `aria-describedby` joins a surrounding Field's messages, the caller's own ids and the
  * mounted Caps Lock hint and strength text.
  */
-declare function PasswordInputInput({ className, wrapperClassName, children, value, onChange, onKeyDown, onKeyUp, ref, 'aria-describedby': describedByProp, ...props }: PasswordInputInputProps): import("react/jsx-runtime").JSX.Element;
+declare function PasswordInputInput({ className, wrapperClassName, children, value, onChange, onKeyDown, onKeyUp, onCopy, onCut, onDragStart, style, masking, textMaskingHint, ref, 'aria-describedby': describedByProp, ...props }: PasswordInputInputProps): import("react/jsx-runtime").JSX.Element;
 export interface PasswordInputToggleProps extends Omit<React.ComponentProps<'button'>, 'children'> {
   /** Translations of the names (default {@link PASSWORD_INPUT_LABELS}). */
   labels?: Partial<PasswordInputLabels>;

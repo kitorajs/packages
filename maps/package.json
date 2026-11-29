@@ -76,9 +76,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-a72ecb9&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-a72ecb9&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261129-a72ecb9&path:/ui",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-9653a4c&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-9653a4c&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261129-9653a4c&path:/ui",
     "@types/geojson": "^7946.0.16",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },

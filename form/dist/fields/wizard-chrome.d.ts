@@ -2,17 +2,45 @@ import { WizardSummaryProps } from "../react/wizard.js";
 import "../react/index.js";
 import { ReactNode } from "react";
 //#region src/fields/wizard-chrome.d.ts
+/** Where a step of {@link WizardProgress} stands: written as `data-state` on its item, button, circle and title. */
+export type WizardProgressStepState = "current" | "complete" | "skipped" | "upcoming";
+/**
+ * A class per part of {@link WizardProgress}, the same part names as feedback's `Steps` (`item`, `trigger`, `indicator`, `title`,
+ * `separator`). Every part carries `data-state` ({@link WizardProgressStepState}), and a step a person can open carries `data-reachable` on its
+ * item and button, so a class can tune one kind of step only: `trigger: "data-reachable:hover:bg-primary/10"`.
+ */
+export interface WizardProgressClassNames {
+  /** The step's `<li>`. */
+  item?: string;
+  /** The step's button: the circle and the title, one click target when the step can be opened. */
+  trigger?: string;
+  /** The numbered circle (a check when complete, a dash when skipped). */
+  indicator?: string;
+  /** The step's title. */
+  title?: string;
+  /** The line between two steps. */
+  separator?: string;
+}
+export interface WizardProgressProps {
+  /** Classes merged onto the list. */
+  className?: string;
+  /** A class per part (item, trigger, indicator, title, separator), merged after the defaults. */
+  classNames?: WizardProgressClassNames;
+}
 /**
  * Numbered progress list; completed steps (passed in this session, or recorded by the server
  * through `<Wizard completed>`, G7) show a check mark, reachable steps are buttons (forward too,
  * once every earlier step is complete), the current one is marked `aria-current="step"`. Below
  * `sm` only the current step keeps its label (the others stay as numbered dots) so a 4-step list
  * fits a 390px phone without sideways scroll.
+ *
+ * A step the wizard lets a person open (`useWizard().canGoTo`: not the current one, not one they cannot reach yet) is one click
+ * target over its circle and title: the pointer cursor, a rounded hover fill, the title underlined on hover and Button's focus
+ * ring, the look of feedback's `Steps` (`STEP_TRIGGER_CLASS` and `STEP_TRIGGER_REACHABLE_CLASS` from `@kitora/ui/utils`, which read
+ * the design-language `list` slot). Its accessible name says what the step is and that it opens ("Account (complete, go to this
+ * step)", the catalog's `wizard.complete` and `wizard.goTo`). The current step and the steps not reached yet keep their look.
  */
-export declare function WizardProgress({ className }: {
-  /** Classes merged onto the list. */
-  className?: string;
-}): import("react/jsx-runtime").JSX.Element;
+export declare function WizardProgress({ className, classNames: cx }: WizardProgressProps): import("react/jsx-runtime").JSX.Element;
 export interface WizardNavProps {
   /** Classes merged onto the button row. */
   className?: string;

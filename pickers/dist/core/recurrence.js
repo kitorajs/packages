@@ -1,3 +1,4 @@
+import { dateFormatter, pluralRules } from "./intl.js";
 import { addDays, addMonths, daysInMonth, formatIsoDate, parseIsoDate, toIsoDate, weekdayOf } from "./date.js";
 //#region src/core/recurrence.ts
 /** The frequencies the editor offers (RFC 5545 FREQ values). */
@@ -404,7 +405,7 @@ const UNIT_WORDS = {
 /** A short English summary of any rule the grammar reads: "Every 2 weeks on Mon, Wed · 10 times" (day and month names follow `locale`). */
 function describeRRuleParts(parts, locale = "en-US") {
 	const dayName = (w) => weekdayLongName(w, locale, "short");
-	const monthName = (m) => new Intl.DateTimeFormat(locale, {
+	const monthName = (m) => dateFormatter(locale, {
 		month: "short",
 		timeZone: "UTC"
 	}).format(new Date(Date.UTC(2026, m - 1, 1)));
@@ -564,7 +565,7 @@ const ENGLISH_RECURRENCE_PHRASES = {
 };
 /** A weekday's long name in `locale` (2023-01-01 was a Sunday). */
 function weekdayLongName(weekday, locale, width = "long") {
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		weekday: width,
 		timeZone: "UTC"
 	}).format(new Date(Date.UTC(2023, 0, 1 + weekday)));
@@ -576,7 +577,7 @@ function weekdayLongName(weekday, locale, width = "long") {
 * the sentence frame comes from `phrases` (English by default).
 */
 function summarizeRule(rule, start, locale, phrases = ENGLISH_RECURRENCE_PHRASES) {
-	const plural = new Intl.PluralRules(locale);
+	const plural = pluralRules(locale);
 	const interval = positiveInt(rule.interval);
 	let text = phrases.frequency(rule.freq, interval, plural.select(interval));
 	if (rule.freq === "WEEKLY") {

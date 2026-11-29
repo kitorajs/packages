@@ -1,4 +1,5 @@
 "use client";
+import { pluralRules } from "../core/intl.js";
 import { addMonths, formatIsoDate, localeWeekStart, parseIsoDate } from "../core/date.js";
 import { ENGLISH_RECURRENCE_PHRASES, RECURRENCE_ENDS, RECURRENCE_FREQUENCIES, buildRRule, defaultRule, monthlyChoices, occurrences, parseRRule, summarizeRule, weekdayFromIndex, weekdayLongName } from "../core/recurrence.js";
 import { useControllableState } from "../react/use-controllable-state.js";
@@ -77,7 +78,7 @@ function RecurrenceEditor({ value: controlled, defaultValue = "", onChange: onCh
 	const custom = value !== "" && parsed === null;
 	const rule = parsed ?? draft;
 	const repeats = value !== "" && !custom;
-	const plural = new Intl.PluralRules(locale);
+	const plural = pluralRules(locale);
 	const update = (patch) => {
 		const next = {
 			...rule,

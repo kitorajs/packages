@@ -22,7 +22,8 @@ const DEFAULT_FIELD_CONFIG = {
 	readOnly: false,
 	classNames: {},
 	messages: {},
-	overlay: "auto"
+	overlay: "auto",
+	secretMasking: "password"
 };
 const FieldConfigContext = /* @__PURE__ */ createContext(DEFAULT_FIELD_CONFIG);
 /** The nearest field config (class slots and messages), or the default. */
@@ -51,7 +52,7 @@ function usePopupScope(tokens, dir) {
 * wrapper that carries `dir` + theming-token CSS vars so native RTL + token
 * overrides take effect for all descendant fields.
 */
-function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, tokens, className, style, children }) {
+function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, tokens, className, style, children }) {
 	const parent = useFieldConfig();
 	const value = useMemo(() => ({
 		labelPlacement: labelPlacement ?? parent.labelPlacement,
@@ -66,7 +67,8 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 			...parent.messages,
 			...messages
 		},
-		overlay: overlay ?? parent.overlay
+		overlay: overlay ?? parent.overlay,
+		secretMasking: secretMasking ?? parent.secretMasking
 	}), [
 		labelPlacement,
 		density,
@@ -75,6 +77,7 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		classNames,
 		messages,
 		overlay,
+		secretMasking,
 		parent
 	]);
 	const mergedStyle = {
@@ -160,8 +163,8 @@ const FIELD_GAP = {
 };
 /** ui/* control sizing per density (input, textarea, input-group); selects take `size="sm"` at the source. */
 const CONTROL_SIZE_CLASS = {
-	sm: "[&_[data-slot=input]]:h-6 [&_[data-slot=input]]:px-2 [&_[data-slot=input]]:text-xs [&_[data-slot=textarea]]:text-xs [&_[data-slot=input-group]]:h-6",
-	md: "[&_[data-slot=input]]:h-7 [&_[data-slot=input]]:px-2 [&_[data-slot=input]]:text-[13px] [&_[data-slot=textarea]]:px-2 [&_[data-slot=textarea]]:text-[13px] [&_[data-slot=input-group]]:h-7",
+	sm: "[&_[data-slot=input]]:h-6 [&_[data-slot=input]:not([data-end-adornment])]:px-2 [&_[data-slot=input][data-end-adornment]]:ps-2 [&_[data-slot=input]]:text-xs [&_[data-slot=textarea]]:text-xs [&_[data-slot=input-group]]:h-6",
+	md: "[&_[data-slot=input]]:h-7 [&_[data-slot=input]:not([data-end-adornment])]:px-2 [&_[data-slot=input][data-end-adornment]]:ps-2 [&_[data-slot=input]]:text-[13px] [&_[data-slot=textarea]]:px-2 [&_[data-slot=textarea]]:text-[13px] [&_[data-slot=input-group]]:h-7",
 	lg: "[&_[data-slot=input]]:h-9 [&_[data-slot=input]]:text-sm [&_[data-slot=textarea]]:text-sm [&_[data-slot=input-group]]:h-9"
 };
 //#endregion

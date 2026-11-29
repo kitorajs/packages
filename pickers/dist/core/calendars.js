@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 import { addDays, addMonths, addYears, endOfMonth, endOfYear, monthGrid, startOfMonth, startOfWeek, startOfYear } from "./date.js";
 //#region src/core/calendars.ts
 /** The calendar systems a calendar can be drawn in (the Intl ids). */
@@ -66,7 +67,7 @@ const pinnedLocales = /* @__PURE__ */ new Map();
 function calendarLocale(locale, calendar) {
 	const key = `${locale ?? ""}|${calendar}`;
 	if (pinnedLocales.has(key)) return pinnedLocales.get(key);
-	const resolved = new Intl.DateTimeFormat(locale).resolvedOptions();
+	const resolved = dateFormatter(locale).resolvedOptions();
 	const pinned = resolved.calendar === calendar ? locale : new Intl.Locale(locale ?? resolved.locale, { calendar }).toString();
 	pinnedLocales.set(key, pinned);
 	return pinned;
@@ -278,14 +279,14 @@ function gregorianMonthsCovering(system, months) {
 }
 /** A month's name in `locale` (already pinned to the calendar with `calendarLocale`). */
 function formatCalendarMonth(iso, locale, width = "long") {
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		month: width,
 		timeZone: "UTC"
 	}).format(/* @__PURE__ */ new Date(`${iso}T00:00:00Z`));
 }
 /** A year's name in `locale` (pinned to the calendar): `1405`, `2569 BE`, `Reiwa 1` / `令和元年`. */
 function formatCalendarYear(iso, locale) {
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		year: "numeric",
 		timeZone: "UTC"
 	}).format(/* @__PURE__ */ new Date(`${iso}T00:00:00Z`));

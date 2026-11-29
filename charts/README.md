@@ -7,7 +7,7 @@ Kitora's charts on plain SVG: line, area, bar (grouped, stacked, horizontal), co
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/charts" "github:kitorajs/packages#snap-20261129-a72ecb9&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/charts" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

@@ -88,5 +88,16 @@ function splitPositionerProps(props) {
 * sides use `start` / `end`.
 */
 const POPUP_ARROW_CLASS = "-z-10 size-2.5 rotate-45 rounded-[2px] bg-popover ring-1 ring-foreground/10 data-[side=bottom]:-top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-start-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-end-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-1";
+/**
+* Every step's button (current, reachable or not reached yet): one rounded box around the circle and the title, Button's focus-visible ring,
+* and the default cursor. A reachable step adds {@link STEP_TRIGGER_REACHABLE_CLASS}. The title inside carries `data-step-title`.
+*/
+const STEP_TRIGGER_CLASS = "-mx-1.5 -my-1 px-1.5 py-1 rounded-[var(--dk-list-radius,5px)] cursor-default outline-none transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default";
+/**
+* A step a person can open (not the current one, not one they cannot reach yet): the pointer cursor, the list slot's hover fill under the
+* circle and the title, and the title (`[data-step-title]`) in the foreground colour and underlined on hover. Merge it after
+* {@link STEP_TRIGGER_CLASS} with `cn`.
+*/
+const STEP_TRIGGER_REACHABLE_CLASS = "cursor-pointer hover:bg-[color:var(--dk-list-hover,color-mix(in_oklab,var(--accent)_60%,transparent))] hover:[&_[data-step-title]]:text-foreground hover:[&_[data-step-title]]:underline hover:[&_[data-step-title]]:underline-offset-2";
 //#endregion
-export { COMBOBOX_ITEM_CLASS, COMBOBOX_LABEL_CLASS, COMBOBOX_LIST_CLASS, COMBOBOX_MESSAGE_CLASS, COMBOBOX_POPUP_CLASS, COMBOBOX_READONLY_CLASS, POPUP_ARROW_CLASS, POPUP_BACKDROP_CLASS, POPUP_MORPH_POPUP_CLASS, POPUP_MORPH_POSITIONER_CLASS, POPUP_VIEWPORT_CLASS, POSITIONER_PASSTHROUGH_KEYS, asChildProp, cn, splitPositionerProps };
+export { COMBOBOX_ITEM_CLASS, COMBOBOX_LABEL_CLASS, COMBOBOX_LIST_CLASS, COMBOBOX_MESSAGE_CLASS, COMBOBOX_POPUP_CLASS, COMBOBOX_READONLY_CLASS, POPUP_ARROW_CLASS, POPUP_BACKDROP_CLASS, POPUP_MORPH_POPUP_CLASS, POPUP_MORPH_POSITIONER_CLASS, POPUP_VIEWPORT_CLASS, POSITIONER_PASSTHROUGH_KEYS, STEP_TRIGGER_CLASS, STEP_TRIGGER_REACHABLE_CLASS, asChildProp, cn, splitPositionerProps };

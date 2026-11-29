@@ -3,7 +3,7 @@ import { stepStates } from "../core/stepper.js";
 import { createContext, useContext, useMemo } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Check, X } from "lucide-react";
-import { cn } from "@kitora/ui/utils";
+import { STEP_TRIGGER_CLASS, STEP_TRIGGER_REACHABLE_CLASS, cn } from "@kitora/ui/utils";
 //#region src/ui/stepper.tsx
 /** The list's accessible name when the host gives none. */
 const DEFAULT_STEPPER_LABEL = "Progress";
@@ -60,7 +60,12 @@ function Item({ index, className, ...props }) {
 		})
 	});
 }
-/** The step's button: selects the step when the navigation policy allows it, and is disabled otherwise. Wrap the indicator (and title) in it. */
+/**
+* The step's button: selects the step when the navigation policy allows it, and is disabled otherwise. Wrap the indicator and the title
+* in it. A step that can be selected is one click target (`data-reachable`): the pointer cursor, a rounded hover fill, the title
+* underlined on hover and Button's focus ring (`STEP_TRIGGER_CLASS` / `STEP_TRIGGER_REACHABLE_CLASS` from `@kitora/ui/utils`, shared
+* with form's `WizardProgress`, reading the design-language `list` slot).
+*/
 function Trigger({ className, children, ...props }) {
 	const { stepper, orientation } = useStepperContext();
 	const { index, state } = useItemContext();
@@ -71,7 +76,8 @@ function Trigger({ className, children, ...props }) {
 		disabled: !clickable && state !== "current",
 		"aria-disabled": !clickable || void 0,
 		onClick: () => stepper.select(index),
-		className: cn("group/step flex min-w-0 gap-2 rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default", orientation === "horizontal" ? "items-center" : "items-start", clickable && "cursor-pointer", className),
+		"data-reachable": clickable || void 0,
+		className: cn("group/step flex min-w-0 gap-2 text-start", STEP_TRIGGER_CLASS, orientation === "horizontal" ? "items-center" : "items-start", clickable && STEP_TRIGGER_REACHABLE_CLASS, className),
 		...props,
 		children
 	});
@@ -104,6 +110,7 @@ function Title({ className, ...props }) {
 	const { state } = useItemContext();
 	return /* @__PURE__ */ jsx("span", {
 		"data-state": state,
+		"data-step-title": "",
 		className: cn("block truncate leading-5 font-medium", state === "upcoming" || state === "disabled" ? "text-muted-foreground" : "text-foreground", state === "error" && "text-destructive", className),
 		...props
 	});
@@ -156,21 +163,14 @@ function Steps({ stepper, steps, orientation = "horizontal", renderIndicator, "a
 		className: cn(className, cx?.root),
 		children: steps.map((step, index) => /* @__PURE__ */ jsx(Stepper.Item, {
 			index,
-			className: cn(orientation === "vertical" && "min-h-12", cx?.item),
-			children: orientation === "vertical" ? /* @__PURE__ */ jsxs("div", {
-				className: "flex gap-2",
-				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-col items-center",
-					children: [/* @__PURE__ */ jsx(Stepper.Trigger, {
-						"aria-label": typeof step.title === "string" ? step.title : void 0,
-						className: cx?.trigger,
-						children: indicator(index)
-					}), /* @__PURE__ */ jsx(Stepper.Separator, { className: cx?.separator })]
-				}), /* @__PURE__ */ jsx("div", {
-					className: "min-w-0 pb-3",
+			className: cn(orientation === "vertical" && "min-h-12 pb-3 last:pb-0", cx?.item),
+			children: orientation === "vertical" ? /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsxs(Stepper.Trigger, {
+				className: cx?.trigger,
+				children: [indicator(index), /* @__PURE__ */ jsx("span", {
+					className: "min-w-0 pt-0.5",
 					children: text(step)
 				})]
-			}) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsxs(Stepper.Trigger, {
+			}), /* @__PURE__ */ jsx(Stepper.Separator, { className: cn("absolute top-7 bottom-1 start-3 m-0 min-h-0 -translate-x-1/2 rtl:translate-x-1/2", cx?.separator) })] }) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsxs(Stepper.Trigger, {
 				className: cx?.trigger,
 				children: [indicator(index), /* @__PURE__ */ jsx("span", {
 					className: "min-w-0",

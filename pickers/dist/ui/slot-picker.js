@@ -1,4 +1,5 @@
 "use client";
+import { dateFormatter } from "../core/intl.js";
 import { addDays, formatIsoDate } from "../core/date.js";
 import { formatDateRange } from "../core/range.js";
 import { offsetMinutesAt } from "../core/zone.js";
@@ -349,7 +350,7 @@ function SlotPickerSlots({ className, classNames, grouped, renderSlot, empty }) 
 }
 /** "Nov 9 – 15, 2026": the week's first and last day as one range. */
 function weekCaption(first, locale) {
-	const fmt = new Intl.DateTimeFormat(locale, {
+	const fmt = dateFormatter(locale, {
 		month: "short",
 		day: "numeric",
 		year: "numeric",

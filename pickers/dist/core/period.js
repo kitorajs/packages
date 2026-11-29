@@ -1,3 +1,4 @@
+import { dateFormatter, numberFormatter } from "./intl.js";
 import { addDays, addMonths, daysInMonth, endOfMonth, parseIsoDate, startOfMonth, startOfQuarter, startOfWeek, toIsoDate, weekdayOf } from "./date.js";
 import { formatRange, previewRange, rangeClick } from "./range.js";
 //#region src/core/period.ts
@@ -212,10 +213,10 @@ const QUARTER_LABEL = "Q{quarter} {year}";
 function formatPeriodKey(key, unit, locale, quarterLabel = QUARTER_LABEL) {
 	const range = periodKeyRange(key, unit);
 	if (!range?.start) return "";
-	const year = new Intl.NumberFormat(locale, { useGrouping: false }).format(Number(key.slice(0, 4)));
+	const year = numberFormatter(locale, { useGrouping: false }).format(Number(key.slice(0, 4)));
 	if (unit === "year") return year;
 	if (unit === "quarter") return quarterLabel.replace("{quarter}", key.slice(-1)).replace("{year}", year);
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		month: "long",
 		year: "numeric",
 		timeZone: "UTC"

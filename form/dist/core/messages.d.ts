@@ -120,6 +120,7 @@ export declare const EN_MESSAGES: {
   readonly "wizard.skipped": "skipped";
   readonly "wizard.skip": "Skip";
   readonly "wizard.cancel": "Cancel";
+  readonly "wizard.goTo": "go to this step";
   readonly "pipeline.label": "Submit progress";
   readonly "pipeline.pending": "Waiting";
   readonly "pipeline.running": "In progress";
@@ -149,6 +150,14 @@ export declare const EN_MESSAGES: {
   readonly "boolean.no": "No";
   readonly "boolean.on": "On";
   readonly "boolean.off": "Off";
+  readonly "password.show": "Show password";
+  readonly "password.hide": "Hide password";
+  readonly "secret.show": "Show value";
+  readonly "secret.hide": "Hide value";
+  readonly "secret.paste": "Paste from clipboard";
+  readonly "secret.pasteRefused": "The browser did not allow reading the clipboard. Paste with Ctrl+V (⌘V on a Mac) instead.";
+  readonly "secret.pasteEmpty": "The clipboard holds no text to paste.";
+  readonly "secret.maskingHint": "Hidden on screen only. A screen reader can read this value aloud.";
   readonly "picker.chooseOption": "Choose an option";
   readonly "picker.chooseOptions": "Choose options";
   readonly "picker.choose": "Choose…";
@@ -518,6 +527,7 @@ export declare const MESSAGE_BUNDLES: {
       readonly "wizard.skipped": "skipped";
       readonly "wizard.skip": "Skip";
       readonly "wizard.cancel": "Cancel";
+      readonly "wizard.goTo": "go to this step";
       readonly "pipeline.label": "Submit progress";
       readonly "pipeline.pending": "Waiting";
       readonly "pipeline.running": "In progress";
@@ -547,6 +557,14 @@ export declare const MESSAGE_BUNDLES: {
       readonly "boolean.no": "No";
       readonly "boolean.on": "On";
       readonly "boolean.off": "Off";
+      readonly "password.show": "Show password";
+      readonly "password.hide": "Hide password";
+      readonly "secret.show": "Show value";
+      readonly "secret.hide": "Hide value";
+      readonly "secret.paste": "Paste from clipboard";
+      readonly "secret.pasteRefused": "The browser did not allow reading the clipboard. Paste with Ctrl+V (⌘V on a Mac) instead.";
+      readonly "secret.pasteEmpty": "The clipboard holds no text to paste.";
+      readonly "secret.maskingHint": "Hidden on screen only. A screen reader can read this value aloud.";
       readonly "picker.chooseOption": "Choose an option";
       readonly "picker.chooseOptions": "Choose options";
       readonly "picker.choose": "Choose…";
@@ -887,6 +905,7 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
   "wizard.skipped": MessageTemplate;
   "wizard.skip": MessageTemplate;
   "wizard.cancel": MessageTemplate;
+  "wizard.goTo": MessageTemplate;
   "pipeline.label": MessageTemplate;
   "pipeline.pending": MessageTemplate;
   "pipeline.running": MessageTemplate;
@@ -913,6 +932,14 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
   "boolean.no": MessageTemplate;
   "boolean.on": MessageTemplate;
   "boolean.off": MessageTemplate;
+  "password.show": MessageTemplate;
+  "password.hide": MessageTemplate;
+  "secret.show": MessageTemplate;
+  "secret.hide": MessageTemplate;
+  "secret.paste": MessageTemplate;
+  "secret.pasteRefused": MessageTemplate;
+  "secret.pasteEmpty": MessageTemplate;
+  "secret.maskingHint": MessageTemplate;
   "picker.chooseOption": MessageTemplate;
   "picker.chooseOptions": MessageTemplate;
   "picker.choose": MessageTemplate;

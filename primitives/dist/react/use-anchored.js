@@ -52,8 +52,13 @@ function useAnchored(options = {}) {
 		writeAnchoredVariables(floating, next);
 		setResult((previous) => sameResult(previous, next) ? previous : next);
 	}, [anchor, floating]);
+	const optionsSignatureRef = useRef(null);
+	const measuredArrow = useRef(void 0);
+	const measuredWith = useRef(null);
 	useIsoLayoutEffect(() => {
 		if (!enabled || !anchor || !floating) return void 0;
+		measuredWith.current = optionsSignatureRef.current;
+		measuredArrow.current = arrowRef.current;
 		if (autoUpdateOption === false) {
 			update();
 			return;
@@ -84,14 +89,24 @@ function useAnchored(options = {}) {
 		options.adaptiveOrigin,
 		lockedSide
 	]);
+	const optionsSignature = `${key}|${String(boundaryDependency)}`;
+	optionsSignatureRef.current = optionsSignature;
 	useIsoLayoutEffect(() => {
-		if (enabled) update();
+		if (!enabled) {
+			measuredWith.current = null;
+			return;
+		}
+		if (measuredWith.current === optionsSignature && arrowElement === measuredArrow.current) return;
+		measuredWith.current = optionsSignature;
+		measuredArrow.current = arrowElement;
+		update();
 	}, [
 		enabled,
 		update,
 		key,
 		boundaryDependency,
-		arrowElement
+		arrowElement,
+		optionsSignature
 	]);
 	useEffect(() => {
 		if (!enabled) setResult(null);

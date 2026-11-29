@@ -23,7 +23,12 @@ interface ItemProps extends ComponentProps<"li"> {
 }
 /** One step (`<li>`): reads its state from the model and gives it to the indicator, title, separator and trigger inside. */
 declare function Item({ index, className, ...props }: ItemProps): import("react/jsx-runtime").JSX.Element;
-/** The step's button: selects the step when the navigation policy allows it, and is disabled otherwise. Wrap the indicator (and title) in it. */
+/**
+ * The step's button: selects the step when the navigation policy allows it, and is disabled otherwise. Wrap the indicator and the title
+ * in it. A step that can be selected is one click target (`data-reachable`): the pointer cursor, a rounded hover fill, the title
+ * underlined on hover and Button's focus ring (`STEP_TRIGGER_CLASS` / `STEP_TRIGGER_REACHABLE_CLASS` from `@kitora/ui/utils`, shared
+ * with form's `WizardProgress`, reading the design-language `list` slot).
+ */
 declare function Trigger({ className, children, ...props }: Omit<ComponentProps<"button">, "onClick">): import("react/jsx-runtime").JSX.Element;
 /** The step's circle: its number, a check when complete or a cross on error. */
 declare function Indicator({ className, children }: {

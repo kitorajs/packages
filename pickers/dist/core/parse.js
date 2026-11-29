@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 import { addDays, daysInMonth, formatIsoDate, monthNames, parseIsoDate, startOfWeek, toIsoDate, toUtcDate } from "./date.js";
 import { formatIsoTime, parseIsoTime, toIsoTime } from "./time.js";
 import { addPeriods, formatPeriodKey, isoWeekId, isoWeekStart, localeWeekIsoId, periodEnd, periodKey, periodStart } from "./period.js";
@@ -147,7 +148,7 @@ function intlClockWords(locale) {
 		"h12",
 		"h23"
 	]) {
-		const clock = new Intl.DateTimeFormat(locale, {
+		const clock = dateFormatter(locale, {
 			hour: "numeric",
 			minute: "2-digit",
 			second: "2-digit",
@@ -176,11 +177,11 @@ function intlClockWords(locale) {
 }
 /** The locale's weekday names (long and short), Sunday first, normalized. */
 function intlWeekdays(locale) {
-	const long = new Intl.DateTimeFormat(locale, {
+	const long = dateFormatter(locale, {
 		weekday: "long",
 		timeZone: "UTC"
 	});
-	const short = new Intl.DateTimeFormat(locale, {
+	const short = dateFormatter(locale, {
 		weekday: "short",
 		timeZone: "UTC"
 	});
@@ -256,7 +257,7 @@ function normalize(text, v, locale) {
 }
 /** The locale's numeric date order, read from Intl (en-US MDY, en-GB and de-DE DMY, ja YMD). */
 function numericDateOrder(locale) {
-	const order = new Intl.DateTimeFormat(locale, {
+	const order = dateFormatter(locale, {
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
@@ -911,7 +912,7 @@ function acceptedFormats(target, ctx) {
 	const all = [
 		{
 			id: "numeric",
-			example: new Intl.DateTimeFormat(locale, {
+			example: dateFormatter(locale, {
 				year: "numeric",
 				month: "2-digit",
 				day: "2-digit",

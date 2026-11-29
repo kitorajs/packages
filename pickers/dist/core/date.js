@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 //#region src/core/date.ts
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DAYS_IN_WEEK = 7;
@@ -40,7 +41,7 @@ function fromUtcDate(date) {
 }
 /** Today in the host's zone (the only place the host clock is read), or in `timeZone`. */
 function todayIso(timeZone, now = /* @__PURE__ */ new Date()) {
-	const parts = new Intl.DateTimeFormat("en-CA", {
+	const parts = dateFormatter("en-CA", {
 		timeZone,
 		year: "numeric",
 		month: "2-digit",
@@ -118,7 +119,7 @@ function clampIso(iso, min, max) {
 * regions that start on Sunday or Saturday.
 */
 function localeWeekStart(locale) {
-	const tag = new Intl.Locale(locale ?? new Intl.DateTimeFormat().resolvedOptions().locale);
+	const tag = new Intl.Locale(locale ?? dateFormatter().resolvedOptions().locale);
 	const info = readWeekInfo(tag);
 	if (info !== null) return info === 7 ? 0 : weekdayFromNumber(info);
 	const region = tag.maximize().region ?? "";
@@ -179,7 +180,7 @@ function readWeekInfo(tag) {
 /** The resolved `Intl.Locale` of a tag (the host's locale for undefined), or null for a tag Intl refuses. */
 function localeTag(locale) {
 	try {
-		return new Intl.Locale(locale ?? new Intl.DateTimeFormat().resolvedOptions().locale);
+		return new Intl.Locale(locale ?? dateFormatter().resolvedOptions().locale);
 	} catch {
 		return null;
 	}
@@ -331,11 +332,11 @@ function monthGrid(iso, weekStart) {
 * the article.
 */
 function weekdayLabels(locale, weekStart) {
-	const shortFmt = new Intl.DateTimeFormat(locale, {
+	const shortFmt = dateFormatter(locale, {
 		weekday: "short",
 		timeZone: "UTC"
 	});
-	const narrowFmt = new Intl.DateTimeFormat(locale, {
+	const narrowFmt = dateFormatter(locale, {
 		weekday: "narrow",
 		timeZone: "UTC"
 	});
@@ -343,7 +344,7 @@ function weekdayLabels(locale, weekStart) {
 		const s = shortFmt.format(d).replace(/\.$/u, "");
 		return s.length <= 3 && /^\p{Script=Latin}+$/u.test(s) ? s.slice(0, 2) : s.length <= 2 ? s : narrowFmt.format(d);
 	} };
-	const long = new Intl.DateTimeFormat(locale, {
+	const long = dateFormatter(locale, {
 		weekday: "long",
 		timeZone: "UTC"
 	});
@@ -357,7 +358,7 @@ function weekdayLabels(locale, weekStart) {
 }
 /** Locale month names, January first. */
 function monthNames(locale, width = "long") {
-	const fmt = new Intl.DateTimeFormat(locale, {
+	const fmt = dateFormatter(locale, {
 		month: width,
 		timeZone: "UTC"
 	});
@@ -365,7 +366,7 @@ function monthNames(locale, width = "long") {
 }
 /** Formats a plain date with Intl (`options` default to a medium date). */
 function formatIsoDate(iso, locale, options = { dateStyle: "medium" }) {
-	return parseIsoDate(iso) ? new Intl.DateTimeFormat(locale, {
+	return parseIsoDate(iso) ? dateFormatter(locale, {
 		...options,
 		timeZone: "UTC"
 	}).format(toUtcDate(iso)) : "";

@@ -57,6 +57,14 @@ function useDescriptionId(ctx, active) {
 	return id;
 }
 /**
+* For a part of your own under the input (a hint, a status line): returns an id to put on its element, registered with the
+* surrounding `PasswordInputRoot` while `active`, so the input is described by it (`aria-describedby`). The Caps Lock hint,
+* the strength words and `SecretInput`'s paste message use it.
+*/
+function usePasswordInputDescription(active) {
+	return useDescriptionId(usePasswordInputContext("usePasswordInputDescription"), active);
+}
+/**
 * The state holder and outer box of a password field: the reveal state (controlled or not), the Caps Lock state read from
 * the input's key events, the text the meter scores and the ids the input is described by. Writes `data-revealed` and
 * `data-caps-lock` for host styling.
@@ -104,14 +112,56 @@ function PasswordInputRoot({ revealed: revealedProp, defaultRevealed = false, on
 	});
 }
 /**
+* How a masked input hides its value while it is not revealed:
+*
+* - `password`: a `type="password"` input. Every browser masks it and a screen reader announces it as protected, but
+*   browsers and password managers take any password input for a credential.
+* - `text`: a `type="text"` input whose characters are drawn as discs by CSS (`-webkit-text-security`, and the standard
+*   `text-security` where a browser has it), so no password manager sees a credential. A screen reader is not told the
+*   value is protected and can read it aloud. Where the browser cannot mask a text input (see {@link supportsTextMasking})
+*   the input falls back to `password` at run time, so the value never shows in clear while the eye is off.
+*/
+const MASKING_MODES = ["password", "text"];
+/**
+* Whether this browser can draw a text input's characters as discs (`-webkit-text-security` or `text-security`). False on
+* the server and where `CSS.supports` is missing, so the `text` masking mode falls back to a password input there.
+*/
+function supportsTextMasking() {
+	if (typeof CSS === "undefined" || typeof CSS.supports !== "function") return false;
+	return CSS.supports("-webkit-text-security", "disc") || CSS.supports("text-security", "disc");
+}
+const noSubscription = () => () => {};
+/** The masking the input really uses: `text` only where the browser can mask a text input; `password` while hydrating. */
+function useEffectiveMasking(masking) {
+	const canMaskText = React.useSyncExternalStore(noSubscription, supportsTextMasking, () => false);
+	return masking === "text" && canMaskText ? "text" : "password";
+}
+/** The inline style that draws a text input's characters as discs (the vendor property and the standard one). */
+const TEXT_MASK_STYLE = {
+	WebkitTextSecurity: "disc",
+	textSecurity: "disc"
+};
+/**
+* What a text-masked input adds to its description for a screen reader (a CSS-masked text input is not announced as
+* protected, so its characters can be read aloud). Pass `textMaskingHint` to translate it.
+*/
+const TEXT_MASKING_HINT = "Hidden on screen only. A screen reader can read this value aloud.";
+/**
 * The input, masked unless revealed, inside a positioning box whose `children` (the toggle) sit at the inline end. The value
 * is controlled (`value` + `onChange`) or uncontrolled (`defaultValue`, the input keeps its own text); either way the root
 * learns the text for the meter. Its `aria-describedby` joins a surrounding Field's messages, the caller's own ids and the
 * mounted Caps Lock hint and strength text.
 */
-function PasswordInputInput({ className, wrapperClassName, children, value, onChange, onKeyDown, onKeyUp, ref, "aria-describedby": describedByProp, ...props }) {
+function PasswordInputInput({ className, wrapperClassName, children, value, onChange, onKeyDown, onKeyUp, onCopy, onCut, onDragStart, style, masking = "password", textMaskingHint = TEXT_MASKING_HINT, ref, "aria-describedby": describedByProp, ...props }) {
 	const ctx = usePasswordInputContext("PasswordInputInput");
 	const { setText, setCapsLock } = ctx;
+	const effective = useEffectiveMasking(masking);
+	const cssMasked = effective === "text" && !ctx.revealed;
+	const blockWhileMasked = (handler) => (e) => {
+		if (cssMasked) e.preventDefault();
+		handler?.(e);
+	};
+	const hintId = useDescriptionId(ctx, cssMasked);
 	const inputRef = React.useRef(null);
 	const mergedRef = useMergedRefs(ref, inputRef);
 	const controlled = value !== void 0;
@@ -132,26 +182,43 @@ function PasswordInputInput({ className, wrapperClassName, children, value, onCh
 	const trackCapsLock = (e) => setCapsLock(e.getModifierState("CapsLock"));
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("relative", wrapperClassName),
-		children: [/* @__PURE__ */ jsx(Input$1, {
-			ref: mergedRef,
-			...props,
-			...controlled ? { value } : null,
-			type: ctx.revealed ? "text" : "password",
-			"aria-describedby": describedBy || void 0,
-			onChange: (e) => {
-				if (!controlled) setText(e.currentTarget.value);
-				onChange?.(e);
-			},
-			onKeyDown: (e) => {
-				trackCapsLock(e);
-				onKeyDown?.(e);
-			},
-			onKeyUp: (e) => {
-				trackCapsLock(e);
-				onKeyUp?.(e);
-			},
-			className: cn("pe-9", className)
-		}), children]
+		children: [
+			/* @__PURE__ */ jsx(Input$1, {
+				ref: mergedRef,
+				...props,
+				...controlled ? { value } : null,
+				type: ctx.revealed || effective === "text" ? "text" : "password",
+				style: cssMasked ? {
+					...style,
+					...TEXT_MASK_STYLE
+				} : style,
+				"data-masking": masking === "text" ? effective : void 0,
+				onCopy: blockWhileMasked(onCopy),
+				onCut: blockWhileMasked(onCut),
+				onDragStart: blockWhileMasked(onDragStart),
+				"data-end-adornment": "",
+				"aria-describedby": describedBy || void 0,
+				onChange: (e) => {
+					if (!controlled) setText(e.currentTarget.value);
+					onChange?.(e);
+				},
+				onKeyDown: (e) => {
+					trackCapsLock(e);
+					onKeyDown?.(e);
+				},
+				onKeyUp: (e) => {
+					trackCapsLock(e);
+					onKeyUp?.(e);
+				},
+				className: cn("pe-9", className)
+			}),
+			children,
+			cssMasked ? /* @__PURE__ */ jsx("span", {
+				id: hintId,
+				className: "sr-only",
+				children: textMaskingHint
+			}) : null
+		]
 	});
 }
 /** The show / hide toggle: a toggle button (`aria-pressed`) named for what a press does, placed at the input's inline end. */
@@ -254,4 +321,4 @@ const PasswordInput = /* @__PURE__ */ React.forwardRef(({ showStrength, revealed
 }));
 if (process.env.NODE_ENV !== "production") PasswordInput.displayName = "PasswordInput";
 //#endregion
-export { CAPS_LOCK_LABEL, PASSWORD_INPUT_LABELS, PASSWORD_STRENGTH_LABELS, PasswordInput, PasswordInputCapsLockHint, PasswordInputInput, PasswordInputRoot, PasswordInputStrength, PasswordInputToggle, scorePasswordStrength };
+export { CAPS_LOCK_LABEL, MASKING_MODES, PASSWORD_INPUT_LABELS, PASSWORD_STRENGTH_LABELS, PasswordInput, PasswordInputCapsLockHint, PasswordInputInput, PasswordInputRoot, PasswordInputStrength, PasswordInputToggle, TEXT_MASKING_HINT, scorePasswordStrength, supportsTextMasking, usePasswordInputDescription };

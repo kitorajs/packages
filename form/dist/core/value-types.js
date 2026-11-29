@@ -14,6 +14,7 @@ const FIELD_VALUE_KINDS = {
 	text: "string",
 	email: "string",
 	password: "string",
+	secret: "string",
 	tel: "string",
 	url: "string",
 	textarea: "string",

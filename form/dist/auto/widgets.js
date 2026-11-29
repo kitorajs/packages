@@ -1,7 +1,7 @@
 import { RICH_TEXT_FORMATS } from "../core/catalog/rich-text.js";
 import { CheckboxField, NumberField, SelectField, SwitchField, TextField, TextareaField } from "../fields/fields.js";
 import { AddressField, MeasureField, MoneyField, PhoneField } from "../fields/composites.js";
-import { ComboboxField, OTPField, RadioGroupField, SliderField } from "../fields/fields-extra.js";
+import { ComboboxField, OTPField, PasswordField, RadioGroupField, SecretField, SliderField } from "../fields/fields-extra.js";
 import { DateField, DateRangeField } from "../fields/date.js";
 import { FileField } from "../fields/file.js";
 import { TagsField } from "../fields/tags.js";
@@ -19,6 +19,7 @@ import { SIGNATURE_FORMATS } from "../fields/signature-model.js";
 import { SignatureField } from "../fields/signature.js";
 import { createWidgetRegistry } from "./registry.js";
 import { jsx } from "react/jsx-runtime";
+import { MASKING_MODES } from "@kitora/ui/secret-input";
 //#region src/auto/widgets.tsx
 /** `node.props[key]` when it is a number (presentation props are JSON; widgets narrow what they read). */
 function numProp(p, key) {
@@ -50,7 +51,6 @@ function cardColumns(p) {
 const TEXT_INPUT_TYPES = [
 	"text",
 	"email",
-	"password",
 	"tel",
 	"url"
 ];
@@ -70,6 +70,32 @@ function textWidget(type) {
 		component: TextWidget,
 		valueType: "string"
 	};
+}
+function PasswordWidget(w) {
+	return /* @__PURE__ */ jsx(PasswordField, {
+		name: w.name,
+		label: w.label,
+		description: w.description,
+		placeholder: w.placeholder,
+		span: w.span,
+		new: boolProp(w.props, "new")
+	});
+}
+/** A secret's `masking` accepted from JSON (anything else leaves the provider's default). */
+function secretMasking(p) {
+	const m = strProp(p, "masking");
+	return MASKING_MODES.find((mode) => mode === m);
+}
+function SecretWidget(w) {
+	return /* @__PURE__ */ jsx(SecretField, {
+		name: w.name,
+		label: w.label,
+		description: w.description,
+		placeholder: w.placeholder,
+		span: w.span,
+		pasteButton: boolProp(w.props, "pasteButton"),
+		masking: secretMasking(w.props)
+	});
 }
 function NumberWidget(w) {
 	return /* @__PURE__ */ jsx(NumberField, {
@@ -446,6 +472,16 @@ function MeasureWidget(w) {
 */
 const defaultWidgets = /* @__PURE__ */ createWidgetRegistry([
 	...TEXT_INPUT_TYPES.map(textWidget),
+	{
+		type: "password",
+		component: PasswordWidget,
+		valueType: "string"
+	},
+	{
+		type: "secret",
+		component: SecretWidget,
+		valueType: "string"
+	},
 	{
 		type: "number",
 		component: NumberWidget,

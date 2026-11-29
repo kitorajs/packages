@@ -17,9 +17,9 @@ export interface HydrationDefaultsProviderProps extends HydrationDefaults {
 export declare function HydrationDefaultsProvider({ now, locale, timeZone, children }: HydrationDefaultsProviderProps): import("react/jsx-runtime").JSX.Element;
 /** False during the server render and the hydration pass, true after (and from the first render of a tree that is not hydrating). */
 export declare function useHydrated(): boolean;
-/** The runtime's own locale (what `Intl` uses when given none). */
+/** The runtime's own locale (what `Intl` uses when given none), read at most once per {@link RUNTIME_INTL_TTL_MS}. */
 export declare function runtimeLocale(): string;
-/** The runtime's own time zone (the system's). */
+/** The runtime's own time zone (the system's), read at most once per {@link RUNTIME_INTL_TTL_MS}. */
 export declare function runtimeTimeZone(): string;
 /**
  * The time to render "now" with, in ms since the epoch: the provider's fixed time on the server and during hydration,

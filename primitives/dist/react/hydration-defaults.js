@@ -31,13 +31,33 @@ function useFixed() {
 	const fixed = useContext(HydrationDefaultsContext);
 	return useSyncExternalStore(subscribeNever, isClient, fixed ? isServer : isClient) ? null : fixed;
 }
-/** The runtime's own locale (what `Intl` uses when given none). */
-function runtimeLocale() {
-	return new Intl.DateTimeFormat().resolvedOptions().locale;
+/**
+* How long the runtime's locale and time zone are reused before they are read again, in ms. Reading them makes an
+* `Intl.DateTimeFormat`, and every picker and date field asks on every render (a calendar's open asked dozens of times,
+* about 6 ms at 4x CPU). A second is short enough to follow a system time-zone change (a laptop that travels)
+* at the next interaction.
+*/
+const RUNTIME_INTL_TTL_MS = 1e3;
+let runtimeRead = null;
+function readRuntimeIntl() {
+	const now = Date.now();
+	if (runtimeRead === null || now - runtimeRead.at > 1e3) {
+		const resolved = new Intl.DateTimeFormat().resolvedOptions();
+		runtimeRead = {
+			at: now,
+			locale: resolved.locale,
+			timeZone: resolved.timeZone
+		};
+	}
+	return runtimeRead;
 }
-/** The runtime's own time zone (the system's). */
+/** The runtime's own locale (what `Intl` uses when given none), read at most once per {@link RUNTIME_INTL_TTL_MS}. */
+function runtimeLocale() {
+	return readRuntimeIntl().locale;
+}
+/** The runtime's own time zone (the system's), read at most once per {@link RUNTIME_INTL_TTL_MS}. */
 function runtimeTimeZone() {
-	return new Intl.DateTimeFormat().resolvedOptions().timeZone;
+	return readRuntimeIntl().timeZone;
 }
 /**
 * The time to render "now" with, in ms since the epoch: the provider's fixed time on the server and during hydration,
@@ -72,4 +92,4 @@ function useDefaultTimeZone(own) {
 	return own ?? fixed?.timeZone ?? runtimeTimeZone();
 }
 //#endregion
-export { HydrationDefaultsProvider, runtimeLocale, runtimeTimeZone, useCurrentTime, useDefaultLocale, useDefaultTimeZone, useHydrated, usePageTime };
+export { HydrationDefaultsProvider, RUNTIME_INTL_TTL_MS, runtimeLocale, runtimeTimeZone, useCurrentTime, useDefaultLocale, useDefaultTimeZone, useHydrated, usePageTime };

@@ -1,4 +1,5 @@
 "use client";
+import { dateFormatter } from "../core/intl.js";
 import { formatIsoDate, toUtcDate, todayIso } from "../core/date.js";
 import { SECONDS_PER_HOUR, formatIsoTime, formatTimeAt, parseIsoTime, timeRangeSeconds } from "../core/time.js";
 import { COMPARE_KINDS, PRESETS_BY_MODE, rangeLengthIn } from "../core/range.js";
@@ -182,7 +183,7 @@ function formatDateAndTime(date, time, picker) {
 		timeZone: "UTC"
 	};
 	if (picker.hourCycle !== void 0) opts.hour12 = picker.hourCycle === 12;
-	return new Intl.DateTimeFormat(displayLocale(picker), opts).format(d);
+	return dateFormatter(displayLocale(picker), opts).format(d);
 }
 /**
 * A value for display: a date, a list, a range, or a week, month, quarter or
@@ -1427,7 +1428,7 @@ function zoneHintText(picker, msg) {
 	const timeIn = (epoch, z, dateOf) => {
 		const w = wallPartsAt(epoch, z, withSeconds);
 		const time = w.time ? formatTimeAt(w.time, picker.precision ?? "minute", picker.locale, picker.hourCycle) : "";
-		return dateOf !== void 0 && w.date && w.date !== dateOf ? `${new Intl.DateTimeFormat(picker.locale, {
+		return dateOf !== void 0 && w.date && w.date !== dateOf ? `${dateFormatter(picker.locale, {
 			weekday: "short",
 			timeZone: "UTC"
 		}).format(toUtcDate(w.date))} ${time}` : time;

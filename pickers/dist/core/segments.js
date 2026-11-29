@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 import { addDays, daysInMonth, parseIsoDate, startOfWeek, toIsoDate } from "./date.js";
 import { parseIsoTime, toIsoTime } from "./time.js";
 import { isoWeekId, isoWeekStart, localeWeekIsoId } from "./period.js";
@@ -43,7 +44,7 @@ function fieldLayout(locale, shape) {
 		second: precision === "second" ? "2-digit" : void 0,
 		hour12: shape.hour12
 	});
-	const parts = new Intl.DateTimeFormat(locale, opts).formatToParts(new Date(Date.UTC(2026, 9, 15, 14, 30, 45)));
+	const parts = dateFormatter(locale, opts).formatToParts(new Date(Date.UTC(2026, 9, 15, 14, 30, 45)));
 	const out = [];
 	for (const p of parts) if (isSegmentKind(p.type)) out.push({
 		type: "segment",
@@ -82,7 +83,7 @@ function periodLayout(locale, unit, quarterLabel) {
 		type: "literal",
 		text: piece
 	}] : []);
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		year: "numeric",
 		month: "2-digit",
 		timeZone: "UTC"
@@ -192,7 +193,7 @@ function segmentText(kind, value, locale) {
 }
 /** The locale's AM and PM labels. */
 function dayPeriodLabels(locale) {
-	const fmt = new Intl.DateTimeFormat(locale, {
+	const fmt = dateFormatter(locale, {
 		hour: "numeric",
 		hour12: true,
 		timeZone: "UTC"

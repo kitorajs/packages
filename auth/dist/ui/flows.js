@@ -16,6 +16,7 @@ import { ArrowLeft, KeyRound, MailCheck, MessageSquareText, ShieldCheck, Smartph
 import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
 import { Checkbox } from "@kitora/ui/checkbox";
+import { NOT_A_CREDENTIAL_ATTRS, VERBATIM_INPUT_ATTRS } from "@kitora/ui/secret-input";
 //#region src/ui/flows.tsx
 function Screen({ slots, title, description, footer, children }) {
 	const shownFooter = slots.footer === void 0 ? footer : slots.footer;
@@ -575,8 +576,8 @@ function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodPro
 					label: "Backup code",
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						name: "backup-code",
-						autoComplete: "off",
-						spellCheck: false,
+						...NOT_A_CREDENTIAL_ATTRS,
+						...VERBATIM_INPUT_ATTRS,
 						className: "font-mono tracking-wider uppercase",
 						value: code,
 						onChange: (e) => setCode(e.target.value),

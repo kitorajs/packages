@@ -1,6 +1,7 @@
 import { MessageCatalog } from "../core/messages.js";
 import "../core/index.js";
 import { CSSProperties, ReactNode } from "react";
+import { MaskingMode } from "@kitora/ui/secret-input";
 //#region src/fields/field-config.d.ts
 /** Where a field's label sits: above the control, or beside it on the left. */
 export type LabelPlacement = "top" | "left";
@@ -57,6 +58,8 @@ export interface FieldConfig {
   messages: FieldMessages;
   /** Picker surface (see {@link OVERLAY_SURFACE_PREFS}). */
   overlay: OverlaySurfacePref;
+  /** How every `SecretField` below hides its value unless the field says (`password` or `text`, see `SecretField`'s `masking`). */
+  secretMasking: MaskingMode;
 }
 /** The config every field reads when no `FieldConfigProvider` is mounted. */
 export declare const DEFAULT_FIELD_CONFIG: FieldConfig;
@@ -77,6 +80,12 @@ export interface FieldConfigProviderProps {
   messages?: FieldMessages;
   /** Where pickers open; inherited from the parent provider (or `"auto"`) when unset. */
   overlay?: OverlaySurfacePref;
+  /**
+   * How every `SecretField` below hides its value unless a field sets `masking`: `"password"` (a password input) or
+   * `"text"` (a text input masked with CSS, which password managers leave alone); inherited from the parent provider (or
+   * `"password"`) when unset.
+   */
+  secretMasking?: MaskingMode;
   /** Theming tokens applied as CSS custom properties on the wrapper (e.g. { "--primary": "…" }). */
   tokens?: Record<string, string>;
   /** Class for the wrapper element. */
@@ -92,7 +101,7 @@ export interface FieldConfigProviderProps {
  * wrapper that carries `dir` + theming-token CSS vars so native RTL + token
  * overrides take effect for all descendant fields.
  */
-export declare function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, tokens, className, style, children }: FieldConfigProviderProps): import("react/jsx-runtime").JSX.Element;
+export declare function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, tokens, className, style, children }: FieldConfigProviderProps): import("react/jsx-runtime").JSX.Element;
 /**
  * Static read-only rendering of a field value (B13 view mode). Used by FieldShell
  * when the field config is `readOnly`. Stays in the a11y tree (it's text, not a

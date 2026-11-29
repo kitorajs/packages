@@ -1,10 +1,14 @@
 import { BaseFieldProps, SelectOption, TextInputProps } from "./fields.js";
 import { AsyncSelectAction } from "./async-select.js";
+import { ClipboardReader, MaskingMode } from "@kitora/ui/secret-input";
 //#region src/fields/fields-extra.d.ts
 /**
- * A password. `autoComplete` defaults to `current-password`, or `new-password`
+ * The user's own login password. `autoComplete` defaults to `current-password`, or `new-password`
  * with `new` (signup / change-password), so password managers save and fill
- * the right credential.
+ * the right credential. For a secret that is not a login password (an API token, an app
+ * secret, a signing key) use {@link SecretField}: password managers take this field for a
+ * credential and may open over a pasted token. Sensitive by default (`sensitive` = `true`):
+ * redacted in logs, never in drafts or other tabs.
  */
 export declare function PasswordField({ name, new: isNew, ref, inputProps, ...rest }: TextInputProps & {
   /**
@@ -12,6 +16,33 @@ export declare function PasswordField({ name, new: isNew, ref, inputProps, ...re
    * @default false
    */
   new?: boolean;
+}): import("react/jsx-runtime").JSX.Element;
+/**
+ * A secret that is not a login password: an API token, an app secret, a signing key. Masked with the
+ * show / hide eye (the same parts as {@link PasswordField}), never presented to password managers as a
+ * credential (`autocomplete="off"` and the managers' ignore hints, `NOT_A_CREDENTIAL_ATTRS` in
+ * `@kitora/ui/secret-input`), typed verbatim (no spell check, autocorrect or capitalisation), with no
+ * strength meter. `pasteButton` adds a button that reads the clipboard and sets the value through the
+ * form; when the browser refuses or the clipboard is empty it says so under the field. Every word comes
+ * from the messages catalog (`secret.*`). Sensitive by default, like the password field. Left-to-right
+ * in every language unless `dir` says otherwise.
+ */
+export declare function SecretField({ name, ref, inputProps, pasteButton, readClipboard, masking, ...rest }: TextInputProps & {
+  /**
+   * How the value is hidden while the eye is off: `"password"`, a password input (announced as protected by screen
+   * readers; right for most apps), or `"text"`, a text input masked with CSS that no password manager takes for a
+   * credential (for when a browser's own manager keeps offering to save tokens; a screen reader can read it aloud, and
+   * the field's description says so). Falls back to `"password"` where the browser cannot mask a text input.
+   * @default the nearest `FieldConfigProvider`'s `secretMasking` (`"password"`)
+   */
+  masking?: MaskingMode;
+  /**
+   * Shows a paste button beside the eye: the clipboard's text (trimmed) replaces the value.
+   * @default false
+   */
+  pasteButton?: boolean;
+  /** How the paste button reads the clipboard (a native bridge, a test double). @default the async Clipboard API */
+  readClipboard?: ClipboardReader;
 }): import("react/jsx-runtime").JSX.Element;
 /** Radio group bound to a string path. */
 export declare function RadioGroupField({ name, options, ...rest }: BaseFieldProps & {

@@ -1,3 +1,4 @@
+import { dateFormatter } from "./intl.js";
 import { DEFAULT_DISAMBIGUATION, fixedOffsetMinutes, offsetMinutesAt, offsetString, zonedDateTimeToEpoch } from "./zone.js";
 //#region src/core/timezone.ts
 /** The identifier every engine accepts but `supportedValuesOf` may leave out. */
@@ -287,11 +288,11 @@ function formatZoneTime(zone, at, locale, options = {
 	minute: "2-digit"
 }) {
 	const fixed = fixedOffsetMinutes(zone);
-	if (fixed !== null) return new Intl.DateTimeFormat(locale, {
+	if (fixed !== null) return dateFormatter(locale, {
 		...options,
 		timeZone: "UTC"
 	}).format(new Date(at.getTime() + fixed * MS_PER_MINUTE));
-	return new Intl.DateTimeFormat(locale, {
+	return dateFormatter(locale, {
 		...options,
 		timeZone: zone
 	}).format(at);

@@ -6,7 +6,7 @@ import { VariantProps } from "class-variance-authority";
 type IndicatorPosition = "top-end" | "top-start" | "bottom-end" | "bottom-start";
 /** The indicator badge's class names for a tone, size and dot / count shape. */
 declare const indicatorBadgeVariants: (props?: ({
-  tone?: "primary" | "destructive" | "success" | "muted" | null | undefined;
+  tone?: "muted" | "destructive" | "success" | "primary" | null | undefined;
   size?: "sm" | "md" | null | undefined;
   dot?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;

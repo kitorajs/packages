@@ -3,7 +3,7 @@ import { useMessages } from "../react/messages.js";
 import { Form } from "../react/components.js";
 import { SUMMARY_MASK, Wizard, useWizard } from "../react/wizard.js";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { cn } from "@kitora/ui/utils";
+import { STEP_TRIGGER_CLASS, STEP_TRIGGER_REACHABLE_CLASS, cn } from "@kitora/ui/utils";
 import { Check, Minus } from "lucide-react";
 import { Button, buttonVariants } from "@kitora/ui/button";
 //#region src/fields/wizard-chrome.tsx
@@ -13,8 +13,14 @@ import { Button, buttonVariants } from "@kitora/ui/button";
 * once every earlier step is complete), the current one is marked `aria-current="step"`. Below
 * `sm` only the current step keeps its label (the others stay as numbered dots) so a 4-step list
 * fits a 390px phone without sideways scroll.
+*
+* A step the wizard lets a person open (`useWizard().canGoTo`: not the current one, not one they cannot reach yet) is one click
+* target over its circle and title: the pointer cursor, a rounded hover fill, the title underlined on hover and Button's focus
+* ring, the look of feedback's `Steps` (`STEP_TRIGGER_CLASS` and `STEP_TRIGGER_REACHABLE_CLASS` from `@kitora/ui/utils`, which read
+* the design-language `list` slot). Its accessible name says what the step is and that it opens ("Account (complete, go to this
+* step)", the catalog's `wizard.complete` and `wizard.goTo`). The current step and the steps not reached yet keep their look.
 */
-function WizardProgress({ className }) {
+function WizardProgress({ className, classNames: cx }) {
 	const w = useWizard();
 	const msg = useMessages();
 	return /* @__PURE__ */ jsx("ol", {
@@ -26,17 +32,26 @@ function WizardProgress({ className }) {
 			const complete = !current && (w.order === "linear" && before || w.isComplete(s.id));
 			const skipped = !current && w.isSkipped(s.id);
 			const reachable = !current && w.canGoTo(s.id);
+			const state = current ? "current" : skipped ? "skipped" : complete ? "complete" : "upcoming";
+			const reach = reachable || void 0;
+			const status = [complete ? msg.t(skipped ? "wizard.skipped" : "wizard.complete") : null, reachable ? msg.t("wizard.goTo") : null].filter(Boolean).join(", ");
 			return /* @__PURE__ */ jsxs("li", {
-				className: "flex items-center gap-2",
+				className: cn("flex items-center gap-2", cx?.item),
+				"data-state": state,
+				"data-reachable": reach,
 				children: [/* @__PURE__ */ jsxs("button", {
 					type: "button",
 					onClick: () => w.goTo(s.id),
 					disabled: !current && !reachable,
 					"aria-current": current ? "step" : void 0,
-					className: cn("flex items-center gap-2 text-[13px] disabled:cursor-default", current ? "font-medium text-foreground" : "text-muted-foreground", reachable && "hover:text-foreground"),
+					"data-state": state,
+					"data-reachable": reach,
+					className: cn("flex items-center gap-2 text-[13px]", STEP_TRIGGER_CLASS, current ? "font-medium text-foreground" : "text-muted-foreground", reachable && STEP_TRIGGER_REACHABLE_CLASS, cx?.trigger),
 					children: [
 						/* @__PURE__ */ jsx("span", {
-							className: cn("grid size-5 shrink-0 place-items-center rounded-full text-[11px] tabular-nums", complete ? "bg-primary text-primary-foreground" : current ? "border border-primary text-primary" : "border border-border"),
+							"data-state": state,
+							"aria-hidden": true,
+							className: cn("grid size-5 shrink-0 place-items-center rounded-full text-[11px] tabular-nums", complete ? "bg-primary text-primary-foreground" : current ? "border border-primary text-primary" : "border border-border", cx?.indicator),
 							children: skipped ? /* @__PURE__ */ jsx(Minus, {
 								className: "size-3",
 								"aria-hidden": true
@@ -46,17 +61,20 @@ function WizardProgress({ className }) {
 							}) : i + 1
 						}),
 						/* @__PURE__ */ jsx("span", {
-							className: cn(!current && "sr-only sm:not-sr-only"),
+							className: cn(!current && "sr-only sm:not-sr-only", cx?.title),
+							"data-step-title": "",
+							"data-state": state,
 							"data-skipped": skipped || void 0,
 							children: s.label
 						}),
-						complete ? /* @__PURE__ */ jsx("span", {
+						status ? /* @__PURE__ */ jsx("span", {
 							className: "sr-only",
-							children: ` (${msg.t(skipped ? "wizard.skipped" : "wizard.complete")})`
+							children: ` (${status})`
 						}) : null
 					]
 				}), i < w.progressSteps.length - 1 ? /* @__PURE__ */ jsx("span", {
-					className: "h-px w-4 bg-border sm:w-6",
+					className: cn("h-px w-4 bg-border sm:w-6", cx?.separator),
+					"data-state": state,
 					"aria-hidden": true
 				}) : null]
 			}, s.id);

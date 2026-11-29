@@ -19,6 +19,7 @@
 @import "@kitora/ui/tailwind/input.css";
 @import "@kitora/ui/tailwind/link.css";
 @import "@kitora/ui/tailwind/password-input.css";
+@import "@kitora/ui/tailwind/secret-input.css";
 @import "@kitora/ui/tailwind/tooltip.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";
