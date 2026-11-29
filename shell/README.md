@@ -7,7 +7,7 @@ Kitora's application shell: a thin composition of @kitora/sidebar with a header 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/shell" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-2165b21&path:/shell" "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

@@ -4,7 +4,7 @@ import { ApplyExternalOpts, AsyncLoader, ChangeOrigin, FieldMeta, FieldRecord, F
 import { Capabilities, Plugin } from "./plugin.js";
 import { FieldPath, FieldValue } from "./paths.js";
 import { StandardSchemaV1 } from "./standard-schema.js";
-import { Translator } from "./messages.js";
+import { TranslateText, Translator } from "./messages.js";
 import { SubmitError, SubmitErrorJSON } from "./submit-error.js";
 import { ModelRegistry } from "./model/registry.js";
 import { ModelLoader } from "./model/runtime.js";
@@ -548,6 +548,12 @@ export interface CreateFormStoreConfig<T extends object, TOut = T> {
    * `.with({ required: "…" })` rewords single keys.
    */
   messages?: Translator;
+  /**
+   * The app's lookup for model texts written as `{ t, default }` (labels, descriptions, placeholders, option labels, rule
+   * messages, help, array and step labels): `(key, defaultText, locale) => string | undefined`, called in the
+   * translator's locale; no entry = the text's `default`. Wins over a `translate` the translator already carries.
+   */
+  translate?: TranslateText;
   /** Authoritative payload transform (rename/restructure/coerce). Payload type = its return (C5). */
   toSubmit?: (state: T) => TOut;
   /**

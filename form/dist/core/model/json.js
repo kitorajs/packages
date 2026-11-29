@@ -16,6 +16,12 @@ function depsOf(v) {
 	const deps = v.deps;
 	return Array.isArray(deps) ? deps.filter((d) => typeof d === "string") : [];
 }
+/** A model text written as `{ t, default }`: an object whose only keys are a string `t` and an optional string `default`. */
+function isKeyedText(rec) {
+	if (typeof rec.t !== "string") return false;
+	for (const [k, x] of Object.entries(rec)) if (!(k === "t" || k === "default" && (x === void 0 || typeof x === "string"))) return false;
+	return true;
+}
 /**
 * Serialize a definition. Undefined members are dropped, so two definitions
 * that differ only by absent-vs-undefined keys serialize identically.
@@ -23,6 +29,8 @@ function depsOf(v) {
 */
 function toJSON(def, opts) {
 	const found = [];
+	const translate = opts?.translate;
+	const locale = opts?.locale ?? "en";
 	const walk = (v, at) => {
 		if (typeof v === "function") {
 			found.push({
@@ -40,6 +48,17 @@ function toJSON(def, opts) {
 				deps: []
 			});
 			return null;
+		}
+		if (translate !== void 0 && isKeyedText(rec)) {
+			const fallback = rec.default ?? rec.t;
+			const out = translate(rec.t, fallback, locale);
+			return typeof out === "string" ? {
+				t: rec.t,
+				default: out
+			} : rec.default === void 0 ? { t: rec.t } : {
+				t: rec.t,
+				default: rec.default
+			};
 		}
 		if (isOp(rec) && opName(rec) === FN_MARKER) {
 			const deps = depsOf(rec[FN_MARKER]);

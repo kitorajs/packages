@@ -167,16 +167,17 @@ function CompositeControl({ type, label, labelAddon, labelEnd, help, renderHelp,
 */
 function CompositeField({ scopes, labelAddon, labelEnd, help, renderHelp, helpDisplay, ...spec }) {
 	const { key, snapshot, setValue } = useModelComposite(spec, { scopes });
+	const msg = useMessages();
 	if (!snapshot || !snapshot.active) return null;
 	return /* @__PURE__ */ jsx(CompositeControl, {
 		type: spec.type,
-		label: spec.label === void 0 ? void 0 : textOf(spec.label),
+		label: spec.label === void 0 ? void 0 : textOf(spec.label, "", msg),
 		labelAddon,
 		labelEnd,
 		help,
 		renderHelp,
 		helpDisplay,
-		description: spec.description === void 0 ? void 0 : textOf(spec.description),
+		description: spec.description === void 0 ? void 0 : textOf(spec.description, "", msg),
 		value: snapshot.value,
 		onChange: setValue,
 		disabled: snapshot.disabled,

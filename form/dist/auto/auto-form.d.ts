@@ -9,7 +9,10 @@ import { FieldDescriptor } from "./types.js";
 import { WidgetRegistry } from "./registry.js";
 import { ReactNode } from "react";
 //#region src/auto/auto-form.d.ts
-/** Labels for the array controls (override per form through `labels`). */
+/**
+ * The English words of the array controls. AutoForm draws them from the form's message catalog (`fieldArray.add`,
+ * `fieldArray.remove`), so they follow its locale; a node's `addLabel` replaces the first. Kept for code that reads it.
+ */
 export declare const AUTO_FORM_LABELS: {
   readonly add: "Add";
   readonly remove: "Remove";
@@ -106,7 +109,7 @@ export interface AutoFormProps<T extends object, TOut = T> extends Omit<CreateFo
   cols?: Responsive<ColCount>;
   /**
    * Label of the submit button (and of the wizard's last-step button).
-   * @default "Submit"
+   * @default the catalog's `form.submit` ("Submit"; the wizard's `wizard.submit`), in the form's locale
    */
   submitLabel?: ReactNode;
   /** Hide the built-in submit button (e.g. when an external action bar submits). */

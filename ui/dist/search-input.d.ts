@@ -29,6 +29,8 @@ export interface SearchInputProps extends Omit<React.ComponentProps<'input'>, 'v
   /** Classes for the box around the icon, input and buttons (`className` goes to the input). */
   containerClassName?: string;
 }
+/** The `SearchInput` props an app sets once (`UIDefaultsProvider searchInput`); `labels` merges with the use's own. */
+export type SearchInputDefaults = Partial<Pick<SearchInputProps, 'placeholder' | 'showClear' | 'labels'>>;
 /**
  * A search field: icon, input, clear button and an optional shortcut hint. The input is the primitives' `Input`
  * (`Field.Control`), so inside a `Field` the label names it and the description, error and validity are wired as for
@@ -40,6 +42,6 @@ export interface SearchInputProps extends Omit<React.ComponentProps<'input'>, 'v
  * `onSearch(value)`. The text is controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`); the native
  * `onChange` still runs.
  */
-declare function SearchInput({ value, defaultValue, onValueChange, onChange, onKeyDown, onClear, onSearch, loading, placeholder, shortcut, showClear, labels, className, containerClassName, ref: refProp, ...props }: SearchInputProps): import("react/jsx-runtime").JSX.Element;
+declare function SearchInput(inProps: SearchInputProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { SearchInput };

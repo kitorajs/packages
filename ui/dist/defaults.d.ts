@@ -1,0 +1,43 @@
+import { BulkActionBarDefaults } from "./bulk-action-bar.js";
+import { ContextualHelpDefaults } from "./contextual-help.js";
+import { SearchInputDefaults } from "./search-input.js";
+import * as React from "react";
+//#region src/defaults.d.ts
+/** The defaults of every ui part that reads them, one key per part. */
+export interface UIDefaults {
+  /** `ContextualHelp` and its parts: icon, size, placement, width, height limit, arrow, close button, hover, words… */
+  contextualHelp?: ContextualHelpDefaults;
+  /** `SearchInput`: placeholder, clear button and its name. */
+  searchInput?: SearchInputDefaults;
+  /** `BulkActionBar`: every word it shows or announces (the datagrid's and the task list's bars read them too). */
+  bulkActionBar?: BulkActionBarDefaults;
+}
+/** One part's key in {@link UIDefaults}. */
+export type UIDefaultsKey = keyof UIDefaults;
+/**
+ * One part's defaults with `over` on top: unset (`undefined`) values of `over` keep `base`'s, plain-object values merge one
+ * level deeper, the rest replace. Returns `base` itself when `over` adds nothing, so a result stays stable.
+ */
+export declare function mergeDefaults<T extends object>(base: T | undefined, over: T | undefined): T | undefined;
+/**
+ * A part's props with its defaults filled in: every prop the caller left `undefined` takes the default, and a plain-object
+ * prop (`labels`, `classNames`) merges over the default's. Built-in defaults stay with the part (`size ?? "xs"`).
+ */
+export declare function withDefaults<P extends object>(defaults: Partial<P> | undefined, props: P): P;
+/** Two sets of defaults merged per part (see {@link mergeDefaults}); `inner` wins. */
+export declare function mergeUIDefaults(outer: UIDefaults, inner: UIDefaults): UIDefaults;
+export type UIDefaultsProviderProps = UIDefaults & {
+  /** The parts that read these defaults. */
+  children?: React.ReactNode;
+};
+/**
+ * Sets app-wide defaults for the ui parts below, one prop per part: `<UIDefaultsProvider contextualHelp={{ size: "sm",
+ * labels: { close: "Fermer" } }}>`. Nests and merges with the providers above (see the rules at the top of this file).
+ * Define each part's object once (module scope or `useMemo`), so the parts below re-render only when it changes.
+ */
+export declare function UIDefaultsProvider({ children, ...own }: UIDefaultsProviderProps): React.FunctionComponentElement<React.ProviderProps<UIDefaults>>;
+/** Every part's defaults from the providers above (an empty object with none). */
+export declare function useAllUIDefaults(): UIDefaults;
+/** One part's defaults from the providers above (an empty object with none); stable while the providers' values are. */
+export declare function useUIDefaults<K extends UIDefaultsKey>(part: K): NonNullable<UIDefaults[K]>;
+//#endregion

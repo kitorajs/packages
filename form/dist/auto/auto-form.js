@@ -21,7 +21,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 //#region src/auto/auto-form.tsx
-/** Labels for the array controls (override per form through `labels`). */
+/**
+* The English words of the array controls. AutoForm draws them from the form's message catalog (`fieldArray.add`,
+* `fieldArray.remove`), so they follow its locale; a node's `addLabel` replaces the first. Kept for code that reads it.
+*/
 const AUTO_FORM_LABELS = {
 	add: "Add",
 	remove: "Remove"
@@ -83,6 +86,7 @@ function useActive(path) {
 /** Options for a widget: static from the node, computed (record) or loaded (resource). */
 function useWidgetOptions(path, node) {
 	const store = useFormStore();
+	const msg = useMessages();
 	const subscribe = useCallback((cb) => store.subscribe(path, cb), [store, path]);
 	const getRecordOptions = useCallback(() => store.getState(path).options, [store, path]);
 	const getResourceOptions = useCallback(() => store.getResource(path).options, [store, path]);
@@ -91,12 +95,12 @@ function useWidgetOptions(path, node) {
 	const resourceOptions = useSyncExternalStore(subscribe, getResourceOptions, getServerResourceOptions);
 	if (recordOptions) return recordOptions.map((o) => ({
 		value: String(o.value),
-		label: textOf(o.label)
+		label: textOf(o.label, "", msg)
 	}));
 	if (resourceOptions) return resourceOptions.map(toSelectOption);
 	return Array.isArray(node.options) ? node.options.map((o) => ({
 		value: String(o.value),
-		label: textOf(o.label)
+		label: textOf(o.label, "", msg)
 	})) : [];
 }
 /** One field node through the registry; an unknown type is a visible error (never silently nothing). */
@@ -106,6 +110,7 @@ function AutoWidget({ node, scopes, labelOverride }) {
 	const entry = widgets.get(node.type);
 	const options = useWidgetOptions(path, node);
 	const active = useActive(path);
+	const msg = useMessages();
 	useEffect(() => {
 		if (!entry) console.warn(`[form-auto] no widget registered for type "${node.type}" (field "${path}"); rendering an error placeholder`);
 	}, [
@@ -135,9 +140,9 @@ function AutoWidget({ node, scopes, labelOverride }) {
 			help: node.help,
 			labelAddon: pres?.labelAddon,
 			labelEnd: pres?.labelEnd,
-			label: labelOverride ?? pres?.label ?? (node.label === void 0 ? void 0 : textOf(node.label)),
-			description: pres?.description ?? (node.description === void 0 ? void 0 : textOf(node.description)),
-			placeholder: node.placeholder === void 0 ? void 0 : textOf(node.placeholder),
+			label: labelOverride ?? pres?.label ?? (node.label === void 0 ? void 0 : textOf(node.label, "", msg)),
+			description: pres?.description ?? (node.description === void 0 ? void 0 : textOf(node.description, "", msg)),
+			placeholder: node.placeholder === void 0 ? void 0 : textOf(node.placeholder, "", msg),
 			options,
 			props: node.props ?? {},
 			span: toSpan(node.layout?.span)
@@ -199,20 +204,21 @@ function AutoResourceDisplay({ name, label, format }) {
 }
 function AutoArray({ node, scopes }) {
 	const path = resolveRef(node.name, scopes);
+	const msg = useMessages();
 	return /* @__PURE__ */ jsx(FieldArray, {
 		name: path,
 		children: (arr) => /* @__PURE__ */ jsxs("div", {
 			className: "space-y-2",
 			role: "group",
-			"aria-label": node.label === void 0 ? path : textOf(node.label),
+			"aria-label": node.label === void 0 ? path : textOf(node.label, "", msg),
 			children: [
 				node.label !== void 0 ? /* @__PURE__ */ jsx("p", {
 					className: "text-[13px] font-medium",
-					children: textOf(node.label)
+					children: textOf(node.label, "", msg)
 				}) : null,
 				arr.rows.length === 0 && node.emptyText !== void 0 ? /* @__PURE__ */ jsx("p", {
 					className: "text-[13px] text-muted-foreground",
-					children: textOf(node.emptyText)
+					children: textOf(node.emptyText, "", msg)
 				}) : null,
 				arr.rows.map((r) => /* @__PURE__ */ jsxs("div", {
 					className: "flex items-end gap-2",
@@ -220,14 +226,14 @@ function AutoArray({ node, scopes }) {
 						className: "flex-1",
 						children: /* @__PURE__ */ jsx(FormGrid, {
 							cols: ROW_COLS,
-							children: renderNodes(node.children, [...scopes, `${path}.${r.index}`])
+							children: renderNodes(node.children, [...scopes, `${path}.${r.index}`], msg)
 						})
 					}), /* @__PURE__ */ jsx(Button, {
 						type: "button",
 						variant: "ghost",
 						size: "sm",
 						onClick: () => arr.remove(r.index),
-						children: AUTO_FORM_LABELS.remove
+						children: msg.t("fieldArray.remove")
 					})]
 				}, r.id)),
 				/* @__PURE__ */ jsx(Button, {
@@ -235,7 +241,7 @@ function AutoArray({ node, scopes }) {
 					variant: "outline",
 					size: "sm",
 					onClick: () => arr.append(node.newRow ?? rowFromTemplate(node.children)),
-					children: node.addLabel === void 0 ? AUTO_FORM_LABELS.add : textOf(node.addLabel)
+					children: node.addLabel === void 0 ? msg.t("fieldArray.add") : textOf(node.addLabel, "", msg)
 				})
 			]
 		})
@@ -244,10 +250,11 @@ function AutoArray({ node, scopes }) {
 function UseTemplate({ name, scopes }) {
 	const { def } = useAuto();
 	const nodes = def.templates?.[name] ?? [];
-	return /* @__PURE__ */ jsx(Fragment, { children: renderNodes(nodes, scopes) });
+	const msg = useMessages();
+	return /* @__PURE__ */ jsx(Fragment, { children: renderNodes(nodes, scopes, msg) });
 }
 /** Render a node list in a scope. Keys are positional: a definition's node list is static. */
-function renderNodes(nodes, scopes) {
+function renderNodes(nodes, scopes, msg) {
 	return nodes.map((node, i) => {
 		switch (node.kind) {
 			case "field": return /* @__PURE__ */ jsx(AutoWidget, {
@@ -261,11 +268,11 @@ function renderNodes(nodes, scopes) {
 					scopes,
 					children: node.value !== void 0 ? /* @__PURE__ */ jsx(AutoResourceDisplay, {
 						name: resolveRef(node.name, scopes),
-						label: node.label === void 0 ? void 0 : textOf(node.label),
+						label: node.label === void 0 ? void 0 : textOf(node.label, "", msg),
 						format: typeof fmt === "string" ? fmt : void 0
 					}) : /* @__PURE__ */ jsx(AutoDisplay, {
 						name: resolveRef(node.name, scopes),
-						label: node.label === void 0 ? void 0 : textOf(node.label),
+						label: node.label === void 0 ? void 0 : textOf(node.label, "", msg),
 						format: typeof fmt === "string" ? fmt : void 0
 					})
 				}, i);
@@ -279,8 +286,8 @@ function renderNodes(nodes, scopes) {
 						className: "flex flex-col gap-2",
 						children: [node.label !== void 0 ? /* @__PURE__ */ jsx("legend", {
 							className: "text-[13px] font-medium",
-							children: textOf(node.label)
-						}) : null, renderNodes(node.children, [...scopes, path])]
+							children: textOf(node.label, "", msg)
+						}) : null, renderNodes(node.children, [...scopes, path], msg)]
 					})
 				}, i);
 			}
@@ -300,11 +307,11 @@ function renderNodes(nodes, scopes) {
 					children: [node.cases.map((c, ci) => /* @__PURE__ */ jsx(Gate, {
 						cond: { in: [node.on, { lit: c.is }] },
 						scopes,
-						children: renderNodes(c.children, scopes)
+						children: renderNodes(c.children, scopes, msg)
 					}, ci)), node.default ? /* @__PURE__ */ jsx(Gate, {
 						cond: { "!": [{ in: [node.on, { lit: all }] }] },
 						scopes,
-						children: renderNodes(node.default, scopes)
+						children: renderNodes(node.default, scopes, msg)
 					}) : null]
 				}, i);
 			}
@@ -312,10 +319,10 @@ function renderNodes(nodes, scopes) {
 				cond: node.visibleIf,
 				scopes,
 				children: /* @__PURE__ */ jsx(Section, {
-					title: node.title === void 0 ? void 0 : textOf(node.title),
-					description: node.description === void 0 ? void 0 : textOf(node.description),
+					title: node.title === void 0 ? void 0 : textOf(node.title, "", msg),
+					description: node.description === void 0 ? void 0 : textOf(node.description, "", msg),
 					cols: toCols(node.cols),
-					children: renderNodes(node.children, scopes)
+					children: renderNodes(node.children, scopes, msg)
 				})
 			}, i);
 			case "use": return /* @__PURE__ */ jsx(UseTemplate, {
@@ -332,12 +339,12 @@ function renderNodes(nodes, scopes) {
 			case "step": return /* @__PURE__ */ jsx(Gate, {
 				cond: node.visibleIf,
 				scopes,
-				children: renderNodes(node.children, node.scope === void 0 ? scopes : [...scopes, resolveRef(node.scope, scopes)])
+				children: renderNodes(node.children, node.scope === void 0 ? scopes : [...scopes, resolveRef(node.scope, scopes)], msg)
 			}, i);
 			default: return /* @__PURE__ */ jsx(Gate, {
 				cond: node.visibleIf,
 				scopes,
-				children: renderNodes(node.children, scopes)
+				children: renderNodes(node.children, scopes, msg)
 			}, i);
 		}
 	});
@@ -457,13 +464,14 @@ function AutoFieldsBody({ node, path, widgets, cols, store }) {
 		widgets,
 		presentation
 	]);
+	const msg = useMessages();
 	return /* @__PURE__ */ jsx(AutoContext.Provider, {
 		value: ctx,
 		children: /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
 			value: true,
 			children: /* @__PURE__ */ jsx(FormGrid, {
 				cols,
-				children: renderNodes(node.children, [path])
+				children: renderNodes(node.children, [path], msg)
 			})
 		})
 	});
@@ -515,7 +523,7 @@ function AutoFormProvider(props) {
 	});
 }
 /** Render a styled, validated form from a definition (or, deprecated, a field manifest). */
-function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, renderHelp, helpDisplay, children, ...rest }) {
+function AutoForm({ def, fields, cols = 1, submitLabel, hideSubmit, renderHelp, helpDisplay, children, ...rest }) {
 	const [built] = useState(() => {
 		if (def) return {
 			def,
@@ -527,6 +535,7 @@ function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, r
 		...rest,
 		def: built.def
 	}, built.presentation);
+	const msg = useMessages(form);
 	return /* @__PURE__ */ jsx(Form, {
 		form,
 		onSubmit,
@@ -546,21 +555,21 @@ function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, r
 							children: built.def.fields.filter((n) => n.kind === "step").map((st) => /* @__PURE__ */ jsx(Wizard.Step, {
 								id: st.id,
 								scope: st.scope,
-								label: st.label === void 0 ? st.id : textOf(st.label),
+								label: st.label === void 0 ? st.id : textOf(st.label, "", msg),
 								visibleIf: st.visibleIf,
 								children: /* @__PURE__ */ jsx(FormGrid, {
 									cols,
-									children: renderNodes(st.children, st.scope === void 0 ? [] : [resolveRef(st.scope, [])])
+									children: renderNodes(st.children, st.scope === void 0 ? [] : [resolveRef(st.scope, [])], msg)
 								})
 							}, st.id))
 						}) : /* @__PURE__ */ jsx(FormGrid, {
 							cols,
-							children: renderNodes(built.def.fields, [])
+							children: renderNodes(built.def.fields, [], msg)
 						}),
 						children,
 						!hideSubmit && !isWizardDef(built.def) ? /* @__PURE__ */ jsx(Button, {
 							type: "submit",
-							children: submitLabel
+							children: submitLabel ?? msg.t("form.submit")
 						}) : null
 					]
 				})

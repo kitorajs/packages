@@ -34,6 +34,8 @@ export interface BulkActionBarProps extends Omit<ToolbarProps, 'children' | 'cla
   /** Override any of the bar's strings (see `BulkActionBarLabels`). */
   labels?: Partial<BulkActionBarLabels>;
 }
+/** The `BulkActionBar` props an app sets once (`UIDefaultsProvider bulkActionBar`): its words, merged with the use's own `labels`. */
+export type BulkActionBarDefaults = Partial<Pick<BulkActionBarProps, 'labels'>>;
 /** The floating toolbar shown while items are selected: the count, optional "Select all", the caller's actions and a clear button, with the count announced politely. */
 declare function BulkActionBar({ count, onClear, children, className, total, onSelectAll, labels: labelsProp, onKeyDown, ref, ...props }: BulkActionBarProps): import("react/jsx-runtime").JSX.Element | null;
 //#endregion

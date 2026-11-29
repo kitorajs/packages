@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { Input, useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
 import { LoaderCircleIcon, Search, X } from "lucide-react";
@@ -20,7 +21,13 @@ clear: "Clear search" };
 * `onSearch(value)`. The text is controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`); the native
 * `onChange` still runs.
 */
-function SearchInput({ value, defaultValue, onValueChange, onChange, onKeyDown, onClear, onSearch, loading = false, placeholder = "Search…", shortcut, showClear = true, labels, className, containerClassName, ref: refProp, ...props }) {
+function SearchInput(inProps) {
+	const d = useUIDefaults("searchInput");
+	const { value, defaultValue, onValueChange, onChange, onKeyDown, onClear, onSearch, loading = false, placeholder = "Search…", shortcut, showClear = true, labels, className, containerClassName, ref: refProp, ...props } = withDefaults({
+		placeholder: d.placeholder,
+		showClear: d.showClear,
+		labels: d.labels
+	}, inProps);
 	const [internal, setInternal] = React.useState(defaultValue ?? "");
 	const ref = React.useRef(null);
 	const mergedRef = useMergedRefs(refProp, ref);

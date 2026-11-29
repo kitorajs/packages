@@ -5,6 +5,7 @@ import { jsx } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { PortalContainerProvider } from "@kitora/primitives/react";
 import { FIELD_OVERLAY_PREFERENCES } from "@kitora/overlay";
+import { mergeDefaults } from "@kitora/ui/defaults";
 //#region src/fields/field-config.tsx
 /**
 * Where pickers (select, multi-select, date, time) open (H23): `auto` = a
@@ -54,7 +55,7 @@ function usePopupScope(tokens, dir) {
 * wrapper that carries `dir` + theming-token CSS vars so native RTL + token
 * overrides take effect for all descendant fields.
 */
-function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, renderHelp, helpDisplay, helpProps, tokens, className, style, children }) {
+function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, renderHelp, helpDisplay, helpProps, translate, tokens, className, style, children }) {
 	const parent = useFieldConfig();
 	const value = useMemo(() => ({
 		labelPlacement: labelPlacement ?? parent.labelPlacement,
@@ -73,18 +74,7 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		secretMasking: secretMasking ?? parent.secretMasking,
 		renderHelp: renderHelp ?? parent.renderHelp,
 		helpDisplay: helpDisplay ?? parent.helpDisplay,
-		helpProps: helpProps === void 0 ? parent.helpProps : {
-			...parent.helpProps,
-			...helpProps,
-			classNames: {
-				...parent.helpProps.classNames,
-				...helpProps.classNames
-			},
-			labels: {
-				...parent.helpProps.labels,
-				...helpProps.labels
-			}
-		}
+		helpProps: helpProps === void 0 ? parent.helpProps : mergeDefaults(parent.helpProps, helpProps) ?? parent.helpProps
 	}), [
 		labelPlacement,
 		density,
@@ -105,8 +95,9 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		...style
 	};
 	const portal = usePopupScope(tokens, dir);
-	const body = messages === void 0 ? children : /* @__PURE__ */ jsx(MessagesProvider, {
+	const body = messages === void 0 && translate === void 0 ? children : /* @__PURE__ */ jsx(MessagesProvider, {
 		messages,
+		translate,
 		children
 	});
 	return /* @__PURE__ */ jsx(FieldConfigContext.Provider, {

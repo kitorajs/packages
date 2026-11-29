@@ -1170,15 +1170,31 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
 export interface Translator {
   readonly locale: string;
   t(key: MessageKey, params?: MessageParams): string;
-  /** A translator with some keys replaced (a `FieldConfigProvider` override, a product's wording). */
+  /** A translator with some keys replaced (a `FieldConfigProvider` override, a product's wording). Keeps `translate`. */
   with(overrides: Partial<MessageCatalog>): Translator;
+  /** The app's lookup for model texts written as `{ t, default }` (see {@link TranslateText}); none = each text's `default`. */
+  readonly translate?: TranslateText;
 }
+/**
+ * The app's translation of one model text (a label, a description, a placeholder, an option label, a rule's message, help
+ * titles, bodies, sections and links, array and step labels): called with the text's key, its default and the form's
+ * locale; return the translation, or `undefined` / `null` when there is none (the default is used). Any i18n library, a
+ * plain object or a server lookup fits behind it; the engine bundles none.
+ */
+export type TranslateText = (key: string, defaultText: string, locale: string) => string | null | undefined;
+/**
+ * `base` with the app's `translate` function: model texts resolve their keys through it in `base.locale`; `.with()` keeps
+ * it. Without a function, `base` itself.
+ */
+export declare function withTranslate(base: Translator, translate: TranslateText | undefined): Translator;
 /** The plural category of `n` in `locale`; `other` for an unknown locale. */
 export declare function pluralCategory(n: number, locale: string): PluralCategory;
 /** Render one template: pick the plural form by `params.n`, then fill the placeholders. */
 declare function formatMessage$1(template: MessageTemplate, params?: MessageParams, locale?: string): string;
-/** Build a translator over a bundle, with optional single-key overrides on top. Plural rules are built once per translator, on first use. */
-export declare function createTranslator(bundle?: MessageBundle, overrides?: Partial<MessageCatalog>): Translator;
+/** Build a translator over a bundle, with optional single-key overrides on top and the app's `translate` for model texts. Plural rules are built once per translator, on first use. */
+export declare function createTranslator(bundle?: MessageBundle, overrides?: Partial<MessageCatalog>, options?: {
+  translate?: TranslateText;
+}): Translator;
 /** The English translator every store and component falls back to. */
 export declare const EN_TRANSLATOR: Translator;
 /**

@@ -7,7 +7,7 @@ Kitora's floating window manager: a framework-free core (states, snapping, z-ord
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/windows" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-2165b21&path:/windows" "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `@kitora/keyboard`.

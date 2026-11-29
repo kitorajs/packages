@@ -7,7 +7,7 @@ Kitora's headless, adapter-driven datagrid: providers, filters, sort, pagination
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/datagrid" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-2165b21&path:/datagrid" "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

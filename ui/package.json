@@ -66,6 +66,11 @@
       "import": "./dist/portal-container.js",
       "default": "./dist/portal-container.js"
     },
+    "./defaults": {
+      "types": "./dist/defaults.d.ts",
+      "import": "./dist/defaults.js",
+      "default": "./dist/defaults.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js",
@@ -78,7 +83,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0 || ^1.0.0",

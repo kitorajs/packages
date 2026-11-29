@@ -2,7 +2,7 @@ import * as React from "react";
 import { VariantProps } from "class-variance-authority";
 //#region src/alert.d.ts
 declare const alertVariants: (props?: ({
-  variant?: "destructive" | "default" | null | undefined;
+  variant?: "default" | "destructive" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /** A callout box for a message, with an optional leading icon, title, description and action; a polite or assertive live region by variant. */
 declare function Alert({ className, variant, role, ...props }: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>): import("react/jsx-runtime").JSX.Element;

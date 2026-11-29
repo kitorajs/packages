@@ -1,6 +1,7 @@
 "use client";
 import { cn, splitPositionerProps } from "./utils.js";
 import { Button } from "./button.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { PopoverContent, PopoverTitle } from "./popover.js";
 import { Popover, useControlled } from "@kitora/primitives/react";
 import * as React from "react";
@@ -53,6 +54,7 @@ const ContextualHelpContext = /* @__PURE__ */ React.createContext({
 });
 /** The root: holds the open state (controlled or not) and the words; a non-modal popover. */
 function ContextualHelpRoot({ open: openProp, defaultOpen = false, onOpenChange, labels, children, ...rest }) {
+	const defaults = useUIDefaults("contextualHelp");
 	const [open, setOpenState] = useControlled({
 		controlled: openProp,
 		default: defaultOpen,
@@ -67,8 +69,9 @@ function ContextualHelpRoot({ open: openProp, defaultOpen = false, onOpenChange,
 	}, [setOpenState]);
 	const words = React.useMemo(() => ({
 		...CONTEXTUAL_HELP_LABELS,
+		...defaults.labels,
 		...labels
-	}), [labels]);
+	}), [defaults.labels, labels]);
 	const ctx = React.useMemo(() => ({
 		setOpen,
 		labels: words
@@ -100,7 +103,15 @@ function hasOwnText(el, children) {
 	return walk(content);
 }
 /** The button that opens the panel: the "?" icon button, or your own element through `render`. */
-function ContextualHelpTrigger({ label, icon, size = "xs", render, openOnHover = false, delay = 300, closeDelay = 0, className, children, onClick, onFocus, ...rest }) {
+function ContextualHelpTrigger(props) {
+	const d = useUIDefaults("contextualHelp");
+	const { label, icon, size = "xs", render, openOnHover = false, delay = 300, closeDelay = 0, className, children, onClick, onFocus, ...rest } = withDefaults({
+		icon: d.icon,
+		size: d.size,
+		openOnHover: d.openOnHover,
+		delay: d.delay,
+		closeDelay: d.closeDelay
+	}, props);
 	const { setOpen } = React.useContext(ContextualHelpContext);
 	const named = render === void 0 || !hasOwnText(render, children) ? label : void 0;
 	return /* @__PURE__ */ jsx(Popover.Trigger, {
@@ -159,7 +170,19 @@ function Deferred({ render }) {
 	return /* @__PURE__ */ jsx(Fragment, { children: render() });
 }
 /** The panel: the popover panel with the help's width, height limit, placement and the optional arrow and close button. */
-function ContextualHelpPanel({ side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, ...rest }) {
+function ContextualHelpPanel(props) {
+	const d = useUIDefaults("contextualHelp");
+	const { side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, ...rest } = withDefaults({
+		side: d.side,
+		align: d.align,
+		sideOffset: d.sideOffset,
+		alignOffset: d.alignOffset,
+		width: d.width,
+		maxHeight: d.maxHeight,
+		arrow: d.arrow,
+		closeButton: d.closeButton,
+		container: d.container
+	}, props);
 	const { labels } = React.useContext(ContextualHelpContext);
 	const [positionerProps, popupProps] = splitPositionerProps(rest);
 	return /* @__PURE__ */ jsxs(PopoverContent, {
@@ -295,7 +318,8 @@ function ContextualHelpClose(props) {
 * an explanation that needs a heading, a list of terms or a link; for one short sentence use `Toggletip`, for a label on
 * hover a `Tooltip`. Built from the `ContextualHelp*` parts, which compose any other layout.
 */
-function ContextualHelp({ label, title, children, sections, links, renderSection, renderLink, footer, trigger, icon, size, openOnHover, delay, closeDelay, side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, fallback, container, classNames, className, contentClassName, ...rest }) {
+function ContextualHelp(props) {
+	const { label, title, children, sections, links, renderSection, renderLink, footer, trigger, icon, size, openOnHover, delay, closeDelay, side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, fallback, container, classNames, className, contentClassName, ...rest } = withDefaults(useUIDefaults("contextualHelp"), props);
 	const [positionerProps, rootProps] = splitPositionerProps(rest);
 	const cls = classNames ?? {};
 	return /* @__PURE__ */ jsxs(ContextualHelpRoot, {

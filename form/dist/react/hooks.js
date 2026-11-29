@@ -4,7 +4,7 @@ import { truthy } from "../core/model/expr.js";
 import { fieldNodeFrom } from "../core/model/jsx.js";
 import { createFormStore } from "../core/store.js";
 import { ArrayContext, CellLabelContext, ConditionalContext, FormContext, FormDomContext, ModelOnlyContext, ModelParentContext, ModelScopeContext, ModelSuppressContext, ScopeContext, fieldDomId, findFieldElement, scopePaths, useFormStore, useResolvedName } from "./context.js";
-import { useProvidedTranslator } from "./messages.js";
+import { useProvidedTranslate, useProvidedTranslator } from "./messages.js";
 import { useProvidedAppContext } from "./app-context.js";
 import { PresenceContext } from "./presence.js";
 import { deliverServerState } from "./server-state.js";
@@ -19,6 +19,7 @@ const VALUES_COMPARE = ["identity", "deep"];
 /** Create a form store once and keep it stable across renders; optionally controlled by a host (`value` / `onChange`). */
 function useForm(config) {
 	const provided = useProvidedTranslator();
+	const providedTranslate = useProvidedTranslate();
 	const providedContext = useProvidedAppContext();
 	const ownContext = config.context;
 	const context = providedContext === void 0 ? ownContext : ownContext === void 0 ? providedContext : {
@@ -26,10 +27,14 @@ function useForm(config) {
 		...ownContext
 	};
 	const [store] = useState(() => {
-		const base = config.messages === void 0 && provided !== void 0 ? {
+		const worded = config.messages === void 0 && provided !== void 0 ? {
 			...config,
 			messages: provided
 		} : config;
+		const base = worded.translate === void 0 && providedTranslate !== void 0 && worded.messages?.translate === void 0 ? {
+			...worded,
+			translate: providedTranslate
+		} : worded;
 		const s = createFormStore(context === void 0 ? base : {
 			...base,
 			context

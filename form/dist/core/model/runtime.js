@@ -61,7 +61,7 @@ const ARRAY_LIMIT_KEYS = {
 function arrayLimitMessage(node, bound, messages = EN_TRANSLATOR) {
 	const own = bound === "min" ? node.minMessage : node.maxMessage;
 	const n = node[bound] ?? 0;
-	return own === void 0 ? messages.t(ARRAY_LIMIT_KEYS[bound], { n }) : fillMessage(textOf(own), n);
+	return own === void 0 ? messages.t(ARRAY_LIMIT_KEYS[bound], { n }) : fillMessage(textOf(own, "", messages), n);
 }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** http(s) URLs only: the `url` rule guards endpoints a server will call. */
@@ -72,10 +72,20 @@ const DEFAULT_STATE = {
 	disabled: false,
 	readOnly: false
 };
-/** Resolve a {@link Text} to a display string (i18n resolution is the renderer's job; this is the default). */
-function textOf(t, fallback = "") {
+/**
+* Resolve a {@link Text} to a display string: the one place every model text (labels, descriptions, placeholders, option
+* labels, rule messages, help, array and step labels) becomes words. A plain string is the author's own; `{ t, default }`
+* asks `messages.translate` (the app's function) for key `t` in `messages.locale`, and falls back to `default`, then to
+* the key, when there is no function or it has no entry.
+*/
+function textOf(t, fallback = "", messages) {
 	if (t === void 0) return fallback;
-	return typeof t === "string" ? t : t.default ?? t.t;
+	if (typeof t === "string") return t;
+	const def = t.default ?? t.t;
+	const translate = messages?.translate;
+	if (translate === void 0) return def;
+	const out = translate(t.t, def, messages.locale);
+	return typeof out === "string" ? out : def;
 }
 function fillMessage(template, n) {
 	return template.replace("{n}", String(n));
@@ -352,7 +362,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 				if (i.node.kind !== "field" || i.node.required === void 0 || i.node.required === false) continue;
 				if (i.node.required === true || condIn(i.node.required, i.scopes, i.index)) {
 					required = true;
-					requiredMessage = textOf(i.node.requiredMessage, defaultRequired);
+					requiredMessage = textOf(i.node.requiredMessage, defaultRequired, host.messages());
 					break;
 				}
 			}
@@ -643,7 +653,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 		return wrote;
 	}
 	function messageFor(v, n) {
-		if (v.message !== void 0) return textOf(v.message);
+		if (v.message !== void 0) return textOf(v.message, "", host.messages());
 		const key = RULE_MESSAGE_KEYS[isBuiltin(v.rule) ? v.rule : "fn"] ?? "rule.fn";
 		return host.messages().t(key, n === void 0 ? void 0 : { n });
 	}
@@ -661,7 +671,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 		const tooFew = v.min !== void 0 && matched < v.min;
 		const tooMany = v.max !== void 0 && matched > v.max;
 		if (!tooFew && !tooMany) return void 0;
-		if (v.message !== void 0) return textOf(v.message);
+		if (v.message !== void 0) return textOf(v.message, "", host.messages());
 		const key = v.min !== void 0 && v.min === v.max ? "rule.count.exactly" : tooFew ? "rule.count.atLeast" : "rule.count.atMost";
 		return host.messages().t(key, { n: (tooFew ? v.min : v.max) ?? 0 });
 	}
@@ -681,7 +691,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 			if (isRule(v, "unique")) {
 				const by = uniqueKey(v.by);
 				const keys = value.map((row) => JSON.stringify(by ? getIn(row, by) : row));
-				const message = v.rowMessage !== void 0 ? textOf(v.rowMessage) : host.messages().t("rule.unique.row");
+				const message = v.rowMessage !== void 0 ? textOf(v.rowMessage, "", host.messages()) : host.messages().t("rule.unique.row");
 				keys.forEach((k, i) => {
 					if (keys.indexOf(k) === keys.lastIndexOf(k)) return;
 					const at = by ? `${path}.${i}.${by}` : `${path}.${i}`;
@@ -697,7 +707,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 			const hits = countMatches(v, path, value, inst);
 			if (hits.length <= v.max) continue;
 			const target = countRowTarget(v);
-			const message = v.rowMessage !== void 0 ? textOf(v.rowMessage) : host.messages().t("rule.count.row", { n: v.max });
+			const message = v.rowMessage !== void 0 ? textOf(v.rowMessage, "", host.messages()) : host.messages().t("rule.count.row", { n: v.max });
 			for (const i of hits) {
 				const at = target ? `${path}.${i}.${target}` : `${path}.${i}`;
 				out.push({
@@ -768,7 +778,7 @@ function createModelRuntime(initial, host, registry, loaders) {
 				if (!named) throw new FormModelError("unknown validator", `"${v.rule}" is not registered`);
 				const nv = v;
 				const debounce = auto ? nv.async?.debounceMs ?? 0 : 0;
-				const message = (m) => nv.message !== void 0 ? textOf(nv.message) : m;
+				const message = (m) => nv.message !== void 0 ? textOf(nv.message, "", host.messages()) : m;
 				const call = () => named.fn(value, nv.args, {
 					path,
 					values: host.values(),

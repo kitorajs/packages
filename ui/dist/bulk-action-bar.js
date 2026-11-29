@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Toolbar as Toolbar$1, ToolbarButton } from "./toolbar.js";
+import { useUIDefaults } from "./defaults.js";
 import { useMergedRefs, usePresence } from "@kitora/primitives/react";
 import * as React from "react";
 import { X } from "lucide-react";
@@ -17,8 +18,10 @@ const BULK_ACTION_BAR_LABELS = {
 };
 /** The floating toolbar shown while items are selected: the count, optional "Select all", the caller's actions and a clear button, with the count announced politely. */
 function BulkActionBar({ count, onClear, children, className, total, onSelectAll, labels: labelsProp, onKeyDown, ref, ...props }) {
+	const defaults = useUIDefaults("bulkActionBar");
 	const labels = {
 		...BULK_ACTION_BAR_LABELS,
+		...defaults.labels,
 		...labelsProp
 	};
 	const open = count > 0;

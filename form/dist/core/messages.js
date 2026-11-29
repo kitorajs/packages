@@ -817,6 +817,19 @@ const FORM_MESSAGES = /* @__PURE__ */ defineMessages("form", { ...EN_MESSAGES },
 	kinds: "any",
 	translations: { [MESSAGE_BUNDLES.de.locale]: MESSAGE_BUNDLES.de.catalog }
 });
+/**
+* `base` with the app's `translate` function: model texts resolve their keys through it in `base.locale`; `.with()` keeps
+* it. Without a function, `base` itself.
+*/
+function withTranslate(base, translate) {
+	if (translate === void 0 || base.translate === translate) return base;
+	return {
+		locale: base.locale,
+		t: (key, params) => base.t(key, params),
+		translate,
+		with: (more) => withTranslate(base.with(more), translate)
+	};
+}
 /** The plural category of `n` in `locale`; `other` for an unknown locale. */
 function pluralCategory(n, locale) {
 	return pluralSelector(locale)(n);
@@ -825,8 +838,8 @@ function pluralCategory(n, locale) {
 function formatMessage$1(template, params = {}, locale = "en") {
 	return formatMessage(template, params, locale);
 }
-/** Build a translator over a bundle, with optional single-key overrides on top. Plural rules are built once per translator, on first use. */
-function createTranslator(bundle = MESSAGE_BUNDLES.en, overrides = {}) {
+/** Build a translator over a bundle, with optional single-key overrides on top and the app's `translate` for model texts. Plural rules are built once per translator, on first use. */
+function createTranslator(bundle = MESSAGE_BUNDLES.en, overrides = {}, options = {}) {
 	const catalog = {
 		...bundle.catalog,
 		...overrides
@@ -842,7 +855,8 @@ function createTranslator(bundle = MESSAGE_BUNDLES.en, overrides = {}) {
 		with: (more) => createTranslator({
 			locale: bundle.locale,
 			catalog
-		}, more)
+		}, more, options),
+		...options.translate === void 0 ? {} : { translate: options.translate }
 	};
 }
 /** The English translator every store and component falls back to. */
@@ -870,4 +884,4 @@ function regionName(code, locale) {
 	}
 }
 //#endregion
-export { DE_MESSAGES, EN_MESSAGES, EN_TRANSLATOR, FORM_MESSAGES, MESSAGE_BUNDLES, PLURAL_CATEGORIES, PLURAL_PARAM, createTranslator, formatMessage$1 as formatMessage, interpolate, pluralCategory, regionName, weekdayName };
+export { DE_MESSAGES, EN_MESSAGES, EN_TRANSLATOR, FORM_MESSAGES, MESSAGE_BUNDLES, PLURAL_CATEGORIES, PLURAL_PARAM, createTranslator, formatMessage$1 as formatMessage, interpolate, pluralCategory, regionName, weekdayName, withTranslate };

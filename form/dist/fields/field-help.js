@@ -30,9 +30,9 @@ function paragraphs(text) {
 	}, i));
 }
 /** The help's links that are safe to render (http(s), mailto, relative), as `fromJSON` requires. */
-function safeLinks(help) {
+function safeLinks(help, msg) {
 	return help.links?.filter((l) => isSafeHelpHref(l.href)).map((l) => ({
-		label: textOf(l.label),
+		label: textOf(l.label, "", msg),
 		href: l.href,
 		external: l.external
 	}));
@@ -46,8 +46,8 @@ function FieldHelpButton({ help, fieldLabel, className, defaults }) {
 	const msg = useMessages();
 	const cfg = useFieldConfig();
 	const base = defaults ?? cfg.helpProps;
-	const title = textOf(help.title);
-	const named = help.label !== void 0 ? textOf(help.label) : msg.t("help.about", { label: typeof fieldLabel === "string" && fieldLabel !== "" ? fieldLabel : title });
+	const title = textOf(help.title, "", msg);
+	const named = help.label !== void 0 ? textOf(help.label, "", msg) : msg.t("help.about", { label: typeof fieldLabel === "string" && fieldLabel !== "" ? fieldLabel : title });
 	const own = defined({
 		side: help.side,
 		align: help.align,
@@ -64,24 +64,24 @@ function FieldHelpButton({ help, fieldLabel, className, defaults }) {
 		title,
 		className,
 		sections: help.sections?.map((s) => ({
-			title: textOf(s.title),
-			body: paragraphs(textOf(s.body))
+			title: textOf(s.title, "", msg),
+			body: paragraphs(textOf(s.body, "", msg))
 		})),
-		links: safeLinks(help),
+		links: safeLinks(help, msg),
 		labels: {
 			opensInNewTab: msg.t("help.opensInNewTab"),
 			close: msg.t("help.close"),
 			loading: msg.t("help.loading"),
 			...base.labels
 		},
-		children: help.body === void 0 ? void 0 : paragraphs(textOf(help.body))
+		children: help.body === void 0 ? void 0 : paragraphs(textOf(help.body, "", msg))
 	});
 }
 /** A field's help drawn inline under the field (no popover): the title, body, sections and links as text. */
 function FieldHelpInline({ help, fieldLabel, className }) {
 	const msg = useMessages();
-	const links = safeLinks(help);
-	const title = textOf(help.title);
+	const links = safeLinks(help, msg);
+	const title = textOf(help.title, "", msg);
 	return /* @__PURE__ */ jsxs("div", {
 		"data-field-help-inline": "",
 		className: cn("flex flex-col gap-1 text-xs text-muted-foreground", className),
@@ -90,11 +90,11 @@ function FieldHelpInline({ help, fieldLabel, className }) {
 				className: "font-medium text-foreground",
 				children: title
 			}) : null,
-			help.body !== void 0 ? /* @__PURE__ */ jsx("div", { children: paragraphs(textOf(help.body)) }) : null,
+			help.body !== void 0 ? /* @__PURE__ */ jsx("div", { children: paragraphs(textOf(help.body, "", msg)) }) : null,
 			help.sections?.map((s, i) => /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
 				className: "text-[11px] font-medium tracking-wide uppercase",
-				children: textOf(s.title)
-			}), /* @__PURE__ */ jsx("div", { children: paragraphs(textOf(s.body)) })] }, i)),
+				children: textOf(s.title, "", msg)
+			}), /* @__PURE__ */ jsx("div", { children: paragraphs(textOf(s.body, "", msg)) })] }, i)),
 			links && links.length > 0 ? /* @__PURE__ */ jsx("ul", {
 				className: "flex flex-wrap gap-x-3",
 				children: links.map((l, i) => {

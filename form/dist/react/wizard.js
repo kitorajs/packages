@@ -589,31 +589,31 @@ function summaryText(v) {
 	return String(v);
 }
 /** Every ACTIVE value field under `nodes` (resolved against `scopes`), in model order, rows of arrays expanded. */
-function summaryRows(store, nodes, scopes) {
+function summaryRows(store, nodes, scopes, msg) {
 	const out = [];
 	for (const n of nodes) if (n.kind === "field") {
 		const path = resolveRef(n.name, scopes);
 		const secret = SECRET_FIELD_TYPES.includes(n.type) || n.sensitive !== void 0;
 		if (store.getState(path).active) out.push({
 			path,
-			label: n.label === void 0 ? path : textOf(n.label),
+			label: n.label === void 0 ? path : textOf(n.label, "", msg),
 			value: getIn(store.getValues(), path),
 			secret
 		});
 	} else if (n.kind === "group") {
 		const path = resolveRef(n.name, scopes);
-		if (store.getState(path).active) out.push(...summaryRows(store, n.children, [...scopes, path]));
+		if (store.getState(path).active) out.push(...summaryRows(store, n.children, [...scopes, path], msg));
 	} else if (n.kind === "array") {
 		const path = resolveRef(n.name, scopes);
 		const rows = getIn(store.getValues(), path);
 		const count = Array.isArray(rows) ? rows.length : 0;
-		for (let i = 0; i < count; i++) out.push(...summaryRows(store, n.children, [...scopes, `${path}.${i}`]));
+		for (let i = 0; i < count; i++) out.push(...summaryRows(store, n.children, [...scopes, `${path}.${i}`], msg));
 	} else if (n.kind === "variant") {
 		const on = store.evaluate(n.on, { scopes });
 		const hits = n.cases.filter((x) => x.is.some((v) => deepEqual(v, on)));
-		for (const c of hits.length ? hits.map((x) => x.children) : [n.default ?? []]) out.push(...summaryRows(store, c, scopes));
-	} else if (n.kind === "step") out.push(...summaryRows(store, n.children, n.scope === void 0 ? scopes : [...scopes, resolveRef(n.scope, scopes)]));
-	else if (n.kind === "scope" || n.kind === "section") out.push(...summaryRows(store, n.children, scopes));
+		for (const c of hits.length ? hits.map((x) => x.children) : [n.default ?? []]) out.push(...summaryRows(store, c, scopes, msg));
+	} else if (n.kind === "step") out.push(...summaryRows(store, n.children, n.scope === void 0 ? scopes : [...scopes, resolveRef(n.scope, scopes)], msg));
+	else if (n.kind === "scope" || n.kind === "section") out.push(...summaryRows(store, n.children, scopes, msg));
 	return out;
 }
 /**
@@ -634,9 +634,9 @@ function WizardSummary({ format, editLabel, className }) {
 	const stepNodes = fields.filter((n) => n.kind === "step");
 	const sections = stepNodes.length ? stepNodes.filter((st) => st.id !== own && (wizard?.steps.some((x) => x.id === st.id) ?? true)).map((st) => ({
 		stepId: st.id,
-		label: st.label === void 0 ? st.id : textOf(st.label),
-		rows: summaryRows(store, [st], [])
-	})) : [{ rows: summaryRows(store, fields, []) }];
+		label: st.label === void 0 ? st.id : textOf(st.label, "", msg),
+		rows: summaryRows(store, [st], [], msg)
+	})) : [{ rows: summaryRows(store, fields, [], msg) }];
 	return /* @__PURE__ */ jsx("div", {
 		className,
 		children: sections.map((sec) => /* @__PURE__ */ jsxs("section", {

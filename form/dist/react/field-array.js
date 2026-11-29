@@ -605,7 +605,7 @@ function Add({ to, children, className, icon, value }) {
 			if (blocked) return;
 			store.array(path).append(value ? value() : newRowFor(store, path));
 		},
-		children: [icon, children ?? (node?.addLabel === void 0 ? msg.t("fieldArray.add") : textOf(node.addLabel))]
+		children: [icon, children ?? (node?.addLabel === void 0 ? msg.t("fieldArray.add") : textOf(node.addLabel, "", msg))]
 	}), blocked ? /* @__PURE__ */ jsx("span", {
 		id: reasonId,
 		hidden: true,
@@ -615,8 +615,9 @@ function Add({ to, children, className, icon, value }) {
 /** Render `children` (or the node's `emptyText`) while the array at `to` has no rows. */
 function Empty({ to, children, className }) {
 	const { count, node } = useArrayMeta(useResolvedName(to));
+	const msg = useMessages();
 	if (count > 0) return null;
-	const content = children ?? (node?.emptyText === void 0 ? null : textOf(node.emptyText));
+	const content = children ?? (node?.emptyText === void 0 ? null : textOf(node.emptyText, "", msg));
 	if (content === null) return null;
 	return className === void 0 ? /* @__PURE__ */ jsx(Fragment, { children: content }) : /* @__PURE__ */ jsx("div", {
 		className,

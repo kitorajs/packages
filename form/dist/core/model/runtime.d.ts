@@ -48,6 +48,11 @@ export interface CompositeInstance {
   index?: number;
   state: RuleState;
 }
-/** Resolve a {@link Text} to a display string (i18n resolution is the renderer's job; this is the default). */
-export declare function textOf(t: Text | undefined, fallback?: string): string;
+/**
+ * Resolve a {@link Text} to a display string: the one place every model text (labels, descriptions, placeholders, option
+ * labels, rule messages, help, array and step labels) becomes words. A plain string is the author's own; `{ t, default }`
+ * asks `messages.translate` (the app's function) for key `t` in `messages.locale`, and falls back to `default`, then to
+ * the key, when there is no function or it has no entry.
+ */
+export declare function textOf(t: Text | undefined, fallback?: string, messages?: Pick<Translator, "locale" | "translate">): string;
 //#endregion

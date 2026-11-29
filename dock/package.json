@@ -66,11 +66,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/dnd",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/ui",
-    "@kitora/windows": "github:kitorajs/packages#snap-20261129-cf3d81d&path:/windows"
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-2165b21&path:/dnd",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-2165b21&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-2165b21&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261129-2165b21&path:/ui",
+    "@kitora/windows": "github:kitorajs/packages#snap-20261129-2165b21&path:/windows"
   },
   "peerDependencies": {
     "react": "^19.2.0",

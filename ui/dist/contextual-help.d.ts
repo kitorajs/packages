@@ -90,7 +90,7 @@ export interface ContextualHelpTriggerProps extends Omit<Popover.Trigger.Props, 
   children?: React.ReactNode;
 }
 /** The button that opens the panel: the "?" icon button, or your own element through `render`. */
-declare function ContextualHelpTrigger({ label, icon, size, render, openOnHover, delay, closeDelay, className, children, onClick, onFocus, ...rest }: ContextualHelpTriggerProps): import("react/jsx-runtime").JSX.Element;
+declare function ContextualHelpTrigger(props: ContextualHelpTriggerProps): import("react/jsx-runtime").JSX.Element;
 export type ContextualHelpPanelProps = Omit<Popover.Popup.Props, "children"> & Pick<Popover.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & PositionerPassthrough<Popover.Positioner.Props> & Pick<Popover.Portal.Props, "container"> & {
   /** The panel's width (a number is px); never wider than the viewport minus a 1rem gutter each side. @default "20rem" */
   width?: number | string;
@@ -108,7 +108,7 @@ export type ContextualHelpPanelProps = Omit<Popover.Popup.Props, "children"> & P
 /** The loading state: skeleton lines, announced once. */
 declare function ContextualHelpLoading(): import("react/jsx-runtime").JSX.Element;
 /** The panel: the popover panel with the help's width, height limit, placement and the optional arrow and close button. */
-declare function ContextualHelpPanel({ side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, container, className, closeClassName, style, children, onKeyDown, ...rest }: ContextualHelpPanelProps): import("react/jsx-runtime").JSX.Element;
+declare function ContextualHelpPanel(props: ContextualHelpPanelProps): import("react/jsx-runtime").JSX.Element;
 /** The panel's heading; it names the panel (`aria-labelledby`). */
 declare function ContextualHelpTitle({ className, ...props }: Popover.Title.Props): import("react/jsx-runtime").JSX.Element;
 /**
@@ -170,11 +170,17 @@ export type ContextualHelpProps = Omit<ContextualHelpRootProps, "children"> & Pi
   contentClassName?: string;
 };
 /**
+ * The `ContextualHelp` props an app sets once for every help below (`UIDefaultsProvider contextualHelp`, and the form kit's
+ * `FieldConfigProvider helpProps`): every visual choice and every word, none of the content. `labels` and `classNames`
+ * merge with the use's own.
+ */
+export type ContextualHelpDefaults = Partial<Pick<ContextualHelpProps, "icon" | "size" | "trigger" | "side" | "align" | "sideOffset" | "alignOffset" | "width" | "maxHeight" | "arrow" | "closeButton" | "container" | "openOnHover" | "delay" | "closeDelay" | "classNames" | "labels" | "fallback" | "renderSection" | "renderLink">>;
+/**
  * A help button whose popover holds a title, a body, optional sections and links. Opens on click, Enter or Space (and on
  * hover and focus with `openOnHover`); closes on Escape and a press outside, focus back on the trigger. Non-modal. Use it for
  * an explanation that needs a heading, a list of terms or a link; for one short sentence use `Toggletip`, for a label on
  * hover a `Tooltip`. Built from the `ContextualHelp*` parts, which compose any other layout.
  */
-declare function ContextualHelp({ label, title, children, sections, links, renderSection, renderLink, footer, trigger, icon, size, openOnHover, delay, closeDelay, side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, fallback, container, classNames, className, contentClassName, ...rest }: ContextualHelpProps): import("react/jsx-runtime").JSX.Element;
+declare function ContextualHelp(props: ContextualHelpProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { ContextualHelp, ContextualHelpBody, ContextualHelpClose, ContextualHelpFooter, ContextualHelpLink, ContextualHelpLinks, ContextualHelpLoading, ContextualHelpPanel, ContextualHelpRoot, ContextualHelpSection, ContextualHelpTitle, ContextualHelpTrigger };

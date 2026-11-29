@@ -1,4 +1,4 @@
-import { EN_TRANSLATOR } from "./messages.js";
+import { EN_TRANSLATOR, withTranslate } from "./messages.js";
 import { BUSY_STATUSES } from "./types.js";
 import { deepEqual, deleteIn, getIn, normalizePath, parsePath, setIn } from "./path.js";
 import { inScope, isPromise, toIssues } from "./validate.js";
@@ -269,7 +269,7 @@ function createFormStore(config) {
 	let idCounter = 0;
 	let runtime = null;
 	const registry = config.registry ?? catalogRegistry();
-	const translator = config.messages ?? EN_TRANSLATOR;
+	const translator = withTranslate(config.messages ?? EN_TRANSLATOR, config.translate);
 	const warnedNoDeps = /* @__PURE__ */ new Set();
 	let modelWarned = /* @__PURE__ */ new Set();
 	let batching = null;

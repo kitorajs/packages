@@ -19,7 +19,9 @@ async function validateValues(source, values, opts = {}) {
 		registry: opts.registry,
 		loaders: opts.loaders,
 		schema,
-		toSubmit: opts.toSubmit
+		toSubmit: opts.toSubmit,
+		messages: opts.messages,
+		translate: opts.translate
 	});
 	try {
 		const res = await store.validate();

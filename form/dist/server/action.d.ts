@@ -1,6 +1,7 @@
 import { FormDef } from "../core/model/types.js";
 import { ServerIssue } from "../core/types.js";
 import { StandardSchemaV1 } from "../core/standard-schema.js";
+import { TranslateText, Translator } from "../core/messages.js";
 import { ModelRegistry } from "../core/model/registry.js";
 import { ModelLoader } from "../core/model/runtime.js";
 import { FormState, PostedValues } from "../core/form-state.js";
@@ -18,6 +19,16 @@ export interface ServerFormOptions<TOut = unknown> {
   schema?: StandardSchemaV1;
   /** Payload transform, as on the client. */
   toSubmit?: (values: PostedValues) => TOut;
+  /**
+   * The built-in messages in the request's locale (`createTranslator(MESSAGE_BUNDLES.de)`), for the issues returned
+   * (`required`, rule defaults, array limits). Default English.
+   */
+  messages?: Translator;
+  /**
+   * The same lookup the client uses for model texts written as `{ t, default }` (a rule's `message`, `requiredMessage`,
+   * array limit messages): `(key, defaultText, locale) => string | undefined`, called in the locale of `messages`.
+   */
+  translate?: TranslateText;
 }
 /** Result of validating posted values on the server: whether they pass, the issues, and the payload when valid. */
 export interface ServerValidation<TOut> {
