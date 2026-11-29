@@ -52,6 +52,8 @@ export interface OTPFieldProps extends OTPFieldOptions {
     readonly separator?: string;
   };
 }
+/** The `OTPField` props an app sets once (`UIDefaultsProvider otpField`): the box size, the grouping and the words (`labels` merges with the use's own). */
+export type OTPFieldDefaults = Partial<Pick<OTPFieldProps, "size" | "groupSize" | "labels">>;
 /**
  * The one-time-code preset: `length` boxes in groups with a separator between them (`groupSize`), sized by `size` from the `otp`
  * slot, `charset` `numeric` or upper-cased `alphanumeric`, `onComplete` once the last box is filled, `invalid`, `autoFocus` (the
@@ -60,6 +62,6 @@ export interface OTPFieldProps extends OTPFieldOptions {
  * autofill spread, Backspace steps back, arrows, Home / End, right to left flips the arrows). The pickers kit's `OtpField`, the
  * auth kit's re-export and the form kit's `OTPField` render this.
  */
-declare function OTPField({ groupSize, size, labels: labelsProp, name, form, required, id, className, classNames, ...options }: OTPFieldProps): import("react/jsx-runtime").JSX.Element;
+declare function OTPField(inProps: OTPFieldProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { OTPField, OTPFieldGroup, OTPFieldInput, OTPFieldRoot, OTPFieldSeparator };

@@ -6,7 +6,7 @@ import { useShell } from "./slots.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
-import { AlertTriangle, Braces, Eye, PencilRuler, Redo2, Undo2 } from "lucide-react";
+import { AlertTriangle, Braces, Eye, Languages, PencilRuler, Redo2, Undo2 } from "lucide-react";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/toolbar.tsx
 const MODE_LABELS = {
@@ -44,6 +44,33 @@ function BuilderModeSwitch({ className }) {
 				}), MODE_LABELS[mode]]
 			}, mode);
 		})
+	});
+}
+/**
+* The preview's language, as a radio group of the `translations` setting's languages (renders nothing without one). The
+* preview renders through the picked language; the inspector shows each key's entry in it.
+*/
+function BuilderPreviewLocale({ className }) {
+	const { translations, previewLocale, setPreviewLocale } = useBuilder();
+	if (!translations || translations.locales.length === 0) return null;
+	return /* @__PURE__ */ jsxs("div", {
+		role: "radiogroup",
+		"aria-label": "Preview language",
+		"data-fb-locale": previewLocale,
+		className: cn("inline-flex h-7 items-center gap-0.5 rounded-md border bg-background p-0.5", className),
+		children: [/* @__PURE__ */ jsx(Languages, {
+			"aria-hidden": true,
+			className: "mx-1 size-3.5 text-muted-foreground"
+		}), translations.locales.map((l) => /* @__PURE__ */ jsx("button", {
+			type: "button",
+			role: "radio",
+			"data-roving-item": "",
+			lang: l.locale,
+			"aria-checked": previewLocale === l.locale,
+			onClick: () => setPreviewLocale(l.locale),
+			className: cn("inline-flex h-full items-center rounded px-2 text-[12px] text-muted-foreground", previewLocale === l.locale && "bg-primary text-primary-foreground"),
+			children: l.label
+		}, l.locale))]
 	});
 }
 const iconBtn = "text-muted-foreground";
@@ -132,7 +159,7 @@ function BuilderJsonButton({ className, onClick }) {
 		children: [/* @__PURE__ */ jsx(Braces, { "aria-hidden": true }), codec.label]
 	});
 }
-/** The toolbar: mode, history, problem count, JSON. */
+/** The toolbar: mode, the preview language (with `translations`), history, problem count, JSON. */
 function BuilderToolbar({ title, actions, onJson, className, classNames, children }) {
 	const { ref } = useRoving({
 		orientation: "horizontal",
@@ -153,6 +180,7 @@ function BuilderToolbar({ title, actions, onJson, className, classNames, childre
 				}) : null, /* @__PURE__ */ jsx(BuilderFieldCount, {})]
 			}),
 			/* @__PURE__ */ jsx(BuilderModeSwitch, { className: classNames?.modeSwitch }),
+			/* @__PURE__ */ jsx(BuilderPreviewLocale, { className: "ms-1" }),
 			/* @__PURE__ */ jsx("div", { className: "mx-1 h-5 w-px bg-border" }),
 			/* @__PURE__ */ jsx(BuilderUndoButton, { className: classNames?.button }),
 			/* @__PURE__ */ jsx(BuilderRedoButton, { className: classNames?.button }),
@@ -164,4 +192,4 @@ function BuilderToolbar({ title, actions, onJson, className, classNames, childre
 	});
 }
 //#endregion
-export { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton };
+export { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderPreviewLocale, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton };

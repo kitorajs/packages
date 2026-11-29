@@ -6,11 +6,18 @@ import { fromFormDef, toFormDef } from "../core/convert.js";
 import { findProblems } from "../core/problems.js";
 import { builderReducer, initialState } from "../core/state.js";
 import { JSON_CODEC } from "../core/adapters.js";
-import { catalogRegistry } from "@kitora/form/core";
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from "react";
+import { EN_TRANSLATOR, MESSAGE_BUNDLES, catalogRegistry, createTranslator } from "@kitora/form/core";
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { defaultWidgets } from "@kitora/form/auto";
 import { jsx } from "react/jsx-runtime";
 //#region src/react/context.tsx
+/** The built-in words for a builder language: its own, else the shipped bundle for its tag, else English. */
+function messagesFor(entry) {
+	if (entry === void 0) return EN_TRANSLATOR;
+	if (entry.messages) return entry.messages;
+	const bundle = MESSAGE_BUNDLES[entry.locale];
+	return bundle ? createTranslator(bundle) : EN_TRANSLATOR;
+}
 /** The reducer's state with the host's controlled values laid over it. */
 function overlay(s, c) {
 	const present = c.doc !== void 0 && c.doc !== s.history.present ? c.doc : null;
@@ -74,6 +81,18 @@ function useFormBuilder(options = {}) {
 	const def = useMemo(() => toFormDef(doc), [doc]);
 	const problems = useMemo(() => findProblems(doc), [doc]);
 	const selected = state.selectedId === null ? null : findItem(doc, state.selectedId)?.item ?? null;
+	const translations = options.translations;
+	const [ownLocale, setOwnLocale] = useState(options.defaultPreviewLocale);
+	const wanted = options.previewLocale ?? ownLocale;
+	const entry = translations?.locales.find((l) => l.locale === wanted) ?? translations?.locales[0];
+	const previewLocale = entry?.locale ?? "en";
+	const previewMessages = useMemo(() => messagesFor(entry), [entry]);
+	const onLocale = useRef(options.onPreviewLocaleChange);
+	onLocale.current = options.onPreviewLocaleChange;
+	const setPreviewLocale = useCallback((locale) => {
+		setOwnLocale(locale);
+		onLocale.current?.(locale);
+	}, []);
 	useOnChange(inner.history.present, options.onChange);
 	useOnChange(inner.selectedId, options.onSelectedIdChange);
 	useOnChange(inner.mode, options.onModeChange);
@@ -91,7 +110,11 @@ function useFormBuilder(options = {}) {
 		registry,
 		codec,
 		importOptions,
-		newId
+		newId,
+		translations,
+		previewLocale,
+		previewMessages,
+		setPreviewLocale
 	};
 }
 const BuilderContext = /* @__PURE__ */ createContext(null);

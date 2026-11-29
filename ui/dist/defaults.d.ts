@@ -1,6 +1,12 @@
+import { ApiKeyCardDefaults } from "./api-key-card.js";
 import { BulkActionBarDefaults } from "./bulk-action-bar.js";
 import { ContextualHelpDefaults } from "./contextual-help.js";
+import { FilterBarDefaults } from "./filter-bar.js";
+import { NumberFieldDefaults } from "./number-field.js";
+import { OTPFieldDefaults } from "./otp-field.js";
+import { PasswordInputDefaults } from "./password-input.js";
 import { SearchInputDefaults } from "./search-input.js";
+import { SecretInputDefaults } from "./secret-input.js";
 import * as React from "react";
 //#region src/defaults.d.ts
 /** The defaults of every ui part that reads them, one key per part. */
@@ -11,6 +17,18 @@ export interface UIDefaults {
   searchInput?: SearchInputDefaults;
   /** `BulkActionBar`: every word it shows or announces (the datagrid's and the task list's bars read them too). */
   bulkActionBar?: BulkActionBarDefaults;
+  /** `PasswordInput`: the toggle's names and icon, the Caps Lock warning, the strength words and scorer, the masking. */
+  passwordInput?: PasswordInputDefaults;
+  /** `SecretInput`: the masking (`password` or `text`), the paste button, the eye's icon and every word. */
+  secretInput?: SecretInputDefaults;
+  /** `NumberFieldControl`: the steppers' names and icons, whether they show, the formatting locale. */
+  numberField?: NumberFieldDefaults;
+  /** `OTPField`: the box size, the grouping and the words. */
+  otpField?: OTPFieldDefaults;
+  /** `FilterBar`: every word it shows or announces (the task list's filter bar reads them too). */
+  filterBar?: FilterBarDefaults;
+  /** `ApiKeyCard`: how much of a masked key shows, the mask's length and every word. */
+  apiKeyCard?: ApiKeyCardDefaults;
 }
 /** One part's key in {@link UIDefaults}. */
 export type UIDefaultsKey = keyof UIDefaults;

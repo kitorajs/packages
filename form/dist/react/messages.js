@@ -1,7 +1,7 @@
 "use client";
 import { EN_TRANSLATOR, FORM_MESSAGES, createTranslator, withTranslate } from "../core/messages.js";
 import { FormContext } from "./context.js";
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useMemo, useRef, useSyncExternalStore } from "react";
 import { useHasI18nProvider, useLocale, useMessages } from "@kitora/i18n/react";
 import { jsx } from "react/jsx-runtime";
 //#region src/react/messages.tsx
@@ -11,8 +11,9 @@ const MessagesContext = /* @__PURE__ */ createContext({
 	translate: null
 });
 /** Set the locale and/or override single catalog keys for every form and field below. */
-function MessagesProvider({ translator, messages, translate, children }) {
+function MessagesProvider({ translator, messages: given, translate, children }) {
 	const parent = useContext(MessagesContext);
+	const messages = useShallowStable(given);
 	const frame = useMemo(() => ({
 		translator: translator ?? parent.translator,
 		overrides: messages === void 0 ? parent.overrides : {
@@ -30,6 +31,19 @@ function MessagesProvider({ translator, messages, translate, children }) {
 		value: frame,
 		children
 	});
+}
+/** `value`, or the previous one while its own keys hold the same values (one level). */
+function useShallowStable(value) {
+	const ref = useRef(value);
+	if (!shallowEqual(ref.current, value)) ref.current = value;
+	return ref.current;
+}
+function shallowEqual(a, b) {
+	if (a === b) return true;
+	if (a === void 0 || b === void 0) return false;
+	const ka = Object.keys(a);
+	if (ka.length !== Object.keys(b).length) return false;
+	return ka.every((k) => Object.is(a[k], b[k]));
 }
 /**
 * Layer 4: the shared catalog's `form` namespace as a translator when an
@@ -75,13 +89,21 @@ function useProvidedTranslator() {
 function useProvidedTranslate() {
 	return useContext(MessagesContext).translate ?? void 0;
 }
-/** The translator for built-in texts and model texts here (`store`: a form this component created, read instead of the surrounding one): the form's locale (or the provider's, or the shared catalog's, or English) with the provider overrides on top. */
+const NO_SUBSCRIPTION = () => () => void 0;
+/**
+* The translator for built-in texts and model texts here (`store`: a form this component created, read instead of the
+* surrounding one): the form's locale (or the provider's, or the shared catalog's, or English) with the provider
+* overrides on top. Follows the form's `setMessages`: a component that calls it re-renders when the language changes,
+* and only then (a keystroke never reaches it through here).
+*/
 function useMessages$1(store) {
 	const context = useContext(FormContext);
 	const form = store ?? context;
 	const { translator, overrides, translate } = useContext(MessagesContext);
 	const shared = useSharedTranslator();
-	const base = form ? form.messages() : translator ?? shared;
+	const subscribe = form?.subscribeMessages ?? NO_SUBSCRIPTION;
+	const read = () => form ? form.messages() : null;
+	const base = useSyncExternalStore(subscribe, read, read) ?? translator ?? shared;
 	return useMemo(() => {
 		const worded = overrides === null ? base : base.with(overrides);
 		return translate === null || worded.translate !== void 0 ? worded : withTranslate(worded, translate);

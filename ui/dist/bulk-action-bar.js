@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
-import { Toolbar as Toolbar$1, ToolbarButton } from "./toolbar.js";
 import { useUIDefaults } from "./defaults.js";
+import { Toolbar as Toolbar$1, ToolbarButton } from "./toolbar.js";
 import { useMergedRefs, usePresence } from "@kitora/primitives/react";
 import * as React from "react";
 import { X } from "lucide-react";

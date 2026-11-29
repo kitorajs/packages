@@ -827,8 +827,28 @@ function withTranslate(base, translate) {
 		locale: base.locale,
 		t: (key, params) => base.t(key, params),
 		translate,
-		with: (more) => withTranslate(base.with(more), translate)
+		with: (more) => withTranslate(base.with(more), translate),
+		...base.supplied === void 0 ? {} : { supplied: (key) => base.supplied?.(key) ?? true }
 	};
+}
+/** Same text: equal strings, or plural forms with the same categories and words. */
+function sameTemplate(a, b) {
+	if (a === b) return true;
+	if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+	const ka = Object.keys(a);
+	return ka.length === Object.keys(b).length && ka.every((k) => a[k] === b[k]);
+}
+/**
+* A word both the form's catalog and a ui part define (help, password and secret eyes, the filter box's clear button),
+* by one rule, nearest explicit source first: a prop on the use (the caller's, before this is asked), then the catalog's
+* text when the app supplied it ({@link Translator.supplied}: a locale bundle, an override, an `I18nProvider`
+* translation), then `fromUi` (the `UIDefaultsProvider`'s word for that part), then the catalog's own English. So an app
+* that translates through the ui provider writes each word once, an app that translated the catalog keeps it, and an app
+* with neither provider sees the same words as before.
+*/
+function sharedWord(messages, key, fromUi, params) {
+	if (fromUi === void 0 || messages.supplied?.(key) !== false) return messages.t(key, params);
+	return fromUi;
 }
 /** The plural category of `n` in `locale`; `other` for an unknown locale. */
 function pluralCategory(n, locale) {
@@ -840,12 +860,17 @@ function formatMessage$1(template, params = {}, locale = "en") {
 }
 /** Build a translator over a bundle, with optional single-key overrides on top and the app's `translate` for model texts. Plural rules are built once per translator, on first use. */
 function createTranslator(bundle = MESSAGE_BUNDLES.en, overrides = {}, options = {}) {
+	const plain = options.translate === void 0 && Object.keys(overrides).length === 0;
+	if (plain) {
+		const hit = PLAIN_TRANSLATORS.get(bundle.catalog)?.get(bundle.locale);
+		if (hit) return hit;
+	}
 	const catalog = {
 		...bundle.catalog,
 		...overrides
 	};
 	let select = null;
-	return {
+	const out = {
 		locale: bundle.locale,
 		t: (key, params) => {
 			const template = catalog[key];
@@ -856,9 +881,18 @@ function createTranslator(bundle = MESSAGE_BUNDLES.en, overrides = {}, options =
 			locale: bundle.locale,
 			catalog
 		}, more, options),
+		supplied: (key) => !sameTemplate(catalog[key], EN_MESSAGES[key]),
 		...options.translate === void 0 ? {} : { translate: options.translate }
 	};
+	if (plain) {
+		const byLocale = PLAIN_TRANSLATORS.get(bundle.catalog) ?? /* @__PURE__ */ new Map();
+		byLocale.set(bundle.locale, out);
+		PLAIN_TRANSLATORS.set(bundle.catalog, byLocale);
+	}
+	return out;
 }
+/** Translators of bare bundles, by catalog and locale (see `createTranslator`). */
+const PLAIN_TRANSLATORS = /* @__PURE__ */ new WeakMap();
 /** The English translator every store and component falls back to. */
 const EN_TRANSLATOR = /* @__PURE__ */ createTranslator();
 /** A fixed Monday (2024-01-01, UTC): weekday `i` (0 = Monday) is this date plus `i` days. */
@@ -884,4 +918,4 @@ function regionName(code, locale) {
 	}
 }
 //#endregion
-export { DE_MESSAGES, EN_MESSAGES, EN_TRANSLATOR, FORM_MESSAGES, MESSAGE_BUNDLES, PLURAL_CATEGORIES, PLURAL_PARAM, createTranslator, formatMessage$1 as formatMessage, interpolate, pluralCategory, regionName, weekdayName, withTranslate };
+export { DE_MESSAGES, EN_MESSAGES, EN_TRANSLATOR, FORM_MESSAGES, MESSAGE_BUNDLES, PLURAL_CATEGORIES, PLURAL_PARAM, createTranslator, formatMessage$1 as formatMessage, interpolate, pluralCategory, regionName, sharedWord, weekdayName, withTranslate };

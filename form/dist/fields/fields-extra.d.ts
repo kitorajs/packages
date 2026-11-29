@@ -33,7 +33,7 @@ export declare function SecretField({ name, ref, inputProps, pasteButton, readCl
    * readers; right for most apps), or `"text"`, a text input masked with CSS that no password manager takes for a
    * credential (for when a browser's own manager keeps offering to save tokens; a screen reader can read it aloud, and
    * the field's description says so). Falls back to `"password"` where the browser cannot mask a text input.
-   * @default the nearest `FieldConfigProvider`'s `secretMasking` (`"password"`)
+   * @default the nearest `FieldConfigProvider`'s `secretMasking`, then `UIDefaultsProvider secretInput.masking`, then `"password"`
    */
   masking?: MaskingMode;
   /**

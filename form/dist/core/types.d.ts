@@ -191,7 +191,7 @@ export type LeaveReason = (typeof LEAVE_REASONS)[number];
  * form-level aggregate (status, issues, dirtiness) emits one, because the
  * form-level React hooks re-read on events. Canonical list: {@link FORM_EVENT_TYPES}.
  */
-export declare const FORM_EVENT_TYPES: readonly ["focus", "blur", "change", "validate", "step", "submit", "abandon", "leave", "status", "reset", "commit", "errors", "error", "load", "work", "context"];
+export declare const FORM_EVENT_TYPES: readonly ["focus", "blur", "change", "validate", "step", "submit", "abandon", "leave", "status", "reset", "commit", "errors", "error", "load", "work", "context", "messages"];
 /** An event-bus event kind (see {@link FORM_EVENT_TYPES}). */
 export type FormEventType = (typeof FORM_EVENT_TYPES)[number];
 /**
@@ -289,6 +289,11 @@ export type FormEvent =
 (FormEventBase & {
   type: "context";
   keys: string[];
+}) |
+/** `setMessages` switched the form's language; `locale` is the new catalog's. Shown issues already carry their new text. */
+(FormEventBase & {
+  type: "messages";
+  locale: string;
 });
 /** The event of one type, e.g. `FormEventOf<"change">`. */
 export type FormEventOf<K extends FormEventType> = Extract<FormEvent, {

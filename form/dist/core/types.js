@@ -60,7 +60,8 @@ const FORM_EVENT_TYPES = [
 	"error",
 	"load",
 	"work",
-	"context"
+	"context",
+	"messages"
 ];
 //#endregion
 export { BUSY_STATUSES, FORM_EVENT_TYPES, LEAVE_REASONS, LOAD_STATUSES, REQUIRED_MESSAGE, SUBMIT_STATUSES };

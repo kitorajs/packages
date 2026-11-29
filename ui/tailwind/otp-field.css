@@ -4,5 +4,6 @@
      @import "@kitora/primitives/styles.css";
      @import "@kitora/ui/tailwind/otp-field.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
+@import "./defaults.css";
 @import "./utils.css";
 @source "../dist/otp-field.js";

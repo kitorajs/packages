@@ -7,6 +7,6 @@ import { BuilderPalette } from "./palette.js";
 import { BuilderPreview, FormPreview } from "./preview.js";
 import { BuilderProperties } from "./properties.js";
 import { BuilderPanes, BuilderRoot, BuilderWorkspace, DEFAULT_PANES, DEFAULT_PANE_SIZES } from "./root.js";
-import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton } from "./toolbar.js";
+import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderPreviewLocale, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton } from "./toolbar.js";
 import { FormBuilder } from "./form-builder.js";
-export { BuilderCanvas, BuilderFieldCount, BuilderJsonButton, BuilderJsonDialog, BuilderJsonPanel, BuilderModeSwitch, BuilderPalette, BuilderPanes, BuilderPreview, BuilderProblemsButton, BuilderProperties, BuilderRedoButton, BuilderRoot, BuilderSlotsProvider, BuilderToolbar, BuilderUndoButton, BuilderWorkspace, DEFAULT_PANES, DEFAULT_PANE_SIZES, FieldPreview, FormBuilder, FormPreview, TypeIcon, useBuilderSlots };
+export { BuilderCanvas, BuilderFieldCount, BuilderJsonButton, BuilderJsonDialog, BuilderJsonPanel, BuilderModeSwitch, BuilderPalette, BuilderPanes, BuilderPreview, BuilderPreviewLocale, BuilderProblemsButton, BuilderProperties, BuilderRedoButton, BuilderRoot, BuilderSlotsProvider, BuilderToolbar, BuilderUndoButton, BuilderWorkspace, DEFAULT_PANES, DEFAULT_PANE_SIZES, FieldPreview, FormBuilder, FormPreview, TypeIcon, useBuilderSlots };

@@ -1174,6 +1174,13 @@ export interface Translator {
   with(overrides: Partial<MessageCatalog>): Translator;
   /** The app's lookup for model texts written as `{ t, default }` (see {@link TranslateText}); none = each text's `default`. */
   readonly translate?: TranslateText;
+  /**
+   * Whether the app supplied this key's text: it differs from the built-in English (a locale bundle, an override, an
+   * `I18nProvider` translation). A word a ui part also defines (help, password and secret eyes, the filter box) is taken
+   * from the catalog only when supplied; otherwise the `UIDefaultsProvider`'s word shows, then the catalog's English
+   * (see `sharedWord`). A translator without it counts every key as supplied.
+   */
+  supplied?(key: MessageKey): boolean;
 }
 /**
  * The app's translation of one model text (a label, a description, a placeholder, an option label, a rule's message, help
@@ -1187,6 +1194,15 @@ export type TranslateText = (key: string, defaultText: string, locale: string) =
  * it. Without a function, `base` itself.
  */
 export declare function withTranslate(base: Translator, translate: TranslateText | undefined): Translator;
+/**
+ * A word both the form's catalog and a ui part define (help, password and secret eyes, the filter box's clear button),
+ * by one rule, nearest explicit source first: a prop on the use (the caller's, before this is asked), then the catalog's
+ * text when the app supplied it ({@link Translator.supplied}: a locale bundle, an override, an `I18nProvider`
+ * translation), then `fromUi` (the `UIDefaultsProvider`'s word for that part), then the catalog's own English. So an app
+ * that translates through the ui provider writes each word once, an app that translated the catalog keeps it, and an app
+ * with neither provider sees the same words as before.
+ */
+export declare function sharedWord(messages: Translator, key: MessageKey, fromUi: string | undefined, params?: MessageParams): string;
 /** The plural category of `n` in `locale`; `other` for an unknown locale. */
 export declare function pluralCategory(n: number, locale: string): PluralCategory;
 /** Render one template: pick the plural form by `params.n`, then fill the placeholders. */

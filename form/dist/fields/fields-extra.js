@@ -1,4 +1,5 @@
 "use client";
+import { sharedWord } from "../core/messages.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue, useFieldConfig } from "./field-config.js";
@@ -10,6 +11,7 @@ import { useOverlaySurface } from "./overlay.js";
 import { SheetSearchSelect } from "./sheet-select.js";
 import { useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { useUIDefaults } from "@kitora/ui/defaults";
 import { Combobox } from "@kitora/collections/ui";
 import { OtpField } from "@kitora/pickers/ui";
 import { PasswordInput } from "@kitora/ui/password-input";
@@ -30,6 +32,7 @@ const PASSWORD_MASK_MAX = 12;
 function PasswordField({ name, new: isNew = false, ref, inputProps, ...rest }) {
 	const f = useField(name, fieldOptions(secretDefaults(rest), "password"));
 	const msg = useMessages();
+	const ui = useUIDefaults("passwordInput").labels;
 	const text = typeof f.value === "string" ? f.value : "";
 	const adorn = useAdornments(f.name, f.value, rest.prefix, rest.suffix);
 	return /* @__PURE__ */ jsx(FieldShell, {
@@ -64,8 +67,8 @@ function PasswordField({ name, new: isNew = false, ref, inputProps, ...rest }) {
 				...nativeAttrs(rest, isNew ? "new-password" : "current-password"),
 				dir: rest.dir ?? "ltr",
 				labels: {
-					show: msg.t("password.show"),
-					hide: msg.t("password.hide")
+					show: sharedWord(msg, "password.show", ui?.show),
+					hide: sharedWord(msg, "password.hide", ui?.hide)
 				},
 				value: f.value ?? "",
 				placeholder: rest.placeholder,
@@ -101,6 +104,7 @@ function SecretField({ name, ref, inputProps, pasteButton = false, readClipboard
 	const f = useField(name, fieldOptions(secretDefaults(rest), "secret"));
 	const msg = useMessages();
 	const config = useFieldConfig();
+	const ui = useUIDefaults("secretInput").labels;
 	const text = typeof f.value === "string" ? f.value : "";
 	const adorn = useAdornments(f.name, f.value, rest.prefix, rest.suffix);
 	return /* @__PURE__ */ jsx(FieldShell, {
@@ -140,12 +144,12 @@ function SecretField({ name, ref, inputProps, pasteButton = false, readClipboard
 				pasteButton,
 				readClipboard,
 				labels: {
-					show: msg.t("secret.show"),
-					hide: msg.t("secret.hide"),
-					paste: msg.t("secret.paste"),
-					pasteRefused: msg.t("secret.pasteRefused"),
-					pasteEmpty: msg.t("secret.pasteEmpty"),
-					maskingHint: msg.t("secret.maskingHint")
+					show: sharedWord(msg, "secret.show", ui?.show),
+					hide: sharedWord(msg, "secret.hide", ui?.hide),
+					paste: sharedWord(msg, "secret.paste", ui?.paste),
+					pasteRefused: sharedWord(msg, "secret.pasteRefused", ui?.pasteRefused),
+					pasteEmpty: sharedWord(msg, "secret.pasteEmpty", ui?.pasteEmpty),
+					maskingHint: sharedWord(msg, "secret.maskingHint", ui?.maskingHint)
 				},
 				placeholder: rest.placeholder,
 				disabled: rest.disabled || f.disabled,

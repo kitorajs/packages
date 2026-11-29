@@ -426,6 +426,18 @@ export interface FormStore<T extends object, TOut = T, TResult = unknown> {
   capability<K extends keyof Capabilities>(name: K): Capabilities[K] | undefined;
   /** The form's message catalog (config `messages`, default English): every built-in text the core and the React layers render. */
   messages(): Translator;
+  /**
+   * Switch the form's language on a live form: the catalog (`messages`, default English, its locale included) and the
+   * app's `translate` for `{ t, default }` model texts, the same two inputs as the config. Values, dirty and touched
+   * state, history, focus and the wizard step are untouched; nothing is validated again, so the same issues show.
+   * Each shown client issue and model warning is re-resolved in the new language (its rules re-run synchronously for
+   * that path alone). An issue that came from an async validator, a server issue and a schema issue keep their text: the
+   * app re-requests those when it wants them translated. Listeners of {@link FormStore.subscribeMessages} are told
+   * once. A call with the current translator and function is a no-op.
+   */
+  setMessages(messages?: Translator, translate?: TranslateText): void;
+  /** Listen for {@link FormStore.setMessages}: what renders built-in or model texts re-renders, nothing else. */
+  subscribeMessages(listener: Listener): Unsubscribe;
   /** Save one field again (after an autosave error). No-op without `autosave` config. */
   retrySave(path: string): void;
   destroy(): void;

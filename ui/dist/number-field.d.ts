@@ -23,6 +23,11 @@ declare function NumberFieldScrubAreaCursor({ className, children, ...props }: N
 /** The input props a host may add to a preset's input (the field owns the value, the type, the role and the bounds). */
 export type NumberFieldControlInputProps = Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "type" | "min" | "max" | "step" | "role">;
 /**
+ * The `NumberFieldControl` props an app sets once (`UIDefaultsProvider numberField`): the steppers' names and icons,
+ * whether they show, and the formatting locale. `labels` and `icons` merge with the use's own.
+ */
+export type NumberFieldDefaults = Partial<Pick<NumberFieldControlProps, "labels" | "icons" | "steppers" | "locale">>;
+/**
  * A `NumberFieldInput` `render` that runs the field's own `onChange`, `onKeyDown` and `onBlur` first and then the host's, so a host
  * handler sees the committed value (the primitives' parts run a caller's handlers first). `NumberFieldControl`'s `inputProps` and the
  * pickers kit's `NumberInput.Input` use it.
@@ -79,6 +84,6 @@ export interface NumberFieldControlProps extends NumberFieldOptions {
  * input has focus, `locale`, `format`, `formatter`, `min`, `max`, `step`, `largeStep`). `name` posts the raw number. The pickers kit's
  * `NumberInput` renders this with its own look and its catalog's stepper names.
  */
-declare function NumberFieldControl({ id, name, form, required, placeholder, steppers, labels: labelsProp, icons, className, classNames, inputProps, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, ...options }: NumberFieldControlProps): import("react/jsx-runtime").JSX.Element;
+declare function NumberFieldControl(inProps: NumberFieldControlProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { NumberField, NumberFieldControl, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput, NumberFieldScrubArea, NumberFieldScrubAreaCursor, renderWithFieldHandlersFirst };

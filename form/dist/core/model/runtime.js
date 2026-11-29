@@ -182,6 +182,8 @@ function createModelRuntime(initial, host, registry, loaders) {
 	let resourcePaths = /* @__PURE__ */ new Set();
 	const stateChanges = /* @__PURE__ */ new Set();
 	const validationTokens = /* @__PURE__ */ new Map();
+	/** Paths whose current model issue an async rule produced: `relabel` leaves their text alone. */
+	const asyncIssues = /* @__PURE__ */ new Set();
 	const isActive = (path) => {
 		if (inactive.size === 0 || path === "") return true;
 		for (const p of prefixes(path)) if (inactive.has(p)) return false;
@@ -883,12 +885,18 @@ function createModelRuntime(initial, host, registry, loaders) {
 				};
 				pending.push(res.then((m) => {
 					settled();
-					if (m !== void 0 && !token.signal.aborted) issues.set(p, m);
+					if (m !== void 0 && !token.signal.aborted) {
+						issues.set(p, m);
+						asyncIssues.add(p);
+					}
 				}, (e) => {
 					settled();
 					throw e;
 				}));
-			} else if (res !== void 0) issues.set(p, res);
+			} else {
+				asyncIssues.delete(p);
+				if (res !== void 0) issues.set(p, res);
+			}
 			if (warn.length) {
 				const w = runRules(warn, p, value, inst, false, token.signal);
 				if (typeof w === "string") warnings.push({
@@ -939,7 +947,85 @@ function createModelRuntime(initial, host, registry, loaders) {
 		};
 		return pending.length ? Promise.all(pending).then(finish) : finish();
 	}
+	/** A rule list's synchronous answer for one path; an async answer is dropped (its run aborted) and reads as none. */
+	function syncAnswer(rules, path, value, inst) {
+		const ctl = new AbortController();
+		const out = runRules(rules, path, value, inst, false, ctl.signal);
+		if (!(out instanceof Promise)) return out;
+		ctl.abort();
+		out.catch(() => void 0);
+	}
+	function relabelModel(shown, warned) {
+		const values = host.values();
+		const out = /* @__PURE__ */ new Map();
+		const warnings = /* @__PURE__ */ new Map();
+		const live = (pi) => {
+			const active = pi.insts.filter((i) => i.active);
+			return {
+				inst: active[0] ?? pi.insts[0],
+				rules: active.flatMap((i) => rulesOf(i).rules),
+				warn: active.flatMap((i) => rulesOf(i).warn)
+			};
+		};
+		const rowFlags = /* @__PURE__ */ new Map();
+		for (const arrayPath of Array.from(countIssues.keys())) {
+			const pi = info.get(arrayPath);
+			if (!pi) continue;
+			const { inst, rules } = live(pi);
+			const fresh = countRowIssues(rules, arrayPath, getIn(values, arrayPath), inst);
+			countIssues.set(arrayPath, fresh);
+			for (const i of fresh) if (shown.has(i.path) && !rowFlags.has(i.path)) rowFlags.set(i.path, i.message);
+		}
+		for (const p of shown) {
+			if (asyncIssues.has(p)) continue;
+			const pi = info.get(p);
+			if (!pi || !pi.checked || !pi.state.active || pi.state.disabled) continue;
+			const value = getIn(values, p);
+			let message;
+			if (pi.state.required && (isEmptyValue(value) || value === false)) message = pi.requiredMessage;
+			else if (pi.state.options && !isEmptyValue(value) && !isOffered(optionValues(pi.state.options), value)) message = host.messages().t("staleOption");
+			else {
+				const { inst, rules } = live(pi);
+				message = syncAnswer(rules, p, value, inst);
+			}
+			if (message !== void 0) out.set(p, message);
+		}
+		for (const v of def.validate ?? []) {
+			const fields = { ...v };
+			const target = v.rule === "assert" && typeof fields.path === "string" ? resolveRef(fields.path, []) : "";
+			if (!shown.has(target) || out.has(target) || asyncIssues.has(target)) continue;
+			const res = syncAnswer([v], target, getIn(values, target), {
+				node: {
+					kind: "scope",
+					children: []
+				},
+				scopes: [],
+				active: true,
+				disabled: false,
+				readOnly: false
+			});
+			if (res !== void 0) out.set(target, res);
+		}
+		for (const [p, m] of rowFlags) if (!out.has(p)) out.set(p, m);
+		for (const p of warned) {
+			const pi = info.get(p);
+			if (!pi || !pi.state.active) continue;
+			const { inst, warn } = live(pi);
+			if (warn.length === 0) continue;
+			const w = syncAnswer(warn, p, getIn(values, p), inst);
+			if (w !== void 0) warnings.set(p, w);
+		}
+		for (const p of Array.from(modelIssues.keys())) {
+			const m = out.get(p);
+			if (m !== void 0) modelIssues.set(p, m);
+		}
+		return {
+			issues: out,
+			warnings
+		};
+	}
 	return {
+		relabel: relabelModel,
 		setDef(next) {
 			def = next;
 			compiled = compile(def, extraDerived);
@@ -1043,6 +1129,9 @@ function createModelRuntime(initial, host, registry, loaders) {
 			computed = remapMap(computed);
 			lastOptions = remapMap(lastOptions);
 			modelIssues = remapMap(modelIssues);
+			const movedAsync = remapSet(asyncIssues);
+			asyncIssues.clear();
+			for (const p of movedAsync) asyncIssues.add(p);
 			const nextCount = /* @__PURE__ */ new Map();
 			for (const [p, list] of countIssues) {
 				const np = remap(p);

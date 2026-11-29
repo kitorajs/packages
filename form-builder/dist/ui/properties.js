@@ -4,9 +4,10 @@ import { CONDITION_OPS, VALUE_OPS, coerceConditionValue, parseCondition, toExpr 
 import { allFields, findItem } from "../core/tree.js";
 import { BOOLEAN_TYPES, MULTI_OPTION_TYPES, NUMBER_TYPES, OPTION_TYPES, PLACEHOLDER_TYPES, TEXT_TYPES, entryFor } from "../core/catalog.js";
 import { isValidName } from "../core/problems.js";
+import { textDefault, withTextDefault } from "../core/text.js";
 import { useBuilder } from "../react/context.js";
 import { TypeIcon } from "./icons.js";
-import { BareInput, Check as Check$1, MenuSelect, PanelSection, Segmented, TextArea, TextInput } from "./controls.js";
+import { BareInput, Check as Check$1, MenuSelect, PanelSection, Segmented, TextInput, TextKeyInput, TextValueInput } from "./controls.js";
 import { textOf } from "@kitora/form/core";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -115,6 +116,13 @@ function ProblemList({ itemId }) {
 		}, p.message))
 	});
 }
+/** A rule with its message, or without one when the message is empty. */
+function withMessage(rule, message) {
+	return message === void 0 ? rule : {
+		...rule,
+		message
+	};
+}
 function FieldProperties({ item }) {
 	const { dispatch, palette, doc } = useBuilder();
 	const { node } = item;
@@ -125,7 +133,6 @@ function FieldProperties({ item }) {
 		edit: fn,
 		mergeKey: key === void 0 ? void 0 : `${key}:${item.id}`
 	});
-	const text = (v) => v === "" ? void 0 : v;
 	const parent = findItem(doc, item.id);
 	const parentCols = parent && parent.parentId !== "root" ? findItem(doc, parent.parentId) : null;
 	const inGrid = parentCols !== null && parentCols.item.kind === "section" && typeof parentCols.item.node.cols === "number" && parentCols.item.node.cols > 1;
@@ -140,13 +147,13 @@ function FieldProperties({ item }) {
 		/* @__PURE__ */ jsxs(PanelSection, {
 			title: "Field",
 			children: [
-				/* @__PURE__ */ jsx(TextInput, {
+				/* @__PURE__ */ jsx(TextValueInput, {
 					label: "Label",
-					value: node.label === void 0 ? "" : textOf(node.label),
-					onChange: (v) => edit((n) => ({
+					value: node.label,
+					onChange: (t, part) => edit((n) => ({
 						...n,
-						label: text(v)
-					}), "label")
+						label: t
+					}), `label-${part}`)
 				}),
 				/* @__PURE__ */ jsx(TextInput, {
 					label: "Name",
@@ -160,21 +167,21 @@ function FieldProperties({ item }) {
 						name: v.replace(/\s+/g, "")
 					})
 				}),
-				/* @__PURE__ */ jsx(TextInput, {
+				/* @__PURE__ */ jsx(TextValueInput, {
 					label: "Help text",
-					value: node.description === void 0 ? "" : textOf(node.description),
-					onChange: (v) => edit((n) => ({
+					value: node.description,
+					onChange: (t, part) => edit((n) => ({
 						...n,
-						description: text(v)
-					}), "description")
+						description: t
+					}), `description-${part}`)
 				}),
-				PLACEHOLDER_TYPES.has(node.type) ? /* @__PURE__ */ jsx(TextInput, {
+				PLACEHOLDER_TYPES.has(node.type) ? /* @__PURE__ */ jsx(TextValueInput, {
 					label: "Placeholder",
-					value: node.placeholder === void 0 ? "" : textOf(node.placeholder),
-					onChange: (v) => edit((n) => ({
+					value: node.placeholder,
+					onChange: (t, part) => edit((n) => ({
 						...n,
-						placeholder: text(v)
-					}), "placeholder")
+						placeholder: t
+					}), `placeholder-${part}`)
 				}) : null,
 				inGrid ? /* @__PURE__ */ jsx(MenuSelect, {
 					label: "Width",
@@ -268,14 +275,14 @@ function RequiredSection({ item }) {
 					required: c ?? void 0
 				}), key === void 0 ? void 0 : `required-${key}`)
 			}) : null,
-			mode !== "never" ? /* @__PURE__ */ jsx(TextInput, {
+			mode !== "never" ? /* @__PURE__ */ jsx(TextValueInput, {
 				label: "Message when empty",
 				placeholder: "This field is required",
-				value: node.requiredMessage === void 0 ? "" : textOf(node.requiredMessage),
-				onChange: (v) => edit((n) => ({
+				value: node.requiredMessage,
+				onChange: (t, part) => edit((n) => ({
 					...n,
-					requiredMessage: v === "" ? void 0 : v
-				}), "requiredMessage")
+					requiredMessage: t
+				}), `requiredMessage-${part}`)
 			}) : null
 		]
 	});
@@ -468,8 +475,8 @@ function OptionsSection({ item }) {
 				children: [
 					/* @__PURE__ */ jsx(BareInput, {
 						label: `Option ${i + 1} label`,
-						value: textOf(o.label),
-						onChange: (v) => update(i, { label: v }, "label")
+						value: textDefault(o.label),
+						onChange: (v) => update(i, { label: withTextDefault(o.label, v) ?? "" }, "label")
 					}),
 					/* @__PURE__ */ jsx(BareInput, {
 						label: `Option ${i + 1} value`,
@@ -498,6 +505,15 @@ function OptionsSection({ item }) {
 								children: /* @__PURE__ */ jsx(X, { className: "size-3" })
 							})
 						]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						role: "cell",
+						className: "col-span-3 empty:hidden",
+						children: /* @__PURE__ */ jsx(TextKeyInput, {
+							label: `Option ${i + 1} label`,
+							value: o.label,
+							onChange: (t) => update(i, { label: t ?? "" }, "labelKey")
+						})
 					})
 				]
 			}, i))]
@@ -630,35 +646,48 @@ function RulesSection({ item }) {
 	const numberRule = (name, label) => {
 		const r = ruleOf(node.rules, name);
 		const value = r && "value" in r && typeof r.value === "number" ? String(r.value) : "";
-		const message = r?.message === void 0 ? "" : textOf(r.message);
+		const message = r?.message;
 		return /* @__PURE__ */ jsxs("div", {
 			className: "grid grid-cols-[88px_1fr] items-center gap-1",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "text-[12px] text-muted-foreground",
-				children: label
-			}), /* @__PURE__ */ jsxs("div", {
-				className: "grid grid-cols-[64px_1fr] gap-1",
-				children: [/* @__PURE__ */ jsx(BareInput, {
-					label,
-					type: "number",
-					value,
-					placeholder: "—",
-					onChange: (v) => setRule(name, v.trim() === "" || !Number.isFinite(Number(v)) ? void 0 : {
-						rule: name,
-						value: Number(v),
-						...message ? { message } : {}
-					}, "value")
-				}), /* @__PURE__ */ jsx(BareInput, {
-					label: `${label} message`,
-					value: message,
-					placeholder: "Default message",
-					onChange: (v) => r && setRule(name, {
-						rule: name,
-						value: Number(value),
-						...v ? { message: v } : {}
-					}, "message")
-				})]
-			})]
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: "text-[12px] text-muted-foreground",
+					children: label
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "grid grid-cols-[64px_1fr] gap-1",
+					children: [/* @__PURE__ */ jsx(BareInput, {
+						label,
+						type: "number",
+						value,
+						placeholder: "—",
+						onChange: (v) => setRule(name, v.trim() === "" || !Number.isFinite(Number(v)) ? void 0 : {
+							rule: name,
+							value: Number(v),
+							...message !== void 0 ? { message } : {}
+						}, "value")
+					}), /* @__PURE__ */ jsx(BareInput, {
+						label: `${label} message`,
+						value: textDefault(message),
+						placeholder: "Default message",
+						onChange: (v) => r && setRule(name, withMessage({
+							rule: name,
+							value: Number(value)
+						}, withTextDefault(message, v)), "message")
+					})]
+				}),
+				r ? /* @__PURE__ */ jsx("div", {
+					className: "col-start-2",
+					children: /* @__PURE__ */ jsx(TextKeyInput, {
+						label: `${label} message`,
+						value: message,
+						onChange: (t) => setRule(name, withMessage({
+							rule: name,
+							value: Number(value)
+						}, t), "messageKey")
+					})
+				}) : null
+			]
 		}, name);
 	};
 	const flagRule = (name, label) => /* @__PURE__ */ jsx(Check$1, {
@@ -668,7 +697,7 @@ function RulesSection({ item }) {
 	}, name);
 	const pattern = ruleOf(node.rules, "pattern");
 	const patternValue = pattern && "value" in pattern && typeof pattern.value === "string" ? pattern.value : "";
-	const patternMessage = pattern?.message === void 0 ? "" : textOf(pattern.message);
+	const patternMessage = pattern?.message;
 	return /* @__PURE__ */ jsxs(PanelSection, {
 		title: "Validation",
 		children: [
@@ -677,32 +706,45 @@ function RulesSection({ item }) {
 				numberRule("maxLength", "Max length"),
 				/* @__PURE__ */ jsxs("div", {
 					className: "grid grid-cols-[88px_1fr] items-center gap-1",
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "text-[12px] text-muted-foreground",
-						children: "Pattern"
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-[1fr_1fr] gap-1",
-						children: [/* @__PURE__ */ jsx(BareInput, {
-							label: "Pattern",
-							mono: true,
-							value: patternValue,
-							placeholder: "^[A-Z]+$",
-							onChange: (v) => setRule("pattern", v === "" ? void 0 : {
-								rule: "pattern",
-								value: v,
-								...patternMessage ? { message: patternMessage } : {}
-							}, "value")
-						}), /* @__PURE__ */ jsx(BareInput, {
-							label: "Pattern message",
-							value: patternMessage,
-							placeholder: "Default message",
-							onChange: (v) => pattern && setRule("pattern", {
-								rule: "pattern",
+					children: [
+						/* @__PURE__ */ jsx("span", {
+							className: "text-[12px] text-muted-foreground",
+							children: "Pattern"
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "grid grid-cols-[1fr_1fr] gap-1",
+							children: [/* @__PURE__ */ jsx(BareInput, {
+								label: "Pattern",
+								mono: true,
 								value: patternValue,
-								...v ? { message: v } : {}
-							}, "message")
-						})]
-					})]
+								placeholder: "^[A-Z]+$",
+								onChange: (v) => setRule("pattern", v === "" ? void 0 : {
+									rule: "pattern",
+									value: v,
+									...patternMessage !== void 0 ? { message: patternMessage } : {}
+								}, "value")
+							}), /* @__PURE__ */ jsx(BareInput, {
+								label: "Pattern message",
+								value: textDefault(patternMessage),
+								placeholder: "Default message",
+								onChange: (v) => pattern && setRule("pattern", withMessage({
+									rule: "pattern",
+									value: patternValue
+								}, withTextDefault(patternMessage, v)), "message")
+							})]
+						}),
+						pattern ? /* @__PURE__ */ jsx("div", {
+							className: "col-start-2",
+							children: /* @__PURE__ */ jsx(TextKeyInput, {
+								label: "Pattern message",
+								value: patternMessage,
+								onChange: (t) => setRule("pattern", withMessage({
+									rule: "pattern",
+									value: patternValue
+								}, t), "messageKey")
+							})
+						}) : null
+					]
 				}),
 				/* @__PURE__ */ jsxs("div", {
 					className: "flex gap-4",
@@ -816,27 +858,28 @@ function ContainerProperties({ item }) {
 			/* @__PURE__ */ jsxs(PanelSection, {
 				title: "Section",
 				children: [
-					/* @__PURE__ */ jsx(TextInput, {
+					/* @__PURE__ */ jsx(TextValueInput, {
 						label: "Title",
-						value: item.node.title === void 0 ? "" : textOf(item.node.title),
-						onChange: (v) => edit((x) => x.kind === "section" ? {
+						value: item.node.title,
+						onChange: (t, part) => edit((x) => x.kind === "section" ? {
 							...x,
 							node: {
 								...x.node,
-								title: v === "" ? void 0 : v
+								title: t
 							}
-						} : x, "title")
+						} : x, `title-${part}`)
 					}),
-					/* @__PURE__ */ jsx(TextArea, {
+					/* @__PURE__ */ jsx(TextValueInput, {
 						label: "Description",
-						value: item.node.description === void 0 ? "" : textOf(item.node.description),
-						onChange: (v) => edit((x) => x.kind === "section" ? {
+						multiline: true,
+						value: item.node.description,
+						onChange: (t, part) => edit((x) => x.kind === "section" ? {
 							...x,
 							node: {
 								...x.node,
-								description: v === "" ? void 0 : v
+								description: t
 							}
-						} : x, "description")
+						} : x, `description-${part}`)
 					}),
 					/* @__PURE__ */ jsxs("div", {
 						className: "flex flex-col gap-1",
@@ -879,16 +922,16 @@ function ContainerProperties({ item }) {
 		/* @__PURE__ */ jsx(ProblemList, { itemId: item.id }),
 		/* @__PURE__ */ jsxs(PanelSection, {
 			title: "Step",
-			children: [/* @__PURE__ */ jsx(TextInput, {
+			children: [/* @__PURE__ */ jsx(TextValueInput, {
 				label: "Label",
-				value: item.node.label === void 0 ? "" : textOf(item.node.label),
-				onChange: (v) => edit((x) => x.kind === "step" ? {
+				value: item.node.label,
+				onChange: (t, part) => edit((x) => x.kind === "step" ? {
 					...x,
 					node: {
 						...x.node,
-						label: v === "" ? void 0 : v
+						label: t
 					}
-				} : x, "label")
+				} : x, `label-${part}`)
 			}), /* @__PURE__ */ jsx(TextInput, {
 				label: "Step id",
 				mono: true,

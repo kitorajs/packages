@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview, undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.",
+  "description": "Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview (in a chosen language, with each text's translation key in the properties panel), undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.",
   "keywords": [
     "kitora",
     "react",
@@ -70,13 +70,13 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261129-2165b21&path:/collections",
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-2165b21&path:/dnd",
-    "@kitora/dock": "github:kitorajs/packages#snap-20261129-2165b21&path:/dock",
-    "@kitora/form": "github:kitorajs/packages#snap-20261129-2165b21&path:/form",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-2165b21&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-2165b21&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261129-2165b21&path:/ui",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261129-492a25a&path:/collections",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-492a25a&path:/dnd",
+    "@kitora/dock": "github:kitorajs/packages#snap-20261129-492a25a&path:/dock",
+    "@kitora/form": "github:kitorajs/packages#snap-20261129-492a25a&path:/form",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-492a25a&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-492a25a&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261129-492a25a&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

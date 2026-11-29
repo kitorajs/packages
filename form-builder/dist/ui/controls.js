@@ -1,4 +1,6 @@
 "use client";
+import { textDefault, textEntry, textKey, withTextDefault, withTextKey } from "../core/text.js";
+import { useBuilder } from "../react/context.js";
 import { useId, useRef } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -70,6 +72,64 @@ function BareInput({ value, onChange, label, placeholder, mono, type = "text", c
 		placeholder,
 		onChange: (e) => onChange(e.target.value),
 		className: cn(INPUT, mono && "font-mono text-[12px]", type === "number" && "tabular-nums", className)
+	});
+}
+/**
+* A model text's editor: its default words, and, when the builder has a `translations` setting, its key beside them and
+* whether the preview's language has an entry for it. Editing the words keeps the key; a key turns plain words into a
+* keyed text with those words as its default; clearing both removes the text.
+*/
+function TextValueInput({ label, value, onChange, placeholder, multiline }) {
+	const words = textDefault(value);
+	return /* @__PURE__ */ jsxs("div", {
+		className: "flex flex-col gap-1",
+		"data-fb-text": "",
+		children: [multiline ? /* @__PURE__ */ jsx(TextArea, {
+			label,
+			value: words,
+			onChange: (v) => onChange(withTextDefault(value, v), "default")
+		}) : /* @__PURE__ */ jsx(TextInput, {
+			label,
+			value: words,
+			placeholder,
+			onChange: (v) => onChange(withTextDefault(value, v), "default")
+		}), /* @__PURE__ */ jsx(TextKeyInput, {
+			label,
+			value,
+			onChange: (next) => onChange(next, "key")
+		})]
+	});
+}
+/** A text's key and its entry in the preview's language, under a text control; nothing without a `translations` setting. */
+function TextKeyInput({ label, value, onChange }) {
+	const { translations, previewLocale } = useBuilder();
+	if (!translations) return null;
+	const key = textKey(value);
+	const entry = key === "" ? null : textEntry(value, translations.translate, previewLocale);
+	const status = key === "" ? "No key: shown as written in every language" : entry === null ? `${previewLocale}: no entry, the default shows` : `${previewLocale}: ${entry}`;
+	return /* @__PURE__ */ jsxs("div", {
+		className: "grid grid-cols-[auto_1fr] items-center gap-1.5",
+		"data-fb-text-key": key || void 0,
+		"data-fb-entry": key === "" ? void 0 : entry === null ? "missing" : "found",
+		children: [
+			/* @__PURE__ */ jsx("span", {
+				className: "text-[11px] text-muted-foreground",
+				children: "Key"
+			}),
+			/* @__PURE__ */ jsx(BareInput, {
+				label: `${label} key`,
+				mono: true,
+				value: key,
+				placeholder: "none",
+				onChange: (v) => onChange(withTextKey(value, v.replace(/\s+/g, ""))),
+				className: "h-6 text-[11px]"
+			}),
+			/* @__PURE__ */ jsx("span", {
+				className: cn("col-span-2 truncate text-[11px]", key !== "" && entry === null ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"),
+				title: status,
+				children: status
+			})
+		]
 	});
 }
 function TextArea({ label, value, onChange, rows = 2 }) {
@@ -170,4 +230,4 @@ function Check({ label, checked, onChange }) {
 	});
 }
 //#endregion
-export { BareInput, Check, MenuSelect, PanelSection, Row, Segmented, TextArea, TextInput };
+export { BareInput, Check, MenuSelect, PanelSection, Row, Segmented, TextArea, TextInput, TextKeyInput, TextValueInput };

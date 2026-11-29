@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { useControlled } from "@kitora/primitives/react";
 import * as React from "react";
 import { Check, CircleAlert, Copy, Eye, EyeOff, RotateCw } from "lucide-react";
@@ -41,7 +42,9 @@ function useApiKeyCard() {
 	return context;
 }
 /** The card's surface and state. Its parts read the state from context. */
-function ApiKeyCardRoot({ value, showChars = 4, maskLength, revealed: revealedProp, defaultRevealed = false, onRevealedChange, canReveal = true, copyable = true, onCopy, onRotate, rotating = false, labels: labelsProp, className, children, ...props }) {
+function ApiKeyCardRoot(inProps) {
+	const d = useUIDefaults("apiKeyCard");
+	const { value, showChars = 4, maskLength, revealed: revealedProp, defaultRevealed = false, onRevealedChange, canReveal = true, copyable = true, onCopy, onRotate, rotating = false, labels: labelsProp, className, children, ...props } = withDefaults(d, inProps);
 	const labels = {
 		...API_KEY_CARD_LABELS,
 		...labelsProp

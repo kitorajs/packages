@@ -26,15 +26,14 @@ function useForm(config) {
 		...providedContext,
 		...ownContext
 	};
+	const messages = config.messages ?? provided;
+	const translate = config.translate ?? (messages?.translate === void 0 ? providedTranslate : void 0);
 	const [store] = useState(() => {
-		const worded = config.messages === void 0 && provided !== void 0 ? {
+		const base = {
 			...config,
-			messages: provided
-		} : config;
-		const base = worded.translate === void 0 && providedTranslate !== void 0 && worded.messages?.translate === void 0 ? {
-			...worded,
-			translate: providedTranslate
-		} : worded;
+			messages,
+			translate
+		};
 		const s = createFormStore(context === void 0 ? base : {
 			...base,
 			context
@@ -45,6 +44,13 @@ function useForm(config) {
 	useIsoLayoutEffect(() => {
 		if (context !== void 0) store.setContext(context);
 	}, [store, context]);
+	useIsoLayoutEffect(() => {
+		store.setMessages(messages, translate);
+	}, [
+		store,
+		messages,
+		translate
+	]);
 	const incoming = config.values;
 	const compare = config.valuesCompare ?? "identity";
 	const keepDirty = config.keepDirtyOnRefresh === true;

@@ -58,7 +58,9 @@ export interface FilterBarProps extends Omit<React.ComponentProps<'div'>, 'child
   /** Override any of the bar's strings (see `FilterBarLabels`). */
   labels?: Partial<FilterBarLabels>;
 }
+/** The `FilterBar` props an app sets once (`UIDefaultsProvider filterBar`): every word, merged with the use's own `labels`. */
+export type FilterBarDefaults = Partial<Pick<FilterBarProps, 'labels'>>;
 /** The row of applied filter chips above a list, with keyboard removal, an add menu, Clear all, a trailing slot and a polite count announcement. */
-declare function FilterBar({ filters, onRemove, onClear, available, onAdd, onEdit, renderChip, className, trailing, labels: labelsProp, onKeyDown, ref, ...props }: FilterBarProps): import("react/jsx-runtime").JSX.Element;
+declare function FilterBar(inProps: FilterBarProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { FilterBar };

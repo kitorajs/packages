@@ -5,10 +5,30 @@ import { Problem } from "../core/problems.js";
 import { BuilderAction, BuilderMode, BuilderState } from "../core/state.js";
 import { BuilderCodec } from "../core/adapters.js";
 import "../core/index.js";
-import { FormDef, ModelRegistry } from "@kitora/form/core";
+import { FormDef, ModelRegistry, TranslateText, Translator } from "@kitora/form/core";
 import { ReactNode } from "react";
 import { WidgetRegistry } from "@kitora/form/auto";
 //#region src/react/context.d.ts
+/** One language the builder's preview can render in. */
+export interface BuilderLocale {
+  /** The locale tag passed to `translate` (`"de"`, `"pt-BR"`). */
+  readonly locale: string;
+  /** Its name in the picker ("Deutsch"). */
+  readonly label: string;
+  /** The form's built-in words in it; default the shipped bundle for `locale` (`en`, `de`), else English. */
+  readonly messages?: Translator;
+}
+/**
+ * For an app that ships translated forms: the languages and the app's own `translate` function (the one its forms use).
+ * The preview renders through the language picked in the toolbar, and each text in the inspector shows its key and
+ * whether that language has an entry, with the key editable beside the default words.
+ */
+export interface BuilderTranslations {
+  /** The languages to preview in; the first is the default. */
+  readonly locales: readonly BuilderLocale[];
+  /** The app's lookup for `{ t, default }` texts: `(key, defaultText, locale) => string | undefined`. */
+  readonly translate: TranslateText;
+}
 /** Options for `useFormBuilder` (and props of `FormBuilderProvider` / `FormBuilder.Root`): the document, selection and mode, each controlled or uncontrolled, plus the palette, widgets, registry and codec. */
 export interface FormBuilderOptions {
   /** The document, controlled. Pair with `onChange`. */
@@ -56,6 +76,14 @@ export interface FormBuilderOptions {
    * @default `randomId`
    */
   readonly newId?: IdFactory;
+  /** Languages and the app's `translate`: a preview language picker, and keys with their entries in the inspector. */
+  readonly translations?: BuilderTranslations;
+  /** The preview's language, controlled (a `locale` of `translations.locales`). Pair with `onPreviewLocaleChange`. */
+  readonly previewLocale?: string;
+  /** The starting preview language (uncontrolled); default the first of `translations.locales`. */
+  readonly defaultPreviewLocale?: string;
+  /** Called when the preview language changes. */
+  readonly onPreviewLocaleChange?: (locale: string) => void;
 }
 /** A running builder, from `useFormBuilder` or `useBuilder`: the state, `dispatch`, and everything derived from the current document. */
 export interface FormBuilderApi {
@@ -87,6 +115,14 @@ export interface FormBuilderApi {
   readonly importOptions: ImportOptions;
   /** The id factory in effect. */
   readonly newId: IdFactory;
+  /** The translations setting, when the host gave one. */
+  readonly translations: BuilderTranslations | undefined;
+  /** The preview's language (`"en"` without translations). */
+  readonly previewLocale: string;
+  /** The form's built-in words in the preview's language. */
+  readonly previewMessages: Translator;
+  /** Picks the preview's language. */
+  readonly setPreviewLocale: (locale: string) => void;
 }
 /** Run a builder: state, dispatch and everything derived from the current document. */
 export declare function useFormBuilder(options?: FormBuilderOptions): FormBuilderApi;

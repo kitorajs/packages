@@ -24,7 +24,6 @@ const DEFAULT_FIELD_CONFIG = {
 	classNames: {},
 	messages: {},
 	overlay: "auto",
-	secretMasking: "password",
 	helpDisplay: "popover",
 	helpProps: {}
 };
@@ -95,7 +94,7 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		...style
 	};
 	const portal = usePopupScope(tokens, dir);
-	const body = messages === void 0 && translate === void 0 ? children : /* @__PURE__ */ jsx(MessagesProvider, {
+	const body = /* @__PURE__ */ jsx(MessagesProvider, {
 		messages,
 		translate,
 		children

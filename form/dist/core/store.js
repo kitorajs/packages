@@ -269,7 +269,10 @@ function createFormStore(config) {
 	let idCounter = 0;
 	let runtime = null;
 	const registry = config.registry ?? catalogRegistry();
-	const translator = withTranslate(config.messages ?? EN_TRANSLATOR, config.translate);
+	let messagesInput = config.messages;
+	let translateInput = config.translate;
+	let translator = withTranslate(messagesInput ?? EN_TRANSLATOR, translateInput);
+	const messagesListeners = /* @__PURE__ */ new Set();
 	const warnedNoDeps = /* @__PURE__ */ new Set();
 	let modelWarned = /* @__PURE__ */ new Set();
 	let batching = null;
@@ -716,6 +719,42 @@ function createFormStore(config) {
 			patchRecord(path, { validating: false }, false);
 			notify(path);
 		});
+	}
+	/**
+	* `setMessages`: give every shown client issue and model warning its text in the new language, without changing
+	* which paths show one. Server issues, schema issues (the vendor's or the author's words) and issues an async rule
+	* produced keep their text. The model's requiredness texts are re-walked first.
+	*/
+	function relabelIssues() {
+		const next = /* @__PURE__ */ new Map();
+		const nextWarnings = /* @__PURE__ */ new Map();
+		if (runtime) {
+			for (const p of applyChange([""], "programmatic", { effects: false })) notify(p);
+			const shown = /* @__PURE__ */ new Set();
+			for (const p of issues.keys()) {
+				if (serverOwned.has(p) || issueOrigins.get(p)?.source === ISSUE_SOURCES.schema) continue;
+				if (records.get(p)?.validating) continue;
+				shown.add(p);
+			}
+			const fresh = runtime.relabel(shown, new Set(modelWarned));
+			for (const [p, m] of fresh.issues) next.set(p, m);
+			for (const [p, m] of fresh.warnings) nextWarnings.set(p, m);
+		}
+		for (const p of issues.keys()) {
+			if (next.has(p) || serverOwned.has(p) || issueOrigins.get(p)?.source !== ISSUE_SOURCES.required) continue;
+			if (meta.get(p)?.required === true) next.set(p, translator.t("required"));
+		}
+		for (const [p, m] of next) {
+			if (!issues.has(p) || issues.get(p) === m) continue;
+			issues.set(p, m);
+			if (p === "") notify("");
+			else patchRecord(p, { error: m });
+		}
+		for (const [p, m] of nextWarnings) {
+			if (!modelWarned.has(p) || warnings.get(p) === m) continue;
+			warnings.set(p, m);
+			patchRecord(p, { warning: m });
+		}
 	}
 	function reconcileIssues(next, scope) {
 		const newByPath = /* @__PURE__ */ new Map();
@@ -2087,6 +2126,24 @@ function createFormStore(config) {
 			return capabilities[name];
 		},
 		messages: () => translator,
+		setMessages(messages, translate) {
+			if (messages === messagesInput && translate === translateInput) return;
+			messagesInput = messages;
+			translateInput = translate;
+			translator = withTranslate(messages ?? EN_TRANSLATOR, translate);
+			relabelIssues();
+			emitEvent({
+				type: "messages",
+				locale: translator.locale
+			});
+			for (const l of Array.from(messagesListeners)) l();
+		},
+		subscribeMessages(listener) {
+			messagesListeners.add(listener);
+			return () => {
+				messagesListeners.delete(listener);
+			};
+		},
 		batch(fn, opts) {
 			if (batching) {
 				fn();

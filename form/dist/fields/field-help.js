@@ -1,4 +1,5 @@
 "use client";
+import { sharedWord } from "../core/messages.js";
 import { textOf } from "../core/model/runtime.js";
 import { isSafeHelpHref } from "../core/model/json.js";
 import { useMessages } from "../react/messages.js";
@@ -7,6 +8,7 @@ import { useFieldConfig } from "./field-config.js";
 import { createContext, useContext } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { useUIDefaults } from "@kitora/ui/defaults";
 import { ContextualHelp } from "@kitora/ui/contextual-help";
 //#region src/fields/field-help.tsx
 /** Picks the label-row slots and help settings out of a field's props, to spread on `FieldShell`. */
@@ -45,6 +47,7 @@ function defined(o) {
 function FieldHelpButton({ help, fieldLabel, className, defaults }) {
 	const msg = useMessages();
 	const cfg = useFieldConfig();
+	const ui = useUIDefaults("contextualHelp").labels;
 	const base = defaults ?? cfg.helpProps;
 	const title = textOf(help.title, "", msg);
 	const named = help.label !== void 0 ? textOf(help.label, "", msg) : msg.t("help.about", { label: typeof fieldLabel === "string" && fieldLabel !== "" ? fieldLabel : title });
@@ -69,9 +72,9 @@ function FieldHelpButton({ help, fieldLabel, className, defaults }) {
 		})),
 		links: safeLinks(help, msg),
 		labels: {
-			opensInNewTab: msg.t("help.opensInNewTab"),
-			close: msg.t("help.close"),
-			loading: msg.t("help.loading"),
+			opensInNewTab: sharedWord(msg, "help.opensInNewTab", ui?.opensInNewTab),
+			close: sharedWord(msg, "help.close", ui?.close),
+			loading: sharedWord(msg, "help.loading", ui?.loading),
 			...base.labels
 		},
 		children: help.body === void 0 ? void 0 : paragraphs(textOf(help.body, "", msg))
@@ -80,6 +83,7 @@ function FieldHelpButton({ help, fieldLabel, className, defaults }) {
 /** A field's help drawn inline under the field (no popover): the title, body, sections and links as text. */
 function FieldHelpInline({ help, fieldLabel, className }) {
 	const msg = useMessages();
+	const ui = useUIDefaults("contextualHelp").labels;
 	const links = safeLinks(help, msg);
 	const title = textOf(help.title, "", msg);
 	return /* @__PURE__ */ jsxs("div", {
@@ -108,7 +112,7 @@ function FieldHelpInline({ help, fieldLabel, className }) {
 						className: "font-medium text-primary underline-offset-2 hover:underline",
 						children: [l.label, external ? /* @__PURE__ */ jsxs("span", {
 							className: "sr-only",
-							children: [" ", msg.t("help.opensInNewTab")]
+							children: [" ", sharedWord(msg, "help.opensInNewTab", ui?.opensInNewTab)]
 						}) : null]
 					}) }, i);
 				})

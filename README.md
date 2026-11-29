@@ -18,7 +18,7 @@ Then import as usual, `import { Button } from "@kitora/ui/button"`. pnpm records
 Pin a snapshot instead of taking the newest one by putting its tag before `&path:`:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-2165b21&path:/ui"
+pnpm add "github:kitorajs/packages#snap-20261129-492a25a&path:/ui"
 ```
 
 Inside a snapshot every `@kitora/*` package depends on the others at that same snapshot, so one install never mixes two builds of a package. Add every `@kitora/*` package of an app from the same snapshot: either all without a tag (then update them together, below), or all with the same tag.
@@ -66,7 +66,7 @@ With pinned tags, replace the tag in every `@kitora/*` entry of `package.json` w
 - [`@kitora/feedback`](feedback/) · [docs](https://kitorajs.github.io/docs/packages/feedback): Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, dedupe, positions) with an imperative API and a provider, a notification inbox with a bell, banners and inline alerts (on the ui Alert primitive), progress, the stepper (Stepper parts, Steps and StepProgress), spinners, skeletons, empty states, result pages and a check list of results, on a framework-free core.
 - [`@kitora/flow`](flow/) · [docs](https://kitorajs.github.io/docs/packages/flow): Kitora's node and flow editor: a framework-free graph core (ports, edges, viewport, layered auto-layout, connection rules, undo history, clipboard, JSON) with a React canvas on the dnd kit's activation and interactive-press rules and the keyboard kit's keymap (pan, zoom, pinch, drag, marquee, connect, snap and guides, keyboard) and styled minimap, controls and node cards.
 - [`@kitora/form`](form/) · [docs](https://kitorajs.github.io/docs/packages/form): Kitora's form engine: a framework-free core, React bindings, the field catalog, auto forms, data sources, server validation, Yjs collaboration and devtools.
-- [`@kitora/form-builder`](form-builder/) · [docs](https://kitorajs.github.io/docs/packages/form-builder): Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview, undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.
+- [`@kitora/form-builder`](form-builder/) · [docs](https://kitorajs.github.io/docs/packages/form-builder): Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview (in a chosen language, with each text's translation key in the properties panel), undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.
 - [`@kitora/i18n`](i18n/) · [docs](https://kitorajs.github.io/docs/packages/i18n): Kitora's shared message catalog: typed per-kit namespaces with English defaults, locale bundles with fallback (de-AT → de → en), single-key overrides, {name} interpolation and Intl.PluralRules plurals, a nesting I18nProvider with no global state, and a locale-to-direction bridge to the theme kit.
 - [`@kitora/keyboard`](keyboard/) · [docs](https://kitorajs.github.io/docs/packages/keyboard): Kitora's keyboard kit: a framework-free command registry, keybinding layers with user overrides, when-clauses, chords and sequences, conflict analysis, DOM dispatch, roving focus, React bindings, a VS Code-style shortcuts editor, a cheatsheet, palette rows and key hints.
 - [`@kitora/maps`](maps/) · [docs](https://kitorajs.github.io/docs/packages/maps): Kitora's maps and location kit: a framework-free geo core (bounds, distance, clustering, routes, a geocoder adapter, an autocomplete state machine), a MapLibre engine seam, React parts (map, markers, popups, clusters, routes) and styled presets (location picker, address autocomplete).
@@ -96,8 +96,8 @@ These packages install with **pnpm** only: checked with pnpm 9.15, 10.33, 11.29 
 
 ## This snapshot
 
-- Snapshot: `snap-20261129-2165b21`
-- Built from Kitora source commit `2165b21`
+- Snapshot: `snap-20261129-492a25a`
+- Built from Kitora source commit `492a25a`
 
 ## Licence
 

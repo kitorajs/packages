@@ -62,8 +62,11 @@ export interface FieldConfig {
   messages: FieldMessages;
   /** Picker surface (see {@link OVERLAY_SURFACE_PREFS}). */
   overlay: OverlaySurfacePref;
-  /** How every `SecretField` below hides its value unless the field says (`password` or `text`, see `SecretField`'s `masking`). */
-  secretMasking: MaskingMode;
+  /**
+   * How every `SecretField` below hides its value unless the field says (`password` or `text`, see `SecretField`'s
+   * `masking`). Unset by default, so `UIDefaultsProvider secretInput.masking` (then `"password"`) decides.
+   */
+  secretMasking?: MaskingMode;
   /** Draws the help of every field below unless its form or the field says otherwise (see `RenderHelp`). */
   renderHelp?: RenderHelp;
   /** Where field help shows unless the form or the field says: `popover` (a "?" beside the label) or `inline`. */
@@ -97,8 +100,8 @@ export interface FieldConfigProviderProps {
   overlay?: OverlaySurfacePref;
   /**
    * How every `SecretField` below hides its value unless a field sets `masking`: `"password"` (a password input) or
-   * `"text"` (a text input masked with CSS, which password managers leave alone); inherited from the parent provider (or
-   * `"password"`) when unset.
+   * `"text"` (a text input masked with CSS, which password managers leave alone); inherited from the parent provider when
+   * unset. With no provider setting it, `UIDefaultsProvider secretInput.masking` decides, then `"password"`.
    */
   secretMasking?: MaskingMode;
   /** Draws the help of every field below unless its form or the field says otherwise; inherited from the parent provider. */

@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu.js";
 import { useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
@@ -18,7 +19,9 @@ const FILTER_BAR_LABELS = {
 const REMOVE_CLASS = "ms-0.5 size-4 rounded text-muted-foreground after:absolute after:-inset-1 hover:bg-muted hover:text-foreground";
 const CLEAR_CLASS = "relative rounded-sm text-[12px] text-muted-foreground transition-colors outline-none after:absolute after:inset-x-0 after:-inset-y-1 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";
 /** The row of applied filter chips above a list, with keyboard removal, an add menu, Clear all, a trailing slot and a polite count announcement. */
-function FilterBar({ filters, onRemove, onClear, available, onAdd, onEdit, renderChip, className, trailing, labels: labelsProp, onKeyDown, ref, ...props }) {
+function FilterBar(inProps) {
+	const d = useUIDefaults("filterBar");
+	const { filters, onRemove, onClear, available, onAdd, onEdit, renderChip, className, trailing, labels: labelsProp, onKeyDown, ref, ...props } = withDefaults(d, inProps);
 	const labels = {
 		...FILTER_BAR_LABELS,
 		...labelsProp

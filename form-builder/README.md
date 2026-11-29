@@ -2,12 +2,12 @@
 
 # @kitora/form-builder
 
-Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview, undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.
+Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview (in a chosen language, with each text's translation key in the properties panel), undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.
 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-2165b21&path:/form-builder" "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-492a25a&path:/form-builder" "github:kitorajs/packages#snap-20261129-492a25a&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

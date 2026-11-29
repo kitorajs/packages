@@ -4,7 +4,7 @@ import { BuilderPalette, PaletteClassNames } from "./palette.js";
 import { BuilderPreview } from "./preview.js";
 import { BuilderProperties, PropertiesClassNames } from "./properties.js";
 import { BuilderPanes, BuilderRoot, BuilderRootProps, BuilderWorkspace } from "./root.js";
-import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton, ToolbarClassNames } from "./toolbar.js";
+import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderPreviewLocale, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton, ToolbarClassNames } from "./toolbar.js";
 import { ReactNode } from "react";
 //#region src/ui/form-builder.d.ts
 /** Class names for the preset's parts. */
@@ -29,6 +29,7 @@ export declare const FormBuilder: typeof FormBuilderPreset & {
   Root: typeof BuilderRoot;
   Toolbar: typeof BuilderToolbar;
   ModeSwitch: typeof BuilderModeSwitch;
+  PreviewLocale: typeof BuilderPreviewLocale;
   UndoButton: typeof BuilderUndoButton;
   RedoButton: typeof BuilderRedoButton;
   FieldCount: typeof BuilderFieldCount;

@@ -4,7 +4,7 @@ import { BuilderPalette } from "./palette.js";
 import { BuilderPreview } from "./preview.js";
 import { BuilderProperties } from "./properties.js";
 import { BuilderPanes, BuilderRoot, BuilderWorkspace } from "./root.js";
-import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton } from "./toolbar.js";
+import { BuilderFieldCount, BuilderJsonButton, BuilderModeSwitch, BuilderPreviewLocale, BuilderProblemsButton, BuilderRedoButton, BuilderToolbar, BuilderUndoButton } from "./toolbar.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 //#region src/ui/form-builder.tsx
 /** Palette, canvas and properties with a toolbar, preview, undo / redo and JSON export / import. */
@@ -37,6 +37,7 @@ const FormBuilder = /* @__PURE__ */ Object.assign(FormBuilderPreset, {
 	Root: BuilderRoot,
 	Toolbar: BuilderToolbar,
 	ModeSwitch: BuilderModeSwitch,
+	PreviewLocale: BuilderPreviewLocale,
 	UndoButton: BuilderUndoButton,
 	RedoButton: BuilderRedoButton,
 	FieldCount: BuilderFieldCount,

@@ -45,7 +45,8 @@ const AGGREGATE_EVENTS = /* @__PURE__ */ new Set([
 	"errors",
 	"blur",
 	"step",
-	"context"
+	"context",
+	"messages"
 ]);
 /**
 * Select a derived snapshot of the form: `useFormSnapshot(form, (f) => f.serialize({ redact: true }), deepEqual)`.

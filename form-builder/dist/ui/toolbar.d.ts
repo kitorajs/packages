@@ -12,6 +12,14 @@ export declare function BuilderModeSwitch({ className }: {
   /** Extra classes on the element. */
   readonly className?: string;
 }): import("react/jsx-runtime").JSX.Element;
+/**
+ * The preview's language, as a radio group of the `translations` setting's languages (renders nothing without one). The
+ * preview renders through the picked language; the inspector shows each key's entry in it.
+ */
+export declare function BuilderPreviewLocale({ className }: {
+  /** Extra classes on the element. */
+  readonly className?: string;
+}): import("react/jsx-runtime").JSX.Element | null;
 /** Undo (⌘/Ctrl Z). */
 export declare function BuilderUndoButton({ className, children }: {
   /** Extra classes on the button. */
@@ -57,6 +65,6 @@ export interface BuilderToolbarProps {
   /** Your own toolbar content, replacing ours (compose the parts above). */
   readonly children?: ReactNode;
 }
-/** The toolbar: mode, history, problem count, JSON. */
+/** The toolbar: mode, the preview language (with `translations`), history, problem count, JSON. */
 export declare function BuilderToolbar({ title, actions, onJson, className, classNames, children }: BuilderToolbarProps): import("react/jsx-runtime").JSX.Element;
 //#endregion

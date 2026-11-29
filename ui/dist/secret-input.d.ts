@@ -88,6 +88,12 @@ export interface SecretInputProps extends Omit<PasswordInputInputProps, 'value' 
   messageClassName?: string;
 }
 /**
+ * The `SecretInput` props an app sets once (`UIDefaultsProvider secretInput`): how values are masked, the paste button,
+ * the eye's icon and every word (`labels` merges with the use's own). A form's `SecretField` passes its own masking only
+ * when the field or its `FieldConfigProvider` sets one, so this default reaches forms too.
+ */
+export type SecretInputDefaults = Partial<Pick<SecretInputProps, 'masking' | 'pasteButton' | 'renderToggleIcon' | 'labels'>>;
+/**
  * A masked input for a secret that is not a login password: an API token, an app secret, a signing key. Masked with the
  * show / hide eye (the password input's own parts), never presented to password managers as a credential
  * ({@link NOT_A_CREDENTIAL_ATTRS}), typed verbatim ({@link VERBATIM_INPUT_ATTRS}), with no strength meter, and an optional

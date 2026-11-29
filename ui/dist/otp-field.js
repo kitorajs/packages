@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { OTPFieldPreview, otpAutoFocusIndex, otpGroups, otpModelOptions } from "@kitora/primitives/react";
 import * as React from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -58,7 +59,9 @@ const DEFAULT_OTP_FIELD_LABELS = { group: "One-time code" };
 * autofill spread, Backspace steps back, arrows, Home / End, right to left flips the arrows). The pickers kit's `OtpField`, the
 * auth kit's re-export and the form kit's `OTPField` render this.
 */
-function OTPField({ groupSize, size, labels: labelsProp, name, form, required, id, className, classNames = {}, ...options }) {
+function OTPField(inProps) {
+	const d = useUIDefaults("otpField");
+	const { groupSize, size, labels: labelsProp, name, form, required, id, className, classNames = {}, ...options } = withDefaults(d, inProps);
 	const length = options.length ?? 6;
 	const labels = {
 		...DEFAULT_OTP_FIELD_LABELS,

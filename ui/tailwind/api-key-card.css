@@ -5,5 +5,6 @@
      @import "@kitora/ui/tailwind/api-key-card.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./button.css";
+@import "./defaults.css";
 @import "./utils.css";
 @source "../dist/api-key-card.js";

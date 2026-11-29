@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { Input as Input$1 } from "./input.js";
 import { useIsoLayoutEffect, useLabelableContext, useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
@@ -299,26 +300,30 @@ function PasswordInputStrength({ scorePassword = scorePasswordStrength, strength
 * controlled (`value` + `onChange`) or uncontrolled (`defaultValue`). `className` and `ref` go to the
 * input. Root and parts carry `data-slot`, and the root `data-revealed` / `data-caps-lock`, for host styling.
 */
-const PasswordInput = /* @__PURE__ */ React.forwardRef(({ showStrength, revealed, defaultRevealed = false, onRevealedChange, capsLockHint = false, capsLockLabel = CAPS_LOCK_LABEL, renderToggleIcon, scorePassword, strengthLabels, labels, ...props }, ref) => /* @__PURE__ */ jsxs(PasswordInputRoot, {
-	revealed,
-	defaultRevealed,
-	onRevealedChange,
-	children: [
-		/* @__PURE__ */ jsx(PasswordInputInput, {
-			ref,
-			...props,
-			children: /* @__PURE__ */ jsx(PasswordInputToggle, {
-				labels,
-				renderIcon: renderToggleIcon
-			})
-		}),
-		capsLockHint ? /* @__PURE__ */ jsx(PasswordInputCapsLockHint, { children: capsLockLabel }) : null,
-		showStrength ? /* @__PURE__ */ jsx(PasswordInputStrength, {
-			scorePassword,
-			strengthLabels
-		}) : null
-	]
-}));
+const PasswordInput = /* @__PURE__ */ React.forwardRef((inProps, ref) => {
+	const d = useUIDefaults("passwordInput");
+	const { showStrength, revealed, defaultRevealed = false, onRevealedChange, capsLockHint = false, capsLockLabel = CAPS_LOCK_LABEL, renderToggleIcon, scorePassword, strengthLabels, labels, ...props } = withDefaults(d, inProps);
+	return /* @__PURE__ */ jsxs(PasswordInputRoot, {
+		revealed,
+		defaultRevealed,
+		onRevealedChange,
+		children: [
+			/* @__PURE__ */ jsx(PasswordInputInput, {
+				ref,
+				...props,
+				children: /* @__PURE__ */ jsx(PasswordInputToggle, {
+					labels,
+					renderIcon: renderToggleIcon
+				})
+			}),
+			capsLockHint ? /* @__PURE__ */ jsx(PasswordInputCapsLockHint, { children: capsLockLabel }) : null,
+			showStrength ? /* @__PURE__ */ jsx(PasswordInputStrength, {
+				scorePassword,
+				strengthLabels
+			}) : null
+		]
+	});
+});
 if (process.env.NODE_ENV !== "production") PasswordInput.displayName = "PasswordInput";
 //#endregion
 export { CAPS_LOCK_LABEL, MASKING_MODES, PASSWORD_INPUT_LABELS, PASSWORD_STRENGTH_LABELS, PasswordInput, PasswordInputCapsLockHint, PasswordInputInput, PasswordInputRoot, PasswordInputStrength, PasswordInputToggle, TEXT_MASKING_HINT, scorePasswordStrength, supportsTextMasking, usePasswordInputDescription };

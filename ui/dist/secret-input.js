@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { MASKING_MODES, PasswordInputInput, PasswordInputRoot, PasswordInputToggle, TEXT_MASKING_HINT, supportsTextMasking, usePasswordInputDescription } from "./password-input.js";
 import { useControlled } from "@kitora/primitives/react";
 import * as React from "react";
@@ -58,7 +59,9 @@ const readClipboardText = async () => {
 * paste button. For the user's own login password use `PasswordInput`. `className` and `ref` go to the input; the
 * caller's attributes win over the defaults.
 */
-const SecretInput = /* @__PURE__ */ React.forwardRef(({ value: valueProp, defaultValue, onValueChange, onChange, masking = "password", pasteButton = false, readClipboard = readClipboardText, revealed, defaultRevealed = false, onRevealedChange, renderToggleIcon, labels, messageClassName, className, disabled, readOnly, ...props }, ref) => {
+const SecretInput = /* @__PURE__ */ React.forwardRef((inProps, ref) => {
+	const d = useUIDefaults("secretInput");
+	const { value: valueProp, defaultValue, onValueChange, onChange, masking = "password", pasteButton = false, readClipboard = readClipboardText, revealed, defaultRevealed = false, onRevealedChange, renderToggleIcon, labels, messageClassName, className, disabled, readOnly, ...props } = withDefaults(d, inProps);
 	const text = {
 		...SECRET_INPUT_LABELS,
 		...labels

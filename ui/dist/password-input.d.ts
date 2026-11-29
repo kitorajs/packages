@@ -143,6 +143,12 @@ export interface PasswordInputProps extends PasswordInputInputProps {
   labels?: Partial<PasswordInputLabels>;
 }
 /**
+ * The `PasswordInput` props an app sets once (`UIDefaultsProvider passwordInput`): the toggle's names and icon, the Caps
+ * Lock warning and its text, the strength words and scorer, and the masking. `labels` merges with the use's own. The
+ * preset reads them; the parts (`PasswordInputToggle`, …) take only their own props.
+ */
+export type PasswordInputDefaults = Partial<Pick<PasswordInputProps, 'labels' | 'renderToggleIcon' | 'capsLockHint' | 'capsLockLabel' | 'strengthLabels' | 'scorePassword' | 'masking'>>;
+/**
  * A password input with a show / hide toggle, optional Caps Lock warning and optional strength
  * meter: the preset composed from `PasswordInputRoot`, `PasswordInputInput`, `PasswordInputToggle`,
  * `PasswordInputCapsLockHint` and `PasswordInputStrength` (compose them yourself to rearrange or restyle a

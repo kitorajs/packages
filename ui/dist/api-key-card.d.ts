@@ -72,8 +72,10 @@ export interface ApiKeyCardRootProps extends Omit<React.ComponentProps<'div'>, '
   /** Override any of the card's strings (see `ApiKeyCardLabels`). */
   labels?: Partial<ApiKeyCardLabels>;
 }
+/** The `ApiKeyCard` props an app sets once (`UIDefaultsProvider apiKeyCard`): how much of a masked key shows, the mask's length and every word (`labels` merges with the use's own). */
+export type ApiKeyCardDefaults = Partial<Pick<ApiKeyCardRootProps, 'showChars' | 'maskLength' | 'labels'>>;
 /** The card's surface and state. Its parts read the state from context. */
-export declare function ApiKeyCardRoot({ value, showChars, maskLength, revealed: revealedProp, defaultRevealed, onRevealedChange, canReveal, copyable, onCopy, onRotate, rotating, labels: labelsProp, className, children, ...props }: ApiKeyCardRootProps): import("react/jsx-runtime").JSX.Element;
+export declare function ApiKeyCardRoot(inProps: ApiKeyCardRootProps): import("react/jsx-runtime").JSX.Element;
 export interface ApiKeyCardHeaderProps extends React.ComponentProps<'div'> {
   /** The key's name, on the start side. */
   name: React.ReactNode;

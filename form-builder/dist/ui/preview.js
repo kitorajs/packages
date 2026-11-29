@@ -7,7 +7,7 @@ import { cn } from "@kitora/ui/utils";
 //#region src/ui/preview.tsx
 const NO_VALUES = {};
 /** A definition, rendered with AutoForm, plus the submitted payload. Usable without a builder. */
-function FormPreview({ def, widgets, className, classNames, submitLabel = "Submit", onSubmit, renderPayload }) {
+function FormPreview({ def, widgets, className, classNames, submitLabel, onSubmit, renderPayload, messages, translate }) {
 	const [payload, setPayload] = useState(void 0);
 	const key = useMemo(() => JSON.stringify(def), [def]);
 	const { __t: _phantom, ...untyped } = def;
@@ -46,6 +46,8 @@ function FormPreview({ def, widgets, className, classNames, submitLabel = "Submi
 				defaultValues: NO_VALUES,
 				widgets,
 				submitLabel,
+				messages,
+				translate,
 				onSubmit: submit
 			}, key)
 		}), panel]
@@ -53,14 +55,16 @@ function FormPreview({ def, widgets, className, classNames, submitLabel = "Submi
 }
 /** The builder's preview pane. */
 function BuilderPreview({ className, classNames }) {
-	const { def, widgets } = useBuilder();
+	const { def, widgets, translations, previewMessages } = useBuilder();
 	return /* @__PURE__ */ jsx("div", {
 		className: cn("h-full w-full min-h-0 overflow-y-auto bg-muted/30 p-4", className),
 		children: /* @__PURE__ */ jsx(FormPreview, {
 			def,
 			widgets,
 			className: "mx-auto max-w-4xl",
-			classNames
+			classNames,
+			messages: translations ? previewMessages : void 0,
+			translate: translations?.translate
 		})
 	});
 }

@@ -60,10 +60,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-2165b21&path:/dnd",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-2165b21&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-2165b21&path:/overlay",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261129-2165b21&path:/primitives"
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-492a25a&path:/dnd",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261129-492a25a&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-492a25a&path:/overlay",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261129-492a25a&path:/primitives"
   },
   "peerDependencies": {
     "react": "^19.2.0",

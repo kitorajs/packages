@@ -91,6 +91,10 @@ function timelineLine(e) {
 			...base,
 			detail: e.keys.join(", ")
 		};
+		case "messages": return {
+			...base,
+			detail: e.locale
+		};
 		case "abandon": return {
 			...base,
 			path: e.lastPath ?? base.path,

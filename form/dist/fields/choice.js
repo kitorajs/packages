@@ -1,4 +1,5 @@
 "use client";
+import { sharedWord } from "../core/messages.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
@@ -11,6 +12,7 @@ import { TextField } from "./fields.js";
 import { Children, isValidElement, useCallback, useId, useMemo, useRef, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { useUIDefaults } from "@kitora/ui/defaults";
 import { Chip, Listbox } from "@kitora/collections/ui";
 import { Input } from "@kitora/ui/input";
 import { Checkbox } from "@kitora/ui/checkbox";
@@ -448,6 +450,7 @@ function useCardsFilter(options, selected, searchable) {
 /** The filter box (a search input with its clear button), the spoken result count and the empty line. */
 function CardsFilter({ filter, controls }) {
 	const msg = useMessages();
+	const ui = useUIDefaults("searchInput").labels;
 	if (!filter.enabled) return null;
 	return /* @__PURE__ */ jsxs("div", {
 		className: "mb-2 flex flex-col gap-1.5",
@@ -458,7 +461,7 @@ function CardsFilter({ filter, controls }) {
 				placeholder: msg.t("picker.filter"),
 				value: filter.query,
 				onValueChange: filter.setQuery,
-				labels: { clear: msg.t("picker.clearFilter") },
+				labels: { clear: sharedWord(msg, "picker.clearFilter", ui?.clear) },
 				containerClassName: "max-w-sm"
 			}),
 			filter.filtering ? /* @__PURE__ */ jsx(ResultCount, { count: filter.matched }) : null,

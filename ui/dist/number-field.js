@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { useUIDefaults, withDefaults } from "./defaults.js";
 import { inputClassName } from "./input.js";
 import { NumberField as NumberField$1, numberFieldModelOptions } from "@kitora/primitives/react";
 import "react";
@@ -141,7 +142,9 @@ const DEFAULT_NUMBER_FIELD_LABELS = {
 * input has focus, `locale`, `format`, `formatter`, `min`, `max`, `step`, `largeStep`). `name` posts the raw number. The pickers kit's
 * `NumberInput` renders this with its own look and its catalog's stepper names.
 */
-function NumberFieldControl({ id, name, form, required, placeholder, steppers = true, labels: labelsProp, icons, className, classNames = {}, inputProps = {}, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, ...options }) {
+function NumberFieldControl(inProps) {
+	const d = useUIDefaults("numberField");
+	const { id, name, form, required, placeholder, steppers = true, labels: labelsProp, icons, className, classNames = {}, inputProps = {}, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, ...options } = withDefaults(d, inProps);
 	const labels = {
 		...DEFAULT_NUMBER_FIELD_LABELS,
 		...labelsProp
