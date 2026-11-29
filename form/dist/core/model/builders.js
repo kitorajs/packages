@@ -353,6 +353,7 @@ function makeKits(nameOf, refOf) {
 			type,
 			label: opts.label,
 			description: opts.description,
+			help: opts.help,
 			placeholder: opts.placeholder,
 			default: opts.default,
 			required: opts.required,

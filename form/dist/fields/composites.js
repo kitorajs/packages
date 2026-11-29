@@ -7,7 +7,8 @@ import { useMessages } from "../react/messages.js";
 import { useField, useIsoLayoutEffect, useModelNode, useValue } from "../react/hooks.js";
 import { FormGrid, GROUP_TITLE_CLASS } from "./layout.js";
 import { ReadOnlyValue } from "./field-config.js";
-import { FieldShell, NativeValue, describedBy, labelIdOf } from "./field-shell.js";
+import { labelSlotsOf, useResolvedHelp } from "./field-help.js";
+import { FieldShell, LegendWithAddon, NativeValue, describedBy, labelIdOf } from "./field-shell.js";
 import { OptionSelect } from "./option-select.js";
 import { inSection } from "./autocomplete.js";
 import { fieldOptions } from "./field-options.js";
@@ -15,7 +16,7 @@ import { useOverlaySurface } from "./overlay.js";
 import { SheetSelect } from "./sheet-select.js";
 import { NumberField, SelectField, TextField } from "./fields.js";
 import { applyMask } from "@kitora/primitives/core";
-import { useCallback, useContext, useRef, useSyncExternalStore } from "react";
+import { useCallback, useContext, useId, useRef, useSyncExternalStore } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Input } from "@kitora/ui/input";
 //#region src/fields/composites.tsx
@@ -38,6 +39,7 @@ function useCompositeNode(type, p, empty) {
 		type,
 		label: typeof p.label === "string" ? p.label : void 0,
 		description: typeof p.description === "string" ? p.description : void 0,
+		help: p.help,
 		required: p.required,
 		visibleIf: p.visibleIf,
 		disabledIf: p.disabledIf,
@@ -100,6 +102,7 @@ function MoneyFieldBase(props) {
 	if (props.compact) return /* @__PURE__ */ jsx(CompactMoney, {
 		name,
 		label,
+		...labelSlotsOf(props),
 		required,
 		currencies,
 		span: props.span,
@@ -115,6 +118,7 @@ function MoneyFieldBase(props) {
 			children: [/* @__PURE__ */ jsx(NumberField, {
 				name: `${name}.amount`,
 				label: label ?? msg.t("money.amount"),
+				...labelSlotsOf(props),
 				required,
 				placeholder: "0.00",
 				span: { sm: 2 }
@@ -147,7 +151,7 @@ function formatMoney(amount, currency, locale) {
 * The amount input owns the label and the error; the currency picker is named
 * by its own hidden label plus the field's (or the cell's) label.
 */
-function CompactMoney({ name, label, required, currencies, span, description }) {
+function CompactMoney({ name, label, required, currencies, span, description, ...slots }) {
 	const msg = useMessages();
 	const surface = useOverlaySurface();
 	const amount = useField(`${name}.amount`, fieldOptions({
@@ -175,6 +179,7 @@ function CompactMoney({ name, label, required, currencies, span, description }) 
 			warning: amount.warning,
 			validating: amount.validating,
 			label,
+			...labelSlotsOf(slots),
 			description,
 			required: amount.required,
 			span,
@@ -264,6 +269,7 @@ function MeasureFieldBase(props) {
 			children: [/* @__PURE__ */ jsx(NumberField, {
 				name: `${name}.value`,
 				label: label ?? msg.t("unit.value"),
+				...labelSlotsOf(props),
 				required,
 				placeholder,
 				span: { sm: 2 }
@@ -335,6 +341,7 @@ function PhoneFieldBase(props) {
 			children: [/* @__PURE__ */ jsx(SelectField, {
 				name: `${name}.country`,
 				label: label ?? msg.t("phone.label"),
+				...labelSlotsOf(props),
 				options: dialCodes,
 				span: { sm: 1 }
 			}), /* @__PURE__ */ jsx(TextField, {
@@ -514,38 +521,59 @@ function AddressFieldBase(props) {
 	const country = useValue(`${name}.country`);
 	const locale = props.locale ?? (typeof country === "string" && country in ADDRESS_LAYOUTS ? country : DEFAULT_ADDRESS_LOCALE);
 	const layout = ADDRESS_LAYOUTS[locale] ?? ADDRESS_LAYOUTS.US;
+	const legendId = useId();
+	const resolved = useResolvedHelp({
+		name,
+		label,
+		help: props.help,
+		renderHelp: props.renderHelp,
+		helpDisplay: props.helpDisplay
+	});
+	const shown = (n) => n !== void 0 && n !== null && n !== false;
+	const addon = resolved.display === "popover" && shown(resolved.node) ? /* @__PURE__ */ jsxs(Fragment, { children: [resolved.node, props.labelAddon] }) : props.labelAddon;
+	const hasAddon = shown(addon) || shown(props.labelEnd);
 	if (!useCompositeNode("address", props, () => emptyAddress(locale))) return null;
 	return /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
 		value: true,
 		children: /* @__PURE__ */ jsxs("fieldset", {
 			className: "space-y-1.5",
-			children: [label ? /* @__PURE__ */ jsx("legend", {
-				className: GROUP_TITLE_CLASS,
-				children: label
-			}) : null, /* @__PURE__ */ jsxs(FormGrid, {
-				cols: {
-					base: 1,
-					sm: 6
-				},
-				children: [layout.map((fld) => /* @__PURE__ */ jsx(TextField, {
-					name: `${name}.${fld.key}`,
-					label: msg.t(fld.label),
-					autoComplete: inSection(ADDRESS_AUTOCOMPLETE[fld.key], section),
-					required: required && fld.required,
-					span: {
-						base: "full",
-						sm: fld.span
-					}
-				}, fld.key)), /* @__PURE__ */ jsx(SelectField, {
-					name: `${name}.country`,
-					label: msg.t("address.country"),
-					options: countries,
-					span: {
-						base: "full",
+			"aria-labelledby": label && hasAddon ? `${legendId}-text` : void 0,
+			children: [
+				label ? /* @__PURE__ */ jsx("legend", {
+					className: GROUP_TITLE_CLASS,
+					children: hasAddon ? /* @__PURE__ */ jsx(LegendWithAddon, {
+						textId: `${legendId}-text`,
+						addon,
+						end: props.labelEnd,
+						children: label
+					}) : label
+				}) : null,
+				/* @__PURE__ */ jsxs(FormGrid, {
+					cols: {
+						base: 1,
 						sm: 6
-					}
-				})]
-			})]
+					},
+					children: [layout.map((fld) => /* @__PURE__ */ jsx(TextField, {
+						name: `${name}.${fld.key}`,
+						label: msg.t(fld.label),
+						autoComplete: inSection(ADDRESS_AUTOCOMPLETE[fld.key], section),
+						required: required && fld.required,
+						span: {
+							base: "full",
+							sm: fld.span
+						}
+					}, fld.key)), /* @__PURE__ */ jsx(SelectField, {
+						name: `${name}.country`,
+						label: msg.t("address.country"),
+						options: countries,
+						span: {
+							base: "full",
+							sm: 6
+						}
+					})]
+				}),
+				resolved.display === "inline" && shown(resolved.node) ? resolved.node : null
+			]
 		})
 	});
 }

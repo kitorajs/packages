@@ -1,3 +1,5 @@
+import { FieldHelp } from "../core/model/types.js";
+import "../core/index.js";
 import { ColCount, Responsive, Span } from "../fields/layout-model.js";
 import { SelectOption } from "../fields/fields.js";
 import "../fields/index.js";
@@ -8,6 +10,12 @@ export interface CommonFieldDescriptor {
   name: string;
   label?: ReactNode;
   description?: ReactNode;
+  /** The field's help as data (a "?" beside the label). */
+  help?: FieldHelp;
+  /** Any node on the label's line, after the label (outside the `<label>`). */
+  labelAddon?: ReactNode;
+  /** Any node at the far end of the label's line. */
+  labelEnd?: ReactNode;
   required?: boolean;
   span?: Responsive<Span>;
   /** Render this field only when another field's value matches (wraps in <When>). */

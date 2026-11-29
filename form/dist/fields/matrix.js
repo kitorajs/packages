@@ -3,6 +3,7 @@ import { permissionCellState, setPermissionColumn, setPermissionRow, togglePermi
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useEffect, useRef } from "react";
@@ -98,6 +99,7 @@ function MatrixField({ name, rows, columns, multiple = false, requiredRows, layo
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required || requiredRows !== void 0,
 		span: rest.span,
@@ -225,6 +227,7 @@ function PermissionMatrixField({ name, roles, resources, actions, inherited = {}
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

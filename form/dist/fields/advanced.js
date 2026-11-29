@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, describedBy } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useRef, useState } from "react";
@@ -27,6 +28,7 @@ function LocalizedField({ name, locales, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description ?? msg.t("advanced.localesFilled", {
 			filled: filledCount,
 			total: locales.length
@@ -98,6 +100,7 @@ function MergeField({ name, variables, rows = 4, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -146,6 +149,7 @@ function KeyValueField({ name, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -194,6 +198,7 @@ function ConnectionField({ name, connect, test, children, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

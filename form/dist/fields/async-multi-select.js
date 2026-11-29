@@ -4,6 +4,7 @@ import { useFormStore } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, ResultCount, describedBy, labelIdOf } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -187,6 +188,7 @@ function AsyncMultiSelectField({ name, loadOptions, selectedOptions = [], onCrea
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

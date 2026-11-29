@@ -207,6 +207,56 @@ export type NodeKind = (typeof NODE_KINDS)[number];
  * out of drafts and other tabs, masked in a wizard's review.
  */
 export declare const SECRET_FIELD_TYPES: readonly string[];
+/**
+ * A field's longer help, as data: drawn beside the label as a help button (`FieldHelp`, a `ContextualHelp`) by
+ * `AutoForm` / `AutoFields`. Every text is a {@link Text} (a string, or `{ t, default }` for a translation key), so a
+ * definition stays JSON; a React node belongs in JSX (`labelAddon` on a field), never here (`toJSON` reports one).
+ */
+export interface FieldHelp {
+  /** The panel's heading ("Bucket"). */
+  title: Text;
+  /** What the field is, under the title. A blank line starts a new paragraph. */
+  body?: Text;
+  /** Titled blocks after the body ("What it is for", "Example", "Cannot be changed later"). */
+  sections?: FieldHelpSection[];
+  /** "Read more" links at the end; an absolute `http(s)://` address opens in a new tab and says so. */
+  links?: FieldHelpLink[];
+  /** The help button's accessible name. Default: the catalog's `help.about` with the field's label ("About Bucket"). */
+  label?: Text;
+  /** Where the help shows: a "?" button beside the label (`popover`) or inline under the field in place of the description (`inline`). Default: the form's, else `popover`. */
+  display?: HelpDisplay;
+  /** The panel's side of the button. Default `top`. */
+  side?: "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
+  /** The panel's alignment along that side. Default `start`. */
+  align?: "start" | "center" | "end";
+  /** The panel's width (a number is px, or a CSS length). Default `20rem`. */
+  width?: number | string;
+  /** The panel's height limit before it scrolls (a number is px, or a CSS length). Default `28rem`. */
+  maxHeight?: number | string;
+  /** Draw an arrow pointing at the button. Default false. */
+  arrow?: boolean;
+  /** Draw a close button in the panel. Default false. */
+  closeButton?: boolean;
+  /** Also open on hover and keyboard focus, like a tooltip. Default false. */
+  openOnHover?: boolean;
+}
+/** Where a field's help shows: a button beside the label that opens a panel, or inline under the field. */
+export declare const HELP_DISPLAYS: readonly ["popover", "inline"];
+/** One of {@link HELP_DISPLAYS}. */
+export type HelpDisplay = (typeof HELP_DISPLAYS)[number];
+/** One titled block of a {@link FieldHelp}. */
+export interface FieldHelpSection {
+  title: Text;
+  body: Text;
+}
+/** One link of a {@link FieldHelp}. */
+export interface FieldHelpLink {
+  label: Text;
+  /** Where it goes; an absolute `http(s)://` address opens in a new tab unless `external` is false. */
+  href: string;
+  /** Open in a new tab (default: for an absolute `http(s)://` address). */
+  external?: boolean;
+}
 /** One value at a path, rendered by the registry widget named by `type`. */
 export interface FieldNode extends RuleProps {
   kind: "field";
@@ -216,6 +266,8 @@ export interface FieldNode extends RuleProps {
   type: string;
   label?: Text;
   description?: Text;
+  /** The field's longer help, drawn as a help button beside the label (see {@link FieldHelp}). */
+  help?: FieldHelp;
   placeholder?: Text;
   /** Seeded when the field becomes active with no value (per-branch defaults). */
   default?: Json;

@@ -4,6 +4,7 @@ import { useFormStore } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, TextChrome, describedBy, labelIdOf, useAdornments } from "./field-shell.js";
 import { OptionSelect } from "./option-select.js";
 import { defaultAutoComplete } from "./autocomplete.js";
@@ -84,6 +85,7 @@ function TextField({ name, type = "text", ref, inputProps, dir, inheritActions, 
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -180,6 +182,7 @@ function NumberField({ name, empty, ref, inputProps, dir, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -239,6 +242,7 @@ function TextareaField({ name, rows, ref, inputProps, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -301,6 +305,7 @@ function SelectField({ name, options: source, createRelated, onStale, ...rest })
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -356,6 +361,7 @@ function CheckboxField({ name, ...rest }) {
 		warning: f.warning,
 		validating: f.validating || f.confirming,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -397,6 +403,7 @@ function SwitchField({ name, tristate = false, ...rest }) {
 		warning: f.warning,
 		validating: f.validating || f.confirming,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField, useIsClient } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, labelIdOf } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useColorScheme } from "./color-scheme.js";
@@ -92,6 +93,7 @@ function CaptchaField({ name, provider, verifiedText, required = true, ...rest }
 		error: f.error,
 		warning: f.warning,
 		label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

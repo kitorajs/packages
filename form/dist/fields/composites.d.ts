@@ -1,11 +1,13 @@
 import "../core/index.js";
 import { Responsive, Span } from "./layout-model.js";
+import { LabelSlotProps } from "./field-help.js";
 import { AddressSection } from "./autocomplete.js";
 import { BaseFieldProps, SelectOption } from "./fields.js";
 import { Mask } from "@kitora/primitives/core";
 import { ReactNode } from "react";
 //#region src/fields/composites.d.ts
-export interface CompositeProps extends Pick<BaseFieldProps, "visibleIf" | "disabledIf" | "readOnlyIf" | "whenHidden" | "rules" | "warn" | "description" | "local"> {
+/** The label-row slots and help (see `LabelSlotProps`) go beside the first sub-input's label, or in the group title. */
+export interface CompositeProps extends Pick<BaseFieldProps, "visibleIf" | "disabledIf" | "readOnlyIf" | "whenHidden" | "rules" | "warn" | "description" | "local">, LabelSlotProps {
   /** Path of the composite's object value; its sub-inputs bind the keys under it. */
   name: string;
   /** Label of the composite (the first sub-input's label, or the group title). */

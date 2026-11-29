@@ -5,8 +5,10 @@ import { useField } from "../react/hooks.js";
 import { FieldScope } from "../react/scope.js";
 import { FormGrid, GROUP_TITLE_CLASS } from "./layout.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { GroupTitle, labelSlotsOf } from "./field-help.js";
 import { FieldShell, TextChrome, describedBy, useAdornments } from "./field-shell.js";
 import { fieldOptions, nativeAttrs } from "./field-options.js";
+import { useId } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { mergeProps, useMask, useMergedRefs } from "@kitora/primitives/react";
@@ -54,6 +56,7 @@ function CardNumberField({ name, ref, inputProps, sensitive = "pci", ...rest }) 
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -117,6 +120,7 @@ function CardExpiryField({ name, ref, inputProps, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -170,6 +174,7 @@ function CardCvcField({ name, ref, inputProps, sensitive = "pci", ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -206,18 +211,23 @@ function CardCvcField({ name, ref, inputProps, sensitive = "pci", ...rest }) {
 * keeps its own node, rule and error message — a definition writes the same
 * three as `f.group("card", [f.cardNumber("number"), f.cardExpiry("expiry"), f.text("cvc")])`.
 */
-function PaymentCardField({ name, label, required, className }) {
+function PaymentCardField({ name, label, required, className, ...slots }) {
 	const msg = useMessages();
+	const titleId = useId();
 	return /* @__PURE__ */ jsx(FieldScope, {
 		name,
 		label: typeof label === "string" ? label : void 0,
 		children: /* @__PURE__ */ jsxs("div", {
 			className: cn("flex flex-col gap-1.5", className),
 			role: "group",
-			"aria-label": typeof label === "string" ? label : msg.t("card.group"),
-			children: [label ? /* @__PURE__ */ jsx("span", {
+			"aria-label": typeof label === "string" ? label : label ? void 0 : msg.t("card.group"),
+			"aria-labelledby": label && typeof label !== "string" ? titleId : void 0,
+			children: [label ? /* @__PURE__ */ jsx(GroupTitle, {
+				name,
+				label,
+				titleId,
 				className: cn(GROUP_TITLE_CLASS, "mb-0.5"),
-				children: label
+				...labelSlotsOf(slots)
 			}) : null, /* @__PURE__ */ jsxs(FormGrid, {
 				cols: {
 					base: 2,

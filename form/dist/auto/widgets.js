@@ -1,4 +1,5 @@
 import { RICH_TEXT_FORMATS } from "../core/catalog/rich-text.js";
+import { labelSlotsOf } from "../fields/field-help.js";
 import { CheckboxField, NumberField, SelectField, SwitchField, TextField, TextareaField } from "../fields/fields.js";
 import { AddressField, MeasureField, MoneyField, PhoneField } from "../fields/composites.js";
 import { ComboboxField, OTPField, PasswordField, RadioGroupField, SecretField, SliderField } from "../fields/fields-extra.js";
@@ -60,6 +61,7 @@ function textWidget(type) {
 			name: w.name,
 			type,
 			label: w.label,
+			...labelSlotsOf(w),
 			description: w.description,
 			placeholder: w.placeholder,
 			span: w.span
@@ -75,6 +77,7 @@ function PasswordWidget(w) {
 	return /* @__PURE__ */ jsx(PasswordField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -90,6 +93,7 @@ function SecretWidget(w) {
 	return /* @__PURE__ */ jsx(SecretField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -101,6 +105,7 @@ function NumberWidget(w) {
 	return /* @__PURE__ */ jsx(NumberField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span
@@ -110,6 +115,7 @@ function TextareaWidget(w) {
 	return /* @__PURE__ */ jsx(TextareaField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -120,6 +126,7 @@ function SelectWidget(w) {
 	return /* @__PURE__ */ jsx(SelectField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -130,6 +137,7 @@ function RadioWidget(w) {
 	return /* @__PURE__ */ jsx(RadioGroupField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options
@@ -139,6 +147,7 @@ function ComboboxWidget(w) {
 	return /* @__PURE__ */ jsx(ComboboxField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options.map((o) => ({
@@ -151,6 +160,7 @@ function CheckboxWidget(w) {
 	return /* @__PURE__ */ jsx(CheckboxField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		span: w.span
 	});
 }
@@ -158,6 +168,7 @@ function SwitchWidget(w) {
 	return /* @__PURE__ */ jsx(SwitchField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		span: w.span
 	});
 }
@@ -165,6 +176,7 @@ function DateWidget(w) {
 	return /* @__PURE__ */ jsx(DateField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span
 	});
@@ -173,6 +185,7 @@ function DateRangeWidget(w) {
 	return /* @__PURE__ */ jsx(DateRangeField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span
 	});
@@ -181,6 +194,7 @@ function TagsWidget(w) {
 	return /* @__PURE__ */ jsx(TagsField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span
 	});
@@ -189,6 +203,7 @@ function FileWidget(w) {
 	return /* @__PURE__ */ jsx(FileField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		multiple: w.props.multiple === true
@@ -198,6 +213,7 @@ function SliderWidget(w) {
 	return /* @__PURE__ */ jsx(SliderField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		span: w.span,
 		min: numProp(w.props, "min"),
 		max: numProp(w.props, "max"),
@@ -208,6 +224,7 @@ function OtpWidget(w) {
 	return /* @__PURE__ */ jsx(OTPField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		span: w.span,
 		length: numProp(w.props, "length")
 	});
@@ -215,13 +232,15 @@ function OtpWidget(w) {
 function MoneyWidget(w) {
 	return /* @__PURE__ */ jsx(MoneyField, {
 		name: w.name,
-		label: w.label
+		label: w.label,
+		...labelSlotsOf(w)
 	});
 }
 function PhoneWidget(w) {
 	return /* @__PURE__ */ jsx(PhoneField, {
 		name: w.name,
-		label: w.label
+		label: w.label,
+		...labelSlotsOf(w)
 	});
 }
 function AddressWidget(w) {
@@ -229,6 +248,7 @@ function AddressWidget(w) {
 	return /* @__PURE__ */ jsx(AddressField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		locale: typeof locale === "string" ? locale : void 0
 	});
 }
@@ -236,6 +256,7 @@ function MultiSelectWidget(w) {
 	return /* @__PURE__ */ jsx(MultiSelectField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -247,6 +268,7 @@ function CheckboxGroupWidget(w) {
 	return /* @__PURE__ */ jsx(CheckboxGroupField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options,
@@ -259,6 +281,7 @@ function RadioCardsWidget(w) {
 	return /* @__PURE__ */ jsx(RadioCardsField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options,
@@ -269,6 +292,7 @@ function CheckboxCardsWidget(w) {
 	return /* @__PURE__ */ jsx(CheckboxCardsField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options,
@@ -279,6 +303,7 @@ function SegmentedWidget(w) {
 	return /* @__PURE__ */ jsx(SegmentedField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		options: w.options
@@ -288,6 +313,7 @@ function TimeWidget(w) {
 	return /* @__PURE__ */ jsx(TimeField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		min: strProp(w.props, "min"),
@@ -301,6 +327,7 @@ function DateTimeWidget(w) {
 	return /* @__PURE__ */ jsx(DateTimeField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		timeZone: strProp(w.props, "timeZone"),
@@ -312,6 +339,7 @@ function TimezoneWidget(w) {
 	return /* @__PURE__ */ jsx(TimezoneField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span
@@ -321,6 +349,7 @@ function StepperWidget(w) {
 	return /* @__PURE__ */ jsx(NumberStepperField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		min: numProp(w.props, "min"),
@@ -349,6 +378,7 @@ function MatrixWidget(w) {
 	return /* @__PURE__ */ jsx(MatrixField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		rows: itemsProp(w.props, "rows"),
@@ -361,6 +391,7 @@ function PermissionMatrixWidget(w) {
 	return /* @__PURE__ */ jsx(PermissionMatrixField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		roles: itemsProp(w.props, "roles"),
@@ -372,6 +403,7 @@ function CardNumberWidget(w) {
 	return /* @__PURE__ */ jsx(CardNumberField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span
@@ -381,6 +413,7 @@ function CardExpiryWidget(w) {
 	return /* @__PURE__ */ jsx(CardExpiryField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span
@@ -390,6 +423,7 @@ function RecurrenceWidget(w) {
 	return /* @__PURE__ */ jsx(RecurrenceField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		start: strProp(w.props, "start"),
@@ -410,6 +444,7 @@ function RichTextWidget(w) {
 	return /* @__PURE__ */ jsx(RichTextField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -422,6 +457,7 @@ function LocationWidget(w) {
 	return /* @__PURE__ */ jsx(LocationField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		zoom: numProp(w.props, "zoom"),
@@ -432,6 +468,7 @@ function ColorWidget(w) {
 	return /* @__PURE__ */ jsx(ColorField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		placeholder: w.placeholder,
 		span: w.span,
@@ -443,6 +480,7 @@ function WeeklyAvailabilityWidget(w) {
 	return /* @__PURE__ */ jsx(WeeklyAvailabilityField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		stepMinutes: numProp(w.props, "stepMinutes")
@@ -452,6 +490,7 @@ function SignatureWidget(w) {
 	return /* @__PURE__ */ jsx(SignatureField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		description: w.description,
 		span: w.span,
 		format: signatureFormat(w.props)
@@ -461,6 +500,7 @@ function MeasureWidget(w) {
 	return /* @__PURE__ */ jsx(MeasureField, {
 		name: w.name,
 		label: w.label,
+		...labelSlotsOf(w),
 		units: w.options
 	});
 }

@@ -27,6 +27,8 @@ export interface FromJSONOptions {
   /** Widget types the renderer knows. */
   widgetTypes?: readonly string[];
 }
+/** Whether a help link's address is safe to render as a link: http(s), mailto, or relative (no `javascript:` or other scheme). */
+export declare function isSafeHelpHref(href: string): boolean;
 /**
  * Validate untrusted JSON and return it as a {@link FormDef}. Throws
  * {@link FormModelError} naming the first problem found.

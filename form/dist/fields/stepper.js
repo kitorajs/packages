@@ -3,6 +3,7 @@ import { parseNumberInput } from "../core/number.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, describedBy } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useEffect, useRef } from "react";
@@ -70,6 +71,7 @@ function NumberStepperField({ name, min, max, step = 1, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

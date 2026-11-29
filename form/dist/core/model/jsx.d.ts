@@ -1,4 +1,4 @@
-import { BranchDefaults, Cond, DeriveSpec, DisplayNode, Expr, FieldNode, Json, JsonObject, Node, OnStale, OptionsSource, Text, Validator, WhenDisabled, WhenHidden } from "./types.js";
+import { BranchDefaults, Cond, DeriveSpec, DisplayNode, Expr, FieldHelp, FieldNode, Json, JsonObject, Node, OnStale, OptionsSource, Text, Validator, WhenDisabled, WhenHidden } from "./types.js";
 import { EmptyPolicy, Sensitivity, Trigger } from "../types.js";
 //#region src/core/model/jsx.d.ts
 /** A case of a JSX `<Variant>`: `is` values, or the fallback when `isDefault`. */
@@ -63,6 +63,8 @@ export interface FieldSpec {
   display?: boolean;
   label?: Text;
   description?: Text;
+  /** The field's help as data (see `FieldHelp`). */
+  help?: FieldHelp;
   placeholder?: Text;
   required?: boolean | string | Exclude<Cond, string | number | boolean | null>;
   requiredMessage?: Text;

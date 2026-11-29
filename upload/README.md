@@ -7,7 +7,7 @@ Kitora's files and media kit: a dropzone with validation, an upload queue on a p
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/upload" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/upload" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

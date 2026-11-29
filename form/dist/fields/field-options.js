@@ -50,6 +50,7 @@ function fieldOptions(props, type, extras) {
 		emptyPolicy: props.emptyPolicy,
 		label: props.label,
 		description: props.description,
+		help: props.help,
 		placeholder: props.placeholder,
 		default: props.default,
 		rules: allRules(props),

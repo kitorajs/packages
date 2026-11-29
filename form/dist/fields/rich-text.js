@@ -2,6 +2,7 @@
 import { EN_MESSAGES } from "../core/messages.js";
 import { useMessages } from "../react/messages.js";
 import { useField, useIsClient } from "../react/hooks.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, describedBy, labelIdOf } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { Suspense, lazy } from "react";
@@ -64,6 +65,7 @@ function RichTextField({ name, format = "json", minLength, maxLength, toolbarLab
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

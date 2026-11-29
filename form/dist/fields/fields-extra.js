@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue, useFieldConfig } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, TextChrome, describedBy, labelIdOf, useAdornments } from "./field-shell.js";
 import "./option-select.js";
 import { fieldOptions, nativeAttrs } from "./field-options.js";
@@ -39,6 +40,7 @@ function PasswordField({ name, new: isNew = false, ref, inputProps, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -109,6 +111,7 @@ function SecretField({ name, ref, inputProps, pasteButton = false, readClipboard
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -167,6 +170,7 @@ function RadioGroupField({ name, options, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -201,6 +205,7 @@ function SliderField({ name, min = 0, max = 100, step = 1, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -231,6 +236,7 @@ function OTPField({ name, length = 6, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -306,6 +312,7 @@ function FreeTextCombobox({ name, options, action, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -355,6 +362,7 @@ function PickerCombobox({ name, options, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

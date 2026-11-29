@@ -7,7 +7,7 @@ Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/form-builder" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/form-builder" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

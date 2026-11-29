@@ -1,4 +1,4 @@
-import { Cond, DeriveSpec, Expr, FormDef, Json, JsonObject, OnStale, OptionItem, OptionsSource, Validator, WhenDisabled, WhenHidden } from "../core/model/types.js";
+import { Cond, DeriveSpec, Expr, FieldHelp, FormDef, Json, JsonObject, OnStale, OptionItem, OptionsSource, Validator, WhenDisabled, WhenHidden } from "../core/model/types.js";
 import { SaveState } from "../core/autosave.js";
 import { ChangeOrigin, EmptyPolicy, FormLoader, Issue, Sensitivity } from "../core/types.js";
 import { FieldPath, FieldValue } from "../core/paths.js";
@@ -138,6 +138,8 @@ export interface UseFieldOptions {
   /** Model label: only a string is serializable; a ReactNode label stays presentation-only. */
   label?: ReactNode;
   description?: ReactNode;
+  /** The field's help as data (see `FieldHelp`); in the model, so a definition built from JSX keeps it. */
+  help?: FieldHelp;
   placeholder?: string;
   requiredMessage?: string;
   default?: Json;

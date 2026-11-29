@@ -2,6 +2,7 @@
 import { useFormStore } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useRef, useState } from "react";
@@ -176,6 +177,7 @@ function FileField({ name, multiple = false, upload, uploadStrategy, accept, max
 		warning: f.warning,
 		validating: f.validating || pending.some((p) => !p.error),
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

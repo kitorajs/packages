@@ -9,7 +9,7 @@ export declare const BUBBLE_VARIANTS: readonly ["default", "secondary", "muted",
 export type BubbleVariant = (typeof BUBBLE_VARIANTS)[number];
 /** The bubble's class names for a variant and side, for an element that should look like a bubble. */
 declare const bubbleVariants: (props?: ({
-  variant?: "default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive" | null | undefined;
+  variant?: "destructive" | "muted" | "default" | "secondary" | "outline" | "ghost" | "tinted" | null | undefined;
   align?: "start" | "end" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type BubbleProps = React.ComponentProps<"div"> & Omit<VariantProps<typeof bubbleVariants>, "align"> & {

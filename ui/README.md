@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/ui" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/ui" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -58,6 +58,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/combobox` | 56.4 kB |
 | `@kitora/ui/command` | 51.5 kB |
 | `@kitora/ui/context-menu` | 44.5 kB |
+| `@kitora/ui/contextual-help` | 44.5 kB |
 | `@kitora/ui/dialog` | 47.9 kB |
 | `@kitora/ui/drawer` | 39.4 kB |
 | `@kitora/ui/dropdown-menu` | 48.7 kB |

@@ -1,3 +1,4 @@
+import { LabelSlotProps } from "./field-help.js";
 import { ReactNode } from "react";
 //#region src/fields/async-display.d.ts
 /** Default wait after the last dependency change before loading (ms). */
@@ -24,7 +25,7 @@ export declare function useDependentValue<V>(deps: readonly string[], load: (val
   signal: AbortSignal;
 }) => Promise<V>, debounceMs?: number): DependentValueState<V>;
 /** Props of `AsyncDisplayField`: which paths to watch, how to load from them, how to show the result. */
-export interface AsyncDisplayFieldProps<V> {
+export interface AsyncDisplayFieldProps<V> extends LabelSlotProps {
   /** Label shown above the value. */
   label?: ReactNode;
   /** Paths whose values the loader needs; any empty one means nothing is loaded. */
@@ -43,5 +44,5 @@ export interface AsyncDisplayFieldProps<V> {
   className?: string;
 }
 /** A read-only value loaded from other fields; never part of the form's values (see the module comment). */
-export declare function AsyncDisplayField<V>({ label, deps, load, render, empty, debounceMs, className }: AsyncDisplayFieldProps<V>): import("react/jsx-runtime").JSX.Element;
+export declare function AsyncDisplayField<V>({ label, deps, load, render, empty, debounceMs, className, ...slots }: AsyncDisplayFieldProps<V>): import("react/jsx-runtime").JSX.Element;
 //#endregion

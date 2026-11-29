@@ -92,7 +92,7 @@ function ToggletipLiveRegion({ children }) {
 * reference. Built on the primitives' Popover (non-modal): Escape and a press outside close it, focus stays on the button (`initialFocus`
 * off, so typing context is not lost) and returns to it, and the bubble's text sits in a polite live region so it is announced as it opens.
 * Open state is controlled (`open` + `onOpenChange`) or not (`defaultOpen`), as on `Popover`. Keep the text short and plain; a bubble that
-* needs a heading, links or actions is a `Popover`.
+* needs a heading, sections or links is a `ContextualHelp`, one that holds a form or actions a `Popover`.
 */
 function Toggletip({ children, label = "More information", icon, trigger, className, contentClassName, arrow = true, side = "top", sideOffset = 4, align = "center", alignOffset = 0, container, ...rest }) {
 	const [positionerProps, rootProps] = splitPositionerProps(rest);

@@ -1,4 +1,4 @@
-import { BranchDefaults, Cond, Validator, WhenHidden } from "../core/model/types.js";
+import { BranchDefaults, Cond, HelpDisplay, Validator, WhenHidden } from "../core/model/types.js";
 import { Issue } from "../core/types.js";
 import { SubmitError } from "../core/submit-error.js";
 import { FormStore, SubmitContext } from "../core/store.js";
@@ -9,6 +9,7 @@ import { ExitOptions } from "./presence.js";
 import { FieldArray } from "./field-array.js";
 import { FieldApi } from "./hooks.js";
 import { FormIntegrity } from "./integrity.js";
+import { RenderHelp } from "./help.js";
 import { ReactNode } from "react";
 //#region src/react/components.d.ts
 /**
@@ -62,6 +63,10 @@ export interface FormProps<T extends object, TOut, TResult = unknown> {
    * `Form.Status`); values are kept. `true` uses every default.
    */
   integrity?: FormIntegrity | boolean;
+  /** Draws the help of the form's fields (over the `FieldConfigProvider`'s; a field's own `renderHelp` wins). See `RenderHelp`. */
+  renderHelp?: RenderHelp;
+  /** Where the help of the form's fields shows: `popover` (a "?" beside the label) or `inline` (under the field). */
+  helpDisplay?: HelpDisplay;
   /** The fields, layout and buttons of the form. */
   children: ReactNode;
   /** Classes for the `<form>` element. */
@@ -73,7 +78,7 @@ export type FormLayout = "stack" | "none";
 export type FormActionFn = (formData: FormData) => void | Promise<void>;
 /** Gap I — the attribute `<Form.Submit intent>` puts on its button; `<Form>` reads it off the event's submitter. */
 export declare const SUBMIT_INTENT_ATTR = "data-submit-intent";
-declare function FormBase<T extends object, TOut, TResult = unknown>({ form, onSubmit, action, disableWhileSubmitting, layout, integrity, children, className }: FormProps<T, TOut, TResult>): import("react/jsx-runtime").JSX.Element;
+declare function FormBase<T extends object, TOut, TResult = unknown>({ form, onSubmit, action, disableWhileSubmitting, layout, integrity, renderHelp, helpDisplay, children, className }: FormProps<T, TOut, TResult>): import("react/jsx-runtime").JSX.Element;
 export interface FormSubmitProps {
   /** Label of the button. */
   children?: ReactNode;

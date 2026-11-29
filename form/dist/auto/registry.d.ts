@@ -1,4 +1,4 @@
-import { FieldNode, Json, JsonObject } from "../core/model/types.js";
+import { FieldHelp, FieldNode, Json, JsonObject } from "../core/model/types.js";
 import { ValueKind } from "../core/value-types.js";
 import "../core/index.js";
 import { ColCount, Responsive, Span } from "../fields/layout-model.js";
@@ -16,6 +16,12 @@ export interface WidgetProps {
   label?: ReactNode;
   /** The field's resolved help text, shown under the control. */
   description?: ReactNode;
+  /** The node's help data (drawn by the field as a "?" beside the label, or inline, per the form's choice). */
+  help?: FieldHelp;
+  /** A node for the label's line from the deprecated manifest's presentation (`labelAddon`). */
+  labelAddon?: ReactNode;
+  /** A node for the far end of the label's line from the deprecated manifest's presentation (`labelEnd`). */
+  labelEnd?: ReactNode;
   /** The field's resolved placeholder. */
   placeholder?: string;
   /** Static, computed (from the record) or loaded (resource) options. */

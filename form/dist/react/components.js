@@ -14,6 +14,7 @@ import { useField, useFormErrors, useFormState, useIsClient, useIsoLayoutEffect,
 import { VISUALLY_HIDDEN } from "./visually-hidden.js";
 import "./field-array.js";
 import { useIntegrityGate } from "./integrity.js";
+import { FormHelpProvider } from "./help.js";
 import { useFormEvent } from "./observe.js";
 import { Children, createContext, isValidElement, startTransition, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -140,6 +141,14 @@ const NO_TEMPLATE_CHAIN = [];
 * model (orphaned there, so neither validated nor submitted) and resolve
 * relative names against the outer row. This resets them to their roots.
 */
+/** The form's help choice around its fields, only when it makes one (no extra provider otherwise). */
+function withHelp(children, renderHelp, helpDisplay) {
+	return renderHelp === void 0 && helpDisplay === void 0 ? children : /* @__PURE__ */ jsx(FormHelpProvider, {
+		renderHelp,
+		helpDisplay,
+		children
+	});
+}
 function FormRoot({ children }) {
 	return /* @__PURE__ */ jsx(ModelParentContext.Provider, {
 		value: null,
@@ -182,7 +191,7 @@ function FormRoot({ children }) {
 		})
 	});
 }
-function FormBase({ form, onSubmit, action, disableWhileSubmitting = true, layout = "stack", integrity, children, className }) {
+function FormBase({ form, onSubmit, action, disableWhileSubmitting = true, layout = "stack", integrity, renderHelp, helpDisplay, children, className }) {
 	const idPrefix = useId();
 	const integrityGate = useIntegrityGate(integrity);
 	const latestGate = useRef(integrityGate.gate);
@@ -284,7 +293,7 @@ function FormBase({ form, onSubmit, action, disableWhileSubmitting = true, layou
 								style: VISUALLY_HIDDEN
 							}) : null,
 							integrityGate.trap,
-							/* @__PURE__ */ jsx(FormRoot, { children: disableWhileSubmitting ? /* @__PURE__ */ jsx(BusyFieldset, { children }) : children })
+							/* @__PURE__ */ jsx(FormRoot, { children: withHelp(disableWhileSubmitting ? /* @__PURE__ */ jsx(BusyFieldset, { children }) : children, renderHelp, helpDisplay) })
 						]
 					})
 				})

@@ -1,4 +1,4 @@
-import { BUILTIN_RULES, FormModelError, NODE_KINDS, isRule } from "./types.js";
+import { BUILTIN_RULES, FormModelError, HELP_DISPLAYS, NODE_KINDS, isRule } from "./types.js";
 import { collectDeps, collectOperators, isOp, opName } from "./expr.js";
 import { isResourceRef } from "./compile.js";
 //#region src/core/model/json.ts
@@ -34,6 +34,13 @@ function toJSON(def, opts) {
 		if (Array.isArray(v)) return v.map((el, i) => walk(el, at ? `${at}.${segmentOf(el, i)}` : segmentOf(el, i)));
 		if (typeof v !== "object" || v === null) return v;
 		const rec = v;
+		if ("$$typeof" in rec) {
+			found.push({
+				at,
+				deps: []
+			});
+			return null;
+		}
 		if (isOp(rec) && opName(rec) === FN_MARKER) {
 			const deps = depsOf(rec[FN_MARKER]);
 			found.push({
@@ -79,6 +86,46 @@ function validatorExprs(v) {
 	if (isRule(v, "min", "max", "minLength", "maxLength", "oneOf")) return [v.value];
 	if (isRule(v, "count")) return [v.where];
 	return [];
+}
+/** Whether a help link's address is safe to render as a link: http(s), mailto, or relative (no `javascript:` or other scheme). */
+function isSafeHelpHref(href) {
+	const scheme = /^\s*([a-z][a-z0-9+.-]*):/i.exec(href);
+	return scheme === null || [
+		"http",
+		"https",
+		"mailto"
+	].includes(scheme[1].toLowerCase());
+}
+/** Is `v` a {@link Text}: a string, or `{ t, default? }` with string members? */
+function isText(v) {
+	return typeof v === "string" || isRecord(v) && typeof v.t === "string" && (v.default === void 0 || typeof v.default === "string");
+}
+/** A field's `help` (see `FieldHelp`): a title, optional body, sections of `{ title, body }`, links of `{ label, href }`. */
+function checkHelp(h, at) {
+	if (!isRecord(h) || !isText(h.title)) throw invalid(`${at}: help needs a \`title\` text`);
+	if (h.body !== void 0 && !isText(h.body)) throw invalid(`${at}.body must be a text`);
+	if (h.label !== void 0 && !isText(h.label)) throw invalid(`${at}.label must be a text`);
+	if (h.display !== void 0 && !HELP_DISPLAYS.includes(h.display)) throw invalid(`${at}.display must be one of ${HELP_DISPLAYS.join(", ")}`);
+	for (const k of ["width", "maxHeight"]) if (h[k] !== void 0 && typeof h[k] !== "number" && typeof h[k] !== "string") throw invalid(`${at}.${k} must be a number or a CSS length`);
+	for (const k of [
+		"arrow",
+		"closeButton",
+		"openOnHover"
+	]) if (h[k] !== void 0 && typeof h[k] !== "boolean") throw invalid(`${at}.${k} must be a boolean`);
+	if (h.sections !== void 0) {
+		if (!Array.isArray(h.sections)) throw invalid(`${at}.sections must be an array`);
+		h.sections.forEach((s, i) => {
+			if (!isRecord(s) || !isText(s.title) || !isText(s.body)) throw invalid(`${at}.sections.${i}: a section needs a \`title\` and a \`body\` text`);
+		});
+	}
+	if (h.links !== void 0) {
+		if (!Array.isArray(h.links)) throw invalid(`${at}.links must be an array`);
+		h.links.forEach((l, i) => {
+			if (!isRecord(l) || !isText(l.label) || typeof l.href !== "string") throw invalid(`${at}.links.${i}: a link needs a \`label\` text and a string \`href\``);
+			if (l.external !== void 0 && typeof l.external !== "boolean") throw invalid(`${at}.links.${i}.external must be a boolean`);
+			if (!isSafeHelpHref(l.href)) throw invalid(`${at}.links.${i}.href: only http(s), mailto and relative addresses are allowed`);
+		});
+	}
 }
 /**
 * Validate untrusted JSON and return it as a {@link FormDef}. Throws
@@ -149,6 +196,7 @@ function fromJSON(json, opts) {
 					if (isRecord(n.options) && typeof n.options.resource === "string") {
 						if (loaders && !loaders.has(n.options.resource)) throw new FormModelError("unknown resource", `${here}: no loader named "${n.options.resource}"`);
 					} else if (n.options !== void 0 && !Array.isArray(n.options)) pushExpr(n.options, `${here}.options`);
+					if (n.help !== void 0) checkHelp(n.help, `${here}.help`);
 					break;
 				case "group":
 					if (isRecord(n.derive)) {
@@ -253,4 +301,4 @@ function allNodeLists(def) {
 	return [def.fields, ...Object.values(def.templates ?? {})];
 }
 //#endregion
-export { allNodeLists, fromJSON, toJSON };
+export { allNodeLists, fromJSON, isSafeHelpHref, toJSON };

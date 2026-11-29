@@ -5,6 +5,7 @@ import { useMessages } from "../react/messages.js";
 import { useFieldSave, useFieldStateFlags, useFormLoading, useFormState, useIsoLayoutEffect } from "../react/hooks.js";
 import { Cell } from "./layout.js";
 import { densityClasses, useFieldConfig } from "./field-config.js";
+import { useResolvedHelp } from "./field-help.js";
 import { fieldStateAttributes } from "@kitora/primitives/core";
 import { useContext } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -16,9 +17,23 @@ import { Label } from "@kitora/ui/label";
 * warning and validating state, with the a11y wiring, the layout span, the
 * read-only view and the hidden inputs for a native submit.
 */
-function FieldShell({ htmlFor, label, description, required, error, warning, validating, span, inlineLabel, labelPlacement, readOnlyContent, hidden, readOnly, submitAs, group, children }) {
+function FieldShell({ htmlFor, label, labelAddon, labelEnd, help, renderHelp, helpDisplay, description: descriptionProp, required, error, warning, validating, span, inlineLabel, labelPlacement, readOnlyContent, hidden, readOnly, submitAs, group, children }) {
 	const cfg = useFieldConfig();
 	const msg = useMessages();
+	const resolvedHelp = useResolvedHelp({
+		name: submitAs?.name ?? htmlFor,
+		label,
+		help,
+		renderHelp,
+		helpDisplay
+	});
+	const helpNode = resolvedHelp.node;
+	const inlineHelp = resolvedHelp.display === "inline" && present(helpNode) ? helpNode : null;
+	const description = inlineHelp === null ? descriptionProp : present(descriptionProp) ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+		className: "block",
+		children: descriptionProp
+	}), inlineHelp] }) : inlineHelp;
+	const addon = resolvedHelp.display === "popover" && present(helpNode) ? present(labelAddon) ? /* @__PURE__ */ jsxs(Fragment, { children: [helpNode, labelAddon] }) : helpNode : labelAddon;
 	const loading = useFormLoading();
 	const inCell = useContext(CellLabelContext) !== null;
 	const place = labelPlacement ?? cfg.labelPlacement;
@@ -36,6 +51,14 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 		if (validating) el.setAttribute("aria-busy", "true");
 		else el.removeAttribute("aria-busy");
 	}, [htmlFor, validating]);
+	const describeHelp = inlineHelp !== null && !present(descriptionProp) && !error && !group;
+	useIsoLayoutEffect(() => {
+		const el = describeHelp && htmlFor && typeof document !== "undefined" ? document.getElementById(htmlFor) : null;
+		if (!el) return;
+		const id = `${htmlFor}-desc`;
+		const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+		if (!ids.includes(id)) el.setAttribute("aria-describedby", [...ids, id].join(" "));
+	});
 	const control = loading ? /* @__PURE__ */ jsx("div", {
 		"aria-hidden": true,
 		className: "h-7 w-full animate-pulse rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] bg-muted",
@@ -52,12 +75,31 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 		className: "ms-0.5 text-destructive",
 		children: msg.t("field.requiredMark")
 	}) : null;
-	const labelNode = label && !inCell ? /* @__PURE__ */ jsxs(Label, {
+	const hasAddon = present(addon);
+	const hasEnd = present(labelEnd);
+	const labelEl = label && !inCell ? /* @__PURE__ */ jsxs(Label, {
 		id: labelIdOf(htmlFor),
 		htmlFor,
 		className: cn("gap-0", d.label, cls.label),
 		children: [label, mark]
 	}) : null;
+	const labelNode = labelEl && (hasAddon || hasEnd) ? /* @__PURE__ */ jsxs("div", {
+		"data-field-label-row": "",
+		className: "flex min-w-0 items-center gap-1",
+		children: [
+			labelEl,
+			hasAddon ? /* @__PURE__ */ jsx("span", {
+				"data-label-addon": "",
+				className: "-my-1.5 inline-flex shrink-0 items-center gap-1",
+				children: addon
+			}) : null,
+			hasEnd ? /* @__PURE__ */ jsx("span", {
+				"data-label-end": "",
+				className: "-my-1.5 ms-auto inline-flex shrink-0 items-center gap-1 ps-2 text-xs font-normal",
+				children: labelEnd
+			}) : null
+		]
+	}) : labelEl;
 	const save = /* @__PURE__ */ jsx(SaveIndicator, { path: submitAs?.name });
 	const messages = /* @__PURE__ */ jsxs(Fragment, { children: [
 		save,
@@ -67,7 +109,12 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 			className: "text-xs text-muted-foreground",
 			children: msg.t("field.validating")
 		}) : null,
-		description && !error ? /* @__PURE__ */ jsx("p", {
+		description && !error ? inlineHelp !== null ? /* @__PURE__ */ jsx("div", {
+			id: `${htmlFor}-desc`,
+			"data-field-description": "",
+			className: cn("flex flex-col gap-1 text-xs text-muted-foreground", cls.description),
+			children: description
+		}) : /* @__PURE__ */ jsx("p", {
 			id: `${htmlFor}-desc`,
 			className: cn("text-xs text-muted-foreground", cls.description),
 			children: description
@@ -93,11 +140,17 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 			...stateAttrs,
 			"aria-busy": loading || void 0,
 			"aria-describedby": describedBy(htmlFor, error, description),
+			"aria-labelledby": label && (hasAddon || hasEnd) ? `${htmlFor}-legend` : void 0,
 			children: [
-				label ? /* @__PURE__ */ jsxs("legend", {
-					id: `${htmlFor}-legend`,
+				label ? /* @__PURE__ */ jsx("legend", {
+					id: hasAddon || hasEnd ? void 0 : `${htmlFor}-legend`,
 					className: cn("mb-1 text-[13px] font-medium", d.label, cls.label),
-					children: [label, mark]
+					children: hasAddon || hasEnd ? /* @__PURE__ */ jsxs(LegendWithAddon, {
+						textId: `${htmlFor}-legend`,
+						addon: hasAddon ? addon : null,
+						end: labelEnd,
+						children: [label, mark]
+					}) : /* @__PURE__ */ jsxs(Fragment, { children: [label, mark] })
 				}) : null,
 				control,
 				messages
@@ -153,6 +206,36 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 			post
 		]
 	});
+}
+/**
+* A group title with an addon on its line: the title text in a span the fieldset points `aria-labelledby` at, so the
+* group's name stays the title alone, and the addon (a help button) after it. Goes inside the `<legend>`.
+*/
+function LegendWithAddon({ textId, addon, end, children }) {
+	return /* @__PURE__ */ jsxs("span", {
+		"data-field-label-row": "",
+		className: cn("items-center gap-1 align-middle", present(end) ? "flex w-full" : "inline-flex max-w-full"),
+		children: [
+			/* @__PURE__ */ jsx("span", {
+				id: textId,
+				children
+			}),
+			present(addon) ? /* @__PURE__ */ jsx("span", {
+				"data-label-addon": "",
+				className: "-my-1.5 inline-flex shrink-0 items-center gap-1 font-normal",
+				children: addon
+			}) : null,
+			present(end) ? /* @__PURE__ */ jsx("span", {
+				"data-label-end": "",
+				className: "-my-1.5 ms-auto inline-flex shrink-0 items-center gap-1 ps-2 text-xs font-normal",
+				children: end
+			}) : null
+		]
+	});
+}
+/** Whether a slot holds something to draw. */
+function present(n) {
+	return n !== void 0 && n !== null && n !== false && n !== "";
 }
 /**
 * The field's autosave status (only once it has been saved; forms
@@ -298,4 +381,4 @@ function ResultCount({ count, loading = false }) {
 	});
 }
 //#endregion
-export { COUNTER_ANNOUNCE_RATIO, FieldShell, NativeValue, ResultCount, TextChrome, describedBy, labelIdOf, useAdornments };
+export { COUNTER_ANNOUNCE_RATIO, FieldShell, LegendWithAddon, NativeValue, ResultCount, TextChrome, describedBy, labelIdOf, useAdornments };

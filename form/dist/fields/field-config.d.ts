@@ -1,6 +1,10 @@
+import { HelpDisplay } from "../core/model/types.js";
 import { MessageCatalog } from "../core/messages.js";
 import "../core/index.js";
+import { RenderHelp } from "../react/help.js";
+import "../react/index.js";
 import { CSSProperties, ReactNode } from "react";
+import { ContextualHelpProps } from "@kitora/ui/contextual-help";
 import { MaskingMode } from "@kitora/ui/secret-input";
 //#region src/fields/field-config.d.ts
 /** Where a field's label sits: above the control, or beside it on the left. */
@@ -60,7 +64,15 @@ export interface FieldConfig {
   overlay: OverlaySurfacePref;
   /** How every `SecretField` below hides its value unless the field says (`password` or `text`, see `SecretField`'s `masking`). */
   secretMasking: MaskingMode;
+  /** Draws the help of every field below unless its form or the field says otherwise (see `RenderHelp`). */
+  renderHelp?: RenderHelp;
+  /** Where field help shows unless the form or the field says: `popover` (a "?" beside the label) or `inline`. */
+  helpDisplay: HelpDisplay;
+  /** Defaults for every help button and panel below (`ContextualHelp` props: icon, size, side, width, arrow, words…); a field's help data wins. */
+  helpProps: FieldHelpDefaults;
 }
+/** The `ContextualHelp` props an app can set once for every field's help (`FieldConfigProvider helpProps`). */
+export type FieldHelpDefaults = Partial<Pick<ContextualHelpProps, "icon" | "size" | "trigger" | "side" | "align" | "sideOffset" | "width" | "maxHeight" | "arrow" | "closeButton" | "openOnHover" | "delay" | "closeDelay" | "classNames" | "labels" | "fallback" | "renderSection" | "renderLink">>;
 /** The config every field reads when no `FieldConfigProvider` is mounted. */
 export declare const DEFAULT_FIELD_CONFIG: FieldConfig;
 /** The nearest field config (class slots and messages), or the default. */
@@ -86,6 +98,12 @@ export interface FieldConfigProviderProps {
    * `"password"`) when unset.
    */
   secretMasking?: MaskingMode;
+  /** Draws the help of every field below unless its form or the field says otherwise; inherited from the parent provider. */
+  renderHelp?: RenderHelp;
+  /** Where field help shows (`popover` or `inline`); inherited from the parent provider (or `"popover"`) when unset. */
+  helpDisplay?: HelpDisplay;
+  /** Defaults for every help button and panel below, shallow-merged over the parent's (`classNames` and `labels` merge too). */
+  helpProps?: FieldHelpDefaults;
   /** Theming tokens applied as CSS custom properties on the wrapper (e.g. { "--primary": "…" }). */
   tokens?: Record<string, string>;
   /** Class for the wrapper element. */
@@ -101,7 +119,7 @@ export interface FieldConfigProviderProps {
  * wrapper that carries `dir` + theming-token CSS vars so native RTL + token
  * overrides take effect for all descendant fields.
  */
-export declare function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, tokens, className, style, children }: FieldConfigProviderProps): import("react/jsx-runtime").JSX.Element;
+export declare function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, renderHelp, helpDisplay, helpProps, tokens, className, style, children }: FieldConfigProviderProps): import("react/jsx-runtime").JSX.Element;
 /**
  * Static read-only rendering of a field value (B13 view mode). Used by FieldShell
  * when the field config is `readOnly`. Stays in the a11y tree (it's text, not a

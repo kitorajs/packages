@@ -1,4 +1,4 @@
-import { ArrayNode, BranchDefaults, CompositeNode, Cond, DeriveSpec, DisplayNode, Effect, EffectStep, Expr, ExprOp, FieldNode, FormDef, GroupNode, Json, JsonObject, JsonPrimitive, NoComputed, Node, OnStale, OptionItem, ResourceRef, RowAction, ScopeNode, SectionNode, StepNode, Text, UseNode, Validator, VariantCase, VariantNode, WhenDisabled, WhenHidden } from "./types.js";
+import { ArrayNode, BranchDefaults, CompositeNode, Cond, DeriveSpec, DisplayNode, Effect, EffectStep, Expr, ExprOp, FieldHelp, FieldNode, FormDef, GroupNode, Json, JsonObject, JsonPrimitive, NoComputed, Node, OnStale, OptionItem, ResourceRef, RowAction, ScopeNode, SectionNode, StepNode, Text, UseNode, Validator, VariantCase, VariantNode, WhenDisabled, WhenHidden } from "./types.js";
 import { EmptyPolicy, Sensitivity, Trigger } from "../types.js";
 import { FieldPath, FieldValue } from "../paths.js";
 //#region src/core/model/builders.d.ts
@@ -178,6 +178,8 @@ export interface CountOpts {
 export interface FieldOpts<T> {
   label?: Text;
   description?: Text;
+  /** The field's longer help, drawn as a help button beside the label (see `FieldHelp`). */
+  help?: FieldHelp;
   placeholder?: Text;
   default?: Json;
   required?: boolean | Cond;

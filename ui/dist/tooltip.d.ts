@@ -53,7 +53,7 @@ type ToggletipProps = Omit<Popover.Root.Props, "children"> & Pick<Popover.Positi
  * reference. Built on the primitives' Popover (non-modal): Escape and a press outside close it, focus stays on the button (`initialFocus`
  * off, so typing context is not lost) and returns to it, and the bubble's text sits in a polite live region so it is announced as it opens.
  * Open state is controlled (`open` + `onOpenChange`) or not (`defaultOpen`), as on `Popover`. Keep the text short and plain; a bubble that
- * needs a heading, links or actions is a `Popover`.
+ * needs a heading, sections or links is a `ContextualHelp`, one that holds a form or actions a `Popover`.
  */
 declare function Toggletip<Payload = unknown>({ children, label, icon, trigger, className, contentClassName, arrow, side, sideOffset, align, alignOffset, container, ...rest }: ToggletipProps & Omit<Popover.Root.Props<Payload>, keyof ToggletipProps>): import("react/jsx-runtime").JSX.Element;
 /** Connects a `Tooltip` with triggers that sit elsewhere in the tree (`handle` on the root and on each trigger), and opens it from code. */

@@ -2,6 +2,7 @@
 import { useFormStore } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useFormState } from "../react/hooks.js";
+import { GroupTitle, labelSlotsOf } from "./field-help.js";
 import { useEffect, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -66,7 +67,7 @@ function useDependentValue(deps, load, debounceMs = 250) {
 	return state;
 }
 /** A read-only value loaded from other fields; never part of the form's values (see the module comment). */
-function AsyncDisplayField({ label, deps, load, render, empty, debounceMs, className }) {
+function AsyncDisplayField({ label, deps, load, render, empty, debounceMs, className, ...slots }) {
 	const msg = useMessages();
 	const state = useDependentValue(deps, load, debounceMs);
 	const shown = state.status === "idle" ? empty : state.status === "loading" ? msg.t("picker.loading") : state.status === "error" ? null : state.value === void 0 ? null : render ? render(state.value) : String(state.value);
@@ -74,9 +75,11 @@ function AsyncDisplayField({ label, deps, load, render, empty, debounceMs, class
 		className: cn("flex flex-col gap-1 text-[13px]", className),
 		"data-async-display": state.status,
 		children: [
-			label ? /* @__PURE__ */ jsx("span", {
+			label ? /* @__PURE__ */ jsx(GroupTitle, {
+				name: deps.join(","),
+				label,
 				className: "font-medium",
-				children: label
+				...labelSlotsOf(slots)
 			}) : null,
 			/* @__PURE__ */ jsx("output", {
 				"aria-live": "polite",

@@ -5,6 +5,7 @@ import { AVAILABILITY_DAYS, availabilityCount, availabilityProblem, copyDayToAll
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -93,6 +94,7 @@ function WeeklyAvailabilityField({ name, stepMinutes = 15, dayLabels, ...rest })
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

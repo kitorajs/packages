@@ -59,6 +59,8 @@ const NODE_KINDS = [
 * out of drafts and other tabs, masked in a wizard's review.
 */
 const SECRET_FIELD_TYPES = ["password", "secret"];
+/** Where a field's help shows: a button beside the label that opens a panel, or inline under the field. */
+const HELP_DISPLAYS = ["popover", "inline"];
 /** Per-row controls a repeater renders; the canonical list is {@link ROW_ACTIONS}. */
 const ROW_ACTIONS = [
 	"move",
@@ -89,4 +91,4 @@ var FormModelError = class extends Error {
 	}
 };
 //#endregion
-export { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FORM_DEF_VERSION, FormModelError, NODE_KINDS, ON_STALE, ROW_ACTIONS, SECRET_FIELD_TYPES, WHEN_DISABLED, WHEN_HIDDEN, isRule };
+export { BUILTIN_RULES, COMPOSITE_VALUE_ARG, FORM_DEF_VERSION, FormModelError, HELP_DISPLAYS, NODE_KINDS, ON_STALE, ROW_ACTIONS, SECRET_FIELD_TYPES, WHEN_DISABLED, WHEN_HIDDEN, isRule };

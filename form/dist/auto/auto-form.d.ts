@@ -1,6 +1,8 @@
-import { FieldNode, FormDef } from "../core/model/types.js";
+import { FieldNode, FormDef, HelpDisplay } from "../core/model/types.js";
 import { CreateFormStoreConfig, FormStore } from "../core/store.js";
 import "../core/index.js";
+import { FormHelpConfig, RenderHelp } from "../react/help.js";
+import "../react/index.js";
 import { ColCount, Responsive } from "../fields/layout-model.js";
 import "../fields/index.js";
 import { FieldDescriptor } from "./types.js";
@@ -46,6 +48,10 @@ export interface AutoFieldsProps {
    * @default 1
    */
   cols?: Responsive<ColCount>;
+  /** Draws the help of the form's fields (over the `FieldConfigProvider`'s): gets each field's node and help data, returns the addon, `null` to hide it, or `ctx.defaultRender()`. */
+  renderHelp?: RenderHelp;
+  /** Where the help of the form's fields shows: `popover` (a "?" beside the label, the default) or `inline` (under the field). */
+  helpDisplay?: HelpDisplay;
 }
 /**
  * Draw a run-time definition's fields inside an existing `<Form>` (or a `<Wizard.Step>`), under `scope`, on that form's
@@ -55,7 +61,7 @@ export interface AutoFieldsProps {
  * errors go, and the value of every field that left is cleared, unless its `whenHidden` is `keep` or `keep-and-send`
  * (the engine's rule for a field that is no longer shown). Fields draw through the widget registry, like `<AutoForm>`.
  */
-export declare function AutoFields({ def, scope, widgets, cols }: AutoFieldsProps): import("react/jsx-runtime").JSX.Element;
+export declare function AutoFields({ def, scope, widgets, cols, renderHelp, helpDisplay }: AutoFieldsProps): import("react/jsx-runtime").JSX.Element;
 interface StoreProps<T extends object, TOut> extends Omit<CreateFormStoreConfig<T, TOut>, "model"> {
   /** The definition the form's fields come from. */
   def: FormDef<T>;
@@ -70,7 +76,7 @@ interface StoreProps<T extends object, TOut> extends Omit<CreateFormStoreConfig<
   onStore?: (store: FormStore<T, TOut>) => void;
 }
 /** A definition-backed form whose layout you write yourself with <AutoField>. */
-export declare function AutoFormProvider<T extends object, TOut = T>(props: StoreProps<T, TOut> & {
+export declare function AutoFormProvider<T extends object, TOut = T>(props: StoreProps<T, TOut> & FormHelpConfig & {
   /** The hand-written layout, with `<AutoField>` where generated fields go. */
   children: ReactNode;
   /** Classes for the form element. */
@@ -105,10 +111,14 @@ export interface AutoFormProps<T extends object, TOut = T> extends Omit<CreateFo
   submitLabel?: ReactNode;
   /** Hide the built-in submit button (e.g. when an external action bar submits). */
   hideSubmit?: boolean;
+  /** Draws the help of the form's fields (over the `FieldConfigProvider`'s): gets each field's node and help data, returns the addon, `null` to hide it, or `ctx.defaultRender()`. */
+  renderHelp?: RenderHelp;
+  /** Where the help of the form's fields shows: `popover` (a "?" beside the label, the default) or `inline` (under the field). */
+  helpDisplay?: HelpDisplay;
   /** Extra content rendered after the generated fields, above the submit button. */
   children?: ReactNode;
 }
 /** Render a styled, validated form from a definition (or, deprecated, a field manifest). */
-export declare function AutoForm<T extends object, TOut = T>({ def, fields, cols, submitLabel, hideSubmit, children, ...rest }: AutoFormProps<T, TOut>): import("react/jsx-runtime").JSX.Element;
+export declare function AutoForm<T extends object, TOut = T>({ def, fields, cols, submitLabel, hideSubmit, renderHelp, helpDisplay, children, ...rest }: AutoFormProps<T, TOut>): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export {};

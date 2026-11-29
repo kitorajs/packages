@@ -2,6 +2,7 @@
 import { useFormStore } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, ResultCount, describedBy, labelIdOf } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -102,6 +103,7 @@ function AsyncSelectField({ name, loadOptions, dependsOn = [], debounceMs = 250,
 		warning: f.warning,
 		validating: f.validating || res.loading,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

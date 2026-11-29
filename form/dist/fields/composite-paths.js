@@ -5,6 +5,7 @@ import { useMessages } from "../react/messages.js";
 import { useFormState } from "../react/hooks.js";
 import { useModelComposite } from "../react/composite.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, NativeValue, describedBy, labelIdOf } from "./field-shell.js";
 import { OptionSelect } from "./option-select.js";
 import { useCallback, useId } from "react";
@@ -35,13 +36,20 @@ function useCompositeValue(spec) {
 	};
 }
 /** A switch whose on/off is read from and written to several paths (`CompositeSpec<boolean>`). */
-function CompositeSwitchField({ label, description, disabled, ...spec }) {
+function CompositeSwitchField({ label, labelAddon, labelEnd, help, renderHelp, helpDisplay, description, disabled, ...spec }) {
 	const msg = useMessages();
 	const id = useId();
 	const { value, setValue } = useCompositeValue(spec);
 	return /* @__PURE__ */ jsx(FieldShell, {
 		htmlFor: id,
 		label,
+		...labelSlotsOf({
+			labelAddon,
+			labelEnd,
+			help,
+			renderHelp,
+			helpDisplay
+		}),
 		description,
 		inlineLabel: true,
 		readOnlyContent: /* @__PURE__ */ jsx(ReadOnlyValue, { value: msg.t(value ? "boolean.on" : "boolean.off") }),
@@ -78,7 +86,7 @@ function optionsOf(props) {
 	return out;
 }
 /** Renders the control for `type` (switch / checkbox / select) in the field chrome. */
-function CompositeControl({ type, label, description, value, onChange, disabled, readOnly, postName, props }) {
+function CompositeControl({ type, label, labelAddon, labelEnd, help, renderHelp, helpDisplay, description, value, onChange, disabled, readOnly, postName, props }) {
 	const msg = useMessages();
 	const id = useId();
 	const post = /* @__PURE__ */ jsx(NativeValue, {
@@ -91,6 +99,13 @@ function CompositeControl({ type, label, description, value, onChange, disabled,
 		return /* @__PURE__ */ jsxs(FieldShell, {
 			htmlFor: id,
 			label,
+			...labelSlotsOf({
+				labelAddon,
+				labelEnd,
+				help,
+				renderHelp,
+				helpDisplay
+			}),
 			description,
 			inlineLabel: true,
 			readOnly,
@@ -112,6 +127,13 @@ function CompositeControl({ type, label, description, value, onChange, disabled,
 		return /* @__PURE__ */ jsxs(FieldShell, {
 			htmlFor: id,
 			label,
+			...labelSlotsOf({
+				labelAddon,
+				labelEnd,
+				help,
+				renderHelp,
+				helpDisplay
+			}),
 			description,
 			readOnly,
 			readOnlyContent: /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(ReadOnlyValue, { value: options.find((o) => o.value === current)?.label }), post] }),
@@ -143,12 +165,17 @@ function CompositeControl({ type, label, description, value, onChange, disabled,
 * AutoForm, server) — unlike `CompositeSwitchField`, whose functions are JSX
 * only. Renders nothing while hidden (`visibleIf`) or before the model knows it.
 */
-function CompositeField({ scopes, ...spec }) {
+function CompositeField({ scopes, labelAddon, labelEnd, help, renderHelp, helpDisplay, ...spec }) {
 	const { key, snapshot, setValue } = useModelComposite(spec, { scopes });
 	if (!snapshot || !snapshot.active) return null;
 	return /* @__PURE__ */ jsx(CompositeControl, {
 		type: spec.type,
 		label: spec.label === void 0 ? void 0 : textOf(spec.label),
+		labelAddon,
+		labelEnd,
+		help,
+		renderHelp,
+		helpDisplay,
 		description: spec.description === void 0 ? void 0 : textOf(spec.description),
 		value: snapshot.value,
 		onChange: setValue,

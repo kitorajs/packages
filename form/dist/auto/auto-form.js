@@ -7,9 +7,11 @@ import { ModelSuppressContext, useFormStore, useResolvedName } from "../react/co
 import { useMessages } from "../react/messages.js";
 import { useForm, useIsoLayoutEffect, useModelNode } from "../react/hooks.js";
 import { FieldArray, rowFromTemplate } from "../react/field-array.js";
+import { FormHelpProvider } from "../react/help.js";
 import { Form } from "../react/components.js";
 import { Wizard } from "../react/wizard.js";
 import { FormGrid, Section } from "../fields/layout.js";
+import { FieldNodeContext } from "../fields/field-help.js";
 import { CompositeField } from "../fields/composite-paths.js";
 import { WizardNav, WizardProgress } from "../fields/wizard-chrome.js";
 import { fromManifest } from "./manifest.js";
@@ -125,15 +127,21 @@ function AutoWidget({ node, scopes, labelOverride }) {
 	if (!active) return null;
 	const Widget = entry.component;
 	const pres = presentation.get(node.name);
-	return /* @__PURE__ */ jsx(Widget, {
-		name: path,
-		node,
-		label: labelOverride ?? pres?.label ?? (node.label === void 0 ? void 0 : textOf(node.label)),
-		description: pres?.description ?? (node.description === void 0 ? void 0 : textOf(node.description)),
-		placeholder: node.placeholder === void 0 ? void 0 : textOf(node.placeholder),
-		options,
-		props: node.props ?? {},
-		span: toSpan(node.layout?.span)
+	return /* @__PURE__ */ jsx(FieldNodeContext.Provider, {
+		value: node,
+		children: /* @__PURE__ */ jsx(Widget, {
+			name: path,
+			node,
+			help: node.help,
+			labelAddon: pres?.labelAddon,
+			labelEnd: pres?.labelEnd,
+			label: labelOverride ?? pres?.label ?? (node.label === void 0 ? void 0 : textOf(node.label)),
+			description: pres?.description ?? (node.description === void 0 ? void 0 : textOf(node.description)),
+			placeholder: node.placeholder === void 0 ? void 0 : textOf(node.placeholder),
+			options,
+			props: node.props ?? {},
+			span: toSpan(node.layout?.span)
+		})
 	});
 }
 function AutoDisplay({ name, label, format }) {
@@ -398,7 +406,7 @@ function ownedPaths(nodes, scopes, inherited, out) {
 * errors go, and the value of every field that left is cleared, unless its `whenHidden` is `keep` or `keep-and-send`
 * (the engine's rule for a field that is no longer shown). Fields draw through the widget registry, like `<AutoForm>`.
 */
-function AutoFields({ def, scope, widgets, cols = 1 }) {
+function AutoFields({ def, scope, widgets, cols = 1, renderHelp, helpDisplay }) {
 	const store = useFormStore();
 	const path = useResolvedName(scope);
 	const [stable, setStable] = useState(() => ({
@@ -413,12 +421,16 @@ function AutoFields({ def, scope, widgets, cols = 1 }) {
 	const node = useMemo(() => embedDef(stable.def, scope), [stable, scope]);
 	return /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
 		value: false,
-		children: /* @__PURE__ */ jsx(AutoFieldsBody, {
-			node,
-			path,
-			widgets: widgets ?? defaultWidgets,
-			cols,
-			store
+		children: /* @__PURE__ */ jsx(FormHelpProvider, {
+			renderHelp,
+			helpDisplay,
+			children: /* @__PURE__ */ jsx(AutoFieldsBody, {
+				node,
+				path,
+				widgets: widgets ?? defaultWidgets,
+				cols,
+				store
+			})
 		})
 	});
 }
@@ -484,13 +496,15 @@ function useAutoStore({ def, onStore, widgets, onSubmit, ...config }, presentati
 }
 /** A definition-backed form whose layout you write yourself with <AutoField>. */
 function AutoFormProvider(props) {
-	const { children, className, ...rest } = props;
+	const { children, className, renderHelp, helpDisplay, ...rest } = props;
 	const [presentation] = useState(() => /* @__PURE__ */ new Map());
 	const { form, ctx, onSubmit } = useAutoStore(rest, presentation);
 	return /* @__PURE__ */ jsx(Form, {
 		form,
 		onSubmit,
 		className,
+		renderHelp,
+		helpDisplay,
 		children: /* @__PURE__ */ jsx(AutoContext.Provider, {
 			value: ctx,
 			children: /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
@@ -501,7 +515,7 @@ function AutoFormProvider(props) {
 	});
 }
 /** Render a styled, validated form from a definition (or, deprecated, a field manifest). */
-function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, children, ...rest }) {
+function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, renderHelp, helpDisplay, children, ...rest }) {
 	const [built] = useState(() => {
 		if (def) return {
 			def,
@@ -516,6 +530,8 @@ function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, c
 	return /* @__PURE__ */ jsx(Form, {
 		form,
 		onSubmit,
+		renderHelp,
+		helpDisplay,
 		children: /* @__PURE__ */ jsx(AutoContext.Provider, {
 			value: ctx,
 			children: /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {

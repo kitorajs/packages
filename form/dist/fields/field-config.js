@@ -23,7 +23,9 @@ const DEFAULT_FIELD_CONFIG = {
 	classNames: {},
 	messages: {},
 	overlay: "auto",
-	secretMasking: "password"
+	secretMasking: "password",
+	helpDisplay: "popover",
+	helpProps: {}
 };
 const FieldConfigContext = /* @__PURE__ */ createContext(DEFAULT_FIELD_CONFIG);
 /** The nearest field config (class slots and messages), or the default. */
@@ -52,7 +54,7 @@ function usePopupScope(tokens, dir) {
 * wrapper that carries `dir` + theming-token CSS vars so native RTL + token
 * overrides take effect for all descendant fields.
 */
-function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, tokens, className, style, children }) {
+function FieldConfigProvider({ labelPlacement, density, dir, readOnly, classNames, messages, overlay, secretMasking, renderHelp, helpDisplay, helpProps, tokens, className, style, children }) {
 	const parent = useFieldConfig();
 	const value = useMemo(() => ({
 		labelPlacement: labelPlacement ?? parent.labelPlacement,
@@ -68,7 +70,21 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 			...messages
 		},
 		overlay: overlay ?? parent.overlay,
-		secretMasking: secretMasking ?? parent.secretMasking
+		secretMasking: secretMasking ?? parent.secretMasking,
+		renderHelp: renderHelp ?? parent.renderHelp,
+		helpDisplay: helpDisplay ?? parent.helpDisplay,
+		helpProps: helpProps === void 0 ? parent.helpProps : {
+			...parent.helpProps,
+			...helpProps,
+			classNames: {
+				...parent.helpProps.classNames,
+				...helpProps.classNames
+			},
+			labels: {
+				...parent.helpProps.labels,
+				...helpProps.labels
+			}
+		}
 	}), [
 		labelPlacement,
 		density,
@@ -78,6 +94,9 @@ function FieldConfigProvider({ labelPlacement, density, dir, readOnly, className
 		messages,
 		overlay,
 		secretMasking,
+		renderHelp,
+		helpDisplay,
+		helpProps,
 		parent
 	]);
 	const mergedStyle = {

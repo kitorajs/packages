@@ -2,16 +2,17 @@ import { Cond, Expr, Json, OnStale, OptionItem, OptionsSource, Validator, WhenDi
 import { EmptyPolicy, Sensitivity } from "../core/types.js";
 import { NumberEmpty } from "../core/number.js";
 import "../core/index.js";
-import { Responsive, Span } from "./layout-model.js";
-import { Adornment } from "./field-shell.js";
 import { CondObject, ConfirmChange, FieldView } from "../react/hooks.js";
 import "../react/index.js";
+import { Responsive, Span } from "./layout-model.js";
+import { LabelSlotProps } from "./field-help.js";
+import { Adornment } from "./field-shell.js";
 import { AutoComplete } from "./autocomplete.js";
 import { CreateRelatedSpec } from "./form-dialog.js";
 import { Mask } from "@kitora/primitives/core";
 import { InputHTMLAttributes, ReactNode, Ref, TextareaHTMLAttributes } from "react";
 //#region src/fields/fields.d.ts
-export interface BaseFieldProps {
+export interface BaseFieldProps extends LabelSlotProps {
   /** Dot path of the value in the form (`"address.city"`); also the native `name` it posts under. */
   name: string;
   /** Label shown with the control. */

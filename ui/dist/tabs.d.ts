@@ -5,8 +5,8 @@ import { VariantProps } from "class-variance-authority";
 declare function Tabs({ className, orientation, ...props }: Tabs$1.Root.Props): import("react/jsx-runtime").JSX.Element;
 /** The tab list's classes by `variant`, `size` and `fill`, for a host that draws its own list. */
 declare const tabsListVariants: (props?: ({
-  variant?: "default" | "line" | null | undefined;
-  size?: "default" | "sm" | "lg" | null | undefined;
+  variant?: "line" | "default" | null | undefined;
+  size?: "sm" | "default" | "lg" | null | undefined;
   fill?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type TabsListProps = Tabs$1.List.Props & VariantProps<typeof tabsListVariants> & {

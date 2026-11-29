@@ -7,7 +7,7 @@ Kitora's auth and account UI: a framework-free core (adapter contract with a fak
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-9653a4c&path:/auth" "github:kitorajs/packages#snap-20261129-9653a4c&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-cf3d81d&path:/auth" "github:kitorajs/packages#snap-20261129-cf3d81d&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/auth` | 173.8 kB (+ 14.4 kB loaded on demand) |
+| `@kitora/auth` | 221.6 kB (+ 14.4 kB loaded on demand) |
 | `@kitora/auth/core` | 11.6 kB |
 | `@kitora/auth/dom` | 0.7 kB |
 | `@kitora/auth/react` | 12.6 kB |
-| `@kitora/auth/ui` | 168.6 kB (+ 14.4 kB loaded on demand) |
+| `@kitora/auth/ui` | 216.9 kB (+ 14.4 kB loaded on demand) |
 
 ## Example
 

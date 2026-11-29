@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue, useFieldConfig } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, describedBy } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { formatIsoDate, formatRange, parseIsoDate } from "@kitora/pickers/core";
@@ -96,6 +97,7 @@ function DateField({ name, min, max, disablePast, disableFuture, dateRules, ...r
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -166,6 +168,7 @@ function DateRangeField({ name, min, max, disablePast, disableFuture, dateRules,
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

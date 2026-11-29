@@ -1,8 +1,9 @@
 import { Responsive, Span } from "./layout-model.js";
 import { LabelPlacement } from "./field-config.js";
+import { LabelSlotProps } from "./field-help.js";
 import { ReactNode } from "react";
 //#region src/fields/field-shell.d.ts
-export interface FieldShellProps {
+export interface FieldShellProps extends LabelSlotProps {
   /** Field id / control association. */
   htmlFor: string;
   /** Label text; with `group` it becomes the fieldset's legend. */
@@ -57,7 +58,21 @@ export interface FieldShellProps {
  * warning and validating state, with the a11y wiring, the layout span, the
  * read-only view and the hidden inputs for a native submit.
  */
-export declare function FieldShell({ htmlFor, label, description, required, error, warning, validating, span, inlineLabel, labelPlacement, readOnlyContent, hidden, readOnly, submitAs, group, children }: FieldShellProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function FieldShell({ htmlFor, label, labelAddon, labelEnd, help, renderHelp, helpDisplay, description: descriptionProp, required, error, warning, validating, span, inlineLabel, labelPlacement, readOnlyContent, hidden, readOnly, submitAs, group, children }: FieldShellProps): import("react/jsx-runtime").JSX.Element | null;
+/**
+ * A group title with an addon on its line: the title text in a span the fieldset points `aria-labelledby` at, so the
+ * group's name stays the title alone, and the addon (a help button) after it. Goes inside the `<legend>`.
+ */
+export declare function LegendWithAddon({ textId, addon, end, children }: {
+  /** Id of the span that holds the title text; the fieldset's `aria-labelledby`. */
+  textId: string;
+  /** What follows the title on its line. */
+  addon: ReactNode;
+  /** What sits at the far end of the line. */
+  end?: ReactNode;
+  /** The title (and the required marker). */
+  children: ReactNode;
+}): import("react/jsx-runtime").JSX.Element;
 /**
  * Id of the visible label FieldShell renders for control `id`. A control that
  * is not a labelable element (a contenteditable editor, a map) cannot be named

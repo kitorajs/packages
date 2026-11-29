@@ -23,12 +23,18 @@ function fromManifest(fields) {
 			...presentation.get(d.name),
 			description: d.description
 		});
+		if (d.labelAddon !== void 0 || d.labelEnd !== void 0) presentation.set(d.name, {
+			...presentation.get(d.name),
+			labelAddon: d.labelAddon,
+			labelEnd: d.labelEnd
+		});
 		const field = clean({
 			kind: "field",
 			name: d.name,
 			type: d.type,
 			label: text(d.label),
 			description: text(d.description),
+			help: d.help,
 			placeholder: "placeholder" in d ? d.placeholder : void 0,
 			required: d.required,
 			options: d.type === "select" ? d.options.map((o) => ({

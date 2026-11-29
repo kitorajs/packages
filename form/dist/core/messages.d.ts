@@ -130,6 +130,10 @@ export declare const EN_MESSAGES: {
   readonly "pipeline.paused": "Waiting for you";
   readonly "pipeline.items": "{done} of {total}";
   readonly "field.requiredMark": " *";
+  readonly "help.about": "About {label}";
+  readonly "help.opensInNewTab": "(opens in a new tab)";
+  readonly "help.close": "Close help";
+  readonly "help.loading": "Loading help…";
   readonly "field.validating": "Checking…";
   readonly "field.counterLeft": {
     readonly one: "{n} character left";
@@ -537,6 +541,10 @@ export declare const MESSAGE_BUNDLES: {
       readonly "pipeline.paused": "Waiting for you";
       readonly "pipeline.items": "{done} of {total}";
       readonly "field.requiredMark": " *";
+      readonly "help.about": "About {label}";
+      readonly "help.opensInNewTab": "(opens in a new tab)";
+      readonly "help.close": "Close help";
+      readonly "help.loading": "Loading help…";
       readonly "field.validating": "Checking…";
       readonly "field.counterLeft": {
         readonly one: "{n} character left";
@@ -915,6 +923,10 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
   "pipeline.paused": MessageTemplate;
   "pipeline.items": MessageTemplate;
   "field.requiredMark": MessageTemplate;
+  "help.about": MessageTemplate;
+  "help.opensInNewTab": MessageTemplate;
+  "help.close": MessageTemplate;
+  "help.loading": MessageTemplate;
   "field.validating": MessageTemplate;
   "field.counterLeft": MessageTemplate;
   "field.counterReached": MessageTemplate;

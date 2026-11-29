@@ -7,6 +7,8 @@ import { ReactNode } from "react";
 export type Presentation = Map<string, {
   label?: ReactNode;
   description?: ReactNode;
+  labelAddon?: ReactNode;
+  labelEnd?: ReactNode;
 }>;
 /** Convert a manifest to a definition plus its ReactNode presentation. Logs a deprecation (AutoForm calls it once per mount). */
 export declare function fromManifest<T>(fields: readonly FieldDescriptor[]): {

@@ -130,6 +130,10 @@ const EN_MESSAGES = {
 	"pipeline.paused": "Waiting for you",
 	"pipeline.items": "{done} of {total}",
 	"field.requiredMark": " *",
+	"help.about": "About {label}",
+	"help.opensInNewTab": "(opens in a new tab)",
+	"help.close": "Close help",
+	"help.loading": "Loading help…",
 	"field.validating": "Checking…",
 	"field.counterLeft": {
 		one: "{n} character left",
@@ -522,6 +526,10 @@ const DE_MESSAGES = {
 	"pipeline.paused": "Wartet auf Sie",
 	"pipeline.items": "{done} von {total}",
 	"field.requiredMark": " *",
+	"help.about": "Hilfe zu {label}",
+	"help.opensInNewTab": "(öffnet in einem neuen Tab)",
+	"help.close": "Hilfe schließen",
+	"help.loading": "Hilfe wird geladen …",
 	"field.validating": "Wird geprüft…",
 	"field.counterLeft": {
 		one: "Noch {n} Zeichen",

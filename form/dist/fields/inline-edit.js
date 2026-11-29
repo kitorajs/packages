@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, describedBy } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { INLINE_EDIT_START_KEYS } from "@kitora/pickers/core";
@@ -27,6 +28,7 @@ function InlineEditField({ name, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

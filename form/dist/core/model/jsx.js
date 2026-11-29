@@ -7,7 +7,9 @@ const TEXT_KEYS = /* @__PURE__ */ new Set([
 	"placeholder",
 	"title",
 	"message",
-	"requiredMessage"
+	"requiredMessage",
+	"body",
+	"href"
 ]);
 function escapeRe(s) {
 	return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -160,6 +162,7 @@ function fieldNodeFrom(name, spec) {
 		type: spec.type,
 		label: spec.label,
 		description: spec.description,
+		help: spec.help,
 		placeholder: spec.placeholder,
 		default: spec.default,
 		required,

@@ -120,6 +120,7 @@ function nodeSpec(name, opts) {
 		display: opts?.display,
 		label: textOrUndefined(opts?.label),
 		description: textOrUndefined(opts?.description),
+		help: opts?.help,
 		placeholder: opts?.placeholder,
 		required: opts?.required,
 		requiredMessage: opts?.requiredMessage,

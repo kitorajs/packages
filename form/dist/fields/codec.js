@@ -1,6 +1,7 @@
 "use client";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, TextChrome, describedBy, useAdornments } from "./field-shell.js";
 import { fieldOptions, nativeAttrs } from "./field-options.js";
 import { jsx } from "react/jsx-runtime";
@@ -18,6 +19,7 @@ function CodecField({ name, codec, inputMode, ref, inputProps, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,

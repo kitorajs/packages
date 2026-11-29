@@ -2,6 +2,7 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
+import { labelSlotsOf } from "./field-help.js";
 import { FieldShell, ResultCount, describedBy } from "./field-shell.js";
 import "./option-select.js";
 import { fieldOptions } from "./field-options.js";
@@ -157,6 +158,7 @@ function MultiSelectField({ name, options, max, searchable, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -335,6 +337,7 @@ function CheckboxGroupField({ name, options, min, max, minMessage, maxMessage, o
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -503,6 +506,7 @@ function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -557,6 +561,7 @@ function CheckboxCardsField({ name, options, columns = 3, searchable, ...rest })
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
@@ -611,6 +616,7 @@ function SegmentedField({ name, options, ...rest }) {
 		warning: f.warning,
 		validating: f.validating,
 		label: rest.label,
+		...labelSlotsOf(rest),
 		description: rest.description,
 		required: f.required,
 		span: rest.span,
