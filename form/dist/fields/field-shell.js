@@ -48,13 +48,14 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 	}) : null;
 	const mark = required ? /* @__PURE__ */ jsx("span", {
 		"aria-hidden": true,
-		className: "text-destructive",
+		"data-required-mark": "",
+		className: "ms-0.5 text-destructive",
 		children: msg.t("field.requiredMark")
 	}) : null;
 	const labelNode = label && !inCell ? /* @__PURE__ */ jsxs(Label, {
 		id: labelIdOf(htmlFor),
 		htmlFor,
-		className: cn(d.label, cls.label),
+		className: cn("gap-0", d.label, cls.label),
 		children: [label, mark]
 	}) : null;
 	const save = /* @__PURE__ */ jsx(SaveIndicator, { path: submitAs?.name });
@@ -120,19 +121,33 @@ function FieldShell({ htmlFor, label, description, required, error, warning, val
 			})]
 		}), post]
 	});
+	if (inlineLabel) return /* @__PURE__ */ jsxs(Cell, {
+		span,
+		className: cn("flex min-w-0 flex-col", d.gap, d.control),
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: cn("grid grid-cols-[auto_minmax(0,1fr)] items-center", d.gap, "gap-x-2", cls.root),
+			...stateAttrs,
+			"aria-busy": loading || void 0,
+			children: [
+				control,
+				labelNode,
+				/* @__PURE__ */ jsx("div", {
+					"data-field-messages": "",
+					className: cn("col-start-2 flex flex-col empty:hidden", d.gap),
+					children: messages
+				})
+			]
+		}), post]
+	});
 	return /* @__PURE__ */ jsxs(Cell, {
 		span,
 		className: cn("flex min-w-0 flex-col", d.gap, d.control),
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: cn("flex", d.gap, inlineLabel ? "flex-row items-center" : "flex-col", cls.root),
+				className: cn("flex flex-col", d.gap, cls.root),
 				...stateAttrs,
 				"aria-busy": loading || void 0,
-				children: [
-					!inlineLabel && labelNode,
-					control,
-					inlineLabel && labelNode
-				]
+				children: [labelNode, control]
 			}),
 			messages,
 			post

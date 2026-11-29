@@ -12,8 +12,8 @@ export declare const FALLBACK_TIME_ZONES: readonly string[];
 export declare const LEGACY_ZONE_IDS: Readonly<Record<string, string>>;
 /** The current IANA id for `zone` (`Asia/Calcutta` → `Asia/Kolkata`), kept as-is when the engine does not accept the new id. */
 export declare function canonicalZone(zone: string): string;
-/** Every IANA zone the engine knows under its current id, sorted, plus `UTC`. */
-export declare function listTimeZones(): string[];
+/** Every IANA zone the engine knows under its current id, sorted, plus `UTC`. The same list on every call (read-only); a list that opens builds nothing. */
+export declare function listTimeZones(): readonly string[];
 /** The host's zone under its current id, `UTC` when the engine cannot tell. */
 export declare function detectTimeZone(): string;
 /** True when `zone` is a fixed offset (`UTC+05:30`, `+05:30`; zone.ts does their maths without Intl) or an id the engine accepts as a `timeZone` option. */
@@ -40,13 +40,19 @@ export interface ZoneInfo {
 }
 /** The region bucket used when an id has no `/` (`UTC`, `GMT`) or is under `Etc/`. */
 export declare const OTHER_REGION = "Other";
+/** A clock for `zone` in `locale` (`9:30 AM`), cached: what a zone row shows as the local time. `null` for a fixed offset or a zone the engine refuses. */
+export declare function zoneClockFormatter(zone: string, locale?: string): Intl.DateTimeFormat | null;
 /** The zone's short name at an instant ("EDT", "GMT+5:30", "UTC+05:30" for a fixed offset): what a field shows beside a time and what tells a repeated hour's two passes apart. */
 export declare function zoneAbbreviation(zone: string, epochMs: number, locale?: string): string;
 /** The readable place of a zone: `New York` for `America/New_York`, `UTC` for `Etc/UTC`, `UTC+05:30` for a fixed offset. */
 export declare function zoneCity(zone: string): string;
 /** The city, region and names of `zone` in `locale`, with its offset at `at` (default now). */
 export declare function zoneLabel(zone: string, locale?: string, at?: Date): ZoneInfo;
-/** `zoneLabel` for every zone, sorted by offset then city — the order a zone list reads best in. */
+/**
+ * `zoneLabel` for every zone, sorted by offset then city — the order a zone list reads best in. The result is reused
+ * for the same zones and locale within the same quarter hour (a list opened again builds nothing); treat it as
+ * read-only.
+ */
 export declare function buildZoneIndex(zones: readonly string[], locale?: string, at?: Date): ZoneInfo[];
 /**
  * The zones matching `query` — every whitespace-separated word must hit the id,

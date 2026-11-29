@@ -11,6 +11,11 @@ export declare const BADGE_VARIANTS: readonly ["soft", "solid", "outline"];
 export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
 /** The dot colour of each tone: shared by `StatusBadge`'s leading dot and `StatusDot`, so a tone means one colour across the kit. */
 export declare const TONE_DOT_CLASS: Readonly<Record<BadgeTone, string>>;
+/**
+ * The ink of each tone for an icon or a glyph that carries a status (a check list's result icon): the same hue as the
+ * tone's dot, one step darker in light mode and lighter in dark mode so it reads at 3:1 or more on the page.
+ */
+export declare const TONE_INK_CLASS: Readonly<Record<BadgeTone, string>>;
 /** ui `Badge`'s `render`: the element (or a function of the props) the badge renders as. */
 export type BadgeRender = ComponentProps<typeof Badge>["render"];
 /** A class per part of a badge, merged after the part's own classes. `CountBadge` has no icon; its `dot` is the corner dot (the root in that mode). */

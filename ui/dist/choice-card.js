@@ -21,6 +21,32 @@ function useCard(part) {
 	return card;
 }
 const groupClassName = "relative grid w-full gap-2";
+/**
+* A heading over some of a group's cards, inside a `ChoiceCardGroup`: a `role="group"` named by the heading, with its
+* own grid. The cards stay in the enclosing group (one radio group for the keys and for screen readers).
+*/
+function ChoiceCardSection({ heading, columns = 1, children, className, classNames, ...props }) {
+	const id = React.useId();
+	const named = heading !== void 0 && heading !== null && heading !== false && heading !== "";
+	return /* @__PURE__ */ jsxs("div", {
+		...named ? {
+			role: "group",
+			"aria-labelledby": id
+		} : {},
+		"data-slot": "choice-card-section",
+		className: cn("flex flex-col gap-1.5 not-first:mt-2", className),
+		...props,
+		children: [named ? /* @__PURE__ */ jsx("div", {
+			id,
+			"data-slot": "choice-card-section-heading",
+			className: cn("text-[12px] font-medium text-muted-foreground", classNames?.heading),
+			children: heading
+		}) : null, /* @__PURE__ */ jsx("div", {
+			className: cn("grid gap-2", CHOICE_CARD_COLUMNS[columns], classNames?.grid),
+			children
+		})]
+	});
+}
 /** The group of cards (see the module comment). */
 function ChoiceCardGroup(props) {
 	const { type, name, form, disabled, readOnly = false, required = false, columns = 1, orientation, className, children, value, defaultValue, onValueChange, ...rest } = props;
@@ -257,4 +283,4 @@ function ChoiceCardIndicator({ className, ...props }) {
 	});
 }
 //#endregion
-export { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardTitle };
+export { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardSection, ChoiceCardTitle };

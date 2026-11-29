@@ -114,7 +114,7 @@ const ACTIVE_FILL_CLASS = {
 function NavRowView({ row, state, options = {} }) {
 	const { messages } = useSidebarContext();
 	const { activeRow } = useSidebarAppearance();
-	const box = "group/row relative flex h-[var(--sb-row-h)] items-center gap-1.5 rounded-[var(--sb-radius)] pe-1 text-[13px] leading-none";
+	const box = "group/row relative flex h-[var(--sb-row-h)] items-center gap-1.5 rounded-[var(--sb-radius)] border-y border-transparent bg-clip-padding pe-1 text-[13px] leading-none";
 	if (row.kind === "section") {
 		const label = row.section.label;
 		return /* @__PURE__ */ jsx(WithContextMenu, {

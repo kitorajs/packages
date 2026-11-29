@@ -18,7 +18,7 @@ function WizardProgress({ className }) {
 	const w = useWizard();
 	const msg = useMessages();
 	return /* @__PURE__ */ jsx("ol", {
-		className: cn("mb-4 flex flex-wrap in-data-[form-layout=stack]:mb-1 items-center gap-x-2 gap-y-2", className),
+		className: cn("mb-4 flex flex-wrap in-data-[form-layout=stack]:mb-0 items-center gap-x-2 gap-y-2", className),
 		"aria-label": w.labels.progress,
 		children: w.progressSteps.map((s, i) => {
 			const current = s.id === w.current?.id;
@@ -65,17 +65,27 @@ function WizardProgress({ className }) {
 }
 /**
 * Back / Next, and `Form.Submit` on the last step (legacy wizards: a completing button). All three share the default button height.
-* While a step commit runs (`onStepComplete`) Next is busy and both buttons are disabled; a failed commit shows its message
-* under the buttons (`useWizard().stepError`), so a per-step save needs no route glue.
+* While a step commit runs (`onStepComplete`) Next shows a spinner (busy, focus kept) and the other buttons are disabled; a failed
+* commit shows its message under the buttons (`useWizard().stepError`), so a per-step save needs no route glue. On the first step
+* `first` picks what stands in Back's place: the disabled Back (default), nothing, or a Cancel that leaves the flow.
 */
-function WizardNav({ className, disableUntilComplete = false, skip }) {
+function WizardNav({ className, disableUntilComplete = false, skip, first = "back" }) {
 	const w = useWizard();
 	const msg = useMessages();
 	const blocked = disableUntilComplete && !w.stepComplete;
+	const cancel = w.isFirst && typeof first === "object" ? first.cancel : void 0;
 	return /* @__PURE__ */ jsxs("div", {
-		className: cn("mt-4 flex flex-wrap items-center gap-2 border-t pt-3 in-data-[form-layout=stack]:mt-1", className),
+		className: cn("mt-4 flex flex-wrap items-center gap-2 border-t pt-3 in-data-[form-layout=stack]:mt-0", className),
 		children: [
-			/* @__PURE__ */ jsx(Button, {
+			cancel ? /* @__PURE__ */ jsx(Button, {
+				type: "button",
+				variant: "outline",
+				size: "sm",
+				onClick: cancel.onClick,
+				disabled: w.pending,
+				"data-wizard-cancel": "",
+				children: cancel.label ?? msg.t("wizard.cancel")
+			}) : w.isFirst && first === "hidden" ? null : /* @__PURE__ */ jsx(Button, {
 				type: "button",
 				variant: "outline",
 				size: "sm",
@@ -99,8 +109,8 @@ function WizardNav({ className, disableUntilComplete = false, skip }) {
 				type: "button",
 				size: "sm",
 				onClick: () => void w.next(),
-				disabled: w.pending || blocked,
-				"aria-busy": w.pending || void 0,
+				disabled: blocked,
+				loading: w.pending,
 				children: w.isLast ? w.labels.submit : w.labels.next
 			}),
 			w.stepError ? /* @__PURE__ */ jsx("p", {

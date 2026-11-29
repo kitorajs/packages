@@ -329,7 +329,7 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 									role: "columnheader",
 									"aria-colindex": leadCount + ci + 1
 								} : {},
-								className: cn("shrink-0 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_WEIGHT, col.meta?.align && COLUMN_ALIGN_CLASS[col.meta.align], col.meta?.className),
+								className: cn("shrink-0 truncate px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_WEIGHT, col.meta?.align && COLUMN_ALIGN_CLASS[col.meta.align], col.meta?.className),
 								style: { width: col.size ?? 160 },
 								children: typeof col.header === "function" ? col.header() : col.header
 							}, col.id))

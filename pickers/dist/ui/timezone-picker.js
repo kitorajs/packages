@@ -1,9 +1,10 @@
 "use client";
-import { isFixedOffsetZone, normalizeTimeZone } from "../core/zone.js";
-import { buildZoneIndex, canonicalZone, formatZoneTime, groupByRegion, searchZones, zoneLabel } from "../core/timezone.js";
+import { normalizeTimeZone } from "../core/zone.js";
+import { buildZoneIndex, canonicalZone, formatZoneTime, groupByRegion, searchZones, zoneClockFormatter, zoneLabel } from "../core/timezone.js";
 import { intlTimeZoneSource } from "../core/adapters.js";
 import { useControllableState } from "../react/use-controllable-state.js";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { section } from "@kitora/collections/core";
+import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Combobox, useCurrentTime, useDefaultLocale, useDefaultTimeZone } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
@@ -11,6 +12,7 @@ import { ChevronDown, GlobeIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { EnsureOverlayUi, Popover, useOverlay } from "@kitora/overlay";
 import { Input } from "@kitora/ui/input";
+import { VirtualRows, useVirtualHighlight } from "@kitora/collections/ui";
 //#region src/ui/timezone-picker.tsx
 /** English picker labels (the default). */
 const ENGLISH_TIME_ZONE_LABELS = {
@@ -21,6 +23,18 @@ const ENGLISH_TIME_ZONE_LABELS = {
 };
 /** How often the open list refreshes each zone's local time. */
 const CLOCK_TICK_MS = 3e4;
+/** Each zone list with every id normalised, kept per list object (the engine's list is one object), so an open maps nothing again. */
+const NORMALIZED = /* @__PURE__ */ new WeakMap();
+function normalizedZones(zones) {
+	let out = NORMALIZED.get(zones);
+	if (!out) {
+		out = zones.map(normalizeTimeZone);
+		NORMALIZED.set(zones, out);
+	}
+	return out;
+}
+/** The height of every row of the list (an option's `h-9`; a region heading takes a row too): the virtual window's one row height. */
+const ZONE_ROW_HEIGHT = 36;
 /**
 * A searchable IANA time-zone picker (see file header). The trigger reads
 * "Berlin · UTC+02:00"; the list puts the host's detected zone first, then
@@ -128,7 +142,7 @@ function TimeZoneList({ value, onSelect, locale: localeProp, zones, source = int
 		const t = setInterval(() => setTick((n) => n + 1), CLOCK_TICK_MS);
 		return () => clearInterval(t);
 	}, []);
-	const index = useMemo(() => buildZoneIndex((zones ?? source.list()).map(normalizeTimeZone), locale), [
+	const index = useMemo(() => buildZoneIndex(normalizedZones(zones ?? source.list()), locale), [
 		zones,
 		source,
 		locale
@@ -142,59 +156,68 @@ function TimeZoneList({ value, onSelect, locale: localeProp, zones, source = int
 		source,
 		hostZone
 	]);
-	const clocks = useMemo(() => new Map(index.filter((z) => !isFixedOffsetZone(z.id)).map((z) => [z.id, new Intl.DateTimeFormat(locale, {
-		hour: "numeric",
-		minute: "2-digit",
-		timeZone: z.id
-	})])), [index, locale]);
-	const filtered = useMemo(() => searchZones(query, index), [query, index]);
+	const deferredQuery = useDeferredValue(query);
+	const filtered = useMemo(() => searchZones(deferredQuery, index), [deferredQuery, index]);
 	const groups = useMemo(() => groupByRegion(filtered), [filtered]);
-	const showDetected = detected !== null && (query === "" || filtered.includes(detected));
-	const keys = useMemo(() => {
-		const out = showDetected && detected ? [`${DETECTED_PREFIX}${detected.id}`] : [];
-		for (const g of groups) for (const z of g.zones) out.push(z.id);
-		return out;
+	const showDetected = detected !== null && (deferredQuery === "" || filtered.includes(detected));
+	const { rows, keys } = useMemo(() => {
+		const keys = [];
+		const rows = [];
+		const add = (key, z, sectionId) => {
+			rows.push({
+				kind: "item",
+				key,
+				item: z,
+				level: 1,
+				parentId: null,
+				sectionId,
+				branch: false,
+				expanded: false,
+				posinset: keys.length + 1,
+				setsize: 0,
+				index: keys.length
+			});
+			keys.push(key);
+		};
+		if (showDetected && detected) {
+			rows.push({
+				kind: "header",
+				key: "\0detected",
+				section: section(DETECTED_PREFIX, labels.detected, []),
+				first: true
+			});
+			add(`${DETECTED_PREFIX}${detected.id}`, detected, DETECTED_PREFIX);
+		}
+		for (const g of groups) {
+			rows.push({
+				kind: "header",
+				key: `\u0000${g.region}`,
+				section: section(g.region, g.region, []),
+				first: rows.length === 0
+			});
+			for (const z of g.zones) add(z.id, z, g.region);
+		}
+		return {
+			rows,
+			keys
+		};
 	}, [
 		groups,
 		detected,
-		showDetected
+		showDetected,
+		labels.detected
 	]);
-	useEffect(() => {
-		const root = rootRef.current;
-		const chosen = root?.querySelector("[role=option][aria-current]");
-		for (let node = chosen?.parentElement; chosen && root && node && root.contains(node); node = node.parentElement) {
-			if (node.scrollHeight <= node.clientHeight) continue;
-			const row = chosen.getBoundingClientRect();
-			const box = node.getBoundingClientRect();
-			if (row.top < box.top || row.bottom > box.bottom) node.scrollTop += row.top - box.top - (box.height - row.height) / 2;
-			break;
-		}
-	}, []);
-	const renderOption = (key, z) => {
-		const selected = z.id === value;
-		return /* @__PURE__ */ jsxs(Combobox.Item, {
-			value: key,
-			"aria-current": selected ? "true" : void 0,
-			"data-zone": z.id,
-			className: cn("flex h-9 cursor-default items-center gap-2 rounded-md px-2 [contain-intrinsic-size:auto_2.25rem] [content-visibility:auto]", "data-[highlighted]:bg-muted data-[selected]:bg-muted", selected && "text-primary"),
-			children: [/* @__PURE__ */ jsxs("span", {
-				className: "flex min-w-0 flex-1 flex-col leading-tight",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "truncate font-medium",
-					children: z.city
-				}), /* @__PURE__ */ jsx("span", {
-					className: "truncate text-[11px] text-muted-foreground",
-					children: z.longName || z.id
-				})]
-			}), /* @__PURE__ */ jsxs("span", {
-				className: "flex shrink-0 flex-col items-end leading-tight tabular-nums",
-				children: [/* @__PURE__ */ jsx("span", { children: clocks.get(z.id)?.format(now) ?? formatZoneTime(z.id, now, locale) }), /* @__PURE__ */ jsx("span", {
-					className: "text-[11px] text-muted-foreground",
-					children: z.offsetLabel
-				})]
-			})]
-		}, key);
-	};
+	const virtual = useVirtualHighlight(true, true);
+	const scrolledOnOpen = useRef(false);
+	useLayoutEffect(() => {
+		if (scrolledOnOpen.current) return;
+		scrolledOnOpen.current = true;
+		const list = rootRef.current?.querySelector("[role=listbox]");
+		const at = rows.findIndex((r) => r.kind === "item" && r.item.id === value && !r.key.startsWith(DETECTED_PREFIX));
+		if (!list || at < 0) return;
+		const view = list.clientHeight || 288;
+		list.scrollTop = Math.max(0, at * ZONE_ROW_HEIGHT - (view - ZONE_ROW_HEIGHT) / 2);
+	}, [rows, value]);
 	return /* @__PURE__ */ jsx("div", {
 		ref: rootRef,
 		role: "presentation",
@@ -204,6 +227,8 @@ function TimeZoneList({ value, onSelect, locale: localeProp, zones, source = int
 			inline: true,
 			items: keys,
 			filter: null,
+			virtualized: true,
+			onItemHighlighted: (_item, details) => virtual.onHighlight(details),
 			itemToStringLabel: (key) => index.find((z) => z.id === zoneIdOf(key))?.city ?? zoneIdOf(key),
 			isItemEqualToValue: sameZone,
 			value: value === "" ? null : value,
@@ -229,26 +254,66 @@ function TimeZoneList({ value, onSelect, locale: localeProp, zones, source = int
 					className: "px-2 py-3 text-center text-muted-foreground empty:p-0",
 					children: labels.empty
 				}),
-				/* @__PURE__ */ jsxs(Combobox.List, {
+				/* @__PURE__ */ jsx(Combobox.List, {
 					"aria-label": labels.trigger,
 					className: cn("max-h-80 overflow-y-auto overscroll-contain p-1", listClassName),
-					children: [showDetected && detected ? /* @__PURE__ */ jsxs(Combobox.Group, {
-						"aria-label": labels.detected,
-						children: [/* @__PURE__ */ jsx(Combobox.GroupLabel, {
-							className: "px-2 pt-1 pb-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
-							children: labels.detected
-						}), renderOption(`${DETECTED_PREFIX}${detected.id}`, detected)]
-					}) : null, groups.map((g) => /* @__PURE__ */ jsxs(Combobox.Group, {
-						"aria-label": g.region,
-						children: [/* @__PURE__ */ jsx(Combobox.GroupLabel, {
-							className: "sticky top-0 z-[1] bg-popover px-2 pt-1.5 pb-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
-							children: g.region
-						}), g.zones.map((z) => renderOption(z.id, z))]
-					}, g.region))]
+					children: /* @__PURE__ */ jsx(ZoneRows, {
+						rows,
+						total: keys.length,
+						value,
+						locale,
+						nowMs: Math.floor(now.getTime() / 6e4) * 6e4,
+						highlight: virtual.highlight
+					})
 				})
 			]
 		})
 	});
 }
+/**
+* The mounted window of the list: the region headings and the zone options in view. A memo over plain props, so a
+* keystroke's first render (the input, with the list still on the old query) skips the rows; the deferred render that
+* brings the new rows draws them.
+*/
+const ZoneRows = /* @__PURE__ */ memo(function ZoneRows({ rows, total, value, locale, nowMs, highlight }) {
+	const now = new Date(nowMs);
+	return /* @__PURE__ */ jsx(VirtualRows, {
+		rows,
+		config: { rowHeight: ZONE_ROW_HEIGHT },
+		highlight,
+		renderRow: (row) => row.kind === "header" ? /* @__PURE__ */ jsx("div", {
+			role: "presentation",
+			"data-zone-heading": "",
+			style: { height: ZONE_ROW_HEIGHT },
+			className: "flex items-end px-2 pb-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground",
+			children: row.section.label
+		}, row.key) : /* @__PURE__ */ jsxs(Combobox.Item, {
+			value: row.key,
+			index: row.index,
+			"aria-setsize": total,
+			"aria-posinset": row.index + 1,
+			"aria-current": row.item.id === value ? "true" : void 0,
+			"data-zone": row.item.id,
+			style: { height: ZONE_ROW_HEIGHT },
+			className: cn("flex shrink-0 cursor-default items-center gap-2 rounded-md px-2", "data-[highlighted]:bg-muted data-[selected]:bg-muted", row.item.id === value && "text-primary"),
+			children: [/* @__PURE__ */ jsxs("span", {
+				className: "flex min-w-0 flex-1 flex-col leading-tight",
+				children: [/* @__PURE__ */ jsx("span", {
+					className: "truncate font-medium",
+					children: row.item.city
+				}), /* @__PURE__ */ jsx("span", {
+					className: "truncate text-[11px] text-muted-foreground",
+					children: row.item.longName || row.item.id
+				})]
+			}), /* @__PURE__ */ jsxs("span", {
+				className: "flex shrink-0 flex-col items-end leading-tight tabular-nums",
+				children: [/* @__PURE__ */ jsx("span", { children: zoneClockFormatter(row.item.id, locale)?.format(now) ?? formatZoneTime(row.item.id, now, locale) }), /* @__PURE__ */ jsx("span", {
+					className: "text-[11px] text-muted-foreground",
+					children: row.item.offsetLabel
+				})]
+			})]
+		}, row.key)
+	});
+});
 //#endregion
 export { ENGLISH_TIME_ZONE_LABELS, TimeZoneList, TimeZonePicker };

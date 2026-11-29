@@ -1,5 +1,5 @@
 "use client";
-import { detectTimeZone, formatTime, listTimeZones, prefersHour12, timeString } from "../core/catalog/time.js";
+import { detectTimeZone, formatOffset, formatTime, isTimeZone, prefersHour12, timeString, timeZoneOffsetMinutes } from "../core/catalog/time.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue, useFieldConfig } from "./field-config.js";
@@ -220,10 +220,12 @@ function TimezoneField({ name, ...rest }) {
 	const f = useField(name, fieldOptions(rest, "timezone"));
 	const value = typeof f.value === "string" ? f.value : "";
 	const nowMs = useCurrentTime();
-	const zones = useMemo(() => listTimeZones(new Date(nowMs)), [nowMs]);
+	const current = useMemo(() => isTimeZone(value) ? {
+		zone: value,
+		offsetLabel: `UTC${formatOffset(timeZoneOffsetMinutes(value, new Date(nowMs)))}`
+	} : void 0, [value, nowMs]);
 	const [open, setOpen] = useState(false);
 	const surface = useOverlaySurface();
-	const current = zones.find((z) => z.zone === value);
 	const off = rest.disabled || f.disabled;
 	const pick = (zone) => {
 		f.setValue(zone);

@@ -22,7 +22,7 @@ import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronsUpDown, EyeOff, Filter, GripVertical, Pencil } from "lucide-react";
-import { DragHandle } from "@kitora/dnd";
+import { DragHandle, GripIcon } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { directionOf } from "@kitora/keyboard/roving";
@@ -405,20 +405,21 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 											...draggableCol ? colReorder.itemProps(col.id) : {},
 											"data-dnd-label": draggableCol ? headerLabel : void 0,
 											"aria-sort": sortable ? ariaSortOf(dir) : void 0,
-											className: cn("group/colhead relative border-b px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_RULE, HEAD_HEIGHT, HEAD_WEIGHT, COLUMN_ALIGN_CLASS[col.meta?.align ?? "start"], draggableCol && "cursor-grab active:cursor-grabbing", colDrop === "before" && "border-s-2 border-s-primary", colDrop === "after" && "border-e-2 border-e-primary", pin && "sticky z-20 bg-surface-1", pin && (col.id === lastPinnedLeftId || col.id === firstPinnedRightId) && PIN_EDGE_HEAD[pin], col.meta?.className),
+											className: cn("group/colhead relative border-b px-3 py-2 font-mono text-[10px] whitespace-nowrap uppercase tracking-wider text-muted-foreground", HEAD_RULE, HEAD_HEIGHT, HEAD_WEIGHT, COLUMN_ALIGN_CLASS[col.meta?.align ?? "start"], draggableCol && "cursor-grab active:cursor-grabbing", colDrop === "before" && "border-s-2 border-s-primary", colDrop === "after" && "border-e-2 border-e-primary", pin && "sticky z-20 bg-surface-1", pin && (col.id === lastPinnedLeftId || col.id === firstPinnedRightId) && PIN_EDGE_HEAD[pin], col.meta?.className),
 											style: stickyStyle,
 											children: [
 												draggableCol ? /* @__PURE__ */ jsx(DragHandle, {
 													for: col.id,
 													label: `Reorder column ${headerLabel}`,
-													className: "absolute start-0 top-1/2 h-4 w-3 -translate-y-1/2 opacity-0 transition-opacity group-hover/colhead:opacity-60 hover:opacity-100 focus-visible:opacity-100"
+													className: "absolute start-0 top-1/2 h-5 w-2.5 -translate-y-1/2 justify-start opacity-0 transition-opacity group-hover/colhead:opacity-60 hover:opacity-100 focus-visible:opacity-100",
+													children: /* @__PURE__ */ jsx(GripIcon, { className: "h-3 w-[7.5px] shrink-0" })
 												}) : null,
 												/* @__PURE__ */ jsxs("span", {
 													className: "inline-flex items-center gap-1",
 													children: [sortable ? /* @__PURE__ */ jsxs("button", {
 														type: "button",
 														onClick: () => onHeaderSort(col),
-														className: "inline-flex items-center gap-1.5 transition-colors hover:text-foreground",
+														className: "inline-flex items-center gap-1.5 [text-transform:inherit] transition-colors hover:text-foreground",
 														children: [typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(SortIcon, { dir })]
 													}) : typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(ColumnHeaderMenu, {
 														col,
@@ -763,7 +764,7 @@ function ColumnHeaderMenu({ col, currentDir, onSortAsc, onSortDesc, onClearSort,
 		children: /* @__PURE__ */ jsx("button", {
 			type: "button",
 			"aria-label": `Column options for ${typeof col.header === "string" ? col.header : col.id}`,
-			className: "inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/60 opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover/colhead:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100",
+			className: "ms-1.5 inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/60 opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover/colhead:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100",
 			onClick: (e) => e.stopPropagation(),
 			children: /* @__PURE__ */ jsx(ChevronDown, { className: "size-3" })
 		})

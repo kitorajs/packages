@@ -2,18 +2,20 @@
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
-import { FieldShell, describedBy } from "./field-shell.js";
+import { FieldShell, ResultCount, describedBy } from "./field-shell.js";
+import "./option-select.js";
 import { fieldOptions } from "./field-options.js";
 import { FieldOverlay, useOverlaySurface } from "./overlay.js";
 import { TextField } from "./fields.js";
-import { useCallback, useId, useMemo, useRef, useState } from "react";
+import { Children, isValidElement, useCallback, useId, useMemo, useRef, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Chip, Listbox } from "@kitora/collections/ui";
 import { Input } from "@kitora/ui/input";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { ChevronDown } from "lucide-react";
-import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardTitle } from "@kitora/ui/choice-card";
+import { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardSection, ChoiceCardTitle } from "@kitora/ui/choice-card";
+import { SearchInput } from "@kitora/ui/search-input";
 import { SegmentedControl, SegmentedControlItem } from "@kitora/ui/segmented-control";
 //#region src/fields/choice.tsx
 /** Root-anchored reference prefix of the expression language. */
@@ -49,6 +51,8 @@ function countRules(rules, min, max, messages, msg) {
 }
 /** Popover height of the multi-select list in px (the sheet scrolls as a whole instead). */
 const MULTI_SELECT_LIST_HEIGHT = 224;
+/** A multi-select row on the phone sheet (h-9), the virtual window's row height there. */
+const SHEET_ROW_HEIGHT = 36;
 /** How long opening waits for the kit listbox to mark its tab stop (roving binds one render after mount). */
 const TAB_STOP_WAIT_MS = 1e3;
 /**
@@ -259,10 +263,12 @@ function MultiSelectField({ name, options, max, searchable, ...rest }) {
 							onChange: onListChange,
 							"aria-labelledby": f.id,
 							height: MULTI_SELECT_LIST_HEIGHT,
+							virtual: shown.length >= 100,
+							rowHeight: surface === "sheet" ? SHEET_ROW_HEIGHT : void 0,
 							emptyText: msg.t("picker.noMatches"),
 							className: "border-0 bg-transparent p-0",
-							style: surface === "sheet" ? { maxHeight: "none" } : void 0,
-							classNames: surface === "sheet" ? { option: "h-auto min-h-9 py-2" } : void 0,
+							style: surface === "sheet" ? { maxHeight: shown.length >= 100 ? "60vh" : "none" } : void 0,
+							classNames: surface === "sheet" ? { option: shown.length >= 100 ? "h-9" : "h-auto min-h-9 py-2" } : void 0,
 							renderItem: (item) => /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
 								className: "min-w-0 flex-1",
 								children: item.node
@@ -388,18 +394,107 @@ function OptionCards({ options }) {
 		]
 	}, o.value));
 }
+/** Consecutive options of one `group` as one block; an option with no group is a block of its own kind (no heading). */
+function choiceBlocks(options) {
+	return options.reduce((acc, o) => {
+		const last = acc[acc.length - 1];
+		if (last && last.group === o.group) last.options.push(o);
+		else acc.push({
+			group: o.group,
+			options: [o]
+		});
+		return acc;
+	}, []);
+}
+/** The plain text of a label or description, for the filter (strings and numbers, through elements' children). */
+function nodeText(node) {
+	if (typeof node === "string" || typeof node === "number") return String(node);
+	if (Array.isArray(node)) return node.map(nodeText).join(" ");
+	if (isValidElement(node)) return Children.toArray(node.props.children).map(nodeText).join(" ");
+	return "";
+}
+/** Whether an option matches a filter query (lower-cased, trimmed): its label, description or group. */
+function choiceMatches(o, query) {
+	if (query === "") return true;
+	return [
+		nodeText(o.label),
+		nodeText(o.description),
+		o.group ?? ""
+	].some((t) => t.toLowerCase().includes(query));
+}
+/**
+* The cards fields' filter: the query, and the options to show. A selected option the query does not match stays shown
+* (in its place), so the choice never disappears from view and a radio card keeps posting its value; `matched` counts
+* only the real matches, for the result line and the empty line.
+*/
+function useCardsFilter(options, selected, searchable) {
+	const enabled = searchable ?? options.length >= 8;
+	const [query, setQuery] = useState("");
+	const q = enabled ? query.trim().toLowerCase() : "";
+	const matched = q === "" ? options.length : options.filter((o) => choiceMatches(o, q)).length;
+	const shown = q === "" ? options : options.filter((o) => choiceMatches(o, q) || selected.includes(o.value));
+	return {
+		enabled,
+		query,
+		setQuery,
+		filtering: q !== "",
+		matched,
+		shown
+	};
+}
+/** The filter box (a search input with its clear button), the spoken result count and the empty line. */
+function CardsFilter({ filter, controls }) {
+	const msg = useMessages();
+	if (!filter.enabled) return null;
+	return /* @__PURE__ */ jsxs("div", {
+		className: "mb-2 flex flex-col gap-1.5",
+		children: [
+			/* @__PURE__ */ jsx(SearchInput, {
+				"aria-label": msg.t("picker.filterLabel"),
+				"aria-controls": controls,
+				placeholder: msg.t("picker.filter"),
+				value: filter.query,
+				onValueChange: filter.setQuery,
+				labels: { clear: msg.t("picker.clearFilter") },
+				containerClassName: "max-w-sm"
+			}),
+			filter.filtering ? /* @__PURE__ */ jsx(ResultCount, { count: filter.matched }) : null,
+			filter.filtering && filter.matched === 0 ? /* @__PURE__ */ jsx("p", {
+				className: "text-[12px] text-muted-foreground",
+				"data-cards-empty": "",
+				children: msg.t("picker.noMatches")
+			}) : null
+		]
+	});
+}
+/** The cards, flat in the group's grid, or under their group headings (each a `ChoiceCardSection` with the columns). */
+function CardBlocks({ options, columns }) {
+	const blocks = choiceBlocks(options);
+	if (!blocks.some((b) => b.group !== void 0)) return /* @__PURE__ */ jsx(OptionCards, { options });
+	return blocks.map((b, i) => b.group === void 0 ? /* @__PURE__ */ jsx(ChoiceCardSection, {
+		columns,
+		children: /* @__PURE__ */ jsx(OptionCards, { options: b.options })
+	}, `_${i}`) : /* @__PURE__ */ jsx(ChoiceCardSection, {
+		heading: b.group,
+		columns,
+		children: /* @__PURE__ */ jsx(OptionCards, { options: b.options })
+	}, `${b.group}-${i}`));
+}
+const isGrouped = (options) => options.some((o) => o.group !== void 0);
 /**
 * One value from rich option cards (title, description, meta such as a price, icon), drawn by `@kitora/ui`'s
 * `ChoiceCardGroup type="radio"`: the primitives' radio group gives the keys (one tab stop, arrows move and select,
 * disabled cards skipped, RTL flips ← →) and posts the value itself, so the shell does not post it again.
 */
-function RadioCardsField({ name, options, columns = 3, ...rest }) {
+function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
 	const f = useField(name, fieldOptions(rest, "radioCards", {
 		options,
 		props: { columns }
 	}));
 	const selected = options.find((o) => o.value === f.value);
-	return /* @__PURE__ */ jsx(FieldShell, {
+	const filter = useCardsFilter(options, typeof f.value === "string" ? [f.value] : [], searchable);
+	const cardsId = `${f.id}-cards`;
+	return /* @__PURE__ */ jsxs(FieldShell, {
 		group: true,
 		hidden: !f.active,
 		readOnly: f.readOnly,
@@ -417,10 +512,14 @@ function RadioCardsField({ name, options, columns = 3, ...rest }) {
 			value: f.value,
 			native: true
 		},
-		children: /* @__PURE__ */ jsx(ChoiceCardGroup, {
+		children: [/* @__PURE__ */ jsx(CardsFilter, {
+			filter,
+			controls: cardsId
+		}), /* @__PURE__ */ jsx(ChoiceCardGroup, {
+			id: cardsId,
 			type: "radio",
 			name: f.name,
-			columns,
+			columns: isGrouped(options) ? 1 : columns,
 			value: typeof f.value === "string" ? f.value : "",
 			onValueChange: (next) => f.setValue(next),
 			disabled: rest.disabled === true || f.disabled,
@@ -429,8 +528,11 @@ function RadioCardsField({ name, options, columns = 3, ...rest }) {
 			"aria-required": f.required || void 0,
 			onBlur: f.onBlur,
 			onFocus: f.onFocus,
-			children: /* @__PURE__ */ jsx(OptionCards, { options })
-		})
+			children: /* @__PURE__ */ jsx(CardBlocks, {
+				options: filter.shown,
+				columns
+			})
+		})]
 	});
 }
 /**
@@ -438,13 +540,15 @@ function RadioCardsField({ name, options, columns = 3, ...rest }) {
 * Space toggles). The value is `string[]` in option order; the shell posts it as `name.0`, `name.1`, like
 * `CheckboxGroupField`, so the cards carry no `name` of their own.
 */
-function CheckboxCardsField({ name, options, columns = 3, ...rest }) {
+function CheckboxCardsField({ name, options, columns = 3, searchable, ...rest }) {
 	const f = useField(name, fieldOptions(rest, "checkboxCards", {
 		options,
 		props: { columns }
 	}));
 	const values = Array.isArray(f.value) ? f.value : [];
-	return /* @__PURE__ */ jsx(FieldShell, {
+	const filter = useCardsFilter(options, values, searchable);
+	const cardsId = `${f.id}-cards`;
+	return /* @__PURE__ */ jsxs(FieldShell, {
 		group: true,
 		hidden: !f.active,
 		readOnly: f.readOnly,
@@ -461,17 +565,24 @@ function CheckboxCardsField({ name, options, columns = 3, ...rest }) {
 			name: f.name,
 			value: values
 		},
-		children: /* @__PURE__ */ jsx(ChoiceCardGroup, {
+		children: [/* @__PURE__ */ jsx(CardsFilter, {
+			filter,
+			controls: cardsId
+		}), /* @__PURE__ */ jsx(ChoiceCardGroup, {
+			id: cardsId,
 			type: "checkbox",
-			columns,
+			columns: isGrouped(options) ? 1 : columns,
 			value: values,
 			onValueChange: (next) => f.setValue(ordered(options, next)),
 			disabled: rest.disabled === true || f.disabled,
 			role: "none",
 			onBlur: f.onBlur,
 			onFocus: f.onFocus,
-			children: /* @__PURE__ */ jsx(OptionCards, { options })
-		})
+			children: /* @__PURE__ */ jsx(CardBlocks, {
+				options: filter.shown,
+				columns
+			})
+		})]
 	});
 }
 /** Segmented controls are for 2–5 options; more belong in a select or radio cards. */
@@ -532,4 +643,4 @@ function SegmentedField({ name, options, ...rest }) {
 	});
 }
 //#endregion
-export { CheckboxCardsField, CheckboxGroupField, MULTI_SELECT_LONG_LIST, MultiSelectField, OTHER_VALUE, RadioCardsField, SEGMENTED_MAX_OPTIONS, SegmentedField };
+export { CheckboxCardsField, CheckboxGroupField, MULTI_SELECT_LONG_LIST, MultiSelectField, OTHER_VALUE, RadioCardsField, SEGMENTED_MAX_OPTIONS, SegmentedField, choiceBlocks, choiceMatches };

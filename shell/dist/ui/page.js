@@ -57,7 +57,7 @@ function PageHeading({ children, actions, className }) {
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("flex flex-wrap items-start justify-between gap-x-4 gap-y-2", className),
 		children: [/* @__PURE__ */ jsx("div", {
-			className: "flex min-w-0 flex-col gap-0.5",
+			className: "flex min-w-[min(100%,12rem)] flex-1 basis-0 flex-col gap-0.5",
 			children
 		}), actions ? /* @__PURE__ */ jsx("div", {
 			className: "flex shrink-0 items-center gap-1.5",
@@ -75,7 +75,7 @@ function PageTitle({ children, className }) {
 /** The muted line under the title. */
 function PageDescription({ children, className }) {
 	return /* @__PURE__ */ jsx("p", {
-		className: cn("text-[13px] text-muted-foreground", className),
+		className: cn("text-[13px] [overflow-wrap:anywhere] text-muted-foreground", className),
 		children
 	});
 }

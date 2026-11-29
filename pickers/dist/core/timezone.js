@@ -86,12 +86,17 @@ function canonicalZone(zone) {
 	const modern = LEGACY_ZONE_IDS[zone];
 	return modern !== void 0 && isValidTimeZone(modern) ? modern : zone;
 }
-/** Every IANA zone the engine knows under its current id, sorted, plus `UTC`. */
+/** The engine's zone list, made once: it cannot change while the page runs. */
+let ENGINE_ZONES = null;
+/** Every IANA zone the engine knows under its current id, sorted, plus `UTC`. The same list on every call (read-only); a list that opens builds nothing. */
 function listTimeZones() {
-	const raw = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [...FALLBACK_TIME_ZONES];
-	const zones = new Set(raw.map(canonicalZone));
-	zones.add("UTC");
-	return [...zones].toSorted();
+	if (ENGINE_ZONES === null) {
+		const raw = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [...FALLBACK_TIME_ZONES];
+		const zones = new Set(raw.map(canonicalZone));
+		zones.add("UTC");
+		ENGINE_ZONES = Object.freeze([...zones].toSorted());
+	}
+	return ENGINE_ZONES;
 }
 /** The host's zone under its current id, `UTC` when the engine cannot tell. */
 function detectTimeZone() {
@@ -118,17 +123,40 @@ function formatOffset(minutes) {
 }
 /** The region bucket used when an id has no `/` (`UTC`, `GMT`) or is under `Etc/`. */
 const OTHER_REGION = "Other";
+/**
+* The `Intl.DateTimeFormat`s the zone names and clocks are read with, made once per locale, zone and style: making one
+* is the expensive part (a zone list of about 420 made 840 on every open, most of its open time), using one is cheap.
+* `null` caches a zone the engine refuses.
+*/
+const ZONE_FORMATTERS = /* @__PURE__ */ new Map();
+function cachedFormatter(locale, zone, kind) {
+	const key = `${locale ?? ""}\u0000${zone}\u0000${kind}`;
+	let f = ZONE_FORMATTERS.get(key);
+	if (f === void 0) {
+		try {
+			f = new Intl.DateTimeFormat(locale, kind === "clock" ? {
+				hour: "numeric",
+				minute: "2-digit",
+				timeZone: zone
+			} : {
+				timeZone: zone,
+				timeZoneName: kind
+			});
+		} catch {
+			f = null;
+		}
+		ZONE_FORMATTERS.set(key, f);
+	}
+	return f;
+}
+/** A clock for `zone` in `locale` (`9:30 AM`), cached: what a zone row shows as the local time. `null` for a fixed offset or a zone the engine refuses. */
+function zoneClockFormatter(zone, locale) {
+	return fixedOffsetMinutes(zone) === null ? cachedFormatter(locale, zone, "clock") : null;
+}
 function zoneNamePart(zone, locale, style, at) {
 	const fixed = fixedOffsetMinutes(zone);
 	if (fixed !== null) return style === "short" ? formatOffset(fixed) : "";
-	try {
-		return new Intl.DateTimeFormat(locale, {
-			timeZone: zone,
-			timeZoneName: style
-		}).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "";
-	} catch {
-		return "";
-	}
+	return cachedFormatter(locale, zone, style)?.formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "";
 }
 /** The zone's short name at an instant ("EDT", "GMT+5:30", "UTC+05:30" for a fixed offset): what a field shows beside a time and what tells a repeated hour's two passes apart. */
 function zoneAbbreviation(zone, epochMs, locale) {
@@ -156,9 +184,31 @@ function zoneLabel(zone, locale, at = /* @__PURE__ */ new Date()) {
 		offsetLabel: formatOffset(offsetMinutes)
 	};
 }
-/** `zoneLabel` for every zone, sorted by offset then city — the order a zone list reads best in. */
+/** How long a built zone index is reused: offsets and names move only at a DST change, which falls on a quarter hour. */
+const INDEX_REUSE_MS = 9e5;
+/** The last few built indexes (a page rarely shows more than one locale). */
+const INDEX_CACHE = /* @__PURE__ */ new Map();
+const INDEX_CACHE_SIZE = 4;
+/** The cache key of a zone list, kept per list object: a list passed again (the engine's, a host's constant) is not joined again. */
+const LIST_KEYS = /* @__PURE__ */ new WeakMap();
+/**
+* `zoneLabel` for every zone, sorted by offset then city — the order a zone list reads best in. The result is reused
+* for the same zones and locale within the same quarter hour (a list opened again builds nothing); treat it as
+* read-only.
+*/
 function buildZoneIndex(zones, locale, at = /* @__PURE__ */ new Date()) {
-	return zones.map((z) => zoneLabel(z, locale, at)).toSorted((a, b) => a.offsetMinutes - b.offsetMinutes || a.city.localeCompare(b.city, locale));
+	let listKey = LIST_KEYS.get(zones);
+	if (listKey === void 0) {
+		listKey = zones.join(",");
+		LIST_KEYS.set(zones, listKey);
+	}
+	const key = `${locale ?? ""}\u0000${Math.floor(at.getTime() / INDEX_REUSE_MS)}\u0000${listKey}`;
+	const hit = INDEX_CACHE.get(key);
+	if (hit) return hit;
+	const built = zones.map((z) => zoneLabel(z, locale, at)).toSorted((a, b) => a.offsetMinutes - b.offsetMinutes || a.city.localeCompare(b.city, locale));
+	INDEX_CACHE.set(key, built);
+	if (INDEX_CACHE.size > INDEX_CACHE_SIZE) INDEX_CACHE.delete(INDEX_CACHE.keys().next().value);
+	return built;
 }
 const normalise = (s) => s.toLowerCase().replaceAll("_", " ").normalize("NFD").replace(/\p{M}/gu, "");
 /** Offset spellings a user may type for one offset: `utc+05:30`, `gmt+5:30`, `+5:30`, `+0530`, `+5.5`. */
@@ -177,6 +227,25 @@ function offsetForms(minutes) {
 		`${sign}${abs / MINUTES_PER_HOUR}`
 	];
 }
+/** Each zone's normalised search text and offset spellings, made once per zone entry (not on every keystroke). */
+const SEARCH_TEXT = /* @__PURE__ */ new WeakMap();
+function searchTextOf(z) {
+	let t = SEARCH_TEXT.get(z);
+	if (!t) {
+		t = {
+			hay: [
+				z.id,
+				z.city,
+				z.region,
+				z.longName,
+				z.abbreviation
+			].map(normalise).join(" "),
+			offsets: offsetForms(z.offsetMinutes)
+		};
+		SEARCH_TEXT.set(z, t);
+	}
+	return t;
+}
 /**
 * The zones matching `query` — every whitespace-separated word must hit the id,
 * city, region, long name, abbreviation or (when it has a digit) an offset spelling. Case- and
@@ -186,14 +255,7 @@ function searchZones(query, zones) {
 	const words = normalise(query).split(/\s+/).filter(Boolean);
 	if (words.length === 0) return [...zones];
 	return zones.filter((z) => {
-		const hay = [
-			z.id,
-			z.city,
-			z.region,
-			z.longName,
-			z.abbreviation
-		].map(normalise).join(" ");
-		const offsets = offsetForms(z.offsetMinutes);
+		const { hay, offsets } = searchTextOf(z);
 		return words.every((w) => hay.includes(w) || /\d/.test(w) && offsets.some((o) => o.startsWith(w)));
 	});
 }
@@ -235,4 +297,4 @@ function formatZoneTime(zone, at, locale, options = {
 	}).format(at);
 }
 //#endregion
-export { FALLBACK_TIME_ZONES, LEGACY_ZONE_IDS, OTHER_REGION, UTC_ZONE, buildZoneIndex, canonicalZone, detectTimeZone, formatOffset, formatZoneTime, groupByRegion, isValidTimeZone, listTimeZones, searchZones, zoneAbbreviation, zoneCity, zoneLabel, zoneOffsetMinutes, zonedWallTimeToInstant };
+export { FALLBACK_TIME_ZONES, LEGACY_ZONE_IDS, OTHER_REGION, UTC_ZONE, buildZoneIndex, canonicalZone, detectTimeZone, formatOffset, formatZoneTime, groupByRegion, isValidTimeZone, listTimeZones, searchZones, zoneAbbreviation, zoneCity, zoneClockFormatter, zoneLabel, zoneOffsetMinutes, zonedWallTimeToInstant };

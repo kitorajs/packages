@@ -10,9 +10,16 @@ function optionSelectItems(options) {
 		node: o.label
 	}));
 }
+/**
+* From this many options a choice field's list is a virtual window (only the rows in view are mounted; the keys still
+* reach every option): the select, the combobox and the multi-select. Mounting every row of a few hundred options
+* (countries, time zones, currencies) made each open take a third of a second in development.
+*/
+const VIRTUAL_OPTIONS_FROM = 100;
 /** `Select` over `SelectOption`s; see the file header. */
 function OptionSelect({ options, value, onChange, ...rest }) {
 	return /* @__PURE__ */ jsx(Select, {
+		virtualized: options.length >= 100 || void 0,
 		...rest,
 		items: optionSelectItems(options),
 		value: value || null,
@@ -28,4 +35,4 @@ function OptionSelect({ options, value, onChange, ...rest }) {
 	});
 }
 //#endregion
-export { OptionSelect, optionSelectItems };
+export { OptionSelect, VIRTUAL_OPTIONS_FROM, optionSelectItems };

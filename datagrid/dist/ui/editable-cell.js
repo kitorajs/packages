@@ -107,7 +107,7 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 		onClick: (e) => e.stopPropagation(),
 		tabIndex,
 		"data-dg-edit-display": "",
-		className: cn("group/edit relative -mx-1 inline-flex w-full items-center rounded px-1 py-0.5", align.box, align.text, "hover:ring-1 hover:ring-border-strong", saving && "opacity-60"),
+		className: cn("group/edit relative -mx-1 inline-flex w-full items-center rounded px-1 py-0.5 [text-transform:inherit]", align.box, align.text, "hover:ring-1 hover:ring-border-strong", saving && "opacity-60"),
 		title: "Double-click to edit",
 		children: col.cell(row, rowIndex)
 	});

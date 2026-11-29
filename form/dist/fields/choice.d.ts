@@ -10,6 +10,8 @@ export interface ChoiceOption {
   meta?: ReactNode;
   icon?: ReactNode;
   disabled?: boolean;
+  /** The heading the option sits under in the cards fields; consecutive options of one group share a heading (as in the sheet select and the collections listbox). */
+  group?: string;
 }
 /** From this many options the multi-select shows a filter box and a "Select all" row. */
 export declare const MULTI_SELECT_LONG_LIST = 8;
@@ -63,35 +65,39 @@ export declare const OTHER_VALUE = "other";
  */
 export declare function CheckboxGroupField({ name, options, min, max, minMessage, maxMessage, other, inline, ...rest }: CheckboxGroupFieldProps): import("react/jsx-runtime").JSX.Element;
 export interface RadioCardsFieldProps extends BaseFieldProps {
-  /** The options, one card each. */
+  /** The options, one card each; an option's `group` puts it under that heading. */
   options: ChoiceOption[];
   /**
-   * Cards per row from `sm` up (1–4); one column on phones.
+   * Cards per row from `sm` up (1–4); one column on phones. With groups, each group's cards.
    * @default 3
    */
   columns?: 1 | 2 | 3 | 4;
+  /** Show the filter box above the cards (default: from {@link MULTI_SELECT_LONG_LIST} options, like the multi-select's). */
+  searchable?: boolean;
 }
 /**
  * One value from rich option cards (title, description, meta such as a price, icon), drawn by `@kitora/ui`'s
  * `ChoiceCardGroup type="radio"`: the primitives' radio group gives the keys (one tab stop, arrows move and select,
  * disabled cards skipped, RTL flips ← →) and posts the value itself, so the shell does not post it again.
  */
-export declare function RadioCardsField({ name, options, columns, ...rest }: RadioCardsFieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function RadioCardsField({ name, options, columns, searchable, ...rest }: RadioCardsFieldProps): import("react/jsx-runtime").JSX.Element;
 export interface CheckboxCardsFieldProps extends BaseFieldProps {
-  /** The options, one card each. */
+  /** The options, one card each; an option's `group` puts it under that heading. */
   options: ChoiceOption[];
   /**
-   * Cards per row from `sm` up (1–4); one column on phones.
+   * Cards per row from `sm` up (1–4); one column on phones. With groups, each group's cards.
    * @default 3
    */
   columns?: 1 | 2 | 3 | 4;
+  /** Show the filter box above the cards (default: from {@link MULTI_SELECT_LONG_LIST} options, like the multi-select's). */
+  searchable?: boolean;
 }
 /**
  * Several values from rich option cards: `@kitora/ui`'s `ChoiceCardGroup type="checkbox"` (every card a tab stop,
  * Space toggles). The value is `string[]` in option order; the shell posts it as `name.0`, `name.1`, like
  * `CheckboxGroupField`, so the cards carry no `name` of their own.
  */
-export declare function CheckboxCardsField({ name, options, columns, ...rest }: CheckboxCardsFieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function CheckboxCardsField({ name, options, columns, searchable, ...rest }: CheckboxCardsFieldProps): import("react/jsx-runtime").JSX.Element;
 /** Segmented controls are for 2–5 options; more belong in a select or radio cards. */
 export declare const SEGMENTED_MAX_OPTIONS = 5;
 /**

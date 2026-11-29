@@ -7,7 +7,7 @@ Kitora's data display components: code blocks with a built-in highlighter, descr
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/display" "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/display" "github:kitorajs/packages#snap-20261129-a72ecb9&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `shiki`.

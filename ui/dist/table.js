@@ -100,7 +100,7 @@ function TableSortButton({ className, children, direction: directionProp, defaul
 		type: "button",
 		"data-slot": "table-sort-button",
 		"data-direction": direction,
-		className: cn("-mx-1 inline-flex items-center gap-1 rounded-[calc(var(--radius)*0.75)] px-1 py-0.5 font-[inherit] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0", className),
+		className: cn("-mx-1 inline-flex items-center gap-1 rounded-[calc(var(--radius)*0.75)] px-1 py-0.5 font-[inherit] [text-transform:inherit] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0", className),
 		onClick: (event) => {
 			onClick?.(event);
 			if (event.defaultPrevented) return;

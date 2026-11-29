@@ -119,6 +119,7 @@ export declare const EN_MESSAGES: {
   readonly "wizard.complete": "complete";
   readonly "wizard.skipped": "skipped";
   readonly "wizard.skip": "Skip";
+  readonly "wizard.cancel": "Cancel";
   readonly "pipeline.label": "Submit progress";
   readonly "pipeline.pending": "Waiting";
   readonly "pipeline.running": "In progress";
@@ -157,6 +158,7 @@ export declare const EN_MESSAGES: {
   readonly "picker.selectAll": "Select all";
   readonly "picker.clearAll": "Clear all";
   readonly "picker.noMatches": "No matches";
+  readonly "picker.clearFilter": "Clear filter";
   readonly "picker.search": "Search…";
   readonly "picker.loading": "Loading…";
   readonly "picker.noResults": "No results";
@@ -515,6 +517,7 @@ export declare const MESSAGE_BUNDLES: {
       readonly "wizard.complete": "complete";
       readonly "wizard.skipped": "skipped";
       readonly "wizard.skip": "Skip";
+      readonly "wizard.cancel": "Cancel";
       readonly "pipeline.label": "Submit progress";
       readonly "pipeline.pending": "Waiting";
       readonly "pipeline.running": "In progress";
@@ -553,6 +556,7 @@ export declare const MESSAGE_BUNDLES: {
       readonly "picker.selectAll": "Select all";
       readonly "picker.clearAll": "Clear all";
       readonly "picker.noMatches": "No matches";
+      readonly "picker.clearFilter": "Clear filter";
       readonly "picker.search": "Search…";
       readonly "picker.loading": "Loading…";
       readonly "picker.noResults": "No results";
@@ -882,6 +886,7 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
   "wizard.complete": MessageTemplate;
   "wizard.skipped": MessageTemplate;
   "wizard.skip": MessageTemplate;
+  "wizard.cancel": MessageTemplate;
   "pipeline.label": MessageTemplate;
   "pipeline.pending": MessageTemplate;
   "pipeline.running": MessageTemplate;
@@ -917,6 +922,7 @@ export declare const FORM_MESSAGES: import("@kitora/i18n/core").MessageNamespace
   "picker.selectAll": MessageTemplate;
   "picker.clearAll": MessageTemplate;
   "picker.noMatches": MessageTemplate;
+  "picker.clearFilter": MessageTemplate;
   "picker.search": MessageTemplate;
   "picker.loading": MessageTemplate;
   "picker.noResults": MessageTemplate;

@@ -7,10 +7,7 @@ export interface FormGridProps {
    * @default 1
    */
   cols?: Responsive<ColCount>;
-  /**
-   * Space between cells, as a Tailwind gap step (0, 1, 2, 3, 4, 6 or 8).
-   * @default 3
-   */
+  /** Space between cells, as a Tailwind gap step (0, 1, 2, 3, 4, 6 or 8); the form's field gap (`--form-field-gap`) when omitted. */
   gap?: number;
   /** Classes merged onto the grid element. */
   className?: string;

@@ -11,7 +11,7 @@ interface Props {
    */
   placeholder?: string;
   /**
-   * Debounce ms before firing onChange.
+   * Milliseconds after the last keystroke before onChange; 0 sends every keystroke at once.
    * @default 300
    */
   debounce?: number;

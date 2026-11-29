@@ -2,12 +2,12 @@
 
 # @kitora/feedback
 
-Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, dedupe, positions) with an imperative API and a provider, a notification inbox with a bell, banners and inline alerts (on the ui Alert primitive), progress, the stepper (Stepper parts, Steps and StepProgress), spinners, skeletons, empty states and result pages, on a framework-free core.
+Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, dedupe, positions) with an imperative API and a provider, a notification inbox with a bell, banners and inline alerts (on the ui Alert primitive), progress, the stepper (Stepper parts, Steps and StepProgress), spinners, skeletons, empty states, result pages and a check list of results, on a framework-free core.
 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/feedback" "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/feedback" "github:kitorajs/packages#snap-20261129-a72ecb9&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

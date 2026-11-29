@@ -7,7 +7,7 @@ Kitora's collection components: one headless collection model (items, sections, 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/collections" "github:kitorajs/packages#snap-20261127-ace15d0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/collections" "github:kitorajs/packages#snap-20261129-a72ecb9&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

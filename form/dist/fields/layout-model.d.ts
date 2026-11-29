@@ -11,6 +11,8 @@ export type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
 export declare const resolveCols: (cols: Responsive<ColCount>) => string;
 /** Tailwind `col-span` classes for a responsive {@link Span}. */
 export declare const resolveSpan: (span: Responsive<Span>) => string;
+/** The form's field gap as a class: `--form-field-gap` (set per field density), else four theme spacing units (fields/field-config DEFAULT_FIELD_GAP). */
+export declare const FIELD_GAP_CLASS = "gap-[var(--form-field-gap,calc(var(--spacing,0.25rem)*4))]";
 /** Tailwind `gap` class for a gap step (0, 1, 2, 3, 4, 6 or 8); any other step falls back to `gap-4`. */
 export declare const resolveGap: (gap: number) => string;
 //#endregion

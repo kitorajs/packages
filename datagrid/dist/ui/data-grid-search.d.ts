@@ -6,11 +6,13 @@ export interface DataGridSearchProps {
   className?: string;
   /** Ref to the input element. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Milliseconds to wait after the last keystroke; the adapter's `search.debounce` when omitted (300, or 0 in memory). */
+  debounce?: number;
 }
 /**
  * Wired search input — reads `search` from the UI provider, placeholder
  * from the adapter's `search.placeholder`. Hides itself entirely when the
  * adapter doesn't expose `search`.
  */
-export declare function DataGridSearch({ placeholder, className, inputRef }: DataGridSearchProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function DataGridSearch({ placeholder, className, inputRef, debounce }: DataGridSearchProps): import("react/jsx-runtime").JSX.Element | null;
 //#endregion

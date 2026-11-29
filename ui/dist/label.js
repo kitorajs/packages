@@ -13,7 +13,7 @@ function Label({ className, htmlFor, required, children, ...props }) {
 		children: [children, required ? /* @__PURE__ */ jsx("span", {
 			"data-slot": "label-required",
 			"aria-hidden": "true",
-			className: "-ms-1 text-destructive",
+			className: "-ms-1.5 text-destructive",
 			children: "*"
 		}) : null]
 	});

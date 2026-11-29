@@ -52,7 +52,9 @@ const SIDEBAR_CSS = `
   --sbc-content-bg: var(--sb-content-bg, var(--background, white));
   --sbc-muted: var(--sb-muted, color-mix(in oklab, var(--sbc-fg) 68%, transparent));
   --sbc-faint: var(--sb-faint, color-mix(in oklab, var(--sbc-fg) 38%, transparent));
-  --sbc-hover: var(--sb-hover, color-mix(in oklab, var(--sbc-fg) 7%, transparent));
+  /* hover is a light step (4.5% of the text colour), well under the current row's tint, so the current page stays the
+     strongest row in the nav; at 7% a hovered row weighed as much as the selected one */
+  --sbc-hover: var(--sb-hover, color-mix(in oklab, var(--sbc-fg) 4.5%, transparent));
   --sbc-active-bg: var(--sb-active-bg, color-mix(in oklab, var(--sbc-accent) 14%, transparent));
   --sbc-active-fg: var(--sb-active-fg, var(--sbc-fg));
   --sbc-rail-bg: var(--sb-rail-bg, var(--sbc-bg));

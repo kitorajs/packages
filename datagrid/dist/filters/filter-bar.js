@@ -1,4 +1,5 @@
 "use client";
+import { searchDebounceOf } from "../types.js";
 import { useDataGridUI } from "../ui-provider.js";
 import { useDataGrid } from "../provider.js";
 import { FilterPicker } from "./filter-picker.js";
@@ -30,7 +31,8 @@ function DataGridFilterBar({ pickerOpen: pickerOpenProp, onPickerOpenChange, pic
 					value: search,
 					onChange: setSearch,
 					placeholder: searchConfig.placeholder,
-					inputRef: searchInputRef
+					inputRef: searchInputRef,
+					debounce: searchDebounceOf(searchConfig)
 				}),
 				fields.length > 0 && /* @__PURE__ */ jsx(FilterPicker, {
 					fields,

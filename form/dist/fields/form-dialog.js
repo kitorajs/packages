@@ -7,6 +7,7 @@ import { useFormStore, useResolvedName } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
 import { useForm } from "../react/hooks.js";
 import { Form } from "../react/components.js";
+import { FIELD_GAP_CLASS } from "./layout-model.js";
 import { OverlayBoundary } from "./overlay-boundary.js";
 import { useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -95,7 +96,7 @@ function DialogForm({ title, description, form, onSubmit, onSuccess, children, s
 				/* @__PURE__ */ jsxs(OverlayBody, {
 					className: "flex flex-col gap-4",
 					children: [/* @__PURE__ */ jsx("div", {
-						className: "flex flex-col gap-3",
+						className: `flex flex-col ${FIELD_GAP_CLASS}`,
 						children: typeof children === "function" ? children(store) : children
 					}), /* @__PURE__ */ jsx(Form.Status, {
 						className: "outline-none",

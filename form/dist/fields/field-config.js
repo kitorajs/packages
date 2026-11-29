@@ -145,11 +145,18 @@ function densityClasses(density) {
 }
 /** The CSS variable `<Form layout="stack">` spaces its fields with (react/components STACK_STYLE). */
 const FIELD_GAP_VAR = "--form-field-gap";
-/** Gap between fields per density; `md` matches `<Form>`'s 0.75rem fallback, FormGrid's default and Section. */
+/**
+* The default gap between fields, the one source `<Form>`'s stack, `FormGrid`'s default and `Section` read (through
+* {@link FIELD_GAP_VAR}): four of the theme's spacing units, so it follows the theme's density (16px compact, about 19px
+* comfortable). A field's help line sits 4px under its control and this far over the next field, so it reads as the
+* field's own.
+*/
+const DEFAULT_FIELD_GAP = "calc(var(--spacing, 0.25rem) * 4)";
+/** Gap between fields per field density, in the theme's spacing units (`md` is {@link DEFAULT_FIELD_GAP}). */
 const FIELD_GAP = {
-	sm: "0.5rem",
-	md: "0.75rem",
-	lg: "1rem"
+	sm: "calc(var(--spacing, 0.25rem) * 3)",
+	md: DEFAULT_FIELD_GAP,
+	lg: "calc(var(--spacing, 0.25rem) * 5)"
 };
 /** ui/* control sizing per density (input, textarea, input-group); selects take `size="sm"` at the source. */
 const CONTROL_SIZE_CLASS = {
@@ -158,4 +165,4 @@ const CONTROL_SIZE_CLASS = {
 	lg: "[&_[data-slot=input]]:h-9 [&_[data-slot=input]]:text-sm [&_[data-slot=textarea]]:text-sm [&_[data-slot=input-group]]:h-9"
 };
 //#endregion
-export { CONTROL_SIZE_CLASS, DEFAULT_FIELD_CONFIG, FIELD_GAP, FIELD_GAP_VAR, FieldConfigProvider, OVERLAY_SURFACE_PREFS, ReadOnlyValue, densityClasses, popupScopeAttributes, useFieldConfig };
+export { CONTROL_SIZE_CLASS, DEFAULT_FIELD_CONFIG, DEFAULT_FIELD_GAP, FIELD_GAP, FIELD_GAP_VAR, FieldConfigProvider, OVERLAY_SURFACE_PREFS, ReadOnlyValue, densityClasses, popupScopeAttributes, useFieldConfig };

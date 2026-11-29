@@ -23,8 +23,8 @@ function FilterSearchInput({ value, onChange, placeholder = "Search…", debounc
 		setLocal(value);
 	}, [value]);
 	React.useEffect(() => {
-		if (local === value) return;
-		const t = setTimeout(() => onChange(local), debounce);
+		if (local === value || debounce <= 0) return;
+		const t = setTimeout(() => React.startTransition(() => onChange(local)), debounce);
 		return () => clearTimeout(t);
 	}, [
 		local,
@@ -39,7 +39,7 @@ function FilterSearchInput({ value, onChange, placeholder = "Search…", debounc
 			value: local,
 			onValueChange: (next) => {
 				setLocal(next);
-				if (next === "") onChange("");
+				if (next === "" || debounce <= 0) React.startTransition(() => onChange(next));
 			},
 			placeholder,
 			containerClassName: "h-7 w-full text-xs",

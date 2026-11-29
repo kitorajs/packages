@@ -88,7 +88,7 @@ const MAX_FOCUS_REVEALS = 3;
 const STACK_STYLE = {
 	display: "flex",
 	flexDirection: "column",
-	gap: "var(--form-field-gap, 0.75rem)"
+	gap: "var(--form-field-gap, calc(var(--spacing, 0.25rem) * 4))"
 };
 /** Field messages of a FormState that carries no SubmitError (an `invalid` answer): `""` is the form-level message. */
 function failureOf(state) {

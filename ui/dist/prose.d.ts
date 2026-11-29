@@ -3,7 +3,7 @@ import { VariantProps } from "class-variance-authority";
 //#region src/prose.d.ts
 /** The class string `Prose` draws, for a host that only takes a class (a ProseMirror root): `proseVariants({ size: "md" })`. */
 declare const proseVariants: (props?: ({
-  size?: "sm" | "lg" | "md" | null | undefined;
+  size?: "sm" | "md" | "lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type ProseProps = useRender.ComponentProps<"div"> & VariantProps<typeof proseVariants>;
 /**

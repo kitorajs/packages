@@ -18,7 +18,7 @@ Then import as usual, `import { Button } from "@kitora/ui/button"`. pnpm records
 Pin a snapshot instead of taking the newest one by putting its tag before `&path:`:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261127-ace15d0&path:/ui"
+pnpm add "github:kitorajs/packages#snap-20261129-a72ecb9&path:/ui"
 ```
 
 Inside a snapshot every `@kitora/*` package depends on the others at that same snapshot, so one install never mixes two builds of a package. Add every `@kitora/*` package of an app from the same snapshot: either all without a tag (then update them together, below), or all with the same tag.
@@ -63,7 +63,7 @@ With pinned tags, replace the tag in every `@kitora/*` entry of `package.json` w
 - [`@kitora/dnd`](dnd/) · [docs](https://kitorajs.github.io/docs/packages/dnd): Kitora's drag-and-drop kit: a framework-free engine, DOM sensors and presentation, trees, React bindings, styled presets, an HTML5 bridge and devtools.
 - [`@kitora/dock`](dock/) · [docs](https://kitorajs.github.io/docs/packages/dock): Kitora's docking engine: an n-ary layout model with a pure reducer and size solver, the one SplitView splitter, tab groups, floating windows and popouts, and React bindings with styled parts.
 - [`@kitora/editors`](editors/) · [docs](https://kitorajs.github.io/docs/packages/editors): Kitora's editors: a Tiptap rich-text editor (compact toolbar, bubble menu, slash commands, mentions, links, tables, code blocks, images, markdown import and export), a markdown editor with live preview, and a CodeMirror 6 code editor, with shortcuts on the keyboard kit.
-- [`@kitora/feedback`](feedback/) · [docs](https://kitorajs.github.io/docs/packages/feedback): Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, dedupe, positions) with an imperative API and a provider, a notification inbox with a bell, banners and inline alerts (on the ui Alert primitive), progress, the stepper (Stepper parts, Steps and StepProgress), spinners, skeletons, empty states and result pages, on a framework-free core.
+- [`@kitora/feedback`](feedback/) · [docs](https://kitorajs.github.io/docs/packages/feedback): Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, dedupe, positions) with an imperative API and a provider, a notification inbox with a bell, banners and inline alerts (on the ui Alert primitive), progress, the stepper (Stepper parts, Steps and StepProgress), spinners, skeletons, empty states, result pages and a check list of results, on a framework-free core.
 - [`@kitora/flow`](flow/) · [docs](https://kitorajs.github.io/docs/packages/flow): Kitora's node and flow editor: a framework-free graph core (ports, edges, viewport, layered auto-layout, connection rules, undo history, clipboard, JSON) with a React canvas on the dnd kit's activation and interactive-press rules and the keyboard kit's keymap (pan, zoom, pinch, drag, marquee, connect, snap and guides, keyboard) and styled minimap, controls and node cards.
 - [`@kitora/form`](form/) · [docs](https://kitorajs.github.io/docs/packages/form): Kitora's form engine: a framework-free core, React bindings, the field catalog, auto forms, data sources, server validation, Yjs collaboration and devtools.
 - [`@kitora/form-builder`](form-builder/) · [docs](https://kitorajs.github.io/docs/packages/form-builder): Kitora's visual form builder: a field palette, a drag-to-reorder canvas of live widgets, a properties panel (label, name, required, rules, options, conditions, default), sections and wizard steps, preview, undo and redo, and export / import as the form engine's JSON definition rendered by AutoForm.
@@ -96,8 +96,8 @@ These packages install with **pnpm** only: checked with pnpm 9.15, 10.33, 11.29 
 
 ## This snapshot
 
-- Snapshot: `snap-20261127-ace15d0`
-- Built from Kitora source commit `ace15d0`
+- Snapshot: `snap-20261129-a72ecb9`
+- Built from Kitora source commit `a72ecb9`
 
 ## Licence
 

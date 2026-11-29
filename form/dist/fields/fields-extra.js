@@ -3,6 +3,7 @@ import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
 import { FieldShell, TextChrome, describedBy, labelIdOf, useAdornments } from "./field-shell.js";
+import "./option-select.js";
 import { fieldOptions, nativeAttrs } from "./field-options.js";
 import { useOverlaySurface } from "./overlay.js";
 import { SheetSearchSelect } from "./sheet-select.js";
@@ -228,6 +229,7 @@ function FreeTextCombobox({ name, options, action, ...rest }) {
 		},
 		children: [/* @__PURE__ */ jsx(Combobox, {
 			freeText: true,
+			virtualized: all.length >= 100 || void 0,
 			id: f.id,
 			"aria-labelledby": f.labelledBy,
 			"aria-describedby": describedBy(f.id, f.error, rest.description),
@@ -292,6 +294,7 @@ function PickerCombobox({ name, options, ...rest }) {
 			invalid: !!f.error,
 			describedBy: describedBy(f.id, f.error, rest.description)
 		}) : /* @__PURE__ */ jsx(Combobox, {
+			virtualized: options.length >= 100 || void 0,
 			id: f.id,
 			"aria-labelledby": f.labelledBy,
 			"aria-describedby": describedBy(f.id, f.error, rest.description),

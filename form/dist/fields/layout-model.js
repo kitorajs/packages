@@ -115,7 +115,9 @@ function resolveResponsive(value, lookup) {
 const resolveCols = (cols) => resolveResponsive(cols, GRID_COLS);
 /** Tailwind `col-span` classes for a responsive {@link Span}. */
 const resolveSpan = (span) => resolveResponsive(span, COL_SPAN);
+/** The form's field gap as a class: `--form-field-gap` (set per field density), else four theme spacing units (fields/field-config DEFAULT_FIELD_GAP). */
+const FIELD_GAP_CLASS = "gap-[var(--form-field-gap,calc(var(--spacing,0.25rem)*4))]";
 /** Tailwind `gap` class for a gap step (0, 1, 2, 3, 4, 6 or 8); any other step falls back to `gap-4`. */
 const resolveGap = (gap) => GAP[gap] ?? "gap-4";
 //#endregion
-export { resolveCols, resolveGap, resolveSpan };
+export { FIELD_GAP_CLASS, resolveCols, resolveGap, resolveSpan };

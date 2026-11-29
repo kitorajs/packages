@@ -1,9 +1,11 @@
 "use client";
+import "../core/model/types.js";
 import { resolveRef, truthy } from "../core/model/expr.js";
 import { textOf } from "../core/model/runtime.js";
-import { ModelSuppressContext, useFormStore } from "../react/context.js";
+import { embedDef } from "../core/model/embed.js";
+import { ModelSuppressContext, useFormStore, useResolvedName } from "../react/context.js";
 import { useMessages } from "../react/messages.js";
-import { useForm } from "../react/hooks.js";
+import { useForm, useIsoLayoutEffect, useModelNode } from "../react/hooks.js";
 import { FieldArray, rowFromTemplate } from "../react/field-array.js";
 import { Form } from "../react/components.js";
 import { Wizard } from "../react/wizard.js";
@@ -13,7 +15,7 @@ import { WizardNav, WizardProgress } from "../fields/wizard-chrome.js";
 import { fromManifest } from "./manifest.js";
 import { toCols, toSpan } from "./registry.js";
 import { defaultWidgets } from "./widgets.js";
-import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 //#region src/auto/auto-form.tsx
@@ -378,6 +380,90 @@ function AutoField({ name }) {
 		scopes: hit.scopes
 	});
 }
+/** The value paths an embedded node list owns (fields, groups, arrays, displays with rules), each with its `whenHidden`, through the containers that open no path scope. */
+function ownedPaths(nodes, scopes, inherited, out) {
+	for (const n of nodes) {
+		const policy = ("whenHidden" in n ? n.whenHidden : void 0) ?? inherited;
+		if (n.kind === "field" || n.kind === "group" || n.kind === "array" || n.kind === "display") out.set(resolveRef(n.name, scopes), policy ?? "clear");
+		else if (n.kind === "scope" || n.kind === "section") ownedPaths(n.children, scopes, policy, out);
+		else if (n.kind === "variant") for (const c of [...n.cases.map((x) => x.children), n.default ?? []]) ownedPaths(c, scopes, policy, out);
+	}
+	return out;
+}
+/**
+* Draw a run-time definition's fields inside an existing `<Form>` (or a `<Wizard.Step>`), under `scope`, on that form's
+* store: the definition becomes one group node of the form's model (`embedDef`), registered like any JSX field, so its
+* rules (required, pattern, visibility…) run in the one store, Next validates them with the step, and submit sends
+* them. When `def` changes or the component unmounts, the node is replaced or released: the old fields' rules and
+* errors go, and the value of every field that left is cleared, unless its `whenHidden` is `keep` or `keep-and-send`
+* (the engine's rule for a field that is no longer shown). Fields draw through the widget registry, like `<AutoForm>`.
+*/
+function AutoFields({ def, scope, widgets, cols = 1 }) {
+	const store = useFormStore();
+	const path = useResolvedName(scope);
+	const [stable, setStable] = useState(() => ({
+		key: JSON.stringify(def),
+		def
+	}));
+	const defKey = JSON.stringify(def);
+	if (stable.key !== defKey) setStable({
+		key: defKey,
+		def
+	});
+	const node = useMemo(() => embedDef(stable.def, scope), [stable, scope]);
+	return /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
+		value: false,
+		children: /* @__PURE__ */ jsx(AutoFieldsBody, {
+			node,
+			path,
+			widgets: widgets ?? defaultWidgets,
+			cols,
+			store
+		})
+	});
+}
+function AutoFieldsBody({ node, path, widgets, cols, store }) {
+	useModelNode(node);
+	const owned = useMemo(() => ownedPaths(node.children, [path], void 0, /* @__PURE__ */ new Map()), [node, path]);
+	const previous = useRef(/* @__PURE__ */ new Map());
+	useIsoLayoutEffect(() => {
+		const gone = [...previous.current].filter(([p, policy]) => !owned.has(p) && policy === "clear").map(([p]) => p);
+		previous.current = owned;
+		clearPaths(store, gone);
+	}, [owned, store]);
+	useIsoLayoutEffect(() => () => clearPaths(store, [...previous.current].filter(([, policy]) => policy === "clear").map(([p]) => p)), [store]);
+	const [presentation] = useState(() => /* @__PURE__ */ new Map());
+	const ctx = useMemo(() => ({
+		def: {
+			version: 1,
+			fields: node.children
+		},
+		widgets,
+		presentation
+	}), [
+		node,
+		widgets,
+		presentation
+	]);
+	return /* @__PURE__ */ jsx(AutoContext.Provider, {
+		value: ctx,
+		children: /* @__PURE__ */ jsx(ModelSuppressContext.Provider, {
+			value: true,
+			children: /* @__PURE__ */ jsx(FormGrid, {
+				cols,
+				children: renderNodes(node.children, [path])
+			})
+		})
+	});
+}
+/** Clear the values of fields that left the model, in one programmatic batch (no undo step of the user's, no dirty mark of its own). */
+function clearPaths(store, paths) {
+	if (paths.length === 0) return;
+	store.syncModel();
+	store.batch(() => {
+		for (const p of paths) if (store.getState(p).value !== void 0) store.setValue(p, void 0, { origin: "programmatic" });
+	}, { origin: "programmatic" });
+}
 function useAutoStore({ def, onStore, widgets, onSubmit, ...config }, presentation) {
 	const form = useForm({
 		...config,
@@ -467,4 +553,4 @@ function AutoForm({ def, fields, cols = 1, submitLabel = "Submit", hideSubmit, c
 	});
 }
 //#endregion
-export { AUTO_FORM_LABELS, AutoField, AutoForm, AutoFormProvider, AutoQuestion, DISPLAY_FORMATS };
+export { AUTO_FORM_LABELS, AutoField, AutoFields, AutoForm, AutoFormProvider, AutoQuestion, DISPLAY_FORMATS };

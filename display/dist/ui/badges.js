@@ -29,6 +29,18 @@ const TONE_DOT_CLASS = {
 	danger: "bg-rose-500",
 	accent: "bg-violet-500"
 };
+/**
+* The ink of each tone for an icon or a glyph that carries a status (a check list's result icon): the same hue as the
+* tone's dot, one step darker in light mode and lighter in dark mode so it reads at 3:1 or more on the page.
+*/
+const TONE_INK_CLASS = {
+	neutral: "text-muted-foreground",
+	info: "text-sky-600 dark:text-sky-400",
+	success: "text-emerald-600 dark:text-emerald-400",
+	warning: "text-amber-600 dark:text-amber-400",
+	danger: "text-rose-600 dark:text-rose-400",
+	accent: "text-violet-600 dark:text-violet-400"
+};
 /** Tone colours per variant. A tinted pill's text reads the design-language `chip` slot's ink first (`--dk-chip-ink`: the text colour under Retro), its tone's colour otherwise. */
 const TONE = {
 	neutral: {
@@ -164,4 +176,4 @@ function TagList({ tags, max, onRemove, className }) {
 	});
 }
 //#endregion
-export { BADGE_TONES, BADGE_VARIANTS, CountBadge, StatusBadge, TONE_DOT_CLASS, Tag, TagList };
+export { BADGE_TONES, BADGE_VARIANTS, CountBadge, StatusBadge, TONE_DOT_CLASS, TONE_INK_CLASS, Tag, TagList };

@@ -31,6 +31,31 @@ export declare function AutoField({ name }: {
   /** Absolute path of the field in the definition, such as `address.city`. */
   name: string;
 }): import("react/jsx-runtime").JSX.Element;
+export interface AutoFieldsProps {
+  /** The run-time definition whose fields to draw (from `defineForm`); a new one replaces the fields and their rules. */
+  def: Pick<FormDef<unknown>, "fields" | "templates">;
+  /** Where the fields' values live in the enclosing form: relative to the enclosing scope (`.values`) or absolute (`values`). */
+  scope: string;
+  /**
+   * Widget registry that maps each field `type` to its component (`defaultWidgets.extend(...)` for app widgets).
+   * @default `defaultWidgets`
+   */
+  widgets?: WidgetRegistry;
+  /**
+   * Grid columns for the fields.
+   * @default 1
+   */
+  cols?: Responsive<ColCount>;
+}
+/**
+ * Draw a run-time definition's fields inside an existing `<Form>` (or a `<Wizard.Step>`), under `scope`, on that form's
+ * store: the definition becomes one group node of the form's model (`embedDef`), registered like any JSX field, so its
+ * rules (required, pattern, visibility…) run in the one store, Next validates them with the step, and submit sends
+ * them. When `def` changes or the component unmounts, the node is replaced or released: the old fields' rules and
+ * errors go, and the value of every field that left is cleared, unless its `whenHidden` is `keep` or `keep-and-send`
+ * (the engine's rule for a field that is no longer shown). Fields draw through the widget registry, like `<AutoForm>`.
+ */
+export declare function AutoFields({ def, scope, widgets, cols }: AutoFieldsProps): import("react/jsx-runtime").JSX.Element;
 interface StoreProps<T extends object, TOut> extends Omit<CreateFormStoreConfig<T, TOut>, "model"> {
   /** The definition the form's fields come from. */
   def: FormDef<T>;

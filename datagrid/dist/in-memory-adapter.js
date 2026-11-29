@@ -14,7 +14,10 @@ function createInMemoryAdapter(options) {
 	return {
 		getRowId,
 		filterFields,
-		search,
+		search: search && search.debounce === void 0 ? {
+			...search,
+			debounce: 0
+		} : search,
 		sortOptions,
 		pagination: {
 			cursor: true,

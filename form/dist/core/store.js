@@ -307,8 +307,15 @@ function createFormStore(config) {
 			...base.templates
 		};
 		if (deepEqual(rt.getDef(), next)) return;
+		const before = rt.fieldPaths();
 		rt.setDef(next);
 		const toNotify = applyChange([""], "programmatic", { effects: false });
+		const after = new Set(rt.fieldPaths());
+		for (const p of before) {
+			if (after.has(p) || !issues.has(p) || serverOwned.has(p)) continue;
+			issues.delete(p);
+			patchRecord(p, { error: void 0 });
+		}
 		for (const p of toNotify) notify(p);
 		if (toNotify.size) emitEvent({
 			type: "change",

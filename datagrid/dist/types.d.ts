@@ -287,7 +287,17 @@ export type FilterFieldType = FilterFieldDef<unknown>['type'];
 export interface SearchConfig<TWhere> {
   placeholder?: string;
   toWhere: (query: string) => Partial<TWhere>;
+  /**
+   * Milliseconds the grid's search boxes wait after the last keystroke before the query reaches the adapter
+   * (`searchDebounceOf`). Emptying the box always applies at once.
+   * @default 300, or 0 for `createInMemoryAdapter` (its rows are already in the browser)
+   */
+  debounce?: number;
 }
+/** The search debounce of an adapter that calls a server: long enough that typing a word sends one request. */
+export declare const DEFAULT_SEARCH_DEBOUNCE_MS = 300;
+/** The one place every search box of the grid reads its debounce from: the adapter's `search.debounce`, else 300 ms. */
+export declare function searchDebounceOf(search: Pick<SearchConfig<unknown>, 'debounce'> | undefined): number;
 type ConditionForType<T extends FilterFieldType> = T extends 'text' ? TextFilterCondition : T extends 'number' ? NumberFilterCondition : T extends 'boolean' ? BooleanFilterCondition : T extends 'select' ? SelectFilterCondition : T extends 'multi-select' ? MultiSelectFilterCondition : T extends 'relation' ? RelationFilterCondition : T extends 'relation-multi' ? RelationMultiFilterCondition : T extends 'date' ? DateFilterCondition : T extends 'date-range' ? DateRangeFilterCondition : never;
 type NarrowedConditionForField<F extends {
   id: string;

@@ -39,6 +39,27 @@ export interface ChoiceCardCheckboxGroupProps extends ChoiceCardGroupBaseProps {
   onValueChange?: (value: string[]) => void;
 }
 export type ChoiceCardGroupProps = ChoiceCardRadioGroupProps | ChoiceCardCheckboxGroupProps;
+export interface ChoiceCardSectionProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** The section's heading ("Advertising", "Analytics"); it names the section's group. Without one the section is only a grid (cards that belong to no group). */
+  heading?: React.ReactNode;
+  /**
+   * Cards per row from `sm` up, like the group's `columns`.
+   * @default 1
+   */
+  columns?: NonNullable<ChoiceCardGroupBaseProps["columns"]>;
+  /** The section's `ChoiceCard`s. */
+  children: React.ReactNode;
+  /** Classes per part: the heading and the grid of cards (`className` goes to the section). */
+  classNames?: {
+    heading?: string;
+    grid?: string;
+  };
+}
+/**
+ * A heading over some of a group's cards, inside a `ChoiceCardGroup`: a `role="group"` named by the heading, with its
+ * own grid. The cards stay in the enclosing group (one radio group for the keys and for screen readers).
+ */
+declare function ChoiceCardSection({ heading, columns, children, className, classNames, ...props }: ChoiceCardSectionProps): import("react/jsx-runtime").JSX.Element;
 /** The group of cards (see the module comment). */
 declare function ChoiceCardGroup(props: ChoiceCardGroupProps): import("react/jsx-runtime").JSX.Element;
 export interface ChoiceCardProps extends Omit<React.ComponentProps<"div">, "id"> {
@@ -62,4 +83,4 @@ declare function ChoiceCardDescription({ className, ...props }: React.ComponentP
 /** The radio dot or the checkbox tick at the end of the card, drawn with the controls' own classes. Optional. */
 declare function ChoiceCardIndicator({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 //#endregion
-export { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardTitle };
+export { ChoiceCard, ChoiceCardDescription, ChoiceCardGroup, ChoiceCardIcon, ChoiceCardIndicator, ChoiceCardMeta, ChoiceCardSection, ChoiceCardTitle };

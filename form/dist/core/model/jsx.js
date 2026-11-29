@@ -77,7 +77,14 @@ function assembleNodes(regs) {
 	};
 	const templates = {};
 	const build = (r) => {
-		const entry = relativize(r.entry, r.scopes);
+		const own = "children" in r.entry && r.entry.children.length > 0 ? {
+			...r.entry,
+			children: []
+		} : r.entry;
+		const entry = own === r.entry ? relativize(r.entry, r.scopes) : {
+			...relativize(own, r.scopes),
+			children: r.entry.children
+		};
 		if (entry.kind === "case") throw new Error("form-model: a variant case outside a variant");
 		switch (entry.kind) {
 			case "group":
@@ -86,7 +93,7 @@ function assembleNodes(regs) {
 			case "step":
 			case "section": return {
 				...entry,
-				children: childrenOf(r.id)
+				children: entry.children.length ? [...entry.children, ...childrenOf(r.id)] : childrenOf(r.id)
 			};
 			case "variant": {
 				const cases = [];

@@ -1,4 +1,5 @@
 "use client";
+import { searchDebounceOf } from "../types.js";
 import { useDataGridUI } from "../ui-provider.js";
 import { useDataGrid } from "../provider.js";
 import { FilterSearchInput } from "../filters/search-input.js";
@@ -9,7 +10,7 @@ import { jsx } from "react/jsx-runtime";
 * from the adapter's `search.placeholder`. Hides itself entirely when the
 * adapter doesn't expose `search`.
 */
-function DataGridSearch({ placeholder, className, inputRef }) {
+function DataGridSearch({ placeholder, className, inputRef, debounce }) {
 	const { adapterRef } = useDataGrid();
 	const { search, setSearch } = useDataGridUI();
 	if (!adapterRef.search) return null;
@@ -18,7 +19,8 @@ function DataGridSearch({ placeholder, className, inputRef }) {
 		onChange: setSearch,
 		placeholder: placeholder ?? adapterRef.search.placeholder,
 		className,
-		inputRef
+		inputRef,
+		debounce: debounce ?? searchDebounceOf(adapterRef.search)
 	});
 }
 //#endregion

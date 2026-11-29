@@ -123,6 +123,17 @@ export declare function densityClasses(density: Density): {
   label: string;
   control: string;
 };
+/** The CSS variable `<Form layout="stack">` spaces its fields with (react/components STACK_STYLE). */
+export declare const FIELD_GAP_VAR = "--form-field-gap";
+/**
+ * The default gap between fields, the one source `<Form>`'s stack, `FormGrid`'s default and `Section` read (through
+ * {@link FIELD_GAP_VAR}): four of the theme's spacing units, so it follows the theme's density (16px compact, about 19px
+ * comfortable). A field's help line sits 4px under its control and this far over the next field, so it reads as the
+ * field's own.
+ */
+export declare const DEFAULT_FIELD_GAP = "calc(var(--spacing, 0.25rem) * 4)";
+/** Gap between fields per field density, in the theme's spacing units (`md` is {@link DEFAULT_FIELD_GAP}). */
+export declare const FIELD_GAP: Readonly<Record<Density, string>>;
 /** ui/* control sizing per density (input, textarea, input-group); selects take `size="sm"` at the source. */
 export declare const CONTROL_SIZE_CLASS: Readonly<Record<Density, string>>;
 //#endregion

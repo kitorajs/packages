@@ -1,11 +1,11 @@
-import { resolveCols, resolveGap, resolveSpan } from "./layout-model.js";
+import { FIELD_GAP_CLASS, resolveCols, resolveGap, resolveSpan } from "./layout-model.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { clsx } from "clsx";
 //#region src/fields/layout.tsx
 /** Responsive form grid: `cols={{ base: 1, md: 2, lg: 3 }}` → reflows to one column on small screens. */
-function FormGrid({ cols = 1, gap = 3, className, children }) {
+function FormGrid({ cols = 1, gap, className, children }) {
 	return /* @__PURE__ */ jsx("div", {
-		className: clsx("grid", resolveGap(gap), resolveCols(cols), className),
+		className: clsx("grid", gap === void 0 ? FIELD_GAP_CLASS : resolveGap(gap), resolveCols(cols), className),
 		children
 	});
 }
@@ -28,22 +28,21 @@ const GROUP_TITLE_CLASS = "mb-2 block text-[13px] font-semibold text-foreground"
 */
 function Section({ title, description, cols, gap, className, children }) {
 	return /* @__PURE__ */ jsxs("section", {
-		className: clsx("flex flex-col gap-3", className),
-		children: [
-			title ? /* @__PURE__ */ jsx("h3", {
+		className: clsx("flex flex-col", FIELD_GAP_CLASS, className),
+		children: [title || description ? /* @__PURE__ */ jsxs("div", {
+			className: "flex flex-col gap-1.5",
+			children: [title ? /* @__PURE__ */ jsx("h3", {
 				className: "border-b pb-1.5 text-[13px] font-semibold",
 				children: title
-			}) : null,
-			description ? /* @__PURE__ */ jsx("p", {
+			}) : null, description ? /* @__PURE__ */ jsx("p", {
 				className: "text-[13px] text-muted-foreground",
 				children: description
-			}) : null,
-			cols ? /* @__PURE__ */ jsx(FormGrid, {
-				cols,
-				gap,
-				children
-			}) : children
-		]
+			}) : null]
+		}) : null, cols ? /* @__PURE__ */ jsx(FormGrid, {
+			cols,
+			gap,
+			children
+		}) : children]
 	});
 }
 //#endregion

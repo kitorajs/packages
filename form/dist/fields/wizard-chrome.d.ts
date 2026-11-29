@@ -23,13 +23,35 @@ export interface WizardNavProps {
   disableUntilComplete?: boolean;
   /** Gap K — show Skip, which moves on without validating the step (`useWizard().skip()`); `true` for the default label, or the label itself. */
   skip?: boolean | ReactNode;
+  /**
+   * What the first step shows in Back's place, where there is nothing to go back to:
+   * - `"back"`: Back, disabled (the default, as before);
+   * - `"hidden"`: nothing, so the row starts with Next;
+   * - `{ cancel: { onClick, label? } }`: an outline Cancel button that leaves the flow (navigate back to a list, close the
+   *   sheet or dialog the wizard sits in), labelled with the catalog's `wizard.cancel` unless `label` is given. It is
+   *   disabled only while a step commit runs.
+   * @default "back"
+   */
+  first?: WizardNavFirst;
+}
+/** What {@link WizardNav} shows on the first step in Back's place. */
+export type WizardNavFirst = "back" | "hidden" | {
+  cancel: WizardNavCancel;
+};
+/** The first step's Cancel button: what it does and, optionally, its label. */
+export interface WizardNavCancel {
+  /** Leave the flow: navigate away, or close the sheet or dialog the wizard sits in. */
+  onClick: () => void;
+  /** The button's label; the catalog's `wizard.cancel` ("Cancel") when omitted. */
+  label?: ReactNode;
 }
 /**
  * Back / Next, and `Form.Submit` on the last step (legacy wizards: a completing button). All three share the default button height.
- * While a step commit runs (`onStepComplete`) Next is busy and both buttons are disabled; a failed commit shows its message
- * under the buttons (`useWizard().stepError`), so a per-step save needs no route glue.
+ * While a step commit runs (`onStepComplete`) Next shows a spinner (busy, focus kept) and the other buttons are disabled; a failed
+ * commit shows its message under the buttons (`useWizard().stepError`), so a per-step save needs no route glue. On the first step
+ * `first` picks what stands in Back's place: the disabled Back (default), nothing, or a Cancel that leaves the flow.
  */
-export declare function WizardNav({ className, disableUntilComplete, skip }: WizardNavProps): import("react/jsx-runtime").JSX.Element;
+export declare function WizardNav({ className, disableUntilComplete, skip, first }: WizardNavProps): import("react/jsx-runtime").JSX.Element;
 /**
  * The review summary styled as one bordered block per step: a header line with the step name and
  * its Edit link, then a two-column label/value list. Styles target the headless markup
