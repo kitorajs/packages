@@ -12,6 +12,8 @@ export interface SegmentOption<T extends string> {
   /** Accessible name when `label` is an icon. */
   readonly title?: string;
 }
+/** Which side of a segment its tooltip opens on. */
+export type TooltipSide = "top" | "bottom" | "left" | "right";
 export interface SegmentedControlProps<T extends string> {
   /** Controlled value; omit (and pass `defaultValue`) to let the control own it. */
   readonly value?: T;
@@ -32,24 +34,41 @@ export interface SegmentedControlProps<T extends string> {
   };
   /** The segment height and text size. @default "sm" */
   readonly size?: "xs" | "sm";
+  /** Show each option's `title` with Kitora's `Tooltip` (hover and keyboard focus) instead of the browser's `title`. @default false */
+  readonly tooltip?: boolean;
+  /** The side a tooltip opens on. @default "top" */
+  readonly tooltipSide?: TooltipSide;
 }
 /**
  * One choice of several drawn as segments: @kitora/ui's SegmentedControl (toggle semantics, on ToggleGroup): one
  * tab stop, arrow keys and Home/End move focus, Space/Enter picks. Always exactly one value: pressing the active
  * segment again does not clear it. Controlled or not.
  */
-export declare function SegmentedControl<T extends string>({ value: valueProp, defaultValue, onChange: onChangeProp, options, label, className, classNames, size }: SegmentedControlProps<T>): import("react/jsx-runtime").JSX.Element;
-/** Light / Dark / System. Reads and writes the nearest ThemeProvider unless `value` + `onChange` are given. */
-export declare function ModeToggle({ value, onChange, className, labels }: {
+export declare function SegmentedControl<T extends string>({ value: valueProp, defaultValue, onChange: onChangeProp, options, label, className, classNames, size, tooltip, tooltipSide }: SegmentedControlProps<T>): import("react/jsx-runtime").JSX.Element;
+/** `text`: the words Light / Dark / System. `icons`: a sun, a moon and a monitor, as tall as a header's icon buttons and avatar. */
+export type ModeToggleDisplay = "text" | "icons";
+export interface ModeToggleProps {
   /** The mode shown; the nearest ThemeProvider's when omitted. */
   readonly value?: ThemeMode;
   /** Called when the user picks a mode, with it; the nearest ThemeProvider's setter when omitted. */
   readonly onChange?: (mode: ThemeMode) => void;
   /** Classes for the control's track. */
   readonly className?: string;
-  /** What each segment shows (text or an icon); each keeps its English name as its accessible title. @default `MODE_LABEL` */
+  /** `text` (the words) or `icons` (sun, moon, monitor, 28px tall, each named by a tooltip). @default "text" */
+  readonly display?: ModeToggleDisplay;
+  /** What each segment shows (text or an icon); each keeps its English name as its accessible name. @default the words, or the icons with `display="icons"` */
   readonly labels?: Readonly<Record<ThemeMode, ReactNode>>;
-}): import("react/jsx-runtime").JSX.Element;
+  /** Name each segment with Kitora's `Tooltip` (hover and keyboard focus) instead of the browser's `title`. @default true when any label is not plain text (the icon form included), else false */
+  readonly tooltip?: boolean;
+  /** The side a tooltip opens on. @default "top" */
+  readonly tooltipSide?: TooltipSide;
+}
+/**
+ * Light / Dark / System. Reads and writes the nearest ThemeProvider unless `value` + `onChange` are given.
+ * `display="icons"` is the compact top-bar form: a sun, a moon and a monitor, each named by Kitora's tooltip and
+ * by its accessible name, as tall as the header's icon buttons and avatar.
+ */
+export declare function ModeToggle({ value, onChange, className, display, labels, tooltip, tooltipSide }: ModeToggleProps): import("react/jsx-runtime").JSX.Element;
 /** Compact / Comfortable, same provider-or-props contract as {@link ModeToggle}. */
 export declare function DensityToggle({ value, onChange, className }: {
   /** The density shown; the nearest ThemeProvider's when omitted. */

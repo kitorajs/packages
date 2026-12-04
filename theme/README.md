@@ -30,6 +30,14 @@ export function App({ children }: { children: React.ReactNode }) {
 
 If light and dark live elsewhere (your own toggle, next-themes), use `LanguageProvider` for the language alone. Either provider remembers the choice in `localStorage`. The provider renders the active language's stylesheet only (inline, so it is in the server HTML); another language's comes when it is picked, and a `LanguageScope` in another language brings its own. Put `themeInitScript({ storageKey, defaultMode })` from `@kitora/theme/dom` at the top of `<head>` (the same options as the provider) so a hard load does not flash the default first: before the first paint it sets the stored mode (a stored dark choice paints dark on the first frame), the density and the language, and installs the copy of the language's stylesheet that a root provider keeps in storage (`<key>:css`; a `target="scope"` provider keeps none). It is built from the provider's own storage keys, so the two cannot drift; `languageBootScript(key)` is its language half alone. A site that ships a language's stylesheet in its own CSS file (`languageCss([KITORA_LANGUAGE])` written into it at build time, fetched once and cached for every page) passes `linkedLanguages={["kitora"]}`: while a linked language is active the provider renders no inline stylesheet and keeps no boot copy for it, and a `LanguageScope` that names it by id renders none either.
 
+The light / dark / system switch is `ModeToggle` from `@kitora/theme/ui`. In a top bar use its icon form, a sun, a moon and a monitor as tall as the bar's icon buttons and avatar, each named by Kitora's tooltip:
+
+```tsx
+import { ModeToggle } from "@kitora/theme/ui"
+
+<ModeToggle display="icons" />
+```
+
 Every generated theme carries the sidebar's tokens (`--sidebar`, `--sidebar-foreground`, `--sidebar-border` and the shadcn-named `--sidebar-primary`, `-primary-foreground`, `-accent`, `-accent-foreground`, `-ring`; `SIDEBAR_TOKENS`), derived from its own surfaces: the sidebar is 55% `muted` over the background (`SIDEBAR_MUTED_MIX`), its text, fill, accent, border and ring the page's. So a brand, a tinted neutral or a language that paints its own surfaces reaches `@kitora/sidebar` in light and dark; pass one in `buildTheme`'s overrides (`{ dark: { sidebar: … } }`) to set it yourself. Every exporter and the language stylesheets write them.
 
 Let people pick a language:

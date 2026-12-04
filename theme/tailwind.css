@@ -20,5 +20,6 @@
 @import "@kitora/ui/tailwind/tabs.css";
 @import "@kitora/ui/tailwind/textarea.css";
 @import "@kitora/ui/tailwind/toggle-group.css";
+@import "@kitora/ui/tailwind/tooltip.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

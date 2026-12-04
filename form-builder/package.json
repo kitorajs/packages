@@ -70,13 +70,13 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/collections",
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/dnd",
-    "@kitora/dock": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/dock",
-    "@kitora/form": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/form",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/ui",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261204-49dab59&path:/collections",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261204-49dab59&path:/dnd",
+    "@kitora/dock": "github:kitorajs/packages#snap-20261204-49dab59&path:/dock",
+    "@kitora/form": "github:kitorajs/packages#snap-20261204-49dab59&path:/form",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-49dab59&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261204-49dab59&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261204-49dab59&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

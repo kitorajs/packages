@@ -53,7 +53,12 @@ export interface SegmentedControlItemProps<V extends string = string> extends Om
  * `ToggleGroup` (`semantics="toggle"`) or the primitives' `RadioGroup` (`semantics="radio"`), drawn the same either way.
  */
 declare function SegmentedControl<V extends string = string>({ value: valueProp, defaultValue, onValueChange, semantics, size, disabled, indicator, options, className, classNames, children, ref, ...props }: SegmentedControlProps<V>): import("react/jsx-runtime").JSX.Element;
-/** One segment of a `SegmentedControl`: a toggle button or a radio, by the control's `semantics`. */
+/**
+ * One segment of a `SegmentedControl`: a toggle button or a radio, by the control's `semantics`. It can be another
+ * part's render target (`<TooltipTrigger render={<SegmentedControlItem … />} />` to name an icon segment with
+ * Kitora's Tooltip): its slot and value are written after the props it is given, so a trigger's own `data-slot`
+ * never replaces them (the indicator and the first-value lookup find segments by them).
+ */
 declare function SegmentedControlItem<V extends string = string>({ value, disabled, className, children, ...props }: SegmentedControlItemProps<V>): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { SegmentedControl, SegmentedControlItem };

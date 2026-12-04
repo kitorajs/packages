@@ -5,8 +5,10 @@ import { THEME_MODES } from "../dom/index.js";
 import { useControllable, useOptionalTheme } from "../react/index.js";
 import { useCallback, useEffect, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@kitora/ui/input-group";
-import { SegmentedControl } from "@kitora/ui/segmented-control";
+import { SegmentedControl, SegmentedControlItem } from "@kitora/ui/segmented-control";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 import { cn } from "@kitora/ui/utils";
 //#region src/ui/controls.tsx
 /**
@@ -22,7 +24,7 @@ const ITEM_CLASSES = "min-w-0 gap-1 rounded-[calc(var(--radius)*0.75)] px-2 font
 * tab stop, arrow keys and Home/End move focus, Space/Enter picks. Always exactly one value: pressing the active
 * segment again does not clear it. Controlled or not.
 */
-function SegmentedControl$1({ value: valueProp, defaultValue, onChange: onChangeProp, options, label, className, classNames, size = "sm" }) {
+function SegmentedControl$1({ value: valueProp, defaultValue, onChange: onChangeProp, options, label, className, classNames, size = "sm", tooltip = false, tooltipSide = "top" }) {
 	const first = options[0]?.value;
 	const report = useCallback((next) => {
 		if (next !== void 0) onChangeProp?.(next);
@@ -34,10 +36,21 @@ function SegmentedControl$1({ value: valueProp, defaultValue, onChange: onChange
 		"data-value": value,
 		value,
 		onValueChange: onChange,
-		options,
+		options: tooltip ? void 0 : options,
 		size,
 		className: cn(ROOT_CLASSES, classNames?.root, className),
-		classNames: { item: cn(ITEM_CLASSES, classNames?.item) }
+		classNames: { item: cn(ITEM_CLASSES, classNames?.item) },
+		children: tooltip ? options.map((o) => o.title === void 0 ? /* @__PURE__ */ jsx(SegmentedControlItem, {
+			value: o.value,
+			children: o.label
+		}, o.value) : /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, { render: /* @__PURE__ */ jsx(SegmentedControlItem, {
+			value: o.value,
+			"aria-label": o.title,
+			children: o.label
+		}) }), /* @__PURE__ */ jsx(TooltipContent, {
+			side: tooltipSide,
+			children: o.title
+		})] }, o.value)) : null
 	});
 }
 const MODE_LABEL = {
@@ -45,20 +58,45 @@ const MODE_LABEL = {
 	dark: "Dark",
 	system: "System"
 };
-/** Light / Dark / System. Reads and writes the nearest ThemeProvider unless `value` + `onChange` are given. */
-function ModeToggle({ value, onChange, className, labels = MODE_LABEL }) {
+/** The icon form's segments: a sun, a moon and a monitor. */
+const MODE_ICON = {
+	light: /* @__PURE__ */ jsx(Sun, { "aria-hidden": true }),
+	dark: /* @__PURE__ */ jsx(Moon, { "aria-hidden": true }),
+	system: /* @__PURE__ */ jsx(Monitor, { "aria-hidden": true })
+};
+/**
+* The icon form's track is 28px tall in all (`h-7`, a header's `icon-sm` buttons and its avatar trigger): a 1px
+* border and the 2px inset on each side around square 22px segments, kept on one line.
+*/
+const ICON_ROOT_CLASSES = "h-7 flex-nowrap";
+const ICON_ITEM_CLASSES = "size-[22px] px-0";
+/**
+* Light / Dark / System. Reads and writes the nearest ThemeProvider unless `value` + `onChange` are given.
+* `display="icons"` is the compact top-bar form: a sun, a moon and a monitor, each named by Kitora's tooltip and
+* by its accessible name, as tall as the header's icon buttons and avatar.
+*/
+function ModeToggle({ value, onChange, className, display = "text", labels, tooltip, tooltipSide = "top" }) {
 	const ctx = useOptionalTheme();
 	const mode = value ?? ctx?.mode ?? "system";
 	const set = onChange ?? ctx?.setMode ?? (() => {});
+	const icons = display === "icons";
+	const shown = labels ?? (icons ? MODE_ICON : MODE_LABEL);
+	const styled = tooltip ?? THEME_MODES.some((m) => typeof shown[m] !== "string");
 	return /* @__PURE__ */ jsx(SegmentedControl$1, {
 		label: "Colour mode",
 		value: mode,
 		onChange: set,
 		options: THEME_MODES.map((m) => ({
 			value: m,
-			label: labels[m],
+			label: shown[m],
 			title: MODE_LABEL[m]
 		})),
+		tooltip: styled,
+		tooltipSide,
+		classNames: icons ? {
+			root: ICON_ROOT_CLASSES,
+			item: ICON_ITEM_CLASSES
+		} : void 0,
 		className
 	});
 }

@@ -122,7 +122,12 @@ function SegmentedControl({ value: valueProp, defaultValue, onValueChange, seman
 		children: body
 	});
 }
-/** One segment of a `SegmentedControl`: a toggle button or a radio, by the control's `semantics`. */
+/**
+* One segment of a `SegmentedControl`: a toggle button or a radio, by the control's `semantics`. It can be another
+* part's render target (`<TooltipTrigger render={<SegmentedControlItem … />} />` to name an icon segment with
+* Kitora's Tooltip): its slot and value are written after the props it is given, so a trigger's own `data-slot`
+* never replaces them (the indicator and the first-value lookup find segments by them).
+*/
 function SegmentedControlItem({ value, disabled, className, children, ...props }) {
 	const context = React.useContext(SegmentedControlContext);
 	if (!context) throw new Error("SegmentedControlItem must be rendered inside a SegmentedControl");
@@ -133,6 +138,7 @@ function SegmentedControlItem({ value, disabled, className, children, ...props }
 		disabled,
 		nativeButton: true,
 		render: /* @__PURE__ */ jsx("button", { type: "button" }),
+		...props,
 		"data-slot": ITEM_SLOT,
 		"data-value": value,
 		"data-variant": "default",
@@ -142,16 +148,15 @@ function SegmentedControlItem({ value, disabled, className, children, ...props }
 			variant: "default",
 			size: "default"
 		}), classes),
-		...props,
 		children
 	});
 	return /* @__PURE__ */ jsx(ToggleGroupItem, {
+		...props,
 		value,
 		disabled,
 		"data-slot": ITEM_SLOT,
 		"data-value": value,
 		className: classes,
-		...props,
 		children
 	});
 }
