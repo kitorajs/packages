@@ -18,7 +18,7 @@ Then import as usual, `import { Button } from "@kitora/ui/button"`. pnpm records
 Pin a snapshot instead of taking the newest one by putting its tag before `&path:`:
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-492a25a&path:/ui"
+pnpm add "github:kitorajs/packages#snap-20261204-59f2c9b&path:/ui"
 ```
 
 Inside a snapshot every `@kitora/*` package depends on the others at that same snapshot, so one install never mixes two builds of a package. Add every `@kitora/*` package of an app from the same snapshot: either all without a tag (then update them together, below), or all with the same tag.
@@ -96,8 +96,9 @@ These packages install with **pnpm** only: checked with pnpm 9.15, 10.33, 11.29 
 
 ## This snapshot
 
-- Snapshot: `snap-20261129-492a25a`
-- Built from Kitora source commit `492a25a`
+- Snapshot: `snap-20261204-59f2c9b`
+- Built from Kitora source commit `59f2c9b`
+- Note: Labels can be selected and copied (ubgo/kitora#61).
 
 ## Licence
 

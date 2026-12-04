@@ -30,7 +30,7 @@ function renderChoiceLabel(args) {
 		"data-slot": `${slot}-label`,
 		id: labelledBy,
 		htmlFor: controlId,
-		className: cn("cursor-default text-[13px] leading-none select-none peer-data-disabled:opacity-50", description === void 0 && start && "order-first", labelClassName)
+		className: cn("cursor-default text-[13px] leading-none peer-data-disabled:opacity-50", description === void 0 && start && "order-first", labelClassName)
 	}, label);
 	if (description === void 0) return React.createElement("span", {
 		"data-slot": `${slot}-field`,

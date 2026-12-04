@@ -7,7 +7,7 @@ export type LabelProps = React.ComponentProps<"label"> & {
    */
   required?: boolean;
 };
-/** A form label; the caller associates it, with `htmlFor` or by wrapping the control. */
+/** A form label; the caller associates it, with `htmlFor` or by wrapping the control. Its text can be selected and copied like any other text on the page. */
 declare function Label({ className, htmlFor, required, children, ...props }: LabelProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export { Label };

@@ -76,12 +76,12 @@ function FieldSeparator({ className, children, ...props }) {
 		}) : null]
 	});
 }
-/** The accessible label of the control. A native `<label>`; a `Checkbox` or `Switch` placed inside it is labelled by it too. */
+/** The accessible label of the control. A native `<label>`; a `Checkbox` or `Switch` placed inside it is labelled by it too. Its text can be selected and copied. */
 function FieldLabel({ className, required = false, children, ...props }) {
 	return /* @__PURE__ */ jsxs(Field$1.Label, {
 		"data-slot": "field-label",
 		"data-required": required ? "" : void 0,
-		className: cn("flex items-center gap-2 text-sm leading-snug font-medium select-none data-disabled:cursor-not-allowed data-invalid:text-destructive", className),
+		className: cn("flex items-center gap-2 text-sm leading-snug font-medium data-disabled:cursor-not-allowed data-invalid:text-destructive", className),
 		...props,
 		children: [children, required ? /* @__PURE__ */ jsx("span", {
 			"aria-hidden": "true",

@@ -7,7 +7,7 @@ Kitora's search and data tools: a framework-free search core (ranking, grouping,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261129-492a25a&path:/search" "github:kitorajs/packages#snap-20261129-492a25a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261204-59f2c9b&path:/search" "github:kitorajs/packages#snap-20261204-59f2c9b&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

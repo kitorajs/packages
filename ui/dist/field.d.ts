@@ -46,7 +46,7 @@ export interface FieldLabelProps extends Field$1.Label.Props {
    */
   required?: boolean;
 }
-/** The accessible label of the control. A native `<label>`; a `Checkbox` or `Switch` placed inside it is labelled by it too. */
+/** The accessible label of the control. A native `<label>`; a `Checkbox` or `Switch` placed inside it is labelled by it too. Its text can be selected and copied. */
 declare function FieldLabel({ className, required, children, ...props }: FieldLabelProps): import("react/jsx-runtime").JSX.Element;
 /** The form control. Prefer the styled `Input` from `@kitora/ui/input`, which is the same part with the field's look; this one reads the same `input` slot variables (design languages). */
 declare function FieldControl({ className, ...props }: Field$1.Control.Props): import("react/jsx-runtime").JSX.Element;

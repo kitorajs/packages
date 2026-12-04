@@ -43,7 +43,7 @@ function SliderRoot({ className, thumbAlignment = "edge", ...props }) {
 function SliderLabel({ className, ...props }) {
 	return /* @__PURE__ */ jsx(Slider$1.Label, {
 		"data-slot": "slider-label",
-		className: partClass("text-sm leading-none font-medium select-none data-disabled:opacity-50", className),
+		className: partClass("text-sm leading-none font-medium data-disabled:opacity-50", className),
 		...props
 	});
 }

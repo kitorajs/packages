@@ -50,11 +50,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261129-492a25a&path:/collections",
-    "@kitora/display": "github:kitorajs/packages#snap-20261129-492a25a&path:/display",
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261129-492a25a&path:/dnd",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261129-492a25a&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261129-492a25a&path:/ui",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/collections",
+    "@kitora/display": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/display",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/dnd",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261204-59f2c9b&path:/ui",
     "@tanstack/react-virtual": "^3.13.24",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
