@@ -7,7 +7,7 @@ Kitora's docking engine: an n-ary layout model with a pure reducer and size solv
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261204-fce2d69&path:/dock" "github:kitorajs/packages#snap-20261204-fce2d69&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/dock" "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `@kitora/keyboard`.

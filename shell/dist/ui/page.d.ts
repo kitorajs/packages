@@ -32,11 +32,11 @@ declare function PageHeading({ children, actions, className }: PartProps & {
 declare function PageTitle({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
 /** The muted line under the title. */
 declare function PageDescription({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
-/** The page's content under the header, padded and width-capped unless `flush`. */
+/** The page's content under the header, padded and width-capped; `flush` drops the padding and keeps the cap. */
 declare function PageBody({ children, className, maxWidth, flush }: PartProps & {
   /** Caps the body's width. @default "full" */
   readonly maxWidth?: PageWidth;
-  /** Whether the body drops its padding and width cap (a settings layout, a full-bleed table). @default false */
+  /** Whether the body drops its padding (a settings layout, a full-bleed table). It keeps the width cap, so a capped page's flush body lines up with its header like any other page. @default false */
   readonly flush?: boolean;
 }): import("react/jsx-runtime").JSX.Element;
 /** One page tab. */
@@ -114,7 +114,7 @@ export interface ShellPageProps {
   readonly children?: ReactNode;
   /** Constrain the page width (a settings or document page). @default "full" */
   readonly maxWidth?: PageWidth;
-  /** Whether the body has no padding and no width cap (a settings layout, a full-bleed table). @default false */
+  /** Whether the body has no padding (a settings layout, a full-bleed table); the width cap stays. @default false */
   readonly flush?: boolean;
   /** Extra classes on the page. */
   readonly className?: string;

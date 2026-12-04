@@ -80,11 +80,11 @@ function PageDescription({ children, className }) {
 		children
 	});
 }
-/** The page's content under the header, padded and width-capped unless `flush`. */
+/** The page's content under the header, padded and width-capped; `flush` drops the padding and keeps the cap. */
 function PageBody({ children, className, maxWidth = "full", flush = false }) {
 	return /* @__PURE__ */ jsx("div", {
 		"data-shell-page-body": "",
-		className: cn("w-full flex-1", flush ? "flex min-h-0 flex-col" : cn("mx-auto px-4 py-4 sm:px-5", BODY_MAX_WIDTH[maxWidth]), className),
+		className: cn("mx-auto w-full flex-1", BODY_MAX_WIDTH[maxWidth], flush ? "flex min-h-0 flex-col" : "px-4 py-4 sm:px-5", className),
 		children
 	});
 }

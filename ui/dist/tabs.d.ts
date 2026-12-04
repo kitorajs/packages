@@ -6,7 +6,7 @@ declare function Tabs({ className, orientation, ...props }: Tabs$1.Root.Props): 
 /** The tab list's classes by `variant`, `size` and `fill`, for a host that draws its own list. */
 declare const tabsListVariants: (props?: ({
   variant?: "line" | "default" | null | undefined;
-  size?: "sm" | "lg" | "default" | null | undefined;
+  size?: "default" | "sm" | "lg" | null | undefined;
   fill?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type TabsListProps = Tabs$1.List.Props & VariantProps<typeof tabsListVariants> & {
