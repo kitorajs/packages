@@ -2,6 +2,7 @@
 import { groupSections } from "../core/format.js";
 import { useControllableState } from "../react/controllable.js";
 import { useShellLink } from "../react/link.js";
+import { useKeepCurrentInView } from "./keep-current-in-view.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -19,10 +20,12 @@ function SettingsRoot({ children, className }) {
 }
 /** The section nav: a vertical list of grouped links when wide, a sideways-scrolling row when narrow. */
 function SettingsNav({ children, className, label = "Settings" }) {
+	const row = useKeepCurrentInView();
 	return /* @__PURE__ */ jsx("nav", {
 		"aria-label": label,
 		className: cn("shrink-0 border-b px-3 py-2 @2xl:sticky @2xl:top-0 @2xl:w-52 @2xl:self-start @2xl:border-b-0 @2xl:py-4", className),
 		children: /* @__PURE__ */ jsx("div", {
+			ref: row,
 			className: "flex gap-1 overflow-x-auto [scrollbar-width:none] @2xl:flex-col @2xl:overflow-visible",
 			children
 		})
@@ -46,7 +49,7 @@ function SettingsLink({ section, current, onClick, renderLink, className }) {
 		children: /* @__PURE__ */ jsxs(Fragment$1, { children: [section.icon, section.label] })
 	});
 }
-/** The scrolling settings body beside (or under) the nav, its content capped at a readable width. */
+/** The scrolling settings body beside (or under) the nav; its content fills the width unless `className` caps it. */
 function SettingsBody({ children, className }) {
 	return /* @__PURE__ */ jsx("div", {
 		className: "min-w-0 flex-1 overflow-y-auto @2xl:border-l",

@@ -1,6 +1,7 @@
 "use client";
 import { useControllableState } from "../react/controllable.js";
 import { useShellLink } from "../react/link.js";
+import { useKeepCurrentInView } from "./keep-current-in-view.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -60,7 +61,7 @@ function PageHeading({ children, actions, className }) {
 			className: "flex min-w-[min(100%,12rem)] flex-1 basis-0 flex-col gap-0.5",
 			children
 		}), actions ? /* @__PURE__ */ jsx("div", {
-			className: "flex shrink-0 items-center gap-1.5",
+			className: "flex max-w-full shrink-0 flex-wrap items-center gap-1.5",
 			children: actions
 		}) : null]
 	});
@@ -90,7 +91,9 @@ function PageBody({ children, className, maxWidth = "full", flush = false }) {
 const TAB_LINK = "flex h-8 shrink-0 items-center gap-1.5 border-b-2 border-transparent px-0.5 text-[13px] whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:border-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground";
 /** The page-tab row: a `<nav>` of tab links that scrolls sideways when it does not fit. */
 function TabsRoot({ children, className, label = "Page sections" }) {
+	const row = useKeepCurrentInView();
 	return /* @__PURE__ */ jsx("nav", {
+		ref: row,
 		"aria-label": label,
 		"data-shell-page-tabs": "",
 		className: cn("-mb-px flex gap-3 overflow-x-auto [scrollbar-width:none]", className),

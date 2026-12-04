@@ -46,7 +46,7 @@ declare function SettingsLink({ section, current, onClick, renderLink, className
   /** Extra classes on the link. */
   readonly className?: string;
 }): ReactNode;
-/** The scrolling settings body beside (or under) the nav, its content capped at a readable width. */
+/** The scrolling settings body beside (or under) the nav; its content fills the width unless `className` caps it. */
 declare function SettingsBody({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
 /** Props of the {@link SettingsSection} preset. */
 export interface SettingsSectionProps {
