@@ -74,7 +74,7 @@ function DescriptionListDetails({ children, mono = false, copy, copyLabel = "Cop
 	return /* @__PURE__ */ jsxs("dd", {
 		className: cn("flex min-w-0 items-center gap-1", mono && "font-mono text-[12px]", layout === "inline" && "py-1.5", className),
 		children: [/* @__PURE__ */ jsx("span", {
-			className: "min-w-0 break-words",
+			className: cn("min-w-0 break-words", mono && "[overflow-wrap:anywhere]"),
 			children
 		}), copy ? /* @__PURE__ */ jsx(CopyButton, {
 			value: copy,

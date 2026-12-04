@@ -7,7 +7,7 @@ Kitora's tabbed dock, a preset on @kitora/dock: panels, persistence adapters, gr
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261204-49dab59&path:/tabster" "github:kitorajs/packages#snap-20261204-49dab59&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261204-8c310c3&path:/tabster" "github:kitorajs/packages#snap-20261204-8c310c3&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

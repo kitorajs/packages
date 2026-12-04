@@ -21,7 +21,7 @@ function SettingsRoot({ children, className }) {
 function SettingsNav({ children, className, label = "Settings" }) {
 	return /* @__PURE__ */ jsx("nav", {
 		"aria-label": label,
-		className: cn("shrink-0 border-b px-3 py-2 @2xl:sticky @2xl:top-0 @2xl:w-52 @2xl:self-start @2xl:border-r @2xl:border-b-0 @2xl:py-4", className),
+		className: cn("shrink-0 border-b px-3 py-2 @2xl:sticky @2xl:top-0 @2xl:w-52 @2xl:self-start @2xl:border-b-0 @2xl:py-4", className),
 		children: /* @__PURE__ */ jsx("div", {
 			className: "flex gap-1 overflow-x-auto [scrollbar-width:none] @2xl:flex-col @2xl:overflow-visible",
 			children
@@ -49,9 +49,9 @@ function SettingsLink({ section, current, onClick, renderLink, className }) {
 /** The scrolling settings body beside (or under) the nav, its content capped at a readable width. */
 function SettingsBody({ children, className }) {
 	return /* @__PURE__ */ jsx("div", {
-		className: "min-w-0 flex-1 overflow-y-auto",
+		className: "min-w-0 flex-1 overflow-y-auto @2xl:border-l",
 		children: /* @__PURE__ */ jsx("div", {
-			className: cn("mx-auto max-w-2xl px-4 py-4 @2xl:px-8 @2xl:py-6", className),
+			className: cn("px-4 py-4 @2xl:px-6 @2xl:py-4", className),
 			children
 		})
 	});
@@ -147,7 +147,8 @@ function SettingsRow({ label, description, children, htmlFor, className }) {
 				children: description
 			}) : null]
 		}), /* @__PURE__ */ jsx("div", {
-			className: "shrink-0",
+			"data-slot": "settings-row-control",
+			className: "min-w-0 max-w-full [overflow-wrap:anywhere]",
 			children
 		})]
 	});

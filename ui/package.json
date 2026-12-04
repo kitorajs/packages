@@ -83,7 +83,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-49dab59&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-8c310c3&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0 || ^1.0.0",

@@ -71,12 +71,12 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261204-49dab59&path:/collections",
-    "@kitora/dnd": "github:kitorajs/packages#snap-20261204-49dab59&path:/dnd",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-49dab59&path:/keyboard",
-    "@kitora/pickers": "github:kitorajs/packages#snap-20261204-49dab59&path:/pickers",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-49dab59&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261204-49dab59&path:/ui",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261204-8c310c3&path:/collections",
+    "@kitora/dnd": "github:kitorajs/packages#snap-20261204-8c310c3&path:/dnd",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-8c310c3&path:/keyboard",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261204-8c310c3&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-8c310c3&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261204-8c310c3&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {
