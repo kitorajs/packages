@@ -7,7 +7,7 @@ Kitora's onboarding kit: a framework-free tour machine (steps, progress, resume,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261204-8e956a0&path:/tour" "github:kitorajs/packages#snap-20261204-8e956a0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261204-fce2d69&path:/tour" "github:kitorajs/packages#snap-20261204-fce2d69&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

@@ -4,7 +4,7 @@ import { VariantProps } from "class-variance-authority";
 //#region src/rating.d.ts
 /** The classes of one rating item (focus ring, hover growth, icon size by `size`), for a host that draws its own items. */
 declare const ratingItemVariants: (props?: ({
-  size?: "sm" | "lg" | "md" | null | undefined;
+  size?: "sm" | "md" | "lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type RatingProps = Rating$1.Root.Props & VariantProps<typeof ratingItemVariants> & {
   /** The icon each item draws (outlined when empty, filled when chosen). @default a star */

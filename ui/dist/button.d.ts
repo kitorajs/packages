@@ -13,7 +13,7 @@ declare const BUTTON_HIT_AREA_CLASS = "pointer-coarse:after:absolute pointer-coa
 /** The button's class names for a variant and size, for an element that should look like a button. */
 declare const buttonVariants: (props?: ({
   variant?: "link" | "default" | "secondary" | "outline" | "ghost" | "soft" | "destructive" | "destructive-soft" | null | undefined;
-  size?: "default" | "icon" | "xs" | "sm" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
+  size?: "sm" | "lg" | "default" | "icon" | "xs" | "xl" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   /**

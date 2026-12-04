@@ -25,7 +25,7 @@ declare function Affix({ position, offset, zIndex, withinPortal, className, styl
  * `square` keeps the button slot's corner. `extended` (icon plus text) is as tall as the size and as wide as its text.
  */
 declare const floatButtonVariants: (props?: ({
-  size?: "default" | "xs" | "sm" | "lg" | null | undefined;
+  size?: "sm" | "lg" | "default" | "xs" | null | undefined;
   shape?: "circle" | "square" | null | undefined;
   extended?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;

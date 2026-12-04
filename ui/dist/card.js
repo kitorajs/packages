@@ -53,7 +53,7 @@ function CardTitle({ className, render, ...props }) {
 		render,
 		props: mergeProps({
 			"data-slot": "card-title",
-			className: cn("font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm", className)
+			className: cn("col-start-1 font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm", className)
 		}, props)
 	});
 }
@@ -61,7 +61,7 @@ function CardTitle({ className, render, ...props }) {
 function CardDescription({ className, ...props }) {
 	return /* @__PURE__ */ jsx("div", {
 		"data-slot": "card-description",
-		className: cn("text-sm text-muted-foreground", className),
+		className: cn("col-start-1 text-sm text-muted-foreground", className),
 		...props
 	});
 }
