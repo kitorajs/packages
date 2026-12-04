@@ -151,7 +151,7 @@ function SettingsRow({ label, description, children, htmlFor, className }) {
 			}) : null]
 		}), /* @__PURE__ */ jsx("div", {
 			"data-slot": "settings-row-control",
-			className: "min-w-0 max-w-full [overflow-wrap:anywhere]",
+			className: "max-w-full [overflow-wrap:anywhere]",
 			children
 		})]
 	});

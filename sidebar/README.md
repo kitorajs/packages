@@ -7,7 +7,7 @@ Kitora's application sidebar: a framework-free nav model (tree, sections, badges
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/sidebar" "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261204-f17e004&path:/sidebar" "github:kitorajs/packages#snap-20261204-f17e004&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

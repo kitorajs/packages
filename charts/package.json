@@ -75,8 +75,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/keyboard",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-ccdb7ef&path:/primitives"
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261204-f17e004&path:/keyboard",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261204-f17e004&path:/primitives"
   },
   "peerDependencies": {
     "react": "^19.2.0",
