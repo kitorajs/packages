@@ -137,37 +137,53 @@ function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadAc
 function Separator() {
 	return /* @__PURE__ */ jsx("div", { className: "my-1 h-px bg-border" });
 }
-function ItemButton({ onClick, className, destructive, disabled, children }) {
+function ItemButton({ onClick, className, destructive, disabled, describedBy, children }) {
 	return /* @__PURE__ */ jsx("button", {
 		type: "button",
 		disabled,
 		onClick,
-		className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent focus:bg-accent", "disabled:pointer-events-none disabled:opacity-50", destructive && "text-destructive hover:bg-destructive/10 focus:bg-destructive/10", className),
+		"aria-describedby": describedBy,
+		className: cn("flex w-full gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent focus:bg-accent", describedBy ? "min-h-7 items-start py-1 text-start" : "h-7 items-center", "disabled:pointer-events-none disabled:opacity-50", destructive && "text-destructive hover:bg-destructive/10 focus:bg-destructive/10", className),
 		children
 	});
 }
 function ContextActionRow({ action, onClose, onConfirm }) {
 	const Icon = action.icon;
-	if ("url" in action) return /* @__PURE__ */ jsxs("a", {
+	const descriptionId = React.useId();
+	const described = action.description != null && action.description !== false;
+	const describedBy = described ? descriptionId : void 0;
+	const content = /* @__PURE__ */ jsxs(Fragment, { children: [Icon && /* @__PURE__ */ jsx(Icon, { className: cn("size-3", described && "mt-0.5") }), described ? /* @__PURE__ */ jsxs("span", {
+		className: "flex min-w-0 flex-col",
+		children: [action.label, /* @__PURE__ */ jsx("span", {
+			id: descriptionId,
+			"data-slot": "row-action-description",
+			className: "block max-w-64 whitespace-normal text-xs text-muted-foreground",
+			children: action.description
+		})]
+	}) : action.label] });
+	if ("url" in action) return /* @__PURE__ */ jsx("a", {
 		href: action.url,
 		onClick: onClose,
-		className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent", action.destructive && "text-destructive hover:bg-destructive/10", action.disabled && "pointer-events-none opacity-50"),
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		"aria-describedby": describedBy,
+		className: cn("flex w-full gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent", described ? "min-h-7 items-start py-1" : "h-7 items-center", action.destructive && "text-destructive hover:bg-destructive/10", action.disabled && "pointer-events-none opacity-50"),
+		children: content
 	});
-	if ("confirm" in action) return /* @__PURE__ */ jsxs(ItemButton, {
+	if ("confirm" in action) return /* @__PURE__ */ jsx(ItemButton, {
 		destructive: action.destructive,
 		disabled: action.disabled,
+		describedBy,
 		onClick: () => onConfirm(action),
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		children: content
 	});
-	return /* @__PURE__ */ jsxs(ItemButton, {
+	return /* @__PURE__ */ jsx(ItemButton, {
 		destructive: action.destructive,
 		disabled: action.disabled,
+		describedBy,
 		onClick: () => {
 			Promise.resolve(action.onAction());
 			onClose();
 		},
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		children: content
 	});
 }
 //#endregion

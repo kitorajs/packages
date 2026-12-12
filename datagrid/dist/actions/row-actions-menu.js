@@ -5,7 +5,7 @@ import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { MoreHorizontal, MoreVertical } from "lucide-react";
 import { Button } from "@kitora/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuItemDescription, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 //#region src/actions/row-actions-menu.tsx
 /**
 * Ellipsis dropdown menu for a row. Confirm-style actions automatically
@@ -48,8 +48,16 @@ function RowActionsMenu({ actions, align = "end", iconOrientation = "horizontal"
 }
 function ActionRow({ action, onConfirm }) {
 	const Icon = action.icon;
-	const itemCls = cn("h-7 gap-1.5 px-2 py-0 text-xs", action.destructive && "text-destructive focus:bg-destructive/10 focus:text-destructive");
-	if ("url" in action) return /* @__PURE__ */ jsxs(DropdownMenuItem, {
+	const described = action.description != null && action.description !== false;
+	const itemCls = cn(described ? "min-h-7 items-start gap-1.5 px-2 py-1 text-xs" : "h-7 gap-1.5 px-2 py-0 text-xs", action.destructive && "text-destructive focus:bg-destructive/10 focus:text-destructive");
+	const content = /* @__PURE__ */ jsxs(Fragment, { children: [Icon && /* @__PURE__ */ jsx(Icon, { className: cn("size-3", described && "mt-0.5") }), described ? /* @__PURE__ */ jsxs("span", {
+		className: "flex min-w-0 flex-col",
+		children: [action.label, /* @__PURE__ */ jsx(DropdownMenuItemDescription, {
+			className: "max-w-64 whitespace-normal",
+			children: action.description
+		})]
+	}) : action.label] });
+	if ("url" in action) return /* @__PURE__ */ jsx(DropdownMenuItem, {
 		disabled: action.disabled,
 		className: itemCls,
 		render: ({ children, ...props }) => /* @__PURE__ */ jsx("a", {
@@ -57,25 +65,25 @@ function ActionRow({ action, onConfirm }) {
 			href: action.url,
 			children
 		}),
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		children: content
 	});
-	if ("confirm" in action) return /* @__PURE__ */ jsxs(DropdownMenuItem, {
+	if ("confirm" in action) return /* @__PURE__ */ jsx(DropdownMenuItem, {
 		disabled: action.disabled,
 		className: itemCls,
 		onClick: (e) => {
 			e.stopPropagation();
 			onConfirm(action);
 		},
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		children: content
 	});
-	return /* @__PURE__ */ jsxs(DropdownMenuItem, {
+	return /* @__PURE__ */ jsx(DropdownMenuItem, {
 		disabled: action.disabled,
 		className: itemCls,
 		onClick: (e) => {
 			e.stopPropagation();
 			Promise.resolve(action.onAction());
 		},
-		children: [Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }), action.label]
+		children: content
 	});
 }
 //#endregion

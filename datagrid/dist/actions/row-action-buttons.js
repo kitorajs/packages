@@ -46,8 +46,8 @@ function RowActionIconButton({ action, onConfirm }) {
 		size: "icon-xs",
 		variant: "ghost",
 		className,
-		"aria-label": action.tooltip ?? action.label,
-		title: action.tooltip ?? action.label,
+		"aria-label": actionHint(action),
+		title: actionHint(action),
 		disabled: action.disabled,
 		asChild: true,
 		children: /* @__PURE__ */ jsx("a", {
@@ -59,8 +59,8 @@ function RowActionIconButton({ action, onConfirm }) {
 		size: "icon-xs",
 		variant: "ghost",
 		className,
-		"aria-label": action.tooltip ?? action.label,
-		title: action.tooltip ?? action.label,
+		"aria-label": actionHint(action),
+		title: actionHint(action),
 		disabled: action.disabled,
 		onClick: (e) => {
 			e.stopPropagation();
@@ -72,8 +72,8 @@ function RowActionIconButton({ action, onConfirm }) {
 		size: "icon-xs",
 		variant: "ghost",
 		className,
-		"aria-label": action.tooltip ?? action.label,
-		title: action.tooltip ?? action.label,
+		"aria-label": actionHint(action),
+		title: actionHint(action),
 		disabled: action.disabled,
 		onClick: (e) => {
 			e.stopPropagation();
@@ -81,6 +81,12 @@ function RowActionIconButton({ action, onConfirm }) {
 		},
 		children: child
 	});
+}
+/** An inline button's name and tooltip: its tooltip, else its description when that is text, else its label. */
+function actionHint(action) {
+	if (action.tooltip) return action.tooltip;
+	if (typeof action.description === "string" && action.description) return action.description;
+	return action.label;
 }
 //#endregion
 export { RowActionButtons };

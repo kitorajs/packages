@@ -19,6 +19,12 @@ export type ActionItem = {
   destructive?: boolean;
   /** Tooltip text (used by inline icon-button strips). */
   tooltip?: string;
+  /**
+   * What the action does, in a short line under its label in the row menu and the context menu ("Removed from every
+   * list; nothing is deleted"). The item names it in `aria-describedby`. An inline icon button uses it as its tooltip
+   * when it is text and `tooltip` is not set.
+   */
+  description?: ReactNode;
 } | {
   label: string;
   icon?: React.ComponentType<{
@@ -28,6 +34,12 @@ export type ActionItem = {
   disabled?: boolean;
   destructive?: boolean;
   tooltip?: string;
+  /**
+   * What the action does, in a short line under its label in the row menu and the context menu ("Removed from every
+   * list; nothing is deleted"). The item names it in `aria-describedby`. An inline icon button uses it as its tooltip
+   * when it is text and `tooltip` is not set.
+   */
+  description?: ReactNode;
 } | {
   label: string;
   icon?: React.ComponentType<{
@@ -43,6 +55,12 @@ export type ActionItem = {
   disabled?: boolean;
   destructive?: boolean;
   tooltip?: string;
+  /**
+   * What the action does, in a short line under its label in the row menu and the context menu ("Removed from every
+   * list; nothing is deleted"). The item names it in `aria-describedby`. An inline icon button uses it as its tooltip
+   * when it is text and `tooltip` is not set.
+   */
+  description?: ReactNode;
 };
 /**
  * Ellipsis-menu placement on the row. `start` and `end` follow the reading direction; `left` and `right` name the
