@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from "react";
 //#region src/ui/keep-current-in-view.ts
 /** A ref for the scrolling row; after each render the `aria-current="page"` link inside it is scrolled into view, centred, when the row overflows and the link is outside it. */

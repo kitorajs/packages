@@ -98,7 +98,7 @@ export interface SlotPickerOptions {
 /** The headless slot picker (see the file header). */
 export declare function useSlotPicker(options: SlotPickerOptions): {
   /** The layout drawn: `month` or `week`. */
-  readonly layout: "week" | "month";
+  readonly layout: "month" | "week";
   /** The caller's BCP 47 locale (undefined: the browser's). */
   readonly locale: string;
   /** Whether the whole picker is disabled. */
