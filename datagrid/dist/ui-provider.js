@@ -53,7 +53,7 @@ const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i
 const DataGridUIContext = /* @__PURE__ */ React.createContext(null);
 /** Holds a grid's UI state (search, filters, sort, paging, density, layout, columns, selection) for every part below it. Wrap `DataGridProvider` in it. */
 function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFilters = [], defaultDensity = "comfortable", defaultLayoutId = "table", defaultHiddenColumns = [], defaultColumnOrder = [], defaultGroupByColumnId = null, cellSelection: cellSelectionProp, defaultCellSelection = null, onCellSelectionChange, children }) {
-	const [search, setSearch] = React.useState("");
+	const [search, setSearchState] = React.useState("");
 	const [searchColumnIds, setSearchColumnIds] = React.useState(null);
 	const toggleSearchColumn = React.useCallback((id) => {
 		setSearchColumnIds((prev) => {
@@ -61,13 +61,46 @@ function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFil
 			return cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
 		});
 	}, []);
-	const [filters, setFilters] = React.useState(defaultFilters);
-	const [sort, setSort] = React.useState(defaultSort);
+	const [filters, setFiltersState] = React.useState(defaultFilters);
+	const [sort, setSortState] = React.useState(defaultSort);
 	const [pagination, setPagination] = React.useState({
 		direction: "forward",
 		cursor: null,
 		page: 1
 	});
+	const searchRef = React.useRef(search);
+	searchRef.current = search;
+	const filtersRef = React.useRef(filters);
+	filtersRef.current = filters;
+	const sortRef = React.useRef(sort);
+	sortRef.current = sort;
+	const firstPage = React.useCallback(() => {
+		setPagination({
+			direction: "forward",
+			cursor: null,
+			page: 1
+		});
+	}, []);
+	const setSearch = React.useCallback((next) => {
+		if (next === searchRef.current) return;
+		searchRef.current = next;
+		setSearchState(next);
+		firstPage();
+	}, [firstPage]);
+	const setFilters = React.useCallback((next) => {
+		const value = typeof next === "function" ? next(filtersRef.current) : next;
+		if (JSON.stringify(value) === JSON.stringify(filtersRef.current)) return;
+		filtersRef.current = value;
+		setFiltersState(value);
+		firstPage();
+	}, [firstPage]);
+	const setSort = React.useCallback((next) => {
+		const value = typeof next === "function" ? next(sortRef.current) : next;
+		if (JSON.stringify(value) === JSON.stringify(sortRef.current)) return;
+		sortRef.current = value;
+		setSortState(value);
+		firstPage();
+	}, [firstPage]);
 	const [pageSize, _setPageSize] = React.useState(defaultPageSize);
 	const [selectedIds, setSelectedIds] = React.useState([]);
 	const [hiddenColumns, setHiddenColumns] = React.useState(defaultHiddenColumns);
@@ -181,18 +214,6 @@ function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFil
 	const toggleColumn = React.useCallback((id) => {
 		setHiddenColumns((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
 	}, []);
-	const paginationResetKey = JSON.stringify([
-		search,
-		filters,
-		sort
-	]);
-	React.useEffect(() => {
-		setPagination({
-			direction: "forward",
-			cursor: null,
-			page: 1
-		});
-	}, [paginationResetKey]);
 	const [cellSelection, setCellSelectionState] = useControllable(cellSelectionProp, defaultCellSelection, onCellSelectionChange);
 	const cellSelectionRef = React.useRef(cellSelection);
 	cellSelectionRef.current = cellSelection;

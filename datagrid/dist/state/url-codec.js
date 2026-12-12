@@ -102,7 +102,7 @@ function writeUrlState(params, state, options) {
 	set("f", state.filters.length ? encodeJson(state.filters) : null);
 	set("s", state.sort.length ? encodeSort(state.sort) : null);
 	set("p", state.pagination.page > 1 ? String(state.pagination.page) : null);
-	set("ps", state.pageSize !== 20 ? String(state.pageSize) : null);
+	set("ps", state.pageSize !== (options?.defaultPageSize ?? 20) ? String(state.pageSize) : null);
 	set("v", state.viewId);
 	set("hc", state.hiddenColumns.length ? state.hiddenColumns.join(",") : null);
 	set("co", state.columnOrder.length ? state.columnOrder.join(",") : null);

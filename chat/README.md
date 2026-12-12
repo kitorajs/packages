@@ -7,7 +7,7 @@ Kitora's messaging and collaboration kit: a framework-free chat core (timeline g
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261212-a3ab329&path:/chat" "github:kitorajs/packages#snap-20261212-a3ab329&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261212-9023ca7&path:/chat" "github:kitorajs/packages#snap-20261212-9023ca7&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

@@ -7,7 +7,7 @@ Kitora's auth and account UI: a framework-free core (adapter contract with a fak
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261212-a3ab329&path:/auth" "github:kitorajs/packages#snap-20261212-a3ab329&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261212-9023ca7&path:/auth" "github:kitorajs/packages#snap-20261212-9023ca7&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

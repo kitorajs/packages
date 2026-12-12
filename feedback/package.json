@@ -70,13 +70,13 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/charts": "github:kitorajs/packages#snap-20261212-a3ab329&path:/charts",
-    "@kitora/display": "github:kitorajs/packages#snap-20261212-a3ab329&path:/display",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261212-a3ab329&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20261212-a3ab329&path:/overlay",
-    "@kitora/pickers": "github:kitorajs/packages#snap-20261212-a3ab329&path:/pickers",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261212-a3ab329&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261212-a3ab329&path:/ui",
+    "@kitora/charts": "github:kitorajs/packages#snap-20261212-9023ca7&path:/charts",
+    "@kitora/display": "github:kitorajs/packages#snap-20261212-9023ca7&path:/display",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261212-9023ca7&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20261212-9023ca7&path:/overlay",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261212-9023ca7&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261212-9023ca7&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261212-9023ca7&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

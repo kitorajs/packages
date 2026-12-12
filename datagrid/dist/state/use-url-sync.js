@@ -33,8 +33,8 @@ function useDataGridUrlSync(options = {}) {
 		if (next.search !== void 0) ui.setSearch(next.search);
 		if (next.filters !== void 0) ui.setFilters(next.filters);
 		if (next.sort !== void 0) ui.setSort(next.sort);
-		if (next.pagination !== void 0) ui.setPagination(next.pagination);
 		if (next.pageSize !== void 0) ui.setPageSize(next.pageSize);
+		if (next.pagination !== void 0) ui.setPagination(next.pagination);
 		if (next.viewId !== void 0) ui.setViewId(next.viewId);
 		if (next.hiddenColumns !== void 0) ui.setHiddenColumns(next.hiddenColumns);
 		if (next.columnOrder !== void 0) ui.setColumnOrder(next.columnOrder);
@@ -48,8 +48,8 @@ function useDataGridUrlSync(options = {}) {
 			if (s.search !== void 0) ui.setSearch(s.search);
 			if (s.filters !== void 0) ui.setFilters(s.filters);
 			if (s.sort !== void 0) ui.setSort(s.sort);
-			if (s.pagination !== void 0) ui.setPagination(s.pagination);
 			if (s.pageSize !== void 0) ui.setPageSize(s.pageSize);
+			if (s.pagination !== void 0) ui.setPagination(s.pagination);
 			if (s.viewId !== void 0) ui.setViewId(s.viewId);
 			if (s.hiddenColumns !== void 0) ui.setHiddenColumns(s.hiddenColumns);
 			if (s.columnOrder !== void 0) ui.setColumnOrder(s.columnOrder);

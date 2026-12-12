@@ -48,6 +48,10 @@ export interface UrlCodecOptions {
    *  nor deleted), so a page can keep e.g. `filters` out of share-links, or
    *  let other code own one of the keys. Default: nothing excluded. */
   exclude?: ReadonlyArray<keyof GridUrlState>;
+  /** The page size the grid starts with (`DataGridUIProvider`'s
+   *  `defaultPageSize`): left out of the URL like any default.
+   *  @default 20 */
+  defaultPageSize?: number;
 }
 /** Read URL state from a `URLSearchParams`. Pass `new URLSearchParams(window.location.search)`. */
 export declare function readUrlState(params: URLSearchParams, options?: UrlCodecOptions): Partial<GridUrlState>;

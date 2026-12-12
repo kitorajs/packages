@@ -74,7 +74,14 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 	const [hasNext, setHasNext] = React.useState(false);
 	const [loadingUp, setLoadingUp] = React.useState(false);
 	const [loadingDown, setLoadingDown] = React.useState(false);
-	const [numberedPage, setNumberedPage] = React.useState(1);
+	const numberedPage = Math.max(1, ui.pagination.page);
+	const setUiPagination = ui.setPagination;
+	const setNumberedPage = React.useCallback((next) => {
+		setUiPagination((p) => ({
+			...p,
+			page: typeof next === "function" ? next(Math.max(1, p.page)) : next
+		}));
+	}, [setUiPagination]);
 	React.useEffect(() => {
 		if (paginationMode === "numbered" && !capabilities.offsetPagination) throw new Error("[DataGridProvider] paginationMode=\"numbered\" requires the adapter to declare `pagination: { offset: true }`. The current adapter only supports cursor pagination (first/after/last/before). Either switch to paginationMode=\"paged\" / \"infinite\", or add offset/limit support to the adapter's load() method and set pagination.offset to true.");
 		if ((paginationMode === "paged" || paginationMode === "infinite") && !capabilities.cursorPagination) throw new Error(`[DataGridProvider] paginationMode="${paginationMode}" requires the adapter to support cursor pagination (first/after/last/before). The current adapter only accepts offset/limit. Either switch to paginationMode="numbered", or add cursor support to the adapter and set pagination.cursor to true.`);
@@ -179,12 +186,6 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 		ui.pagination.cursor,
 		ui.pagination.direction
 	]);
-	const filterResetKey = `${ui.search}|${JSON.stringify(ui.filters)}|${JSON.stringify(ui.sort)}|${ui.pageSize}`;
-	const prevFilterKeyRef = React.useRef(filterResetKey);
-	React.useEffect(() => {
-		if (paginationMode === "numbered" && prevFilterKeyRef.current !== filterResetKey) setNumberedPage(1);
-		prevFilterKeyRef.current = filterResetKey;
-	}, [paginationMode, filterResetKey]);
 	refreshRef.current = refresh;
 	const rollbackRef = React.useRef({
 		rows,
@@ -511,6 +512,7 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 		}, [
 			paginationMode,
 			numberedPage,
+			setNumberedPage,
 			totalCount,
 			ui.pageSize,
 			fetching
