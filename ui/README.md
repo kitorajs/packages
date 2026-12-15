@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261212-9444b4a&path:/ui" "github:kitorajs/packages#snap-20261212-9444b4a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/ui" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -80,6 +80,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/kanban-card` | 14.5 kB |
 | `@kitora/ui/label` | 9.5 kB |
 | `@kitora/ui/link` | 12.8 kB |
+| `@kitora/ui/list-detail` | 16.9 kB |
 | `@kitora/ui/marker` | 11.7 kB |
 | `@kitora/ui/mask-input` | 16.1 kB |
 | `@kitora/ui/menubar` | 50.2 kB |

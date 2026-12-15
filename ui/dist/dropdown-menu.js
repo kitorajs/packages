@@ -52,7 +52,11 @@ function DropdownMenuViewport({ className, ...props }) {
 		...props
 	});
 }
-/** The menu's popup, portalled and placed against its trigger, with an optional backdrop, arrow and morph between triggers. */
+/**
+* The menu's popup, portalled and placed against its trigger, with an optional backdrop, arrow and morph between triggers. It is as wide as
+* its items (at least 8rem and the trigger's width) up to 20rem or the room the screen has, so an item's description wraps onto more lines
+* instead of running past the edge, even from a small "…" trigger at the screen's edge. A host that wants another width passes a class.
+*/
 function DropdownMenuContent({ align = "start", alignOffset = 0, side = "bottom", sideOffset = 4, container, className, backdrop = false, arrow = false, morph = false, children, ...rest }) {
 	const [positionerProps, props] = splitPositionerProps(rest);
 	return /* @__PURE__ */ jsxs(Menu.Portal, {
@@ -66,7 +70,7 @@ function DropdownMenuContent({ align = "start", alignOffset = 0, side = "bottom"
 			...positionerProps,
 			children: [/* @__PURE__ */ jsx(Menu.Popup, {
 				"data-slot": "dropdown-menu-content",
-				className: cn(MENU_FILTER_LAYOUT_CLASS, "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-[var(--dk-menu-radius,calc(var(--radius)*1.25))] bg-[color:var(--dk-menu-bg,var(--popover))] [backdrop-filter:var(--dk-menu-filter,none)] p-1 text-popover-foreground shadow-[shadow:var(--dk-menu-shadow,0_2px_4px_-1px_rgb(0_0_0/0.06),0_4px_8px_-2px_rgb(0_0_0/0.06))] ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:[--tw-enter-scale:var(--dk-motion-scale,0.95)] [--tw-animation-duration:var(--dk-motion-duration)] [--tw-ease:var(--dk-motion-ease)] motion-reduce:[--tw-animation-duration:0ms] data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:[--tw-exit-scale:var(--dk-motion-scale,0.95)]", morph && "h-(--popup-height,auto) transition-[height] ease-[var(--default-transition-timing-function)] motion-reduce:transition-none", className),
+				className: cn(MENU_FILTER_LAYOUT_CLASS, "z-50 max-h-(--available-height) w-max min-w-[max(8rem,var(--anchor-width))] max-w-[min(var(--available-width),20rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-[var(--dk-menu-radius,calc(var(--radius)*1.25))] bg-[color:var(--dk-menu-bg,var(--popover))] [backdrop-filter:var(--dk-menu-filter,none)] p-1 text-popover-foreground shadow-[shadow:var(--dk-menu-shadow,0_2px_4px_-1px_rgb(0_0_0/0.06),0_4px_8px_-2px_rgb(0_0_0/0.06))] ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:[--tw-enter-scale:var(--dk-motion-scale,0.95)] [--tw-animation-duration:var(--dk-motion-duration)] [--tw-ease:var(--dk-motion-ease)] motion-reduce:[--tw-animation-duration:0ms] data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:[--tw-exit-scale:var(--dk-motion-scale,0.95)]", morph && "h-(--popup-height,auto) transition-[height] ease-[var(--default-transition-timing-function)] motion-reduce:transition-none", className),
 				...props,
 				children: morph ? /* @__PURE__ */ jsx(DropdownMenuViewport, { children }) : children
 			}), arrow ? /* @__PURE__ */ jsx(DropdownMenuArrow, {}) : null]
@@ -136,7 +140,7 @@ function DropdownMenuItemDescription({ className, id: idProp, ...props }) {
 	return /* @__PURE__ */ jsx("span", {
 		"data-slot": "dropdown-menu-item-description",
 		id,
-		className: cn("block text-xs text-muted-foreground", className),
+		className: cn("block text-xs text-pretty text-muted-foreground", className),
 		...props
 	});
 }

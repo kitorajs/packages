@@ -183,16 +183,16 @@ function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFil
 			cursor: null,
 			page: 1
 		});
-	}, []);
+	}, [setFilters]);
 	const removeFilter = React.useCallback((id) => {
 		setFilters((prev) => prev.filter((f) => f.id !== id));
-	}, []);
+	}, [setFilters]);
 	const updateFilter = React.useCallback((id, patch) => {
 		setFilters((prev) => prev.map((f) => f.id === id ? {
 			...f,
 			...patch
 		} : f));
-	}, []);
+	}, [setFilters]);
 	const clearFilters = React.useCallback(() => {
 		setFilters([]);
 		setSearch("");
@@ -201,7 +201,7 @@ function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFil
 			cursor: null,
 			page: 1
 		});
-	}, []);
+	}, [setFilters, setSearch]);
 	const isSelected = React.useCallback((id) => selectedIds.includes(id), [selectedIds]);
 	const toggleSelected = React.useCallback((id, value) => {
 		setSelectedIds((prev) => {

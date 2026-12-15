@@ -17,7 +17,11 @@ declare function DropdownMenuBackdrop({ className, ...props }: Menu.Backdrop.Pro
 declare function DropdownMenuArrow({ className, ...props }: Menu.Arrow.Props): import("react/jsx-runtime").JSX.Element;
 /** The items of a menu opened by several triggers: they animate between them (`morph` on `DropdownMenuContent` adds it). */
 declare function DropdownMenuViewport({ className, ...props }: Menu.Viewport.Props): import("react/jsx-runtime").JSX.Element;
-/** The menu's popup, portalled and placed against its trigger, with an optional backdrop, arrow and morph between triggers. */
+/**
+ * The menu's popup, portalled and placed against its trigger, with an optional backdrop, arrow and morph between triggers. It is as wide as
+ * its items (at least 8rem and the trigger's width) up to 20rem or the room the screen has, so an item's description wraps onto more lines
+ * instead of running past the edge, even from a small "…" trigger at the screen's edge. A host that wants another width passes a class.
+ */
 declare function DropdownMenuContent({ align, alignOffset, side, sideOffset, container, className, backdrop, arrow, morph, children, ...rest }: Menu.Popup.Props & Pick<Menu.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & PositionerPassthrough<Menu.Positioner.Props> & Pick<Menu.Portal.Props, "container"> & {
   /** Draw an overlay behind the menu. @default false */
   backdrop?: boolean;
