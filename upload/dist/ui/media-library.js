@@ -16,6 +16,7 @@ import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@kitora/ui/toggle-group";
 import { Confirm, EnsureOverlayUi } from "@kitora/overlay";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { gridColumnsOf, gridIndex, gridMove, listIndex, listMove, useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/media-library.tsx
@@ -643,9 +644,9 @@ function MediaLibrary(props) {
 									]
 								}), /* @__PURE__ */ jsxs("div", {
 									className: "min-w-0 px-2 py-1",
-									children: [/* @__PURE__ */ jsx("div", {
-										className: "truncate text-[12px] font-medium",
-										title: item.name,
+									children: [/* @__PURE__ */ jsx(TruncatedText, {
+										render: /* @__PURE__ */ jsx("div", {}),
+										className: "text-[12px] font-medium",
 										children: item.name
 									}), /* @__PURE__ */ jsx("div", {
 										className: "text-[11px] text-muted-foreground tabular-nums",

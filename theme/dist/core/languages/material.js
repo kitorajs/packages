@@ -257,6 +257,16 @@ const MATERIAL_LANGUAGE = {
 					alpha: .12
 				}
 			},
+			hoverSurface: {
+				light: {
+					token: "foreground",
+					alpha: .08
+				},
+				dark: {
+					token: "foreground",
+					alpha: .08
+				}
+			},
 			kits: "slot"
 		},
 		badge: {

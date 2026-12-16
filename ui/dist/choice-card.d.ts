@@ -15,7 +15,11 @@ interface ChoiceCardGroupBaseProps extends Omit<React.ComponentProps<"div">, "de
   columns?: 1 | 2 | 3 | 4;
   /** Written as `aria-orientation` and `data-orientation` (the arrow keys move both ways regardless). */
   orientation?: "horizontal" | "vertical";
+  /** Clamp every card's description to this many lines (the whole text stays readable: see the module comment). Unset, a description wraps in full. */
+  descriptionLines?: ChoiceCardDescriptionLines;
 }
+/** How many lines a card's description may take when clamped. */
+export type ChoiceCardDescriptionLines = 1 | 2 | 3;
 /** A radio-card group: one value. */
 export interface ChoiceCardRadioGroupProps extends ChoiceCardGroupBaseProps {
   /** Makes the group a radio group: one card chosen at a time. */
@@ -69,17 +73,35 @@ export interface ChoiceCardProps extends Omit<React.ComponentProps<"div">, "id">
   disabled?: boolean;
   /** The id of the card's hidden input (what a `<label for>` would target). */
   id?: string;
+  /**
+   * The card's longer help, usually a `ContextualHelp` ("?" with a panel), drawn at the card's top end but outside it:
+   * the card and the help then share a grid cell (`data-slot="choice-card-cell"`), the help is not part of the card's
+   * accessible name and pressing it never picks the card. Name the help after the card ("About Acme Ads").
+   */
+  help?: React.ReactNode;
+  /** Classes per part around the card: the cell that holds the card and its help, and the help's box. */
+  classNames?: {
+    cell?: string;
+    help?: string;
+  };
 }
 /** One card: the radio or the checkbox of its group. */
-declare function ChoiceCard({ value, disabled, className, children, id, ...props }: ChoiceCardProps): import("react/jsx-runtime").JSX.Element;
+declare function ChoiceCard({ value, disabled, className, classNames, children, id, help, ...props }: ChoiceCardProps): import("react/jsx-runtime").JSX.Element;
 /** The card's icon, at the start. */
 declare function ChoiceCardIcon({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 /** The card's title: its accessible name. */
 declare function ChoiceCardTitle({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 /** A short fact beside the title (a price, a limit), announced with the card. */
 declare function ChoiceCardMeta({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
-/** More about the choice under the title, announced with the card. */
-declare function ChoiceCardDescription({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
+export interface ChoiceCardDescriptionProps extends React.ComponentProps<"span"> {
+  /** Clamp this description to this many lines, over the group's `descriptionLines`; `false` never clamps it. */
+  lines?: ChoiceCardDescriptionLines | false;
+}
+/**
+ * More about the choice under the title, announced with the card. Clamped (group `descriptionLines` or `lines`), it is a
+ * `TruncatedText`: the whole text stays the card's description, and the tooltip shows it while it is cut.
+ */
+declare function ChoiceCardDescription({ className, lines, children, ...props }: ChoiceCardDescriptionProps): import("react/jsx-runtime").JSX.Element;
 /** The radio dot or the checkbox tick at the end of the card, drawn with the controls' own classes. Optional. */
 declare function ChoiceCardIndicator({ className, ...props }: React.ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 //#endregion

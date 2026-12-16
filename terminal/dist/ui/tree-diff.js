@@ -3,6 +3,7 @@ import { TreeDiffView, useTreeDiff, useTreeDiffContext } from "../react/tree-dif
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronDown, ChevronRight, ChevronUp, ChevronsDownUp, ChevronsUpDown, MoveRight } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/tree-diff.tsx
 /** Status colours shared by rows, badges and the legend. */
 const TREE_DIFF_TONE = {
@@ -58,10 +59,13 @@ function TreeDiffCountBadges({ counts, className }) {
 	];
 	return /* @__PURE__ */ jsx("span", {
 		className: cn("inline-flex items-center gap-2 font-mono text-[12px] tabular-nums", className),
-		children: items.map(([status, n, label]) => n > 0 || status !== "moved" ? /* @__PURE__ */ jsxs("span", {
-			title: `${n} ${label}`,
-			className: cn(n === 0 ? "text-muted-foreground" : TREE_DIFF_TONE[status].text),
-			children: [TREE_DIFF_TONE[status].mark, n]
+		children: items.map(([status, n, label]) => n > 0 || status !== "moved" ? /* @__PURE__ */ jsx(IconName, {
+			label: `${n} ${label}`,
+			hint: true,
+			children: /* @__PURE__ */ jsxs("span", {
+				className: cn(n === 0 ? "text-muted-foreground" : TREE_DIFF_TONE[status].text),
+				children: [TREE_DIFF_TONE[status].mark, n]
+			})
 		}, status) : null)
 	});
 }
@@ -89,38 +93,44 @@ function TreeDiffToolbar({ title, actions, className }) {
 					onChange: (e) => d.setOnlyChanges(e.target.checked)
 				}), "Only changes"]
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				className: BTN,
-				onClick: d.expanded.size > 0 ? d.collapseAll : d.expandAll,
-				"aria-label": d.expanded.size > 0 ? "Collapse all" : "Expand all",
-				title: d.expanded.size > 0 ? "Collapse all" : "Expand all",
-				children: d.expanded.size > 0 ? /* @__PURE__ */ jsx(ChevronsDownUp, { className: "size-3.5" }) : /* @__PURE__ */ jsx(ChevronsUpDown, { className: "size-3.5" })
+			/* @__PURE__ */ jsx(IconName, {
+				label: d.expanded.size > 0 ? "Collapse all" : "Expand all",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					className: BTN,
+					onClick: d.expanded.size > 0 ? d.collapseAll : d.expandAll,
+					"aria-label": d.expanded.size > 0 ? "Collapse all" : "Expand all",
+					children: d.expanded.size > 0 ? /* @__PURE__ */ jsx(ChevronsDownUp, { className: "size-3.5" }) : /* @__PURE__ */ jsx(ChevronsUpDown, { className: "size-3.5" })
+				})
 			}),
 			/* @__PURE__ */ jsxs("span", {
 				className: "flex items-center",
 				children: [
-					/* @__PURE__ */ jsx("button", {
-						type: "button",
-						className: BTN,
-						onClick: d.prev,
-						disabled: total === 0,
-						"aria-label": "Previous change",
-						title: "Previous change (p)",
-						children: /* @__PURE__ */ jsx(ChevronUp, { className: "size-3.5" })
+					/* @__PURE__ */ jsx(IconName, {
+						label: "Previous change (p)",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							className: BTN,
+							onClick: d.prev,
+							disabled: total === 0,
+							"aria-label": "Previous change",
+							children: /* @__PURE__ */ jsx(ChevronUp, { className: "size-3.5" })
+						})
 					}),
 					/* @__PURE__ */ jsx("span", {
 						className: "min-w-12 text-center font-mono tabular-nums text-muted-foreground",
 						children: total === 0 ? "0" : `${d.changeIndex >= 0 ? d.changeIndex + 1 : "–"}/${total}`
 					}),
-					/* @__PURE__ */ jsx("button", {
-						type: "button",
-						className: BTN,
-						onClick: d.next,
-						disabled: total === 0,
-						"aria-label": "Next change",
-						title: "Next change (n)",
-						children: /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
+					/* @__PURE__ */ jsx(IconName, {
+						label: "Next change (n)",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							className: BTN,
+							onClick: d.next,
+							disabled: total === 0,
+							"aria-label": "Next change",
+							children: /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
+						})
 					})
 				]
 			})

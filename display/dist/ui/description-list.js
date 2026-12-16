@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Info } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/description-list.tsx
 /** The description list layouts: `inline` (term left, value right), `stacked` (term over value) and `grid` (columns of stacked pairs). */
 const DESCRIPTION_LAYOUTS = [
@@ -52,16 +53,19 @@ function DescriptionListTerm({ children, hint, className }) {
 		className: cn("text-muted-foreground", layout === "inline" ? "py-1.5" : "text-[12px]", className),
 		children: [/* @__PURE__ */ jsxs("span", {
 			className: "inline-flex items-center gap-1",
-			children: [children, hint && layout !== "inline" ? /* @__PURE__ */ jsxs("span", {
-				title: hint,
-				className: "text-muted-foreground/70",
-				children: [/* @__PURE__ */ jsx(Info, {
-					className: "size-3",
-					"aria-hidden": true
-				}), /* @__PURE__ */ jsx("span", {
-					className: "sr-only",
-					children: hint
-				})]
+			children: [children, hint && layout !== "inline" ? /* @__PURE__ */ jsx(IconName, {
+				label: hint,
+				hint: true,
+				children: /* @__PURE__ */ jsxs("span", {
+					className: "text-muted-foreground/70",
+					children: [/* @__PURE__ */ jsx(Info, {
+						className: "size-3",
+						"aria-hidden": true
+					}), /* @__PURE__ */ jsx("span", {
+						className: "sr-only",
+						children: hint
+					})]
+				})
 			}) : null]
 		}), hint && layout === "inline" ? /* @__PURE__ */ jsx("span", {
 			className: "block text-[11.5px] text-muted-foreground",

@@ -13,6 +13,7 @@ import { Input } from "@kitora/ui/input";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Plus } from "lucide-react";
 import { buttonVariants } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { useVirtualizer } from "@tanstack/react-virtual";
 //#region src/fields/editable-grid.tsx
 /** Built-in cell editors. Any other editor is a component (`editor: MyEditor`). */
@@ -146,28 +147,31 @@ function GridCell({ store, path, column, pos, active, edit, gridId, onActivate, 
 		},
 		onBlur: () => commit("none")
 	});
-	return /* @__PURE__ */ jsxs("div", {
-		ref,
-		role: "gridcell",
-		"aria-colindex": pos.col + 2,
-		"aria-selected": active,
-		"aria-invalid": error ? true : void 0,
-		"aria-describedby": errId,
-		tabIndex: active ? 0 : -1,
-		title: error,
-		"data-cell": `${pos.row}:${pos.col}`,
-		className: cn("relative flex h-full shrink-0 items-center overflow-hidden border-e border-border text-[13px] outline-none", !editing && "px-2", numeric && "justify-end tabular-nums", active && !editing && "ring-2 ring-primary ring-inset", error && "bg-destructive/10", column.readOnly && "text-muted-foreground"),
-		style: { width: column.width ?? 140 },
-		onMouseDown: () => onActivate(pos),
-		onDoubleClick: () => column.readOnly ? void 0 : onEdit(pos),
-		children: [editing ? editor : /* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children: displayOf(column, value)
-		}), errId ? /* @__PURE__ */ jsx("span", {
-			id: errId,
-			className: "sr-only",
-			children: error
-		}) : null]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: error,
+		hint: true,
+		children: /* @__PURE__ */ jsxs("div", {
+			ref,
+			role: "gridcell",
+			"aria-colindex": pos.col + 2,
+			"aria-selected": active,
+			"aria-invalid": error ? true : void 0,
+			"aria-describedby": errId,
+			tabIndex: active ? 0 : -1,
+			"data-cell": `${pos.row}:${pos.col}`,
+			className: cn("relative flex h-full shrink-0 items-center overflow-hidden border-e border-border text-[13px] outline-none", !editing && "px-2", numeric && "justify-end tabular-nums", active && !editing && "ring-2 ring-primary ring-inset", error && "bg-destructive/10", column.readOnly && "text-muted-foreground"),
+			style: { width: column.width ?? 140 },
+			onMouseDown: () => onActivate(pos),
+			onDoubleClick: () => column.readOnly ? void 0 : onEdit(pos),
+			children: [editing ? editor : /* @__PURE__ */ jsx("span", {
+				className: "truncate",
+				children: displayOf(column, value)
+			}), errId ? /* @__PURE__ */ jsx("span", {
+				id: errId,
+				className: "sr-only",
+				children: error
+			}) : null]
+		})
 	});
 }
 /** Frames to wait for a scrolled-to row to render before giving up on focusing it. */

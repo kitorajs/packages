@@ -11,6 +11,7 @@ import { BareInput, Check as Check$1, MenuSelect, PanelSection, Segmented, TextI
 import { textOf } from "@kitora/form/core";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Button } from "@kitora/ui/button";
 import { AlertTriangle, ArrowDown, ArrowUp, Copy, Lock, Plus, Trash2, X } from "lucide-react";
 //#region src/ui/properties.tsx
@@ -759,13 +760,16 @@ function RulesSection({ item }) {
 			others.length > 0 ? /* @__PURE__ */ jsx("div", {
 				className: "flex flex-wrap gap-1",
 				"aria-label": "Other rules (kept)",
-				children: others.map((r, i) => /* @__PURE__ */ jsxs("span", {
-					title: "Kept as is; edit in the JSON",
-					className: "inline-flex h-5 items-center gap-1 rounded bg-muted px-1.5 font-mono text-[11px] text-muted-foreground",
-					children: [/* @__PURE__ */ jsx(Lock, {
-						"aria-hidden": true,
-						className: "size-3"
-					}), r.rule]
+				children: others.map((r, i) => /* @__PURE__ */ jsx(IconName, {
+					label: "Kept as is; edit in the JSON",
+					hint: true,
+					children: /* @__PURE__ */ jsxs("span", {
+						className: "inline-flex h-5 items-center gap-1 rounded bg-muted px-1.5 font-mono text-[11px] text-muted-foreground",
+						children: [/* @__PURE__ */ jsx(Lock, {
+							"aria-hidden": true,
+							className: "size-3"
+						}), r.rule]
+					})
 				}, i))
 			}) : null
 		]

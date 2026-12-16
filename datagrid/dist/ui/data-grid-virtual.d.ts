@@ -1,6 +1,7 @@
 import { DataGridColumn, DataGridColumnGroup } from "../types.js";
 import { DataGridPasteResult } from "./cell-clipboard.js";
 import { ActionItem } from "../actions/types.js";
+import { RowMenuClassNames } from "../actions/row-action-content.js";
 import { ClipboardCodec } from "@kitora/spreadsheet/core";
 import * as React from "react";
 //#region src/ui/data-grid-virtual.d.ts
@@ -38,6 +39,11 @@ export interface DataGridVirtualProps<TRow> {
   rightMenuActions?: (row: TRow) => ActionItem[];
   /** Right-click context menu actions. */
   contextMenuActions?: (row: TRow) => ActionItem[];
+  /**
+   * Classes for the parts of every row's menu ("…") and context menu: `content` (a `max-w-*` changes the width limit,
+   * 20rem by default), `item`, `icon`, `label`, `description`.
+   */
+  rowMenuClassNames?: RowMenuClassNames;
   /**
    * Use adapter-derived defaults for right menu + context menu.
    * @default true
@@ -97,5 +103,5 @@ export interface DataGridVirtualProps<TRow> {
   columnGroups?: readonly DataGridColumnGroup[];
 }
 /** A virtualized table that renders only the rows in view, for long lists and grouped lists in one scroll; fixed row height. */
-export declare function DataGridVirtual<TRow>({ columns, height, rowHeight, groupHeaderHeight, groupBy, groupLabel, selectable, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, useAdapterDefaults, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle, className, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridVirtualProps<TRow>): import("react/jsx-runtime").JSX.Element;
+export declare function DataGridVirtual<TRow>({ columns, height, rowHeight, groupHeaderHeight, groupBy, groupLabel, selectable, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, rowMenuClassNames, useAdapterDefaults, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle, className, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridVirtualProps<TRow>): import("react/jsx-runtime").JSX.Element;
 //#endregion

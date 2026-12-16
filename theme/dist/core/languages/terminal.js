@@ -251,6 +251,16 @@ const TERMINAL_LANGUAGE = {
 				light: { token: "primary" },
 				dark: { token: "primary" }
 			},
+			hoverSurface: {
+				light: {
+					token: "primary",
+					alpha: .08
+				},
+				dark: {
+					token: "primary",
+					alpha: .12
+				}
+			},
 			kits: "slot"
 		},
 		badge: {

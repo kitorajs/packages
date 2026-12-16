@@ -12,6 +12,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef,
 import { useDefaultTimeZone } from "@kitora/primitives/react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { PresenceDot } from "@kitora/display";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Hash, Lock, Users, WifiOff, X } from "lucide-react";
 import { MessageScroller, MessageScrollerContent, MessageScrollerJump, MessageScrollerViewport, useMessageScroller } from "@kitora/ui/message-scroller";
@@ -333,10 +334,13 @@ function ChannelHeader({ actions, className }) {
 						className: "flex items-center gap-1 text-xs text-amber-700 dark:text-amber-400",
 						children: [/* @__PURE__ */ jsx(WifiOff, { className: "size-3.5" }), " Connecting…"]
 					}) : null,
-					channel && channel.kind !== "dm" ? /* @__PURE__ */ jsxs("span", {
-						className: "flex items-center gap-1 text-xs text-muted-foreground tabular-nums",
-						title: `${channel.memberIds.length} members`,
-						children: [/* @__PURE__ */ jsx(Users, { className: "size-3.5" }), channel.memberIds.length]
+					channel && channel.kind !== "dm" ? /* @__PURE__ */ jsx(IconName, {
+						label: `${channel.memberIds.length} members`,
+						hint: true,
+						children: /* @__PURE__ */ jsxs("span", {
+							className: "flex items-center gap-1 text-xs text-muted-foreground tabular-nums",
+							children: [/* @__PURE__ */ jsx(Users, { className: "size-3.5" }), channel.memberIds.length]
+						})
 					}) : null,
 					actions
 				]

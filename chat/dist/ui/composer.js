@@ -6,6 +6,7 @@ import { useChatShortcuts } from "../react/shortcuts.js";
 import { AttachmentList, ChatAvatar } from "./parts.js";
 import { useId, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Bold, Code, Italic, Paperclip, SendHorizontal, Strikethrough } from "lucide-react";
 import { FileTrigger } from "@kitora/upload/ui";
@@ -226,23 +227,27 @@ function Composer({ onSend, users = [], placeholder = "Message", initialText = "
 			/* @__PURE__ */ jsxs("div", {
 				className: cn("flex h-8 items-center gap-0.5 px-1.5 pb-1", classNames?.toolbar),
 				children: [
-					showToolbar ? MARKS.map(({ mark, label, keys, icon: Icon }) => /* @__PURE__ */ jsx("button", {
-						type: "button",
-						"aria-label": label,
-						title: `${label} (${keys})`,
-						onMouseDown: (e) => e.preventDefault(),
-						onClick: () => applyMark(mark),
-						className: "grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
-						children: /* @__PURE__ */ jsx(Icon, { className: "size-3.5" })
+					showToolbar ? MARKS.map(({ mark, label, keys, icon: Icon }) => /* @__PURE__ */ jsx(IconName, {
+						label: `${label} (${keys})`,
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							"aria-label": label,
+							onMouseDown: (e) => e.preventDefault(),
+							onClick: () => applyMark(mark),
+							className: "grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
+							children: /* @__PURE__ */ jsx(Icon, { className: "size-3.5" })
+						})
 					}, mark)) : null,
 					allowAttachments ? /* @__PURE__ */ jsx(Fragment$1, { children: /* @__PURE__ */ jsx(FileTrigger, {
 						onSelect: (accepted) => addFiles(accepted),
-						children: /* @__PURE__ */ jsx("button", {
-							type: "button",
-							"aria-label": "Attach files",
-							title: "Attach files",
-							className: "grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
-							children: /* @__PURE__ */ jsx(Paperclip, { className: "size-3.5" })
+						children: /* @__PURE__ */ jsx(IconName, {
+							label: "Attach files",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								"aria-label": "Attach files",
+								className: "grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
+								children: /* @__PURE__ */ jsx(Paperclip, { className: "size-3.5" })
+							})
 						})
 					}) }) : null,
 					/* @__PURE__ */ jsxs("span", {

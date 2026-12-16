@@ -11,6 +11,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowLeft, Plus, Search } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 //#region src/filters/filter-picker.tsx
 /**
@@ -172,8 +173,8 @@ function FieldPicker({ fields, query, onQueryChange, onPick }) {
 						onClick: () => onPick(f),
 						onMouseMove: () => nav.setActiveIndex(idx),
 						className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-start text-xs hover:bg-accent", active && "bg-accent"),
-						children: [f.icon && /* @__PURE__ */ jsx(f.icon, { className: "size-3" }), /* @__PURE__ */ jsx("span", {
-							className: "truncate",
+						children: [f.icon && /* @__PURE__ */ jsx(f.icon, { className: "size-3" }), /* @__PURE__ */ jsx(TruncatedText, {
+							side: "inline-end",
 							children: f.label
 						})]
 					}, f.id);

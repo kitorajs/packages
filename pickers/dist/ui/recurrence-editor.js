@@ -6,6 +6,7 @@ import { useControllableState } from "../react/use-controllable-state.js";
 import { DatePicker } from "./date-picker.js";
 import { useId, useState } from "react";
 import { useDefaultLocale } from "@kitora/primitives/react";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Input } from "@kitora/ui/input";
@@ -182,15 +183,17 @@ function RecurrenceEditor({ value: controlled, defaultValue = "", onChange: onCh
 					className: "flex flex-wrap gap-1",
 					children: weekdays.map((w) => {
 						const on = rule.weekdays.includes(w);
-						return /* @__PURE__ */ jsx("button", {
-							type: "button",
-							"aria-pressed": on,
-							"aria-label": weekdayLongName(w, locale),
-							title: weekdayLongName(w, locale),
-							disabled: disabled || on && rule.weekdays.length === 1,
-							className: cn("inline-flex h-7 min-w-8 items-center justify-center rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] border border-input px-1.5 text-xs font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed", on && "border-primary bg-primary text-primary-foreground hover:bg-primary/90"),
-							onClick: () => update({ weekdays: on ? rule.weekdays.filter((x) => x !== w) : [...rule.weekdays, w] }),
-							children: weekdayLongName(w, locale, "short")
+						return /* @__PURE__ */ jsx(IconName, {
+							label: weekdayLongName(w, locale),
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								"aria-pressed": on,
+								"aria-label": weekdayLongName(w, locale),
+								disabled: disabled || on && rule.weekdays.length === 1,
+								className: cn("inline-flex h-7 min-w-8 items-center justify-center rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] border border-input px-1.5 text-xs font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed", on && "border-primary bg-primary text-primary-foreground hover:bg-primary/90"),
+								onClick: () => update({ weekdays: on ? rule.weekdays.filter((x) => x !== w) : [...rule.weekdays, w] }),
+								children: weekdayLongName(w, locale, "short")
+							})
 						}, w);
 					})
 				})

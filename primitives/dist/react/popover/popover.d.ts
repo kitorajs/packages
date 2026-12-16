@@ -134,7 +134,8 @@ export interface PopoverPopupState {
 }
 export interface PopoverPopupProps extends PartProps<"div", PopoverPopupState> {
   /**
-   * Where focus goes on open: `true` (default: the first tabbable, else the popup; a touch open focuses the popup),
+   * Where focus goes on open: `true` (default: the first tabbable, else the popup; a touch open focuses the popup, and so
+   * does a first tabbable that would only show once the popup scrolls inside itself, so a tall popup opens at its top),
    * `false` (stay where it is), an element ref, or a function of how it was opened.
    */
   initialFocus?: InitialFocusProp | undefined;

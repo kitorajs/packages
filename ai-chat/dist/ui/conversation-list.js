@@ -11,6 +11,7 @@ import { cn } from "@kitora/ui/utils";
 import { IconButton } from "@kitora/ui/icon-button";
 import { useRoving } from "@kitora/keyboard/roving";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 /**
 * Selects the rename field's text once, when it mounts. A module-level function keeps one identity,
 * so React calls it only on mount and unmount; an inline `ref={(el) => el?.select()}` is a new
@@ -55,9 +56,11 @@ function Row({ item, active, renaming, setRenaming, onSelect, onRename, onDelete
 			"aria-current": active ? "page" : void 0,
 			onClick: () => onSelect(item.id),
 			onDoubleClick: () => onRename && setRenaming(true),
-			title: item.title,
-			className: "h-full min-w-0 flex-1 truncate rounded-md px-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring",
-			children: item.title
+			className: "flex h-full min-w-0 flex-1 items-center rounded-md px-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring",
+			children: /* @__PURE__ */ jsx(TruncatedText, {
+				side: "inline-end",
+				children: item.title
+			})
 		}), /* @__PURE__ */ jsxs("span", {
 			className: cn("absolute end-0.5 flex items-center rounded-md bg-gradient-to-l rtl:bg-gradient-to-r from-muted from-70% ps-3 opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100", active && "opacity-100"),
 			children: [

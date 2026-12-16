@@ -2,6 +2,7 @@ import { AccountAdapter } from "../../core/adapter.js";
 import "../../core/index.js";
 import { ClipboardAdapter } from "../../dom/clipboard.js";
 import { FileSaver } from "../../dom/download.js";
+import { AuthFields } from "../field-settings.js";
 import { ReactNode } from "react";
 //#region src/ui/settings/two-factor.d.ts
 export interface BackupCodesProps {
@@ -82,11 +83,13 @@ export interface TwoFactorStatusProps {
   readonly onEnabledChange?: (enabled: boolean) => void;
   /** Codes to show when already on. */
   readonly backupCodes?: readonly string[];
+  /** Per field (`password`, asked before turning it off): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"password">;
   /** Classes for the section. */
   readonly className?: string;
   /** Extra content under the header (e.g. other methods). */
   readonly children?: ReactNode;
 }
 /** The whole two-step section: off → setup flow → on, with codes and turn off. */
-export declare function TwoFactorStatus({ adapter, defaultEnabled, enabled: controlled, onEnabledChange, backupCodes, className, children }: TwoFactorStatusProps): import("react/jsx-runtime").JSX.Element;
+export declare function TwoFactorStatus({ adapter, defaultEnabled, enabled: controlled, onEnabledChange, backupCodes, fields, className, children }: TwoFactorStatusProps): import("react/jsx-runtime").JSX.Element;
 //#endregion

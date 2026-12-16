@@ -4,6 +4,7 @@ import { SCALE_STEPS } from "../core/scales.js";
 import { COLOR_TOKENS } from "../core/theme.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/swatches.tsx
 const WHITE = {
 	l: 1,
@@ -32,14 +33,17 @@ function ScaleSwatches({ scale, name = "brand", className, classNames, marked = 
 				"data-step": step,
 				"data-marked": marked.includes(step) || void 0,
 				children: [
-					/* @__PURE__ */ jsx("div", {
-						title: `${name}-${step} ${formatOklch(c)} · ${onWhite.toFixed(1)}:1 on white`,
-						className: cn("flex h-10 items-end justify-end rounded-[calc(var(--radius)*0.75)] p-1 text-[10px] font-medium tabular-nums ring-1 ring-black/5 ring-inset dark:ring-white/10", marked.includes(step) && "outline-2 outline-offset-1 outline-foreground", classNames?.swatch),
-						style: {
-							background: formatOklch(c),
-							color: labelOn(c)
-						},
-						children: onWhite >= 4.5 ? "Aa" : ""
+					/* @__PURE__ */ jsx(IconName, {
+						label: `${name}-${step} ${formatOklch(c)} · ${onWhite.toFixed(1)}:1 on white`,
+						hint: true,
+						children: /* @__PURE__ */ jsx("div", {
+							className: cn("flex h-10 items-end justify-end rounded-[calc(var(--radius)*0.75)] p-1 text-[10px] font-medium tabular-nums ring-1 ring-black/5 ring-inset dark:ring-white/10", marked.includes(step) && "outline-2 outline-offset-1 outline-foreground", classNames?.swatch),
+							style: {
+								background: formatOklch(c),
+								color: labelOn(c)
+							},
+							children: onWhite >= 4.5 ? "Aa" : ""
+						})
 					}),
 					/* @__PURE__ */ jsx("div", {
 						className: cn("mt-1 text-[11px] font-medium tabular-nums", classNames?.step),

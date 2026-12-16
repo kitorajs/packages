@@ -418,6 +418,8 @@ function SelectLabel({ className, ...props }) {
 }
 /** One option. On a coarse pointer (a finger) it is at least 44px tall, the touch target size; a mouse keeps today's ~28px row. */
 const SELECT_ITEM_CLASS = "relative flex w-full cursor-default items-center gap-1.5 rounded-[var(--dk-menu-item-radius,calc(var(--radius)*0.75))] py-1 ps-[var(--dk-menu-check-pl,calc(var(--spacing)*1.5))] pe-[var(--dk-menu-check-pr,calc(var(--spacing)*8))] text-sm pointer-coarse:min-h-11 outline-hidden select-none data-highlighted:bg-[color:var(--dk-menu-hl-bg,var(--accent))] data-highlighted:text-[color:var(--dk-menu-hl-fg,var(--accent-foreground))] not-data-[variant=destructive]:data-highlighted:**:text-[color:var(--dk-menu-hl-fg,var(--accent-foreground))] data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+/** An option's text: a long one wraps inside the list (as wide as the field) instead of being cut off unread. */
+const OPTION_TEXT_CLASS = "flex min-w-0 flex-1 gap-2 [overflow-wrap:anywhere]";
 const ITEM_CHECK = /* @__PURE__ */ jsx("span", { className: "pointer-events-none absolute start-[var(--dk-menu-check-left,auto)] end-[var(--dk-menu-check-right,calc(var(--spacing)*2))] flex size-4 items-center justify-center" });
 /** One option in the list: its text and a check mark at the end while it is chosen. A searchable select drops an item the query filters out. */
 function SelectItem({ className, children, ...props }) {
@@ -432,7 +434,7 @@ function SelectItem({ className, children, ...props }) {
 			...props,
 			label,
 			children: [/* @__PURE__ */ jsx("span", {
-				className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap",
+				className: OPTION_TEXT_CLASS,
 				children
 			}), /* @__PURE__ */ jsx(Combobox.ItemIndicator, {
 				render: ITEM_CHECK,
@@ -445,7 +447,7 @@ function SelectItem({ className, children, ...props }) {
 		className: cn(SELECT_ITEM_CLASS, className),
 		...props,
 		children: [/* @__PURE__ */ jsx(Select$1.ItemText, {
-			className: "flex flex-1 shrink-0 gap-2 whitespace-nowrap",
+			className: OPTION_TEXT_CLASS,
 			children
 		}), /* @__PURE__ */ jsx(Select$1.ItemIndicator, {
 			render: /* @__PURE__ */ jsx("span", { className: "pointer-events-none absolute start-[var(--dk-menu-check-left,auto)] end-[var(--dk-menu-check-right,calc(var(--spacing)*2))] flex size-4 items-center justify-center" }),

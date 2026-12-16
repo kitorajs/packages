@@ -2,6 +2,7 @@
 import { createContext, useContext, useId } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { AlertCircle, CheckCircle2, Info } from "lucide-react";
+import { useResolvedHelp } from "@kitora/form/fields";
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
 import { Link } from "@kitora/ui/link";
@@ -88,8 +89,14 @@ function fieldControlProps(field) {
 		"aria-describedby": field.invalid ? field.errorId : field.hintId
 	};
 }
-/** A label, the control, then the hint or the error, with ids wired for screen readers. */
-function AuthField({ label, aside, hint, error, id, className, classNames, children }) {
+const shown = (n) => n !== void 0 && n !== null && n !== false && n !== "";
+/**
+* A label, the control, then the hint or the error, with ids wired for screen readers. The label's line takes the form
+* kit's slots: `help` (data, drawn as a "?" right after the label, or inline in place of the hint, through the same
+* field / form / app hooks as the form kit's fields), `labelAddon` beside the label and `labelEnd` at the far end, all
+* outside the `<label>`, so the control's name stays the label alone.
+*/
+function AuthField({ label, aside, hint, error, id, name, className, classNames, children, ...slots }) {
 	const auto = useId();
 	const fid = id ?? auto;
 	const ids = {
@@ -98,6 +105,15 @@ function AuthField({ label, aside, hint, error, id, className, classNames, child
 		errorId: `${fid}-error`,
 		invalid: Boolean(error)
 	};
+	const help = useResolvedHelp({
+		name: name ?? fid,
+		label,
+		...slots
+	});
+	const popover = help.display === "popover" && shown(help.node) ? help.node : null;
+	const inline = help.display === "inline" && shown(help.node) ? help.node : null;
+	const addon = shown(popover) || shown(slots.labelAddon);
+	const end = shown(slots.labelEnd) || shown(aside);
 	return /* @__PURE__ */ jsx(FieldContext.Provider, {
 		value: ids,
 		children: /* @__PURE__ */ jsxs("div", {
@@ -107,12 +123,23 @@ function AuthField({ label, aside, hint, error, id, className, classNames, child
 			children: [
 				/* @__PURE__ */ jsxs("div", {
 					className: cn("flex items-center justify-between gap-2", classNames?.labelRow),
-					children: [/* @__PURE__ */ jsx("label", {
-						htmlFor: fid,
-						"data-slot": "auth-field-label",
-						className: cn("text-[12.5px] font-medium", classNames?.label),
-						children: label
-					}), aside]
+					children: [/* @__PURE__ */ jsxs("span", {
+						className: "flex min-w-0 items-center gap-1",
+						children: [/* @__PURE__ */ jsx("label", {
+							htmlFor: fid,
+							"data-slot": "auth-field-label",
+							className: cn("text-[12.5px] font-medium", classNames?.label),
+							children: label
+						}), addon ? /* @__PURE__ */ jsxs("span", {
+							"data-label-addon": "",
+							className: "-my-1.5 inline-flex shrink-0 items-center gap-1",
+							children: [popover, slots.labelAddon]
+						}) : null]
+					}), end ? /* @__PURE__ */ jsxs("span", {
+						"data-label-end": "",
+						className: "inline-flex shrink-0 items-center gap-2",
+						children: [slots.labelEnd, aside]
+					}) : null]
 				}),
 				children,
 				error ? /* @__PURE__ */ jsx("p", {
@@ -120,6 +147,10 @@ function AuthField({ label, aside, hint, error, id, className, classNames, child
 					"data-slot": "auth-field-error",
 					className: cn("text-[12px] text-destructive", classNames?.error),
 					children: error
+				}) : shown(inline) ? /* @__PURE__ */ jsx("div", {
+					id: ids.hintId,
+					"data-slot": "auth-field-hint",
+					children: inline
 				}) : hint ? /* @__PURE__ */ jsx("p", {
 					id: ids.hintId,
 					"data-slot": "auth-field-hint",

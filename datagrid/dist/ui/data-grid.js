@@ -9,8 +9,10 @@ import { HEAD_HEIGHT, HEAD_RULE, HEAD_WEIGHT, ROW_RULE } from "./table-look.js";
 import { useRowReorderDnd } from "../state/use-row-reorder-dnd.js";
 import { dispatchRowMove, useDataGridRowDragReorder } from "../state/use-drag-reorder.js";
 import { cycleHeaderSort, useDataGridPageSelection } from "../state/use-page-selection.js";
+import { DataGridHint } from "./hint.js";
 import { RowActionButtons } from "../actions/row-action-buttons.js";
 import { RowActionsMenu } from "../actions/row-actions-menu.js";
+import { COLUMN_DESCRIPTION_LABEL_CLASS, ColumnDescriptionTip, ColumnDescriptions, columnDescriptionId, hasDescription, headerDescriptions } from "./column-description.js";
 import { useRowContextMenu } from "../actions/use-row-context-menu.js";
 import { useDefaultRowActions } from "../actions/use-default-row-actions.js";
 import { computeAggregate, hasAggregates } from "../aggregate.js";
@@ -26,6 +28,7 @@ import { DragHandle, GripIcon } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { directionOf } from "@kitora/keyboard/roving";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/data-grid.tsx
 /**
 * <DataGrid> — the table-layout renderer.
@@ -64,7 +67,7 @@ function ariaSortOf(direction) {
 * affordance. Filters, sort UI, pagination, and savedViews live in
 * neighbouring plug-in components that read the same providers.
 */
-function DataGrid({ columns, selectable = true, stickyHeader = true, empty, loading, onRowClick, rowClassName, className, enableColumnResize = true, enableColumnReorder = true, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, hideCopyHelpers, useAdapterDefaults = true, onEditRow, rowLabel, enableRowReorder, cellSelection = false, copyHeaders = false, clipboardCodec, onPaste, columnGroups }) {
+function DataGrid({ columns, selectable = true, stickyHeader = true, empty, loading, onRowClick, rowClassName, className, enableColumnResize = true, enableColumnReorder = true, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, rowMenuClassNames, hideCopyHelpers, useAdapterDefaults = true, onEditRow, rowLabel, enableRowReorder, cellSelection = false, copyHeaders = false, clipboardCodec, onPaste, columnGroups }) {
 	const defaultActions = useDefaultRowActions({
 		onEdit: onEditRow,
 		rowLabel
@@ -289,6 +292,7 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 	});
 	const [rootEl, setRootEl] = React.useState(null);
 	useDataGridHistoryShortcuts({ host: rootEl });
+	const gridId = React.useId();
 	const rowPad = density === "compact" ? "py-1.5" : "py-2.5";
 	const cellText = density === "compact" ? "text-[12.5px]" : "text-[13px]";
 	const hasLeftSlot = !!leftActions || !!leftMenuActions;
@@ -306,10 +310,10 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 		children: /* @__PURE__ */ jsx("div", {
 			ref: setRootEl,
 			className: cn("overflow-hidden rounded-lg border border-border bg-card", className),
-			children: /* @__PURE__ */ jsx("div", {
+			children: /* @__PURE__ */ jsxs("div", {
 				ref: scrollerRef,
 				className: "overflow-x-auto",
-				children: /* @__PURE__ */ jsxs("table", {
+				children: [/* @__PURE__ */ jsxs("table", {
 					ref: tableRef,
 					className: "w-full border-collapse text-start",
 					...cells.tableProps,
@@ -339,7 +343,8 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 											style: stickyStyle
 										}, cell.key);
 										const group = cell.group;
-										const label = typeof group.header === "string" ? group.header : group.id;
+										const groupDescribed = hasDescription(group.description);
+										const groupDescriptionId = columnDescriptionId(gridId, `group-${group.id}`);
 										return /* @__PURE__ */ jsx("th", {
 											colSpan: cell.colSpan,
 											scope: "colgroup",
@@ -347,13 +352,22 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 												role: "columnheader",
 												"aria-colspan": cell.colSpan
 											} : {},
-											"aria-description": group.description,
+											"aria-describedby": groupDescribed ? groupDescriptionId : void 0,
 											"data-column-group": group.id,
 											className: cn("h-[var(--dk-table-head-h,auto)] max-w-0 border-e border-b border-[color:var(--dk-table-divider,var(--color-border))] px-3 py-1.5 text-start font-mono text-[10px] uppercase tracking-wider text-muted-foreground [font-weight:var(--dk-table-head-weight,500)]", pinned && "sticky z-20 bg-surface-1", group.className),
 											style: stickyStyle,
-											children: /* @__PURE__ */ jsx("span", {
-												className: "block truncate",
-												title: group.description ?? label,
+											children: groupDescribed ? /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(ColumnDescriptionTip, {
+												description: group.description,
+												descriptionId: groupDescriptionId,
+												render: /* @__PURE__ */ jsx("span", {
+													tabIndex: 0,
+													"data-slot": "column-group-label",
+													className: cn("block w-fit max-w-full truncate", COLUMN_DESCRIPTION_LABEL_CLASS)
+												}),
+												children: typeof group.header === "function" ? group.header() : group.header
+											}) }) : /* @__PURE__ */ jsx(TruncatedText, {
+												"data-slot": "column-group-label",
+												className: "block",
 												children: typeof group.header === "function" ? group.header() : group.header
 											})
 										}, cell.key);
@@ -397,6 +411,10 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 										const draggableCol = draggableColumnIds.length > 1 && draggableColumnIds.includes(col.id);
 										const colDrop = colReorder.dropMark?.rowId === col.id ? colReorder.dropMark.side : null;
 										const headerLabel = col.meta?.label ?? (typeof col.header === "string" ? col.header : col.id);
+										const description = col.meta?.description;
+										const described = hasDescription(description);
+										const descriptionId = columnDescriptionId(gridId, col.id);
+										const headerContent = typeof col.header === "function" ? col.header() : col.header;
 										const stickyStyle = {
 											...width ? { width } : {},
 											...pinInset(pin, isLeadingPin(pin) ? pinnedLeftOffsets.get(col.id) : pinnedRightOffsets.get(col.id))
@@ -405,6 +423,7 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 											...draggableCol ? colReorder.itemProps(col.id) : {},
 											"data-dnd-label": draggableCol ? headerLabel : void 0,
 											"aria-sort": sortable ? ariaSortOf(dir) : void 0,
+											"aria-describedby": described ? descriptionId : void 0,
 											className: cn("group/colhead relative border-b px-3 py-2 font-mono text-[10px] whitespace-nowrap uppercase tracking-wider text-muted-foreground", HEAD_RULE, HEAD_HEIGHT, HEAD_WEIGHT, COLUMN_ALIGN_CLASS[col.meta?.align ?? "start"], draggableCol && "cursor-grab active:cursor-grabbing", colDrop === "before" && "border-s-2 border-s-primary", colDrop === "after" && "border-e-2 border-e-primary", pin && "sticky z-20 bg-surface-1", pin && (col.id === lastPinnedLeftId || col.id === firstPinnedRightId) && PIN_EDGE_HEAD[pin], col.meta?.className),
 											style: stickyStyle,
 											children: [
@@ -416,12 +435,26 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 												}) : null,
 												/* @__PURE__ */ jsxs("span", {
 													className: "inline-flex items-center gap-1",
-													children: [sortable ? /* @__PURE__ */ jsxs("button", {
-														type: "button",
-														onClick: () => onHeaderSort(col),
-														className: "inline-flex items-center gap-1.5 [text-transform:inherit] transition-colors hover:text-foreground",
-														children: [typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(SortIcon, { dir })]
-													}) : typeof col.header === "function" ? col.header() : col.header, /* @__PURE__ */ jsx(ColumnHeaderMenu, {
+													children: [sortable ? /* @__PURE__ */ jsxs(ColumnDescriptionTip, {
+														description,
+														descriptionId,
+														render: /* @__PURE__ */ jsx("button", {
+															type: "button",
+															"data-slot": "column-header-sort",
+															onClick: () => onHeaderSort(col),
+															className: "inline-flex items-center gap-1.5 [text-transform:inherit] transition-colors hover:text-foreground"
+														}),
+														children: [headerContent, /* @__PURE__ */ jsx(SortIcon, { dir })]
+													}) : described ? /* @__PURE__ */ jsx(ColumnDescriptionTip, {
+														description,
+														descriptionId,
+														render: /* @__PURE__ */ jsx("span", {
+															tabIndex: 0,
+															"data-slot": "column-header-label",
+															className: COLUMN_DESCRIPTION_LABEL_CLASS
+														}),
+														children: headerContent
+													}) : headerContent, /* @__PURE__ */ jsx(ColumnHeaderMenu, {
 														col,
 														currentDir: dir,
 														onSortAsc: () => col.meta?.sortFieldId && setSort([{
@@ -494,6 +527,7 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 										leftMenuActions,
 										rightMenuActions: effectiveRightMenu,
 										contextMenuActions: effectiveContextMenu,
+										rowMenuClassNames,
 										hideCopyHelpers,
 										reorderSupported: rowReorderSupported,
 										reorderDisabledReason: rowReorderDisabledReason,
@@ -617,19 +651,20 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 							] })
 						}) : null
 					]
-				})
+				}), /* @__PURE__ */ jsx(ColumnDescriptions, { items: headerDescriptions(gridId, visible, groupRows.flat()) })]
 			})
 		})
 	});
 }
-function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSelectClick, selectable, columns, rowPad, cellText, onRowClick, rowClassName, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, hideCopyHelpers, reorderSupported, reorderEnabled, reorderDisabledReason, dragging, dropSide, dragProps, dragLabel, dragHandleProps, cells, cellMenuActions, pinnedLeftOffsets, pinnedRightOffsets, lastPinnedLeftId, firstPinnedRightId, treeSupported, treeDepth = 0, treeExpanded, treeLoading, treeIsLeaf, onToggleTree }) {
+function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSelectClick, selectable, columns, rowPad, cellText, onRowClick, rowClassName, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, rowMenuClassNames, hideCopyHelpers, reorderSupported, reorderEnabled, reorderDisabledReason, dragging, dropSide, dragProps, dragLabel, dragHandleProps, cells, cellMenuActions, pinnedLeftOffsets, pinnedRightOffsets, lastPinnedLeftId, firstPinnedRightId, treeSupported, treeDepth = 0, treeExpanded, treeLoading, treeIsLeaf, onToggleTree }) {
 	const ctxActions = contextMenuActions?.(row) ?? [];
 	const ctx = useRowContextMenu({
 		row,
 		rowId,
 		actions: ctxActions,
 		showCopyHelpers: !hideCopyHelpers,
-		...cellMenuActions ? { leadActions: cellMenuActions } : {}
+		...cellMenuActions ? { leadActions: cellMenuActions } : {},
+		classNames: rowMenuClassNames
 	});
 	const left = leftActions?.(row) ?? [];
 	const leftMenu = leftMenuActions?.(row) ?? [];
@@ -652,21 +687,25 @@ function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSele
 			reorderSupported ? /* @__PURE__ */ jsx("td", {
 				className: "w-7 px-1 py-1 align-middle",
 				onClick: (e) => e.stopPropagation(),
-				children: reorderEnabled && dragProps ? /* @__PURE__ */ jsx(DragHandle, {
-					for: rowId,
+				children: reorderEnabled && dragProps ? /* @__PURE__ */ jsx(DataGridHint, {
 					label: "Drag to reorder",
-					title: "Drag to reorder",
-					className: "size-5 h-5",
-					...dragHandleProps,
-					children: /* @__PURE__ */ jsx(GripVertical, { className: "size-3" })
-				}) : /* @__PURE__ */ jsx("span", {
-					role: "img",
-					className: "flex size-5 cursor-not-allowed items-center justify-center rounded text-muted-foreground/40",
-					title: reorderDisabledReason ?? "Drag disabled",
-					"aria-label": reorderDisabledReason ?? "Drag disabled",
-					children: /* @__PURE__ */ jsx(GripVertical, {
-						className: "size-3",
-						"aria-hidden": true
+					children: /* @__PURE__ */ jsx(DragHandle, {
+						for: rowId,
+						label: "Drag to reorder",
+						className: "size-5 h-5",
+						...dragHandleProps,
+						children: /* @__PURE__ */ jsx(GripVertical, { className: "size-3" })
+					})
+				}) : /* @__PURE__ */ jsx(DataGridHint, {
+					label: reorderDisabledReason ?? "Drag disabled",
+					children: /* @__PURE__ */ jsx("span", {
+						role: "img",
+						className: "flex size-5 cursor-not-allowed items-center justify-center rounded text-muted-foreground/40",
+						"aria-label": reorderDisabledReason ?? "Drag disabled",
+						children: /* @__PURE__ */ jsx(GripVertical, {
+							className: "size-3",
+							"aria-hidden": true
+						})
 					})
 				})
 			}) : null,
@@ -690,7 +729,8 @@ function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSele
 					children: [leftMenu.length > 0 ? /* @__PURE__ */ jsx(RowActionsMenu, {
 						actions: leftMenu,
 						align: "start",
-						ariaLabel: "Row actions"
+						ariaLabel: "Row actions",
+						classNames: rowMenuClassNames
 					}) : null, left.length > 0 ? /* @__PURE__ */ jsx(RowActionButtons, { actions: left }) : null]
 				})
 			}) : null,
@@ -745,7 +785,8 @@ function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSele
 					children: [right.length > 0 ? /* @__PURE__ */ jsx(RowActionButtons, { actions: right }) : null, rightMenu.length > 0 ? /* @__PURE__ */ jsx(RowActionsMenu, {
 						actions: rightMenu,
 						align: "end",
-						ariaLabel: "Row actions"
+						ariaLabel: "Row actions",
+						classNames: rowMenuClassNames
 					}) : null]
 				})
 			}) : null
@@ -758,20 +799,30 @@ function ColumnHeaderMenu({ col, currentDir, onSortAsc, onSortDesc, onClearSort,
 	const filterable = !!col.meta?.filterFieldId;
 	const hideable = col.meta?.hideable !== false;
 	const bulkEditable = !!onBulkEdit && !!col.meta?.edit && (bulkEditCount ?? 0) > 0;
+	const description = col.meta?.description;
+	const described = hasDescription(description);
+	const descriptionId = React.useId();
 	if (!sortable && !filterable && !hideable && !bulkEditable) return null;
 	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
 		asChild: true,
 		children: /* @__PURE__ */ jsx("button", {
 			type: "button",
 			"aria-label": `Column options for ${typeof col.header === "string" ? col.header : col.id}`,
-			className: "ms-1.5 inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/60 opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover/colhead:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100",
+			className: cn("ms-1.5 inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/60 opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover/colhead:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100", described && "pointer-coarse:opacity-100"),
 			onClick: (e) => e.stopPropagation(),
 			children: /* @__PURE__ */ jsx(ChevronDown, { className: "size-3" })
 		})
 	}), /* @__PURE__ */ jsxs(DropdownMenuContent, {
 		align: "start",
 		className: "min-w-40 p-0.5",
+		"aria-describedby": described ? descriptionId : void 0,
 		children: [
+			described ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+				id: descriptionId,
+				"data-slot": "column-menu-description",
+				className: "max-w-64 px-2 py-1.5 text-xs text-pretty text-muted-foreground",
+				children: description
+			}), /* @__PURE__ */ jsx(DropdownMenuSeparator, { className: "my-0.5" })] }) : null,
 			sortable ? /* @__PURE__ */ jsxs(Fragment, { children: [
 				/* @__PURE__ */ jsxs(DropdownMenuItem, {
 					onClick: onSortAsc,

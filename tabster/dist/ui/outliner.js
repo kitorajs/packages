@@ -11,6 +11,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ChevronDown, ChevronRight, FileText, FolderPlus, Maximize2, Minimize2, Move, Pin, PinOff, Plus, SquarePlus, Trash2, X } from "lucide-react";
 import { DRAGGABLE_ATTR, DndProvider, useDraggable, useDroppable } from "@kitora/dnd";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/outliner.tsx
 /**
 * <TabsterOutliner> — VSCode "Open Editors" / JetBrains tool-window
@@ -189,26 +190,32 @@ function OutlinerHeader({ title, mode, onModeChange, onAddGroup }) {
 				className: "flex-1",
 				children: title
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				title: "Add group",
-				onClick: onAddGroup,
-				className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
-				children: /* @__PURE__ */ jsx(FolderPlus, { size: 13 })
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Add group",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: onAddGroup,
+					className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
+					children: /* @__PURE__ */ jsx(FolderPlus, { size: 13 })
+				})
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				title: mode === "dock" ? "Pop out" : "Dock right",
-				onClick: () => onModeChange(mode === "dock" ? "float" : "dock"),
-				className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
-				children: mode === "dock" ? /* @__PURE__ */ jsx(PinOff, { size: 13 }) : /* @__PURE__ */ jsx(Pin, { size: 13 })
+			/* @__PURE__ */ jsx(IconName, {
+				label: mode === "dock" ? "Pop out" : "Dock right",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => onModeChange(mode === "dock" ? "float" : "dock"),
+					className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
+					children: mode === "dock" ? /* @__PURE__ */ jsx(PinOff, { size: 13 }) : /* @__PURE__ */ jsx(Pin, { size: 13 })
+				})
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				title: "Hide",
-				onClick: () => onModeChange("hidden"),
-				className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
-				children: /* @__PURE__ */ jsx(X, { size: 13 })
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Hide",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => onModeChange("hidden"),
+					className: "flex h-6 w-6 items-center justify-center rounded hover:bg-muted",
+					children: /* @__PURE__ */ jsx(X, { size: 13 })
+				})
 			})
 		]
 	});
@@ -338,11 +345,14 @@ function GroupRow({ groupId, isMaximized, groupPanels, activePanelId, api, dock,
 						if (next.trim()) namesStore.setName(groupId, next.trim());
 					},
 					onCancel: () => rename.end(target)
-				}) : /* @__PURE__ */ jsx("span", {
-					className: "flex-1 cursor-text truncate font-medium",
-					title: "Double-click or F2 to rename",
-					onDoubleClick: () => rename.start(target),
-					children: displayName
+				}) : /* @__PURE__ */ jsx(IconName, {
+					label: "Double-click or F2 to rename",
+					hint: true,
+					children: /* @__PURE__ */ jsx("span", {
+						className: "flex-1 cursor-text truncate font-medium",
+						onDoubleClick: () => rename.start(target),
+						children: displayName
+					})
 				}),
 				/* @__PURE__ */ jsx("span", {
 					className: "shrink-0 pr-1 font-mono text-[10px] tabular-nums text-muted-foreground",
@@ -350,12 +360,14 @@ function GroupRow({ groupId, isMaximized, groupPanels, activePanelId, api, dock,
 				}),
 				/* @__PURE__ */ jsxs("div", {
 					className: "relative",
-					children: [/* @__PURE__ */ jsx("button", {
-						type: "button",
-						title: "Add panel",
-						onClick: () => setAddMenuOpen((v) => !v),
-						className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
-						children: /* @__PURE__ */ jsx(Plus, { size: 12 })
+					children: [/* @__PURE__ */ jsx(IconName, {
+						label: "Add panel",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => setAddMenuOpen((v) => !v),
+							className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
+							children: /* @__PURE__ */ jsx(Plus, { size: 12 })
+						})
 					}), addMenuOpen ? /* @__PURE__ */ jsx("div", {
 						className: "absolute right-0 top-6 z-20 w-36 rounded-md border border-border bg-popover p-1 shadow-md",
 						onMouseLeave: () => setAddMenuOpen(false),
@@ -372,12 +384,14 @@ function GroupRow({ groupId, isMaximized, groupPanels, activePanelId, api, dock,
 				}),
 				/* @__PURE__ */ jsxs("div", {
 					className: "relative",
-					children: [/* @__PURE__ */ jsx("button", {
-						type: "button",
-						title: "Move group",
-						onClick: () => setMoveMenuOpen((v) => !v),
-						className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
-						children: /* @__PURE__ */ jsx(Move, { size: 12 })
+					children: [/* @__PURE__ */ jsx(IconName, {
+						label: "Move group",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => setMoveMenuOpen((v) => !v),
+							className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
+							children: /* @__PURE__ */ jsx(Move, { size: 12 })
+						})
 					}), moveMenuOpen ? /* @__PURE__ */ jsx(MoveGroupMenu, {
 						dock,
 						namesStore,
@@ -385,19 +399,23 @@ function GroupRow({ groupId, isMaximized, groupPanels, activePanelId, api, dock,
 						onClose: () => setMoveMenuOpen(false)
 					}) : null]
 				}),
-				/* @__PURE__ */ jsx("button", {
-					type: "button",
-					title: isMaximized ? "Restore size" : "Maximize",
-					onClick: onToggleMaximize,
-					className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
-					children: isMaximized ? /* @__PURE__ */ jsx(Minimize2, { size: 12 }) : /* @__PURE__ */ jsx(Maximize2, { size: 12 })
+				/* @__PURE__ */ jsx(IconName, {
+					label: isMaximized ? "Restore size" : "Maximize",
+					children: /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: onToggleMaximize,
+						className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-muted group-hover:flex",
+						children: isMaximized ? /* @__PURE__ */ jsx(Minimize2, { size: 12 }) : /* @__PURE__ */ jsx(Maximize2, { size: 12 })
+					})
 				}),
-				/* @__PURE__ */ jsx("button", {
-					type: "button",
-					title: "Delete group",
-					onClick: onDeleteGroup,
-					className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive group-hover:flex",
-					children: /* @__PURE__ */ jsx(Trash2, { size: 12 })
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Delete group",
+					children: /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: onDeleteGroup,
+						className: "hidden h-5 w-5 items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive group-hover:flex",
+						children: /* @__PURE__ */ jsx(Trash2, { size: 12 })
+					})
 				})
 			]
 		}), !collapsed ? /* @__PURE__ */ jsx("div", {
@@ -473,24 +491,29 @@ function PanelRow({ id, groupId, index, title, component, active, api, dock, pan
 				initial: title,
 				onCommit: commit,
 				onCancel: () => rename.end(target)
-			}) : /* @__PURE__ */ jsx("span", {
-				className: "flex-1 truncate",
-				title: "Double-click or F2 to rename",
-				onDoubleClick: (e) => {
-					e.stopPropagation();
-					rename.start(target);
-				},
-				children: title
+			}) : /* @__PURE__ */ jsx(IconName, {
+				label: "Double-click or F2 to rename",
+				hint: true,
+				children: /* @__PURE__ */ jsx("span", {
+					className: "flex-1 truncate",
+					onDoubleClick: (e) => {
+						e.stopPropagation();
+						rename.start(target);
+					},
+					children: title
+				})
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				title: "Close",
-				onClick: (e) => {
-					e.stopPropagation();
-					api?.removePanel(id);
-				},
-				className: "hidden h-4 w-4 items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive group-hover:flex",
-				children: /* @__PURE__ */ jsx(X, { size: 10 })
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Close",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: (e) => {
+						e.stopPropagation();
+						api?.removePanel(id);
+					},
+					className: "hidden h-4 w-4 items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive group-hover:flex",
+					children: /* @__PURE__ */ jsx(X, { size: 10 })
+				})
 			})
 		]
 	});
@@ -560,12 +583,14 @@ function MoveGroupMenu({ dock, namesStore, sourceGroupId, onClose }) {
 	});
 }
 function MoveBtn({ Icon, title, onClick }) {
-	return /* @__PURE__ */ jsx("button", {
-		type: "button",
-		title,
-		onClick,
-		className: "flex h-6 w-6 items-center justify-center rounded border border-transparent hover:border-border hover:bg-muted",
-		children: /* @__PURE__ */ jsx(Icon, { size: 11 })
+	return /* @__PURE__ */ jsx(IconName, {
+		label: title,
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick,
+			className: "flex h-6 w-6 items-center justify-center rounded border border-transparent hover:border-border hover:bg-muted",
+			children: /* @__PURE__ */ jsx(Icon, { size: 11 })
+		})
 	});
 }
 //#endregion

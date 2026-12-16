@@ -6,10 +6,12 @@ import { ChatAvatar } from "./parts.js";
 import { Fragment, useMemo, useRef, useState } from "react";
 import { useDefaultLocale, useDefaultTimeZone } from "@kitora/primitives/react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Filter, Search, X } from "lucide-react";
 import { directionOf } from "@kitora/keyboard/roving";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Button } from "@kitora/ui/button";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@kitora/ui/pagination";
 //#region src/ui/audit-log.tsx
@@ -308,15 +310,18 @@ function AuditLogViewer({ entries, users, initialPageSize = 25, now, className, 
 								}),
 								/* @__PURE__ */ jsx("td", {
 									className: "px-2 py-1 whitespace-nowrap text-muted-foreground tabular-nums",
-									children: /* @__PURE__ */ jsx("time", {
-										dateTime: new Date(e.at).toISOString(),
-										title: new Date(e.at).toLocaleString(locale, { timeZone }),
-										children: new Date(e.at).toLocaleString(locale, {
-											month: "short",
-											day: "numeric",
-											hour: "2-digit",
-											minute: "2-digit",
-											timeZone
+									children: /* @__PURE__ */ jsx(IconName, {
+										label: new Date(e.at).toLocaleString(locale, { timeZone }),
+										hint: true,
+										children: /* @__PURE__ */ jsx("time", {
+											dateTime: new Date(e.at).toISOString(),
+											children: new Date(e.at).toLocaleString(locale, {
+												month: "short",
+												day: "numeric",
+												hour: "2-digit",
+												minute: "2-digit",
+												timeZone
+											})
 										})
 									})
 								}),
@@ -530,9 +535,9 @@ function FieldChanges({ changes, className }) {
 		}), changes.map((c) => /* @__PURE__ */ jsxs("div", {
 			className: "grid grid-cols-[minmax(120px,0.8fr)_1fr_1fr] items-start border-b last:border-b-0",
 			children: [
-				/* @__PURE__ */ jsxs("span", {
-					className: "truncate px-2 py-1 text-muted-foreground",
-					title: c.path,
+				/* @__PURE__ */ jsxs(TruncatedText, {
+					className: "px-2 py-1 text-muted-foreground",
+					content: c.path,
 					children: [c.path, c.kind !== "changed" ? /* @__PURE__ */ jsx("span", {
 						className: "ms-1 font-sans text-[10px] uppercase",
 						children: c.kind

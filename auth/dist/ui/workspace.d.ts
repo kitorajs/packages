@@ -1,3 +1,4 @@
+import { AuthFieldsProps } from "./field-settings.js";
 import { ReactNode, RefObject } from "react";
 //#region src/ui/workspace.d.ts
 /** What the form submits. */
@@ -5,6 +6,10 @@ export interface NewWorkspace {
   readonly name: string;
   readonly slug: string;
 }
+/** What `onSubmit` receives: the name and the address, and the values of any fields added as `children`. */
+export type NewWorkspaceValues = NewWorkspace & Readonly<Record<string, unknown>>;
+/** The fields of the workspace form an app can change through `fields`: the name and the address. */
+export type WorkspaceField = "name" | "slug";
 /** The longest address {@link slugify} makes, and the form accepts. */
 export declare const WORKSPACE_SLUG_MAX = 48;
 /** An address the form accepts: lowercase letters and digits, single dashes between them. */
@@ -36,18 +41,18 @@ export interface WorkspaceFieldError {
 }
 /** The delay before {@link CreateWorkspaceFormProps.checkSlug} runs after the address changes, ms. */
 export declare const SLUG_CHECK_DELAY_MS = 350;
-export interface CreateWorkspaceFormProps {
+export interface CreateWorkspaceFormProps extends AuthFieldsProps<WorkspaceField> {
   /**
    * Creates the workspace. A promise keeps the form busy until it settles; a rejection's message is shown in place and
-   * the values stay. Resolving is success (the dialog closes on it).
+   * the values stay. Resolving is success (the dialog closes on it). Fields added as `children` add their values.
    */
-  readonly onSubmit: (workspace: NewWorkspace) => unknown;
+  readonly onSubmit: (workspace: NewWorkspaceValues) => unknown;
   /** Controlled values; pair with `onValueChange`. */
   readonly value?: NewWorkspace;
   /** Called after each edit with the new values (the suggested address included). */
   readonly onValueChange?: (workspace: NewWorkspace) => void;
-  /** Starting values when uncontrolled; the address follows the name until the user edits it. */
-  readonly defaultValue?: Partial<NewWorkspace>;
+  /** Starting values when uncontrolled (and of fields added as `children`); the address follows the name until the user edits it. */
+  readonly defaultValue?: Partial<NewWorkspace> & Readonly<Record<string, unknown>>;
   /** A server error: text for the whole form, or `{ field, message }` under one field. */
   readonly error?: ReactNode | WorkspaceFieldError;
   /**
@@ -72,9 +77,14 @@ export interface CreateWorkspaceFormProps {
   readonly autoFocus?: boolean;
   /** Classes for the `<form>`. */
   readonly className?: string;
+  /**
+   * More fields after the address, inside the same form (form kit fields such as `SelectField name="region"`): they
+   * share its validation, and their values reach `onSubmit` beside the name and the address.
+   */
+  readonly children?: ReactNode;
 }
 /** The create-workspace form; see the file header. */
-export declare function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, error, pending, slugify: toSlug, checkSlug, slugPrefix, onCancel, messages, autoFocus, className }: CreateWorkspaceFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, error, pending, slugify: toSlug, checkSlug, slugPrefix, onCancel, messages, autoFocus, className, fields, renderHelp, helpDisplay, children }: CreateWorkspaceFormProps): import("react/jsx-runtime").JSX.Element;
 export interface CreateWorkspaceDialogProps extends Omit<CreateWorkspaceFormProps, "onCancel" | "autoFocus"> {
   /** Whether the dialog is open (the switcher's "Create workspace" action sets it). */
   readonly open: boolean;

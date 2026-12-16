@@ -9,6 +9,7 @@ import { Composer } from "./composer.js";
 import { scrollIntoOwnScroller } from "./scroll-into-own-scroller.js";
 import { useEffect, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Check, MessageSquarePlus, RotateCcw, Trash2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kitora/ui/tabs";
@@ -247,26 +248,30 @@ function ThreadCard({ thread: t }) {
 						children: ["On block · ", t.anchor.elementId]
 					}),
 					/* @__PURE__ */ jsx("span", { className: "ms-auto" }),
-					t.resolved ? /* @__PURE__ */ jsx("button", {
-						type: "button",
-						"aria-label": "Reopen thread",
-						title: "Reopen",
-						onClick: (e) => {
-							e.stopPropagation();
-							api.reopen(t.id);
-						},
-						className: "grid size-6 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
-						children: /* @__PURE__ */ jsx(RotateCcw, { className: "size-3.5" })
-					}) : /* @__PURE__ */ jsx("button", {
-						type: "button",
-						"aria-label": "Resolve thread",
-						title: "Resolve",
-						onClick: (e) => {
-							e.stopPropagation();
-							api.resolve(t.id);
-						},
-						className: "grid size-6 shrink-0 place-items-center rounded text-muted-foreground hover:bg-emerald-500/10 hover:text-emerald-600",
-						children: /* @__PURE__ */ jsx(Check, { className: "size-3.5" })
+					t.resolved ? /* @__PURE__ */ jsx(IconName, {
+						label: "Reopen",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							"aria-label": "Reopen thread",
+							onClick: (e) => {
+								e.stopPropagation();
+								api.reopen(t.id);
+							},
+							className: "grid size-6 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground",
+							children: /* @__PURE__ */ jsx(RotateCcw, { className: "size-3.5" })
+						})
+					}) : /* @__PURE__ */ jsx(IconName, {
+						label: "Resolve",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "button",
+							"aria-label": "Resolve thread",
+							onClick: (e) => {
+								e.stopPropagation();
+								api.resolve(t.id);
+							},
+							className: "grid size-6 shrink-0 place-items-center rounded text-muted-foreground hover:bg-emerald-500/10 hover:text-emerald-600",
+							children: /* @__PURE__ */ jsx(Check, { className: "size-3.5" })
+						})
 					})
 				]
 			}),

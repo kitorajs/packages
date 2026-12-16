@@ -13,6 +13,7 @@ import { createContext, useContext } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { DragHandle, useDroppable, useSortable } from "@kitora/dnd";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Button } from "@kitora/ui/button";
 import { AlertTriangle, Copy, Eye, Lock, MousePointerClick, Trash2 } from "lucide-react";
 //#region src/ui/canvas.tsx
@@ -127,24 +128,27 @@ function CardShell({ item, title, label, meta, children, tone = "field" }) {
 						children: title
 					}) : null, meta]
 				}),
-				mine.length > 0 ? /* @__PURE__ */ jsxs("span", {
-					title: mine.map((p) => p.message).join("\n"),
-					className: "flex items-center gap-1 rounded px-1 text-[11px] text-amber-700 dark:text-amber-400",
-					children: [
-						/* @__PURE__ */ jsx(AlertTriangle, {
-							"aria-hidden": true,
-							className: "size-3.5"
-						}),
-						/* @__PURE__ */ jsx("span", {
-							className: "sr-only",
-							children: mine.map((p) => p.message).join(". ")
-						}),
-						/* @__PURE__ */ jsx("span", {
-							"aria-hidden": true,
-							className: "tabular-nums",
-							children: mine.length
-						})
-					]
+				mine.length > 0 ? /* @__PURE__ */ jsx(IconName, {
+					label: mine.map((p) => p.message).join("\n"),
+					hint: true,
+					children: /* @__PURE__ */ jsxs("span", {
+						className: "flex items-center gap-1 rounded px-1 text-[11px] text-amber-700 dark:text-amber-400",
+						children: [
+							/* @__PURE__ */ jsx(AlertTriangle, {
+								"aria-hidden": true,
+								className: "size-3.5"
+							}),
+							/* @__PURE__ */ jsx("span", {
+								className: "sr-only",
+								children: mine.map((p) => p.message).join(". ")
+							}),
+							/* @__PURE__ */ jsx("span", {
+								"aria-hidden": true,
+								className: "tabular-nums",
+								children: mine.length
+							})
+						]
+					})
 				}) : null,
 				/* @__PURE__ */ jsxs("div", {
 					className: cn("flex items-center gap-0.5 opacity-0 transition-opacity group-hover/head:opacity-100 focus-within:opacity-100", selected && "opacity-100"),
@@ -185,10 +189,13 @@ function IconButton({ label, onClick, children, danger }) {
 }
 function Chip({ children, title }) {
 	const cls = useContext(CanvasClassContext);
-	return /* @__PURE__ */ jsx("span", {
-		title,
-		className: cn("inline-flex h-4.5 shrink-0 items-center gap-1 rounded bg-muted px-1.5 text-[11px] font-normal text-muted-foreground", cls.chip),
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label: title,
+		hint: true,
+		children: /* @__PURE__ */ jsx("span", {
+			className: cn("inline-flex h-4.5 shrink-0 items-center gap-1 rounded bg-muted px-1.5 text-[11px] font-normal text-muted-foreground", cls.chip),
+			children
+		})
 	});
 }
 function FieldCard({ item }) {

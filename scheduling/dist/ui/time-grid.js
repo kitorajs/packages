@@ -14,6 +14,7 @@ import { directionOf } from "@kitora/keyboard/roving";
 import { Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/time-grid.tsx
 /** Width of the hour gutter. */
 const GUTTER_PX = 56;
@@ -200,11 +201,14 @@ function TimeGridView(props) {
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: cn("flex", classNames?.header),
 					"data-sched-day-header": "",
-					children: [/* @__PURE__ */ jsx("div", {
-						className: "flex shrink-0 items-end justify-end pe-2 pb-1 text-[10px] text-muted-foreground tabular-nums",
-						style: { width: GUTTER_PX },
-						title: timeZone,
-						children: zoneLabel(new Date(nowMs), timeZone, viewLocale)
+					children: [/* @__PURE__ */ jsx(IconName, {
+						label: timeZone,
+						hint: true,
+						children: /* @__PURE__ */ jsx("div", {
+							className: "flex shrink-0 items-end justify-end pe-2 pb-1 text-[10px] text-muted-foreground tabular-nums",
+							style: { width: GUTTER_PX },
+							children: zoneLabel(new Date(nowMs), timeZone, viewLocale)
+						})
 					}), /* @__PURE__ */ jsx("div", {
 						className: "grid flex-1",
 						style: gridCols,

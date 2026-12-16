@@ -1,5 +1,6 @@
 "use client";
 import { ConfirmDialog } from "./confirm-dialog.js";
+import { DataGridHint } from "../ui/hint.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -42,44 +43,52 @@ function RowActionIconButton({ action, onConfirm }) {
 		className: "text-[10px] font-mono",
 		children: action.label.charAt(0)
 	});
-	if ("url" in action) return /* @__PURE__ */ jsx(Button, {
-		size: "icon-xs",
-		variant: "ghost",
-		className,
-		"aria-label": actionHint(action),
-		title: actionHint(action),
-		disabled: action.disabled,
-		asChild: true,
-		children: /* @__PURE__ */ jsx("a", {
-			href: action.url,
+	if ("url" in action) return /* @__PURE__ */ jsx(DataGridHint, {
+		label: actionHint(action),
+		children: /* @__PURE__ */ jsx(Button, {
+			size: "icon-xs",
+			variant: "ghost",
+			className,
+			"aria-label": actionHint(action),
+			disabled: action.disabled,
+			asChild: true,
+			children: /* @__PURE__ */ jsx("a", {
+				href: action.url,
+				children: child
+			})
+		})
+	});
+	if ("confirm" in action) return /* @__PURE__ */ jsx(DataGridHint, {
+		label: actionHint(action),
+		children: /* @__PURE__ */ jsx(Button, {
+			size: "icon-xs",
+			variant: "ghost",
+			className,
+			"aria-label": actionHint(action),
+			disabled: action.disabled,
+			focusableWhenDisabled: true,
+			onClick: (e) => {
+				e.stopPropagation();
+				onConfirm(action);
+			},
 			children: child
 		})
 	});
-	if ("confirm" in action) return /* @__PURE__ */ jsx(Button, {
-		size: "icon-xs",
-		variant: "ghost",
-		className,
-		"aria-label": actionHint(action),
-		title: actionHint(action),
-		disabled: action.disabled,
-		onClick: (e) => {
-			e.stopPropagation();
-			onConfirm(action);
-		},
-		children: child
-	});
-	return /* @__PURE__ */ jsx(Button, {
-		size: "icon-xs",
-		variant: "ghost",
-		className,
-		"aria-label": actionHint(action),
-		title: actionHint(action),
-		disabled: action.disabled,
-		onClick: (e) => {
-			e.stopPropagation();
-			Promise.resolve(action.onAction());
-		},
-		children: child
+	return /* @__PURE__ */ jsx(DataGridHint, {
+		label: actionHint(action),
+		children: /* @__PURE__ */ jsx(Button, {
+			size: "icon-xs",
+			variant: "ghost",
+			className,
+			"aria-label": actionHint(action),
+			disabled: action.disabled,
+			focusableWhenDisabled: true,
+			onClick: (e) => {
+				e.stopPropagation();
+				Promise.resolve(action.onAction());
+			},
+			children: child
+		})
 	});
 }
 /** An inline button's name and tooltip: its tooltip, else its description when that is text, else its label. */

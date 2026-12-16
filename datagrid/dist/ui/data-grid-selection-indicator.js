@@ -1,5 +1,6 @@
 "use client";
 import { useDataGridUI } from "../ui-provider.js";
+import { DataGridHint } from "./hint.js";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { X } from "lucide-react";
@@ -23,13 +24,16 @@ function DataGridSelectionIndicator({ alwaysShow, className }) {
 	if (count === 0 && !alwaysShow) return null;
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("inline-flex items-center gap-2 rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium", className),
-		children: [/* @__PURE__ */ jsxs("span", { children: [count, " selected"] }), /* @__PURE__ */ jsx("button", {
-			type: "button",
-			onClick: () => setSelectedIds([]),
-			className: "grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
-			title: "Clear selection (Esc)",
-			"aria-label": "Clear selection",
-			children: /* @__PURE__ */ jsx(X, { size: 11 })
+		children: [/* @__PURE__ */ jsxs("span", { children: [count, " selected"] }), /* @__PURE__ */ jsx(DataGridHint, {
+			label: "Clear selection (Esc)",
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => setSelectedIds([]),
+				className: "grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground",
+				"aria-label": "Clear selection",
+				"aria-keyshortcuts": "Escape",
+				children: /* @__PURE__ */ jsx(X, { size: 11 })
+			})
 		})]
 	});
 }

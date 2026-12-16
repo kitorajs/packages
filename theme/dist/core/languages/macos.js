@@ -287,6 +287,16 @@ const MACOS_LANGUAGE = {
 					alpha: .24
 				}
 			},
+			hoverSurface: {
+				light: {
+					token: "foreground",
+					alpha: .04
+				},
+				dark: {
+					token: "foreground",
+					alpha: .06
+				}
+			},
 			kits: "slot"
 		},
 		badge: {

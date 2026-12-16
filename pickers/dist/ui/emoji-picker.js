@@ -5,6 +5,7 @@ import { usePickersMessages } from "./messages.js";
 import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HiddenInputs, RequiredProxy, Toolbar, useFieldControl, useToolbarRootContext } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Clock, SmilePlus } from "lucide-react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
@@ -179,20 +180,22 @@ function EmojiPickerCategories({ className }) {
 		"aria-controls": ids.grid,
 		"data-slot": "emoji-categories",
 		className: cn("flex gap-0.5", className),
-		children: named.map(({ category, index }) => /* @__PURE__ */ jsx("button", {
-			type: "button",
-			[ROVING_ITEM_ATTR]: "",
-			"aria-label": category.label,
-			title: category.label,
-			"aria-current": index === current ? "true" : void 0,
-			onClick: () => go(index),
-			className: "grid size-8 place-items-center rounded text-base leading-none text-muted-foreground opacity-70 hover:bg-muted hover:opacity-100 focus-visible:bg-muted focus-visible:opacity-100 focus-visible:outline-none aria-[current=true]:bg-muted aria-[current=true]:opacity-100",
-			children: category.id === "recent" ? /* @__PURE__ */ jsx(Clock, {
-				"aria-hidden": "true",
-				className: "size-4"
-			}) : /* @__PURE__ */ jsx("span", {
-				"aria-hidden": "true",
-				children: category.emojis[0]?.emoji
+		children: named.map(({ category, index }) => /* @__PURE__ */ jsx(IconName, {
+			label: category.label,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				[ROVING_ITEM_ATTR]: "",
+				"aria-label": category.label,
+				"aria-current": index === current ? "true" : void 0,
+				onClick: () => go(index),
+				className: "grid size-8 place-items-center rounded text-base leading-none text-muted-foreground opacity-70 hover:bg-muted hover:opacity-100 focus-visible:bg-muted focus-visible:opacity-100 focus-visible:outline-none aria-[current=true]:bg-muted aria-[current=true]:opacity-100",
+				children: category.id === "recent" ? /* @__PURE__ */ jsx(Clock, {
+					"aria-hidden": "true",
+					className: "size-4"
+				}) : /* @__PURE__ */ jsx("span", {
+					"aria-hidden": "true",
+					children: category.emojis[0]?.emoji
+				})
 			})
 		}, category.id))
 	});
@@ -375,18 +378,20 @@ function EmojiPickerSkinTones({ className }) {
 		"aria-label": msg.skinTone,
 		"data-slot": "emoji-skin-tones",
 		className: cn("flex shrink-0 gap-0.5", className),
-		children: EMOJI_SKIN_TONES.map((tone) => /* @__PURE__ */ jsx("button", {
-			type: "button",
-			role: "radio",
-			"aria-checked": tone === skin,
-			"aria-label": names[tone],
-			title: names[tone],
-			[ROVING_ITEM_ATTR]: "",
-			onClick: () => setSkin(tone),
-			className: "grid size-8 place-items-center rounded text-base leading-none opacity-60 hover:bg-muted hover:opacity-100 focus-visible:bg-muted focus-visible:opacity-100 focus-visible:outline-none aria-checked:bg-muted aria-checked:opacity-100",
-			children: /* @__PURE__ */ jsx("span", {
-				"aria-hidden": "true",
-				children: SKIN_SWATCHES[tone]
+		children: EMOJI_SKIN_TONES.map((tone) => /* @__PURE__ */ jsx(IconName, {
+			label: names[tone],
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				role: "radio",
+				"aria-checked": tone === skin,
+				"aria-label": names[tone],
+				[ROVING_ITEM_ATTR]: "",
+				onClick: () => setSkin(tone),
+				className: "grid size-8 place-items-center rounded text-base leading-none opacity-60 hover:bg-muted hover:opacity-100 focus-visible:bg-muted focus-visible:opacity-100 focus-visible:outline-none aria-checked:bg-muted aria-checked:opacity-100",
+				children: /* @__PURE__ */ jsx("span", {
+					"aria-hidden": "true",
+					children: SKIN_SWATCHES[tone]
+				})
 			})
 		}, tone))
 	});
@@ -493,15 +498,17 @@ function EmojiPickerPreset({ onPick, emojis = DEFAULT_EMOJI_ITEMS, trigger, labe
 			hidden: true,
 			children: chosenName ?? msg.pickAnEmoji
 		})]
-	}) : /* @__PURE__ */ jsx("button", {
-		ref: triggerRef,
-		type: "button",
-		"aria-label": title,
-		title,
-		id,
-		disabled,
-		className: "inline-grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
-		children: trigger ?? /* @__PURE__ */ jsx(SmilePlus, { className: "size-3.5" })
+	}) : /* @__PURE__ */ jsx(IconName, {
+		label: title,
+		children: /* @__PURE__ */ jsx("button", {
+			ref: triggerRef,
+			type: "button",
+			"aria-label": title,
+			id,
+			disabled,
+			className: "inline-grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
+			children: trigger ?? /* @__PURE__ */ jsx(SmilePlus, { className: "size-3.5" })
+		})
 	});
 	return /* @__PURE__ */ jsxs(EnsureOverlayUi, { children: [/* @__PURE__ */ jsx(EmojiPickerRoot, {
 		...root,

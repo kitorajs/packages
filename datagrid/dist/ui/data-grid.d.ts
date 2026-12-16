@@ -1,6 +1,7 @@
 import { DataGridColumn, DataGridColumnGroup, SortDirection } from "../types.js";
 import { DataGridPasteResult } from "./cell-clipboard.js";
 import { ActionItem } from "../actions/types.js";
+import { RowMenuClassNames } from "../actions/row-action-content.js";
 import { ClipboardCodec } from "@kitora/spreadsheet/core";
 import * as React from "react";
 //#region src/ui/data-grid.d.ts
@@ -48,6 +49,11 @@ export interface DataGridProps<TRow> {
   /** Right-click context menu actions. Built-in Copy ID + Copy as JSON
    *  always appended unless `hideCopyHelpers`. */
   contextMenuActions?: (row: TRow) => ActionItem[];
+  /**
+   * Classes for the parts of every row's menu ("…") and context menu: `content` (a `max-w-*` changes the width limit,
+   * 20rem by default), `item`, `icon`, `label`, `description`.
+   */
+  rowMenuClassNames?: RowMenuClassNames;
   /** Hide the built-in Copy ID / Copy as JSON in the context menu. */
   hideCopyHelpers?: boolean;
   /**
@@ -105,7 +111,7 @@ export declare function ariaSortOf(direction: 'asc' | 'desc' | undefined): 'asce
  * affordance. Filters, sort UI, pagination, and savedViews live in
  * neighbouring plug-in components that read the same providers.
  */
-export declare function DataGrid<TRow>({ columns, selectable, stickyHeader, empty, loading, onRowClick, rowClassName, className, enableColumnResize, enableColumnReorder, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, hideCopyHelpers, useAdapterDefaults, onEditRow, rowLabel, enableRowReorder, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridProps<TRow>): import("react/jsx-runtime").JSX.Element;
+export declare function DataGrid<TRow>({ columns, selectable, stickyHeader, empty, loading, onRowClick, rowClassName, className, enableColumnResize, enableColumnReorder, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, rowMenuClassNames, hideCopyHelpers, useAdapterDefaults, onEditRow, rowLabel, enableRowReorder, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridProps<TRow>): import("react/jsx-runtime").JSX.Element;
 export interface ColumnHeaderMenuProps<TRow> {
   /** The column this menu belongs to. */
   col: DataGridColumn<TRow>;

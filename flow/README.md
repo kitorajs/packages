@@ -7,7 +7,7 @@ Kitora's node and flow editor: a framework-free graph core (ports, edges, viewpo
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/flow" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/flow" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/flow` | 47.3 kB |
+| `@kitora/flow` | 47.3 kB (+ 25.6 kB loaded on demand) |
 | `@kitora/flow/core` | 7.7 kB |
 | `@kitora/flow/dom` | 1.3 kB |
 | `@kitora/flow/react` | 28.4 kB |
-| `@kitora/flow/ui` | 40.9 kB |
+| `@kitora/flow/ui` | 40.9 kB (+ 25.6 kB loaded on demand) |
 
 ## Example
 

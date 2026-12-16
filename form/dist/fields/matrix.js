@@ -10,6 +10,7 @@ import { useEffect, useRef } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { useMediaQuery } from "@kitora/overlay";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/fields/matrix.tsx
 const keyOf = (i) => typeof i === "string" ? i : i.value;
 const labelOf = (i) => typeof i === "string" ? i : i.label;
@@ -281,21 +282,24 @@ function PermissionMatrixField({ name, roles, resources, actions, inherited = {}
 						})
 					}), roles.flatMap((role) => actions.map((act, i) => {
 						const inh = has(inherited, keyOf(role), keyOf(res), keyOf(act));
-						return /* @__PURE__ */ jsx("td", {
-							className: cn("px-1.5 py-1.5 text-center", i === 0 && "border-s border-border"),
-							title: inh ? msg.t("matrix.inherited") : void 0,
-							children: /* @__PURE__ */ jsx("input", {
-								type: "checkbox",
-								form: formAttr,
-								"aria-label": msg.t(inh ? "matrix.cellInherited" : "matrix.cell", {
-									role: labelOf(role),
-									resource: labelOf(res),
-									action: labelOf(act)
-								}),
-								checked: inh || has(value, keyOf(role), keyOf(res), keyOf(act)),
-								disabled: off || inh,
-								className: "size-3.5 align-middle accent-primary",
-								onChange: () => f.setValue(togglePermission(value, keyOf(role), keyOf(res), keyOf(act), actKeys))
+						return /* @__PURE__ */ jsx(IconName, {
+							label: inh ? msg.t("matrix.inherited") : void 0,
+							hint: true,
+							children: /* @__PURE__ */ jsx("td", {
+								className: cn("px-1.5 py-1.5 text-center", i === 0 && "border-s border-border"),
+								children: /* @__PURE__ */ jsx("input", {
+									type: "checkbox",
+									form: formAttr,
+									"aria-label": msg.t(inh ? "matrix.cellInherited" : "matrix.cell", {
+										role: labelOf(role),
+										resource: labelOf(res),
+										action: labelOf(act)
+									}),
+									checked: inh || has(value, keyOf(role), keyOf(res), keyOf(act)),
+									disabled: off || inh,
+									className: "size-3.5 align-middle accent-primary",
+									onChange: () => f.setValue(togglePermission(value, keyOf(role), keyOf(res), keyOf(act), actKeys))
+								})
 							})
 						}, `${keyOf(role)}-${keyOf(act)}`);
 					}))]

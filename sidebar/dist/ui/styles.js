@@ -61,8 +61,8 @@ const SIDEBAR_CSS = `
   --sbc-rail-fg: var(--sb-rail-fg, var(--sbc-fg));
 }
 [data-density="comfortable"] { --sb-row-h: 32px; }
-[data-density="touch"], [data-sidebar-sheet] { --sb-row-h: 40px; }
-@media (pointer: coarse) { [data-sidebar-panel] { --sb-row-h: 40px; } }
+[data-density="touch"], [data-sidebar-sheet] { --sb-row-h: 40px; --sb-brand-logo: 24px; }
+@media (pointer: coarse) { [data-sidebar-panel] { --sb-row-h: 40px; --sb-brand-logo: 24px; } }
 
 [data-sidebar-layout] { background: var(--sbc-content-bg); color: var(--sbc-fg); }
 [data-sidebar-panel], [data-sidebar-rail] { background: var(--sbc-bg); color: var(--sbc-fg); }

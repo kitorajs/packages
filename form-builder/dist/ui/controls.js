@@ -7,6 +7,7 @@ import { cn } from "@kitora/ui/utils";
 import { Textarea } from "@kitora/ui/textarea";
 import { Select } from "@kitora/collections/ui";
 import { Checkbox } from "@kitora/ui/checkbox";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@kitora/ui/toggle-group";
 //#region src/ui/controls.tsx
@@ -124,9 +125,8 @@ function TextKeyInput({ label, value, onChange }) {
 				onChange: (v) => onChange(withTextKey(value, v.replace(/\s+/g, ""))),
 				className: "h-6 text-[11px]"
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: cn("col-span-2 truncate text-[11px]", key !== "" && entry === null ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"),
-				title: status,
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("col-span-2 text-[11px]", key !== "" && entry === null ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"),
 				children: status
 			})
 		]

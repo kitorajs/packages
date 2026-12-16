@@ -1,5 +1,6 @@
 "use client";
 import { ConfirmDialog } from "./confirm-dialog.js";
+import { ROW_CONTEXT_MENU_WIDTH_CLASS, RowActionContent, anyActionIcon, hasActionDescription, rowActionItemClass } from "./row-action-content.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -15,7 +16,7 @@ import { usePortalTarget } from "@kitora/primitives/react";
 *   - `triggerProps` — spread on the `<tr>` to capture contextmenu
 *   - `menu`         — portal'd to document.body
 */
-function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadActions = [] }) {
+function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadActions = [], classNames }) {
 	const [coords, setCoords] = React.useState(null);
 	const [confirming, setConfirming] = React.useState(null);
 	const open = coords !== null;
@@ -70,11 +71,12 @@ function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadAc
 		});
 	}, [coords]);
 	const { container: portalContainer, props: scopeProps } = usePortalTarget({ fixed: true });
+	const inset = showCopyHelpers || anyActionIcon(leadActions) || anyActionIcon(actions);
 	const menuTree = open ? /* @__PURE__ */ jsxs("div", {
 		ref: menuRef,
 		"data-row-context-menu": true,
 		...scopeProps,
-		className: cn("fixed z-50 min-w-40 overflow-hidden rounded-md border bg-popover p-0.5 text-popover-foreground shadow-md", "animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none", scopeProps.className),
+		className: cn("fixed z-50 overflow-hidden rounded-md border bg-popover p-0.5 text-popover-foreground shadow-md", ROW_CONTEXT_MENU_WIDTH_CLASS, "animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none", scopeProps.className, classNames?.content),
 		style: {
 			...scopeProps.style,
 			left: (adjusted ?? coords).x,
@@ -86,6 +88,8 @@ function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadAc
 				className: "flex flex-col",
 				children: [leadActions.map((action, i) => /* @__PURE__ */ jsx(ContextActionRow, {
 					action,
+					inset,
+					classNames,
 					onClose: close,
 					onConfirm: (a) => {
 						close();
@@ -97,6 +101,8 @@ function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadAc
 				className: "flex flex-col",
 				children: [actions.map((action, i) => /* @__PURE__ */ jsx(ContextActionRow, {
 					action,
+					inset,
+					classNames,
 					onClose: close,
 					onConfirm: (a) => {
 						close();
@@ -107,11 +113,13 @@ function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadAc
 			showCopyHelpers ? /* @__PURE__ */ jsxs("div", {
 				className: "flex flex-col",
 				children: [rowId ? /* @__PURE__ */ jsxs(ItemButton, {
+					className: classNames?.item,
 					onClick: () => copy(rowId),
-					children: [/* @__PURE__ */ jsx(Copy, { className: "size-3" }), "Copy ID"]
+					children: [/* @__PURE__ */ jsx(Copy, { className: cn("size-3 shrink-0", classNames?.icon) }), "Copy ID"]
 				}) : null, /* @__PURE__ */ jsxs(ItemButton, {
+					className: classNames?.item,
 					onClick: () => copy(JSON.stringify(row, null, 2)),
-					children: [/* @__PURE__ */ jsx(Clipboard, { className: "size-3" }), "Copy as JSON"]
+					children: [/* @__PURE__ */ jsx(Clipboard, { className: cn("size-3 shrink-0", classNames?.icon) }), "Copy as JSON"]
 				})]
 			}) : null
 		]
@@ -143,32 +151,34 @@ function ItemButton({ onClick, className, destructive, disabled, describedBy, ch
 		disabled,
 		onClick,
 		"aria-describedby": describedBy,
-		className: cn("flex w-full gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent focus:bg-accent", describedBy ? "min-h-7 items-start py-1 text-start" : "h-7 items-center", "disabled:pointer-events-none disabled:opacity-50", destructive && "text-destructive hover:bg-destructive/10 focus:bg-destructive/10", className),
+		className: cn("flex w-full gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent focus:bg-accent", describedBy ? "min-h-7 items-start py-1 text-start" : "min-h-7 items-center text-start", "disabled:pointer-events-none disabled:opacity-50", destructive && "text-destructive hover:bg-destructive/10 focus:bg-destructive/10", className),
 		children
 	});
 }
-function ContextActionRow({ action, onClose, onConfirm }) {
-	const Icon = action.icon;
+function ContextActionRow({ action, inset, classNames, onClose, onConfirm }) {
 	const descriptionId = React.useId();
-	const described = action.description != null && action.description !== false;
+	const described = hasActionDescription(action);
 	const describedBy = described ? descriptionId : void 0;
-	const content = /* @__PURE__ */ jsxs(Fragment, { children: [Icon && /* @__PURE__ */ jsx(Icon, { className: cn("size-3", described && "mt-0.5") }), described ? /* @__PURE__ */ jsxs("span", {
-		className: "flex min-w-0 flex-col",
-		children: [action.label, /* @__PURE__ */ jsx("span", {
+	const content = /* @__PURE__ */ jsx(RowActionContent, {
+		action,
+		inset,
+		classNames,
+		description: (text, className) => /* @__PURE__ */ jsx("span", {
 			id: descriptionId,
 			"data-slot": "row-action-description",
-			className: "block max-w-64 whitespace-normal text-xs text-muted-foreground",
-			children: action.description
-		})]
-	}) : action.label] });
+			className: cn("block text-xs text-muted-foreground", className),
+			children: text
+		})
+	});
 	if ("url" in action) return /* @__PURE__ */ jsx("a", {
 		href: action.url,
 		onClick: onClose,
 		"aria-describedby": describedBy,
-		className: cn("flex w-full gap-1.5 rounded-sm px-2 text-xs outline-none hover:bg-accent", described ? "min-h-7 items-start py-1" : "h-7 items-center", action.destructive && "text-destructive hover:bg-destructive/10", action.disabled && "pointer-events-none opacity-50"),
+		className: cn("flex w-full rounded-sm outline-none hover:bg-accent focus-visible:bg-accent", rowActionItemClass(described), action.destructive && "text-destructive hover:bg-destructive/10", action.disabled && "pointer-events-none opacity-50", classNames?.item),
 		children: content
 	});
 	if ("confirm" in action) return /* @__PURE__ */ jsx(ItemButton, {
+		className: classNames?.item,
 		destructive: action.destructive,
 		disabled: action.disabled,
 		describedBy,
@@ -176,6 +186,7 @@ function ContextActionRow({ action, onClose, onConfirm }) {
 		children: content
 	});
 	return /* @__PURE__ */ jsx(ItemButton, {
+		className: classNames?.item,
 		destructive: action.destructive,
 		disabled: action.disabled,
 		describedBy,

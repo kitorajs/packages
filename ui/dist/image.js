@@ -3,8 +3,8 @@ import { cn } from "./utils.js";
 import * as React from "react";
 import { ImageOffIcon, Maximize2Icon } from "lucide-react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { nextImageLoadingStatus } from "@kitora/primitives/core";
 import { loadImage } from "@kitora/primitives/dom";
+import { nextImageLoadingStatus } from "@kitora/primitives/core";
 //#region src/image.tsx
 const FIT_CLASS = {
 	cover: "object-cover",

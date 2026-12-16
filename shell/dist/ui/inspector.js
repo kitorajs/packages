@@ -3,6 +3,7 @@ import { useShell } from "../react/context.js";
 import { HEADER_ICON_BUTTON } from "./header.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { X } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 //#region src/ui/inspector.tsx
@@ -26,8 +27,12 @@ function InspectorHeader({ children, className }) {
 }
 /** The inspector's heading (an `h2`), inside `Inspector.Header`. */
 function InspectorTitle({ children, className }) {
-	return /* @__PURE__ */ jsx("h2", {
-		className: cn("min-w-0 flex-1 truncate text-[13px] font-semibold", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: (props) => /* @__PURE__ */ jsx("h2", {
+			...props,
+			children: props.children
+		}),
+		className: cn("flex-1 text-[13px] font-semibold", className),
 		children
 	});
 }
@@ -62,8 +67,9 @@ function InspectorFooter({ children, className }) {
 function InspectorField({ label, children, className }) {
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("grid grid-cols-[96px_1fr] items-center gap-2 py-1 text-[13px]", className),
-		children: [/* @__PURE__ */ jsx("dt", {
-			className: "truncate text-muted-foreground",
+		children: [/* @__PURE__ */ jsx(TruncatedText, {
+			render: /* @__PURE__ */ jsx("dt", {}),
+			className: "text-muted-foreground",
 			children: label
 		}), /* @__PURE__ */ jsx("dd", {
 			className: "min-w-0",

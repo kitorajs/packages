@@ -5,6 +5,7 @@ import { Input } from "@kitora/ui/input";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Check, Search } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/filters/controls/select-control.tsx
 /** A single-choice list for a filter value, with ↑/↓ and Enter; a pick commits at once. */
 function SelectControl({ value, onChange, onCommit, options, searchable }) {
@@ -69,8 +70,9 @@ function SelectControl({ value, onChange, onCommit, options, searchable }) {
 					className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-start text-xs hover:bg-accent", isActive && "bg-accent", isSelected && !isActive && "bg-accent/50"),
 					children: [
 						Icon && /* @__PURE__ */ jsx(Icon, { className: "size-3" }),
-						/* @__PURE__ */ jsx("span", {
-							className: "flex-1 truncate",
+						/* @__PURE__ */ jsx(TruncatedText, {
+							className: "flex-1",
+							side: "inline-end",
 							children: opt.label
 						}),
 						isSelected && /* @__PURE__ */ jsx(Check, { className: "size-2.5" })

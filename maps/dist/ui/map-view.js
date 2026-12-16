@@ -4,6 +4,7 @@ import { MapPopup, useMapActions } from "../react/parts.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Compass, Loader2, Minus, Plus, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/map-view.tsx
 /** Tailwind for the engine's own chrome (attribution, canvas focus ring), so it matches light and dark. */
 const MAP_CHROME_CLASS = /* @__PURE__ */ cn("bg-muted text-[13px]", "[&_.maplibregl-canvas]:outline-none [&_.maplibregl-canvas:focus-visible]:ring-2 [&_.maplibregl-canvas:focus-visible]:ring-ring [&_.maplibregl-canvas:focus-visible]:ring-inset", "[&_.maplibregl-ctrl-attrib]:!bg-background/80 [&_.maplibregl-ctrl-attrib]:text-[10px] [&_.maplibregl-ctrl-attrib]:text-muted-foreground [&_.maplibregl-ctrl-attrib_*]:!text-muted-foreground", "dark:[&_.maplibregl-ctrl-attrib-button]:invert");
@@ -66,15 +67,17 @@ function MapControls({ buttons = ALL_CONTROLS, extra, className, classNames }) {
 		role: "group",
 		"aria-label": "Map controls",
 		"data-state": status,
-		children: [buttons.map((b) => /* @__PURE__ */ jsx("button", {
-			type: "button",
-			className: cn(controlBtn, classNames?.button),
-			onClick: spec[b].run,
-			disabled: off,
-			"aria-label": spec[b].label,
-			title: spec[b].label,
-			"data-control": b,
-			children: spec[b].icon
+		children: [buttons.map((b) => /* @__PURE__ */ jsx(IconName, {
+			label: spec[b].label,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				className: cn(controlBtn, classNames?.button),
+				onClick: spec[b].run,
+				disabled: off,
+				"aria-label": spec[b].label,
+				"data-control": b,
+				children: spec[b].icon
+			})
 		}, b)), extra]
 	});
 }
@@ -110,19 +113,21 @@ function MapPin$1({ tone = "primary", label, selected = false, onClick, onHover,
 		"data-selected": selected ? "" : void 0,
 		children: body
 	});
-	return /* @__PURE__ */ jsx("button", {
-		type: "button",
-		"aria-label": label,
-		"aria-pressed": selected,
-		title: label,
-		onClick,
-		onMouseEnter: () => onHover?.(true),
-		onMouseLeave: () => onHover?.(false),
-		onFocus: () => onHover?.(true),
-		onBlur: () => onHover?.(false),
-		"data-selected": selected ? "" : void 0,
-		className: cn(cls, "cursor-pointer rounded-sm hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-[selected]:hover:scale-125"),
-		children: body
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			"aria-label": label,
+			"aria-pressed": selected,
+			onClick,
+			onMouseEnter: () => onHover?.(true),
+			onMouseLeave: () => onHover?.(false),
+			onFocus: () => onHover?.(true),
+			onBlur: () => onHover?.(false),
+			"data-selected": selected ? "" : void 0,
+			className: cn(cls, "cursor-pointer rounded-sm hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-[selected]:hover:scale-125"),
+			children: body
+		})
 	});
 }
 /** Bubble diameter in px: grows with the log of the count so 5 and 500 both read. */
@@ -132,19 +137,21 @@ function clusterSize(count) {
 /** A counted cluster bubble; clicking zooms in (pass the cluster render context's `expand`). */
 function ClusterBubble({ count, onClick, tone = "primary", className }) {
 	const size = clusterSize(count);
-	return /* @__PURE__ */ jsx("button", {
-		type: "button",
-		onClick,
-		"aria-label": `${count} places here, zoom in`,
-		title: `${count} places, zoom in`,
-		style: {
-			width: size,
-			height: size
-		},
-		className: cn("grid cursor-pointer place-items-center rounded-full border-2 border-white bg-current text-[11px] font-semibold tabular-nums shadow-[0_0_0_4px_color-mix(in_oklab,currentColor_25%,transparent),0_1px_3px_rgb(0_0_0/0.3)] transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", PIN_FILL[tone], className),
-		children: /* @__PURE__ */ jsx("span", {
-			className: "text-white",
-			children: count
+	return /* @__PURE__ */ jsx(IconName, {
+		label: `${count} places, zoom in`,
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick,
+			"aria-label": `${count} places here, zoom in`,
+			style: {
+				width: size,
+				height: size
+			},
+			className: cn("grid cursor-pointer place-items-center rounded-full border-2 border-white bg-current text-[11px] font-semibold tabular-nums shadow-[0_0_0_4px_color-mix(in_oklab,currentColor_25%,transparent),0_1px_3px_rgb(0_0_0/0.3)] transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", PIN_FILL[tone], className),
+			children: /* @__PURE__ */ jsx("span", {
+				className: "text-white",
+				children: count
+			})
 		})
 	});
 }

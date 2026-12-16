@@ -697,6 +697,7 @@ function slotDeclarations(language, scheme) {
 		v("card-footer-rule", DIALOG_FOOTER[card.footer].rule),
 		v("card-elevated-shadow", CARD_ELEVATED_SHADOW[card.elevated]),
 		v("card-edge-hover", paint(card.hoverEdge[scheme])),
+		v("card-bg-hover", paint(card.hoverSurface[scheme])),
 		v("card-kit-radius", card.kits === "slot" ? corner(card.corner) : "initial"),
 		v("card-kit-bg", card.kits === "slot" ? paint(card.surface[scheme]) : "initial"),
 		v("card-kit-edge", card.kits === "slot" ? paint(card.edge[scheme]) : "initial"),

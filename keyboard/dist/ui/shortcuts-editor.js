@@ -12,6 +12,7 @@ import { ICONS } from "./icons.js";
 import { useId, useMemo, useRef, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kitora/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@kitora/ui/table";
 //#region src/ui/shortcuts-editor.tsx
@@ -143,16 +144,18 @@ function ShortcutsEditor({ className, exportFileName = "keybindings.json" }) {
 							"data-kb-editor-search": ""
 						})] })
 					}),
-					/* @__PURE__ */ jsxs("button", {
-						type: "button",
-						className: TOOL_BUTTON,
-						"aria-pressed": keysMode,
-						title: "Search by pressing keys",
-						onClick: () => {
-							setKeysMode((value) => !value);
-							setRecordedSearch("");
-						},
-						children: [ICONS.keyboard, "Record keys"]
+					/* @__PURE__ */ jsx(IconName, {
+						label: "Search by pressing keys",
+						children: /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							className: TOOL_BUTTON,
+							"aria-pressed": keysMode,
+							onClick: () => {
+								setKeysMode((value) => !value);
+								setRecordedSearch("");
+							},
+							children: [ICONS.keyboard, "Record keys"]
+						})
 					}),
 					keysMode && recordedSearch ? /* @__PURE__ */ jsx("button", {
 						type: "button",
@@ -351,11 +354,14 @@ function EditorRowView({ row, index, selected, editing, characterKeys, onSelect,
 					children: [/* @__PURE__ */ jsx("span", {
 						className: cn(character && !characterKeys && "line-through opacity-50"),
 						children: /* @__PURE__ */ jsx(ProviderKbd, { binding: row.keyText })
-					}), character && !characterKeys ? /* @__PURE__ */ jsx("span", {
-						"data-kb-character-off": "",
-						className: "text-[11px] text-muted-foreground",
-						title: "Single-key shortcuts are off; add a modifier to keep this one",
-						children: "off"
+					}), character && !characterKeys ? /* @__PURE__ */ jsx(IconName, {
+						label: "Single-key shortcuts are off; add a modifier to keep this one",
+						hint: true,
+						children: /* @__PURE__ */ jsx("span", {
+							"data-kb-character-off": "",
+							className: "text-[11px] text-muted-foreground",
+							children: "off"
+						})
 					}) : null]
 				}) : /* @__PURE__ */ jsx("span", {
 					className: "text-muted-foreground",
@@ -383,60 +389,72 @@ function EditorRowView({ row, index, selected, editing, characterKeys, onSelect,
 				children: /* @__PURE__ */ jsxs("div", {
 					className: cn("inline-flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100", selected && "opacity-100"),
 					children: [
-						/* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Change keybinding of ${row.title}`,
-							title: "Change keybinding (Enter)",
-							onClick: () => onEdit("rebind"),
-							children: ICONS.edit
+						/* @__PURE__ */ jsx(IconName, {
+							label: "Change keybinding (Enter)",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Change keybinding of ${row.title}`,
+								onClick: () => onEdit("rebind"),
+								children: ICONS.edit
+							})
 						}),
-						/* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Add keybinding to ${row.title}`,
-							title: "Add keybinding",
-							onClick: () => onEdit("add"),
-							children: ICONS.plus
+						/* @__PURE__ */ jsx(IconName, {
+							label: "Add keybinding",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Add keybinding to ${row.title}`,
+								onClick: () => onEdit("add"),
+								children: ICONS.plus
+							})
 						}),
-						character ? /* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Add Alt to the keybinding of ${row.title}`,
-							title: `Add Alt so it is not a single-key shortcut`,
-							onClick: onAddModifier,
-							"data-kb-add-modifier": "",
-							children: ICONS.modifier
+						character ? /* @__PURE__ */ jsx(IconName, {
+							label: `Add Alt so it is not a single-key shortcut`,
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Add Alt to the keybinding of ${row.title}`,
+								onClick: onAddModifier,
+								"data-kb-add-modifier": "",
+								children: ICONS.modifier
+							})
 						}) : null,
-						row.rule && row.when !== "(function)" ? /* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Change when of ${row.title}`,
-							title: "Change when expression",
-							onClick: () => onEdit("when"),
-							children: ICONS.when
+						row.rule && row.when !== "(function)" ? /* @__PURE__ */ jsx(IconName, {
+							label: "Change when expression",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Change when of ${row.title}`,
+								onClick: () => onEdit("when"),
+								children: ICONS.when
+							})
 						}) : null,
-						row.rule ? /* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Remove keybinding of ${row.title}`,
-							title: "Remove keybinding (Delete)",
-							onClick: onRemove,
-							children: ICONS.trash
+						row.rule ? /* @__PURE__ */ jsx(IconName, {
+							label: "Remove keybinding (Delete)",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Remove keybinding of ${row.title}`,
+								onClick: onRemove,
+								children: ICONS.trash
+							})
 						}) : null,
-						row.modified ? /* @__PURE__ */ jsx("button", {
-							type: "button",
-							tabIndex: -1,
-							className: ICON_BUTTON,
-							"aria-label": `Reset ${row.title}`,
-							title: "Reset to default",
-							onClick: onReset,
-							children: ICONS.reset
+						row.modified ? /* @__PURE__ */ jsx(IconName, {
+							label: "Reset to default",
+							children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								tabIndex: -1,
+								className: ICON_BUTTON,
+								"aria-label": `Reset ${row.title}`,
+								onClick: onReset,
+								children: ICONS.reset
+							})
 						}) : null
 					]
 				})
@@ -463,7 +481,6 @@ function EditorRowView({ row, index, selected, editing, characterKeys, onSelect,
 function SourceBadge({ layer, name }) {
 	return /* @__PURE__ */ jsxs("span", {
 		className: cn("inline-flex h-[18px] items-center rounded border px-1.5 text-[11px]", layer === "user" ? "border-primary/40 bg-primary/10 text-foreground" : layer === "plugin" ? "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300" : "text-muted-foreground"),
-		title: name ?? void 0,
 		children: [SOURCE_LABEL[layer], name ? /* @__PURE__ */ jsxs("span", {
 			className: "ml-1",
 			children: ["· ", name]

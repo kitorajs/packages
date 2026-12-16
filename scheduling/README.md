@@ -7,7 +7,7 @@ Kitora's scheduling kit: an event calendar (month, week, day, agenda, resource t
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/scheduling" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/scheduling" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/scheduling` | 90.0 kB |
+| `@kitora/scheduling` | 90.0 kB (+ 25.4 kB loaded on demand) |
 | `@kitora/scheduling/core` | 9.4 kB |
 | `@kitora/scheduling/dom` | 2.0 kB |
 | `@kitora/scheduling/react` | 16.6 kB |
-| `@kitora/scheduling/ui` | 89.5 kB |
+| `@kitora/scheduling/ui` | 89.5 kB (+ 25.4 kB loaded on demand) |
 
 ## Example
 

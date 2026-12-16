@@ -1,6 +1,7 @@
 import { RenderShellLink } from "../react/link.js";
 import "../react/index.js";
 import { MouseEvent, ReactNode } from "react";
+import { TruncatedLines } from "@kitora/ui/truncate";
 //#region src/ui/page.d.ts
 /** Width caps for the page header and body. */
 export declare const PAGE_WIDTHS: readonly ["full", "wide", "narrow"];
@@ -28,8 +29,16 @@ declare function PageHeading({ children, actions, className }: PartProps & {
   /** Buttons on the right of the title. */
   readonly actions?: ReactNode;
 }): import("react/jsx-runtime").JSX.Element;
-/** The page's `h1`. */
-declare function PageTitle({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
+/**
+ * The page's `h1`. It wraps by default (a record's name a person typed can be long, and the page is often the only place
+ * it shows whole), breaking a name without spaces anywhere rather than running out of the row. `lines` cuts it instead:
+ * 1 to one line with an ellipsis, 2 to 6 to that many lines, the whole title then in Kitora's tooltip on hover and
+ * keyboard focus (`TruncatedText`).
+ */
+declare function PageTitle({ children, className, lines }: PartProps & {
+  /** Cut the title to this many lines (1 to 6) with the whole text in a tooltip. Unset, the title wraps. */
+  readonly lines?: TruncatedLines;
+}): import("react/jsx-runtime").JSX.Element;
 /** The muted line under the title. */
 declare function PageDescription({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
 /** The page's content under the header, padded and width-capped; `flush` drops the padding and keeps the cap. */
@@ -106,6 +115,11 @@ export interface ShellPageProps {
   readonly kicker?: ReactNode;
   /** A muted line under the title. */
   readonly description?: ReactNode;
+  /**
+   * Cut the title to this many lines (1 to 6), the whole title then in Kitora's tooltip on hover and keyboard focus.
+   * Unset, the title wraps onto as many lines as it needs. @default undefined
+   */
+  readonly titleLines?: TruncatedLines;
   /** Buttons on the right of the title. */
   readonly actions?: ReactNode;
   /** `PageTabs` under the title. */
@@ -122,6 +136,6 @@ export interface ShellPageProps {
   readonly classNames?: Partial<Record<"root" | "header" | "kicker" | "title" | "description" | "body", string>>;
 }
 /** The preset page: header and body. The title is the page's `h1`. */
-export declare function ShellPage({ title, kicker, description, actions, tabs, children, maxWidth, flush, className, classNames }: ShellPageProps): import("react/jsx-runtime").JSX.Element;
+export declare function ShellPage({ title, kicker, description, titleLines, actions, tabs, children, maxWidth, flush, className, classNames }: ShellPageProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export {};

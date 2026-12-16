@@ -7,7 +7,7 @@ Kitora's headless, adapter-driven task lists: provider, list and kanban boards w
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/task-list" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/task-list" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,7 +28,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/task-list` | 174.2 kB (+ 14.7 kB loaded on demand) |
+| `@kitora/task-list` | 174.2 kB (+ 19.0 kB loaded on demand) |
 
 ## Example
 

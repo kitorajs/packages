@@ -260,6 +260,10 @@ const KITORA_LANGUAGE = {
 					alpha: .2
 				}
 			},
+			hoverSurface: {
+				light: { token: "accent" },
+				dark: { token: "accent" }
+			},
 			kits: "kit"
 		},
 		badge: {

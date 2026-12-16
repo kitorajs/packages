@@ -511,6 +511,11 @@ export interface CardSlot {
   readonly elevated: Elevation;
   /** An interactive card's edge under the pointer, per scheme (a hover affordance, so no 3:1 is required of it). */
   readonly hoverEdge: PerScheme<Fill>;
+  /**
+   * A choice card's fill under the pointer when it is enabled and not chosen, per scheme (`@kitora/ui`'s radio and
+   * checkbox cards; written as `--dk-card-bg-hover`). A hover affordance, so no contrast ratio is required of it.
+   */
+  readonly hoverSurface: PerScheme<Fill>;
   /** Whether the kits' own cards (the upload kit's queue, library, player and viewer panels and its media tiles) take this slot's corner, fill and edge (`slot`) or keep their own (`kit`). */
   readonly kits: KitFollow;
 }
@@ -1128,6 +1133,7 @@ export declare const SLOT_SCHEMA: {
     readonly footer: Check;
     readonly elevated: Check;
     readonly hoverEdge: Check;
+    readonly hoverSurface: Check;
     readonly kits: Check;
   };
   readonly badge: {

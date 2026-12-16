@@ -104,6 +104,15 @@ export type ContextualHelpPanelProps = Omit<Popover.Popup.Props, "children"> & P
   children?: React.ReactNode | (() => React.ReactNode);
   /** Classes on the close button. */
   closeClassName?: string;
+  /**
+   * Where focus goes when the panel opens. By default the panel itself, which its title names: the panel opens at its
+   * top (a panel taller than its room would otherwise scroll down to its first link and cut its title off), a screen
+   * reader reads the title, and Tab moves on to the close button and the links. `true` is the popover's default (the
+   * first of those when it shows without scrolling the panel, else the panel), `false` leaves focus on the trigger, a ref
+   * or a function picks an element (as on `Popover`).
+   * @default the panel
+   */
+  initialFocus?: Popover.Popup.Props["initialFocus"];
 };
 /** The loading state: skeleton lines, announced once. */
 declare function ContextualHelpLoading(): import("react/jsx-runtime").JSX.Element;
@@ -141,7 +150,7 @@ declare function ContextualHelpLink({ href, external, className, children, ...pr
 declare function ContextualHelpFooter({ className, ...props }: React.ComponentProps<"div">): import("react/jsx-runtime").JSX.Element;
 /** A button that closes the panel (`render` your own element). */
 declare function ContextualHelpClose(props: Popover.Close.Props): import("react/jsx-runtime").JSX.Element;
-export type ContextualHelpProps = Omit<ContextualHelpRootProps, "children"> & Pick<ContextualHelpTriggerProps, "icon" | "size" | "openOnHover" | "delay" | "closeDelay"> & Pick<ContextualHelpPanelProps, "side" | "align" | "sideOffset" | "alignOffset" | "width" | "maxHeight" | "arrow" | "closeButton" | "container"> & PositionerPassthrough<Popover.Positioner.Props> & {
+export type ContextualHelpProps = Omit<ContextualHelpRootProps, "children"> & Pick<ContextualHelpTriggerProps, "icon" | "size" | "openOnHover" | "delay" | "closeDelay"> & Pick<ContextualHelpPanelProps, "side" | "align" | "sideOffset" | "alignOffset" | "width" | "maxHeight" | "arrow" | "closeButton" | "container" | "initialFocus"> & PositionerPassthrough<Popover.Positioner.Props> & {
   /** The trigger's accessible name ("About Bucket"); required for the default icon button. Pass a translated string. */
   label: string;
   /** The panel's heading; it names the panel. */

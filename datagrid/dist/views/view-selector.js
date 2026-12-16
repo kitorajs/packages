@@ -2,6 +2,7 @@
 import { useDataGridUI } from "../ui-provider.js";
 import { DataGridKeyHint } from "../keyboard/key-hint.js";
 import { DATAGRID_COMMANDS } from "../keyboard/commands.js";
+import { DataGridHint } from "../ui/hint.js";
 import { SaveViewDialog } from "./save-view-dialog.js";
 import { useSavedViews } from "./use-saved-views.js";
 import * as React from "react";
@@ -106,10 +107,16 @@ function DataGridViewSelector({ scope, storage, builtinViews, applyDefaultOnMoun
 					className: "max-w-[10rem] truncate",
 					children: activeView?.name ?? ALL_LABEL
 				}),
-				modified && /* @__PURE__ */ jsx("span", {
-					className: "inline-block size-1.5 rounded-full bg-primary",
-					title: "Unsaved changes"
-				}),
+				modified && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DataGridHint, {
+					label: "Unsaved changes",
+					children: /* @__PURE__ */ jsx("span", {
+						"aria-hidden": true,
+						className: "inline-block size-1.5 rounded-full bg-primary"
+					})
+				}), /* @__PURE__ */ jsx("span", {
+					className: "sr-only",
+					children: ", unsaved changes"
+				})] }),
 				showShortcut && /* @__PURE__ */ jsx(DataGridKeyHint, {
 					command: DATAGRID_COMMANDS.openViews,
 					fallback: "v",

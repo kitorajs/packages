@@ -48,6 +48,11 @@ function cardColumns(p) {
 	const n = numProp(p, "columns");
 	return CARD_COLUMN_COUNTS.find((c) => c === n);
 }
+/** `props.descriptionLines` of a cards widget, when it is 1, 2 or 3 (anything else: descriptions wrap in full). */
+function cardDescriptionLines(p) {
+	const n = numProp(p, "descriptionLines");
+	return n === 1 || n === 2 || n === 3 ? n : void 0;
+}
 /** HTML input types a plain text widget renders, by model type. */
 const TEXT_INPUT_TYPES = [
 	"text",
@@ -285,7 +290,8 @@ function RadioCardsWidget(w) {
 		description: w.description,
 		span: w.span,
 		options: w.options,
-		columns: cardColumns(w.props)
+		columns: cardColumns(w.props),
+		descriptionLines: cardDescriptionLines(w.props)
 	});
 }
 function CheckboxCardsWidget(w) {
@@ -296,7 +302,8 @@ function CheckboxCardsWidget(w) {
 		description: w.description,
 		span: w.span,
 		options: w.options,
-		columns: cardColumns(w.props)
+		columns: cardColumns(w.props),
+		descriptionLines: cardDescriptionLines(w.props)
 	});
 }
 function SegmentedWidget(w) {

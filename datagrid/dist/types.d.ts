@@ -59,6 +59,13 @@ export interface ColumnMeta<TRow = unknown> {
   className?: string;
   align?: ColumnAlign;
   label?: string;
+  /**
+   * What the column means, a sentence or two ("Where the job keeps its files"). The header shows it in Kitora's tooltip on
+   * pointer hover and on keyboard focus of its label (the sort button; a column that does not sort gets a focusable label),
+   * names it in `aria-describedby` so a screen reader reads it with the header, and the column menu shows it at its top
+   * (the way to read it on touch). The columns panel shows it under the column's name. Text or a node.
+   */
+  description?: React.ReactNode;
   sortFieldId?: string;
   filterFieldId?: string;
   hideable?: boolean;
@@ -129,8 +136,8 @@ export type ColumnHeader = string | (() => ReactNode);
  * A header that spans several columns (`columnGroups` on `DataGrid` / `DataGridVirtual`), MUI's
  * `columnGroupingModel` shape: `children` are column ids (leaves) or nested groups. `columns` stays a flat list,
  * so column order, visibility, sizes, pinning, saved views, CSV export and bulk edit are unchanged; each group
- * cell spans its visible, contiguous leaves. `description` becomes the group cell's tooltip and
- * `aria-description`. `Id` narrows the leaves to the grid's column ids (see `defineColumnGroups`).
+ * cell spans its visible, contiguous leaves. `description` shows as the group label's tooltip on hover and keyboard
+ * focus (the label becomes a tab stop) and is named in the cell's `aria-describedby`, like a column's `meta.description`. `Id` narrows the leaves to the grid's column ids (see `defineColumnGroups`).
  */
 export interface DataGridColumnGroup<Id extends string = string> {
   id: string;

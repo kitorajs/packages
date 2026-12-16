@@ -4,6 +4,7 @@ import { useCharacterKeys } from "../react/a11y.js";
 import { useId } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/a11y.tsx
 /** Explains the switch; also the title of the compact form. */
 const CHARACTER_KEYS_HELP = "Shortcuts made of one letter, digit or symbol (j, ?, g i) can fire by accident, from speech input or a stray key. Turn them off here; shortcuts with Ctrl, Alt or ⌘ keep working, and you can add a modifier to any single-key shortcut in the editor.";
@@ -11,18 +12,21 @@ const CHARACTER_KEYS_HELP = "Shortcuts made of one letter, digit or symbol (j, ?
 function CharacterKeysSwitch({ className, compact = false }) {
 	const [enabled, setEnabled] = useCharacterKeys();
 	const id = useId();
-	return /* @__PURE__ */ jsxs("label", {
-		htmlFor: id,
-		title: CHARACTER_KEYS_HELP,
-		className: cn("inline-flex h-7 items-center gap-1.5 text-[12px] text-muted-foreground", className),
-		"data-kb-character-switch": enabled ? "on" : "off",
-		children: [/* @__PURE__ */ jsx("input", {
-			id,
-			type: "checkbox",
-			checked: enabled,
-			onChange: (event) => setEnabled(event.target.checked),
-			className: "size-3.5"
-		}), compact ? "Single-key shortcuts" : "Single-key shortcuts on"]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: CHARACTER_KEYS_HELP,
+		hint: true,
+		children: /* @__PURE__ */ jsxs("label", {
+			htmlFor: id,
+			className: cn("inline-flex h-7 items-center gap-1.5 text-[12px] text-muted-foreground", className),
+			"data-kb-character-switch": enabled ? "on" : "off",
+			children: [/* @__PURE__ */ jsx("input", {
+				id,
+				type: "checkbox",
+				checked: enabled,
+				onChange: (event) => setEnabled(event.target.checked),
+				className: "size-3.5"
+			}), compact ? "Single-key shortcuts" : "Single-key shortcuts on"]
+		})
 	});
 }
 /** Hidden from sight, still read: Tailwind's sr-only recipe. */

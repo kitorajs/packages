@@ -3,12 +3,14 @@ import { useDataGridUI } from "../ui-provider.js";
 import { DataGridKeyHint } from "../keyboard/key-hint.js";
 import { DATAGRID_COMMANDS } from "../keyboard/commands.js";
 import { useRowReorderDnd } from "../state/use-row-reorder-dnd.js";
+import { DataGridHint } from "./hint.js";
 import { useListNavigation } from "../keyboard/use-list-navigation.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronUp, GripVertical, Plus, X } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 //#region src/ui/data-grid-sort.tsx
 /**
@@ -156,14 +158,16 @@ function DataGridSort({ options, showShortcut = true }) {
 							className: cn("flex h-7 items-center gap-1.5 rounded-sm px-1.5 text-xs hover:bg-accent", isActive && "bg-accent"),
 							dropSide: ruleReorder.dropMark?.rowId === rule.fieldId ? ruleReorder.dropMark.side : null,
 							children: [
-								/* @__PURE__ */ jsxs("span", {
-									...ruleHandleProps(ruleReorder.handleProps(rule.fieldId), opt?.label ?? rule.fieldId),
-									className: "inline-flex w-4 shrink-0 cursor-grab items-center justify-start rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
-									title: "Drag to reorder",
-									children: [/* @__PURE__ */ jsx(GripVertical, { className: "size-2.5" }), /* @__PURE__ */ jsx("span", {
-										className: "ms-0.5 tabular-nums",
-										children: idx + 1
-									})]
+								/* @__PURE__ */ jsx(DataGridHint, {
+									label: "Drag to reorder",
+									children: /* @__PURE__ */ jsxs("span", {
+										...ruleHandleProps(ruleReorder.handleProps(rule.fieldId), opt?.label ?? rule.fieldId),
+										className: "inline-flex w-4 shrink-0 cursor-grab items-center justify-start rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
+										children: [/* @__PURE__ */ jsx(GripVertical, { className: "size-2.5" }), /* @__PURE__ */ jsx("span", {
+											className: "ms-0.5 tabular-nums",
+											children: idx + 1
+										})]
+									})
 								}),
 								active.length > 1 && /* @__PURE__ */ jsxs("span", {
 									className: "-my-1 flex flex-col",
@@ -244,8 +248,9 @@ function DataGridSort({ options, showShortcut = true }) {
 							className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-start text-xs outline-none hover:bg-accent", isActive && "bg-accent"),
 							children: [
 								/* @__PURE__ */ jsx(Plus, { className: "size-2.5 shrink-0 text-muted-foreground" }),
-								/* @__PURE__ */ jsx("span", {
-									className: "flex-1 truncate",
+								/* @__PURE__ */ jsx(TruncatedText, {
+									className: "flex-1",
+									side: "inline-end",
 									children: opt.label
 								}),
 								dirs.length > 1 && /* @__PURE__ */ jsxs("span", {

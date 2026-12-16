@@ -30,7 +30,6 @@ function DataGridSearchColumns({ columns }) {
 			size: "sm",
 			variant: "outline",
 			"aria-label": "Search columns",
-			title: "Choose which columns to search",
 			children: [
 				/* @__PURE__ */ jsx(Search, {}),
 				"Fields",

@@ -3,14 +3,17 @@ import { parseInviteEmails } from "../../core/roles.js";
 import { useTeamAdapter } from "../../react/context.js";
 import { useControllableState } from "../../react/controllable.js";
 import { useAuthAction } from "../../react/use-action.js";
-import { AuthMessage, SubmitButton } from "../parts.js";
+import { AuthField, AuthMessage, SubmitButton } from "../parts.js";
+import { authFieldProps, fieldSlots } from "../field-settings.js";
 import { RoleSelect } from "./members-table.js";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { UserPlus, X } from "lucide-react";
+import { GroupTitle } from "@kitora/form/fields";
 import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
 import { EnsureOverlayUi, Modal } from "@kitora/overlay";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/team/invite.tsx
 /** Adds the emails in `text` to `chips`, classifying each against `existing` and the chips already there. */
 function addInviteChips(chips, text, existing) {
@@ -43,7 +46,9 @@ const CHIP_TITLE = {
 };
 const DEFAULT_MAX_INVITES = 50;
 /** The inline invite form: pasted or typed emails become chips, then a role, an optional note and Send. */
-function InviteMembers({ roles, defaultRoleId, existing = [], adapter, onInvited, withMessage = true, max = DEFAULT_MAX_INVITES, className }) {
+function InviteMembers({ roles, defaultRoleId, existing = [], adapter, onInvited, withMessage = true, max = DEFAULT_MAX_INVITES, fields, className }) {
+	const emailsId = useId();
+	const noteId = useId();
 	const team = useTeamAdapter(adapter);
 	const invite = useAuthAction(team.invite);
 	const [chips, setChips] = useState([]);
@@ -105,20 +110,26 @@ function InviteMembers({ roles, defaultRoleId, existing = [], adapter, onInvited
 			}
 		},
 		children: [
-			/* @__PURE__ */ jsxs("div", {
-				className: "grid gap-1.5",
-				children: [
-					/* @__PURE__ */ jsx("label", {
-						htmlFor: "invite-emails",
-						className: "text-[12.5px] font-medium",
-						children: "Email addresses"
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex min-h-16 flex-wrap content-start items-center gap-1 rounded-md border border-input p-1.5 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/40 dark:bg-input/30",
-						children: [chips.map((chip, i) => /* @__PURE__ */ jsxs("span", {
+			/* @__PURE__ */ jsx(AuthField, {
+				id: emailsId,
+				name: "emails",
+				...authFieldProps(fields?.emails, {
+					label: "Email addresses",
+					hint: /* @__PURE__ */ jsxs(Fragment, { children: [
+						valid.length,
+						" to invite",
+						flagged ? ` · ${flagged} skipped (invalid or already a member)` : ""
+					] })
+				}),
+				classNames: { hint: "tabular-nums" },
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "flex min-h-16 flex-wrap content-start items-center gap-1 rounded-md border border-input p-1.5 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/40 dark:bg-input/30",
+					children: [chips.map((chip, i) => /* @__PURE__ */ jsx(IconName, {
+						label: CHIP_TITLE[chip.state],
+						hint: true,
+						children: /* @__PURE__ */ jsxs("span", {
 							"data-slot": "invite-chip",
 							"data-state": chip.state,
-							title: CHIP_TITLE[chip.state] || void 0,
 							className: cn("inline-flex h-6 items-center gap-1 rounded pr-0.5 pl-1.5 text-[12px]", CHIP_CLASS[chip.state]),
 							children: [
 								chip.email,
@@ -139,32 +150,27 @@ function InviteMembers({ roles, defaultRoleId, existing = [], adapter, onInvited
 									children: /* @__PURE__ */ jsx(X, { className: "size-3" })
 								})
 							]
-						}, `${chip.email}-${i}`)), /* @__PURE__ */ jsx("input", {
-							id: "invite-emails",
-							value: draft,
-							onChange: (e) => setDraft(e.target.value),
-							onKeyDown,
-							onPaste,
-							onBlur: () => commit(draft),
-							placeholder: chips.length ? "" : "name@company.com, … (paste a list)",
-							className: "h-6 min-w-[160px] flex-1 bg-transparent px-1 text-[12.5px] outline-none placeholder:text-muted-foreground/70"
-						})]
-					}),
-					/* @__PURE__ */ jsxs("p", {
-						className: "text-[12px] text-muted-foreground tabular-nums",
-						children: [
-							valid.length,
-							" to invite",
-							flagged ? ` · ${flagged} skipped (invalid or already a member)` : ""
-						]
-					})
-				]
+						})
+					}, `${chip.email}-${i}`)), /* @__PURE__ */ jsx("input", {
+						id: emailsId,
+						"aria-describedby": `${emailsId}-hint`,
+						value: draft,
+						onChange: (e) => setDraft(e.target.value),
+						onKeyDown,
+						onPaste,
+						onBlur: () => commit(draft),
+						placeholder: chips.length ? "" : fields?.emails?.placeholder ?? "name@company.com, … (paste a list)",
+						className: "h-6 min-w-[160px] flex-1 bg-transparent px-1 text-[12.5px] outline-none placeholder:text-muted-foreground/70"
+					})]
+				})
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "text-[12.5px] font-medium",
-					children: "Role"
+				children: [/* @__PURE__ */ jsx(GroupTitle, {
+					name: "role",
+					label: fields?.role?.label ?? "Role",
+					...fieldSlots(fields?.role),
+					className: "text-[12.5px] font-medium"
 				}), /* @__PURE__ */ jsx(RoleSelect, {
 					label: "Invite as",
 					roles,
@@ -172,22 +178,22 @@ function InviteMembers({ roles, defaultRoleId, existing = [], adapter, onInvited
 					onValueChange: setRoleId
 				})]
 			}),
-			withMessage ? /* @__PURE__ */ jsxs("div", {
-				className: "grid gap-1.5",
-				children: [/* @__PURE__ */ jsxs("label", {
-					htmlFor: "invite-note",
-					className: "text-[12.5px] font-medium",
-					children: ["Personal note ", /* @__PURE__ */ jsx("span", {
-						className: "font-normal text-muted-foreground",
-						children: "(optional)"
-					})]
-				}), /* @__PURE__ */ jsx("textarea", {
-					id: "invite-note",
+			withMessage ? /* @__PURE__ */ jsx(AuthField, {
+				id: noteId,
+				name: "note",
+				...authFieldProps(fields?.note, { label: /* @__PURE__ */ jsxs(Fragment, { children: ["Personal note ", /* @__PURE__ */ jsx("span", {
+					className: "font-normal text-muted-foreground",
+					children: "(optional)"
+				})] }) }),
+				children: /* @__PURE__ */ jsx("textarea", {
+					id: noteId,
+					placeholder: fields?.note?.placeholder,
+					"aria-describedby": fields?.note?.description ? `${noteId}-hint` : void 0,
 					value: message,
 					onChange: (e) => setMessage(e.target.value),
 					rows: 2,
 					className: "resize-none rounded-md border border-input bg-transparent px-2.5 py-1.5 text-[12.5px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 dark:bg-input/30"
-				})]
+				})
 			}) : null,
 			invite.message ? /* @__PURE__ */ jsx(AuthMessage, { children: invite.message }) : null,
 			sent !== null ? /* @__PURE__ */ jsx(AuthMessage, {

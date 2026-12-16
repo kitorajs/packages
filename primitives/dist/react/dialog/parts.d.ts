@@ -108,7 +108,8 @@ export interface PopupFocusProps {
   /**
    * What to focus when the dialog opens: `false` nothing; `true` the first tab stop; an element (a ref); or a
    * function of how it was opened that returns an element, `true` for the default, or `false` for nothing.
-   * Default: the popup itself when opened by touch (no on-screen keyboard), else the first tab stop.
+   * Default: the popup itself when opened by touch (no on-screen keyboard), else the first tab stop, unless that tab stop
+   * would only show once the dialog scrolls inside itself: then the popup, so a tall dialog opens at its top (its title).
    */
   initialFocus?: InitialFocusProp | undefined;
   /**

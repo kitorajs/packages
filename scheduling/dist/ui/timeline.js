@@ -12,6 +12,7 @@ import { directionOf } from "@kitora/keyboard/roving";
 import { Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/timeline.tsx
 const LANE_PX = 26;
 const ROW_PAD_PX = 6;
@@ -316,33 +317,35 @@ function ResourceTimeline(props) {
 											top: ROW_PAD_PX + bar.lane * LANE_PX,
 											height: 22
 										},
-										children: [/* @__PURE__ */ jsx("button", {
-											type: "button",
-											"data-sched-event": o.key,
-											"aria-label": `${eventLabel(o, fmt)}, ${resource.title}`,
-											title: o.event.title,
-											"aria-pressed": selected,
-											onPointerDown: (e) => startMove(e, o, "move"),
-											onClick: () => click(o),
-											onKeyDown: (e) => handleEventKey(e, o, {
-												minutes: snapMinutes,
-												vertical: false
-											}, props) && e.preventDefault(),
-											className: cn("flex size-full items-center gap-1 px-1.5 text-start text-[12px] leading-none", FOCUS_RING, can && "cursor-grab"),
-											children: renderEvent ? renderEvent(o) : /* @__PURE__ */ jsxs(Fragment, { children: [
-												width >= NARROW_BAR_PX ? /* @__PURE__ */ jsx("span", {
-													className: "truncate font-medium",
-													children: o.event.title
-												}) : null,
-												o.recurring && width >= NARROW_BAR_PX ? /* @__PURE__ */ jsx(Repeat, {
-													className: "size-2.5 shrink-0 opacity-60",
-													"aria-hidden": true
-												}) : null,
-												width >= TIMED_BAR_PX ? /* @__PURE__ */ jsx("span", {
-													className: "shrink-0 text-[11px] opacity-70 tabular-nums",
-													children: fmt.time(o.start)
-												}) : null
-											] })
+										children: [/* @__PURE__ */ jsx(IconName, {
+											label: o.event.title,
+											children: /* @__PURE__ */ jsx("button", {
+												type: "button",
+												"data-sched-event": o.key,
+												"aria-label": `${eventLabel(o, fmt)}, ${resource.title}`,
+												"aria-pressed": selected,
+												onPointerDown: (e) => startMove(e, o, "move"),
+												onClick: () => click(o),
+												onKeyDown: (e) => handleEventKey(e, o, {
+													minutes: snapMinutes,
+													vertical: false
+												}, props) && e.preventDefault(),
+												className: cn("flex size-full items-center gap-1 px-1.5 text-start text-[12px] leading-none", FOCUS_RING, can && "cursor-grab"),
+												children: renderEvent ? renderEvent(o) : /* @__PURE__ */ jsxs(Fragment, { children: [
+													width >= NARROW_BAR_PX ? /* @__PURE__ */ jsx("span", {
+														className: "truncate font-medium",
+														children: o.event.title
+													}) : null,
+													o.recurring && width >= NARROW_BAR_PX ? /* @__PURE__ */ jsx(Repeat, {
+														className: "size-2.5 shrink-0 opacity-60",
+														"aria-hidden": true
+													}) : null,
+													width >= TIMED_BAR_PX ? /* @__PURE__ */ jsx("span", {
+														className: "shrink-0 text-[11px] opacity-70 tabular-nums",
+														children: fmt.time(o.start)
+													}) : null
+												] })
+											})
 										}), can ? /* @__PURE__ */ jsx("div", {
 											className: "absolute inset-y-0 end-0 w-1.5 cursor-ew-resize",
 											onPointerDown: (e) => startMove(e, o, "resize-end"),

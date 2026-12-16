@@ -2,7 +2,7 @@ import { FieldHelp, FieldNode, Json, JsonObject } from "../core/model/types.js";
 import { ValueKind } from "../core/value-types.js";
 import "../core/index.js";
 import { ColCount, Responsive, Span } from "../fields/layout-model.js";
-import { SelectOption } from "../fields/fields.js";
+import { ChoiceOption } from "../fields/choice.js";
 import "../fields/index.js";
 import { ComponentType, ReactNode } from "react";
 //#region src/auto/registry.d.ts
@@ -24,8 +24,11 @@ export interface WidgetProps {
   labelEnd?: ReactNode;
   /** The field's resolved placeholder. */
   placeholder?: string;
-  /** Static, computed (from the record) or loaded (resource) options. */
-  options: SelectOption[];
+  /**
+   * Static, computed (from the record) or loaded (resource) options, their texts resolved: value and label, and from a
+   * definition's option also `disabled`, `description`, `meta` and `help` (the cards widgets draw them).
+   */
+  options: ChoiceOption[];
   /** `node.props` (JSON only), e.g. `{ rows: 4 }`. */
   props: JsonObject;
   /** Grid columns the field spans in the form layout. */

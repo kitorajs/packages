@@ -16,6 +16,7 @@
 @import "@kitora/ui/tailwind/select.css";
 @import "@kitora/ui/tailwind/textarea.css";
 @import "@kitora/ui/tailwind/toolbar.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @import "@kitora/upload/tailwind.css";
 @source "./dist";

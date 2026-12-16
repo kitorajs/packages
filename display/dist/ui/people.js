@@ -3,6 +3,7 @@ import { initials, splitOverflow } from "../core/people.js";
 import { useDisplayAdapters } from "../react/adapters.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 //#region src/ui/people.tsx
@@ -87,12 +88,15 @@ function PersonAvatar({ name, src, presence, size = "md", shape = "circle", ring
 }
 /** A presence dot with its spoken label. */
 function PresenceDot({ presence, className }) {
-	return /* @__PURE__ */ jsx("span", {
-		className: cn("inline-block size-2 rounded-full ring-2 ring-background", PRESENCE_CLASS[presence], className),
-		role: "img",
-		"aria-label": PRESENCE_LABEL[presence],
-		title: PRESENCE_LABEL[presence],
-		"data-presence": presence
+	return /* @__PURE__ */ jsx(IconName, {
+		label: PRESENCE_LABEL[presence],
+		hint: true,
+		children: /* @__PURE__ */ jsx("span", {
+			className: cn("inline-block size-2 rounded-full ring-2 ring-background", PRESENCE_CLASS[presence], className),
+			role: "img",
+			"aria-label": PRESENCE_LABEL[presence],
+			"data-presence": presence
+		})
 	});
 }
 const OVERLAP = {

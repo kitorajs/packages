@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/ui" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/ui" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,13 +36,16 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/menu-styles` | 1.4 kB |
 | `@kitora/ui/portal-container` | 1.2 kB |
 | `@kitora/ui/defaults` | 0.7 kB |
+| `@kitora/ui/icon-name` | 1.2 kB (+ 35.9 kB loaded on demand) |
+| `@kitora/ui/icon-name-tooltip` | 0.1 kB |
+| `@kitora/ui/choice-card-clamp` | 0.1 kB |
 | `@kitora/ui/accordion` | 17.8 kB |
 | `@kitora/ui/affix` | 17.7 kB |
 | `@kitora/ui/alert` | 10.1 kB |
 | `@kitora/ui/alert-dialog` | 29.2 kB |
 | `@kitora/ui/api-key-card` | 16.7 kB |
 | `@kitora/ui/aspect-ratio` | 9.4 kB |
-| `@kitora/ui/attachment` | 15.0 kB |
+| `@kitora/ui/attachment` | 15.0 kB (+ 25.6 kB loaded on demand) |
 | `@kitora/ui/autocomplete` | 53.7 kB |
 | `@kitora/ui/avatar` | 13.6 kB |
 | `@kitora/ui/badge` | 11.9 kB |
@@ -53,7 +56,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/card` | 12.0 kB |
 | `@kitora/ui/checkbox` | 17.1 kB |
 | `@kitora/ui/checkbox-group` | 13.3 kB |
-| `@kitora/ui/choice-card` | 22.9 kB |
+| `@kitora/ui/choice-card` | 22.9 kB (+ 26.5 kB loaded on demand) |
 | `@kitora/ui/close-button` | 41.2 kB |
 | `@kitora/ui/collapsible` | 14.3 kB |
 | `@kitora/ui/combobox` | 56.4 kB |
@@ -71,7 +74,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/hero` | 12.0 kB |
 | `@kitora/ui/highlight` | 10.6 kB |
 | `@kitora/ui/hover-card` | 36.0 kB |
-| `@kitora/ui/icon-button` | 41.1 kB |
+| `@kitora/ui/icon-button` | 41.1 kB (+ 0.2 kB loaded on demand) |
 | `@kitora/ui/image` | 11.2 kB |
 | `@kitora/ui/indicator` | 12.2 kB |
 | `@kitora/ui/input` | 13.4 kB |
@@ -101,7 +104,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/rating` | 14.6 kB |
 | `@kitora/ui/scroll-area` | 17.3 kB |
 | `@kitora/ui/search-input` | 14.6 kB |
-| `@kitora/ui/secret-input` | 16.5 kB |
+| `@kitora/ui/secret-input` | 16.5 kB (+ 25.4 kB loaded on demand) |
 | `@kitora/ui/segmented-control` | 22.0 kB |
 | `@kitora/ui/select` | 63.7 kB |
 | `@kitora/ui/separator` | 11.6 kB |
@@ -120,6 +123,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/toggle-group` | 17.2 kB |
 | `@kitora/ui/toolbar` | 54.4 kB |
 | `@kitora/ui/tooltip` | 45.5 kB |
+| `@kitora/ui/truncate` | 37.6 kB |
 | `@kitora/ui/typography` | 12.3 kB |
 
 ## Example

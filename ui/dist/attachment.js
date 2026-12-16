@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { BUTTON_HIT_AREA_CLASS } from "./button.js";
+import { IconName } from "./icon-name.js";
 import { ProgressIndicator, ProgressRoot, ProgressTrack } from "./progress.js";
 import { useDefaultLocale } from "@kitora/primitives/react";
 import "react";
@@ -66,16 +67,18 @@ function Attachment({ name, size, kind, icon, variant = "card", progress, onRemo
 					children: /* @__PURE__ */ jsx("bdi", { children: sizeText })
 				})]
 			}),
-			onRemove ? /* @__PURE__ */ jsx("button", {
-				type: "button",
-				"data-slot": "attachment-remove",
-				"aria-label": removeLabel ?? `Remove ${name}`,
-				title: removeLabel ?? `Remove ${name}`,
-				onClick: onRemove,
-				className: cn("relative inline-flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", !chip && "-me-1.5", BUTTON_HIT_AREA_CLASS),
-				children: /* @__PURE__ */ jsx(X, {
-					"aria-hidden": true,
-					className: "size-3"
+			onRemove ? /* @__PURE__ */ jsx(IconName, {
+				label: removeLabel ?? `Remove ${name}`,
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					"data-slot": "attachment-remove",
+					"aria-label": removeLabel ?? `Remove ${name}`,
+					onClick: onRemove,
+					className: cn("relative inline-flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", !chip && "-me-1.5", BUTTON_HIT_AREA_CLASS),
+					children: /* @__PURE__ */ jsx(X, {
+						"aria-hidden": true,
+						className: "size-3"
+					})
 				})
 			}) : chip ? /* @__PURE__ */ jsx("span", {
 				"aria-hidden": true,

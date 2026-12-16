@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { WindowsStyles, neutralChrome } from "@kitora/windows";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@kitora/ui/context-menu";
+import { IconName } from "@kitora/ui/icon-name";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 //#region src/ui/parts.tsx
 /** Puts the dock stylesheet into the document once; React dedupes it by `href`, on the server too. */
@@ -144,26 +145,30 @@ function GroupActions({ commands, group }) {
 	const rest = commands.filter((c) => c.id !== "split-right" && c.id !== "maximize");
 	const restoring = maximize?.label.startsWith("Restore") ?? false;
 	return /* @__PURE__ */ jsxs(Fragment$1, { children: [
-		maximize && (!maximize.disabled || restoring) ? /* @__PURE__ */ jsx("button", {
-			type: "button",
-			className: "dkd-icon-button",
-			"aria-label": maximize.label,
-			"aria-pressed": restoring,
-			title: maximize.label,
-			onClick: () => maximize.run(),
-			"data-dock-action": "maximize",
-			"data-group": group.id,
-			children: /* @__PURE__ */ jsx(MaximizeGlyph, { restore: restoring })
+		maximize && (!maximize.disabled || restoring) ? /* @__PURE__ */ jsx(IconName, {
+			label: maximize.label,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				className: "dkd-icon-button",
+				"aria-label": maximize.label,
+				"aria-pressed": restoring,
+				onClick: () => maximize.run(),
+				"data-dock-action": "maximize",
+				"data-group": group.id,
+				children: /* @__PURE__ */ jsx(MaximizeGlyph, { restore: restoring })
+			})
 		}) : null,
-		split ? /* @__PURE__ */ jsx("button", {
-			type: "button",
-			className: "dkd-icon-button",
-			"aria-label": split.label,
-			title: split.label,
-			disabled: split.disabled,
-			onClick: () => split.run(),
-			"data-dock-action": split.id,
-			children: /* @__PURE__ */ jsx(SplitGlyph, {})
+		split ? /* @__PURE__ */ jsx(IconName, {
+			label: split.label,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				className: "dkd-icon-button",
+				"aria-label": split.label,
+				disabled: split.disabled,
+				onClick: () => split.run(),
+				"data-dock-action": split.id,
+				children: /* @__PURE__ */ jsx(SplitGlyph, {})
+			})
 		}) : null,
 		/* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
 			className: "dkd-icon-button",
@@ -282,24 +287,28 @@ function BorderHeader({ panel, inline, unpinned, togglePin, hide }) {
 				"data-dock-border-title": "",
 				children: panel.title
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				className: "dkd-icon-button",
-				"aria-label": unpinned ? "Keep open (pin)" : "Auto-hide (unpin)",
-				"aria-pressed": !unpinned,
-				title: unpinned ? "Keep open" : "Auto-hide",
-				onClick: togglePin,
-				"data-dock-action": "pin",
-				children: /* @__PURE__ */ jsx(PinGlyph, { pinned: !unpinned })
+			/* @__PURE__ */ jsx(IconName, {
+				label: unpinned ? "Keep open" : "Auto-hide",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					className: "dkd-icon-button",
+					"aria-label": unpinned ? "Keep open (pin)" : "Auto-hide (unpin)",
+					"aria-pressed": !unpinned,
+					onClick: togglePin,
+					"data-dock-action": "pin",
+					children: /* @__PURE__ */ jsx(PinGlyph, { pinned: !unpinned })
+				})
 			}),
-			/* @__PURE__ */ jsx("button", {
-				type: "button",
-				className: "dkd-icon-button",
-				"aria-label": "Hide",
-				title: "Hide",
-				onClick: hide,
-				"data-dock-action": "hide",
-				children: /* @__PURE__ */ jsx(CloseGlyph, {})
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Hide",
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					className: "dkd-icon-button",
+					"aria-label": "Hide",
+					onClick: hide,
+					"data-dock-action": "hide",
+					children: /* @__PURE__ */ jsx(CloseGlyph, {})
+				})
 			})
 		]
 	});

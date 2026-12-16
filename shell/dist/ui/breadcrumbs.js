@@ -4,6 +4,7 @@ import { useCrumbs } from "../react/parts.js";
 import { Fragment } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 //#region src/ui/breadcrumbs.tsx
@@ -32,16 +33,16 @@ function CrumbsLink({ href, children, className, onClick, renderLink }) {
 	return useShellLink(renderLink)({
 		href,
 		onClick,
-		children,
-		className: cn("truncate rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", className)
+		children: /* @__PURE__ */ jsx(TruncatedText, { children }),
+		className: cn("flex min-w-0 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", className)
 	});
 }
 /** The current page, or a step that is not a page (`current` false). */
 function CrumbsPage({ children, className, current = true }) {
-	return /* @__PURE__ */ jsx("span", {
+	return /* @__PURE__ */ jsx(TruncatedText, {
 		"aria-current": current ? "page" : void 0,
 		"data-current": current ? "" : void 0,
-		className: cn("truncate", current ? "font-medium text-foreground" : "text-muted-foreground", className),
+		className: cn(current ? "font-medium text-foreground" : "text-muted-foreground", className),
 		children
 	});
 }

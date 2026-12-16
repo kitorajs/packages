@@ -12,6 +12,8 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Textarea } from "@kitora/ui/textarea";
+import { TruncatedText } from "@kitora/ui/truncate";
+import { IconName } from "@kitora/ui/icon-name";
 import { useDomDnd, useDroppableRef } from "@kitora/dnd";
 import { attachNativeBridge, nativeDragOf, nativeTarget } from "@kitora/dnd/html5";
 import { FileTrigger } from "@kitora/upload/ui";
@@ -184,9 +186,11 @@ function ColumnMapper({ table, fields, mapping, autoMapped = [], onChange, probl
 								children: header
 							}),
 							/* @__PURE__ */ jsx("td", {
-								className: "max-w-56 truncate px-2.5 py-1 text-muted-foreground",
-								title: samples.join(" · "),
-								children: samples.length ? samples.join(" · ") : /* @__PURE__ */ jsx("span", {
+								className: "max-w-56 px-2.5 py-1 text-muted-foreground",
+								children: samples.length ? /* @__PURE__ */ jsx(TruncatedText, {
+									render: /* @__PURE__ */ jsx("div", {}),
+									children: samples.join(" · ")
+								}) : /* @__PURE__ */ jsx("span", {
 									className: "italic",
 									children: "empty"
 								})
@@ -318,31 +322,37 @@ function ReviewGrid({ rows, fields, issueAt, onEdit, onRemove, pageSize: initial
 									const message = issueAt.get(`${index}:${f.id}`);
 									return /* @__PURE__ */ jsx("td", {
 										className: "p-0.5",
-										children: /* @__PURE__ */ jsx("input", {
-											"aria-label": `${f.label}, line ${row.line}`,
-											"aria-invalid": message ? true : void 0,
-											title: message,
-											value: row.values[f.id] ?? "",
-											onChange: (e) => onEdit(index, f.id, e.target.value),
-											className: cn("h-7 w-full rounded px-1.5 text-[13px] outline-none hover:bg-muted/60 focus:bg-background focus:ring-2 focus:ring-ring/40", CELL_WIDTH[f.type], f.type === "number" && "text-right tabular-nums", message && "bg-destructive/10 text-destructive ring-1 ring-destructive/40 hover:bg-destructive/15")
+										children: /* @__PURE__ */ jsx(IconName, {
+											label: message,
+											hint: true,
+											children: /* @__PURE__ */ jsx("input", {
+												"aria-label": `${f.label}, line ${row.line}`,
+												"aria-invalid": message ? true : void 0,
+												value: row.values[f.id] ?? "",
+												onChange: (e) => onEdit(index, f.id, e.target.value),
+												className: cn("h-7 w-full rounded px-1.5 text-[13px] outline-none hover:bg-muted/60 focus:bg-background focus:ring-2 focus:ring-ring/40", CELL_WIDTH[f.type], f.type === "number" && "text-right tabular-nums", message && "bg-destructive/10 text-destructive ring-1 ring-destructive/40 hover:bg-destructive/15")
+											})
 										})
 									}, f.id);
 								}),
-								/* @__PURE__ */ jsx("td", {
-									className: "px-2 text-[12px] text-destructive",
-									title: issues.join("\n") || void 0,
-									children: /* @__PURE__ */ jsxs("div", {
-										className: "flex w-56 items-center gap-1",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "min-w-0 truncate",
-											children: issues[0] ?? /* @__PURE__ */ jsx("span", {
-												className: "text-emerald-700 dark:text-emerald-400",
-												children: "✓"
-											})
-										}), issues.length > 1 ? /* @__PURE__ */ jsxs("span", {
-											className: "shrink-0 text-muted-foreground",
-											children: ["+", issues.length - 1]
-										}) : null]
+								/* @__PURE__ */ jsx(IconName, {
+									label: issues.join("\n"),
+									hint: true,
+									children: /* @__PURE__ */ jsx("td", {
+										className: "px-2 text-[12px] text-destructive",
+										children: /* @__PURE__ */ jsxs("div", {
+											className: "flex w-56 items-center gap-1",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "min-w-0 truncate",
+												children: issues[0] ?? /* @__PURE__ */ jsx("span", {
+													className: "text-emerald-700 dark:text-emerald-400",
+													children: "✓"
+												})
+											}), issues.length > 1 ? /* @__PURE__ */ jsxs("span", {
+												className: "shrink-0 text-muted-foreground",
+												children: ["+", issues.length - 1]
+											}) : null]
+										})
 									})
 								}),
 								onRemove ? /* @__PURE__ */ jsx("td", {

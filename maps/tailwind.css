@@ -6,5 +6,6 @@
    It scans this package's dist/ and, through their own files, the Kitora packages and ui modules it depends on. */
 @import "@kitora/keyboard/tailwind.css";
 @import "@kitora/overlay/tailwind.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

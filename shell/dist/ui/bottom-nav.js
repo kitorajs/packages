@@ -7,6 +7,7 @@ import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { matchActive } from "@kitora/sidebar";
 import { cn } from "@kitora/ui/utils";
 import { Indicator } from "@kitora/ui/indicator";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/bottom-nav.tsx
 const BottomNavContext = /* @__PURE__ */ createContext({ labels: "always" });
 /** The bar: a navigation landmark holding a list of `BottomNav.Item`s. */
@@ -52,9 +53,10 @@ function BottomNavItem({ href, icon, label, badge, badgeLabel, active = false, r
 				size: "sm",
 				offset: 14,
 				children: glyph
-			}), /* @__PURE__ */ jsx("span", {
+			}), /* @__PURE__ */ jsx(TruncatedText, {
 				"data-slot": "bottom-nav-label",
-				className: cn("max-w-full truncate text-[11px] leading-4", labels === "active" && !active && "sr-only"),
+				side: "top",
+				className: cn("max-w-full text-[11px] leading-4", labels === "active" && !active && "sr-only"),
 				children: label
 			})] })
 		})

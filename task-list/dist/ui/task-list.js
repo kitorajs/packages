@@ -6,6 +6,7 @@ import { Ban, Calendar, Check, CheckCircle2, ChevronRight, Circle, CircleDashed,
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
+import { IconName } from "@kitora/ui/icon-name";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@kitora/ui/context-menu";
 import { cn } from "@kitora/ui/utils";
 import { HANDLE_PROPS } from "@kitora/dnd";
@@ -438,16 +439,18 @@ function TaskRow({ task, hasSubs, expanded, onExpandClick, selected, anySelected
 			"aria-label": expanded ? "Collapse subtasks" : "Expand subtasks",
 			className: "grid size-4 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground",
 			children: /* @__PURE__ */ jsx(ChevronRight, { className: cn("size-3 transition-transform duration-100", expanded && "rotate-90") })
-		}) : onAddSubtask ? /* @__PURE__ */ jsx("button", {
-			type: "button",
-			onClick: (e) => {
-				e.stopPropagation();
-				onAddSubtask(task);
-			},
-			"aria-label": "Add subtask",
-			title: "Add subtask",
-			className: "grid size-4 shrink-0 place-items-center text-muted-foreground/40 opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100",
-			children: /* @__PURE__ */ jsx(ChevronRight, { className: "size-3" })
+		}) : onAddSubtask ? /* @__PURE__ */ jsx(IconName, {
+			label: "Add subtask",
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: (e) => {
+					e.stopPropagation();
+					onAddSubtask(task);
+				},
+				"aria-label": "Add subtask",
+				className: "grid size-4 shrink-0 place-items-center text-muted-foreground/40 opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100",
+				children: /* @__PURE__ */ jsx(ChevronRight, { className: "size-3" })
+			})
 		}) : /* @__PURE__ */ jsx("span", { className: "size-4 shrink-0" }),
 		showCheckbox ? /* @__PURE__ */ jsx(StatusIndicator, {
 			status: task.status,
@@ -547,11 +550,13 @@ function TaskRow({ task, hasSubs, expanded, onExpandClick, selected, anySelected
 }
 function StatusIndicator({ status, onPick, interactive }) {
 	const meta = statusIndicator[status];
-	if (!interactive) return /* @__PURE__ */ jsx("span", {
-		"aria-label": meta.label,
-		title: meta.label,
-		className: cn("grid size-4 shrink-0 place-items-center", meta.color),
-		children: meta.icon
+	if (!interactive) return /* @__PURE__ */ jsx(IconName, {
+		label: meta.label,
+		children: /* @__PURE__ */ jsx("span", {
+			"aria-label": meta.label,
+			className: cn("grid size-4 shrink-0 place-items-center", meta.color),
+			children: meta.icon
+		})
 	});
 	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
 		asChild: true,

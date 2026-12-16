@@ -4,6 +4,7 @@ import { useDisplayAdapters } from "../react/adapters.js";
 import { useRelativeClock } from "../react/clock.js";
 import { jsx } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/format.tsx
 const render = (text, children) => children ? children(text) : text;
 /** A number in the locale: decimal, currency, percent, unit or compact. Tabular figures. */
@@ -75,14 +76,17 @@ function RelativeTime({ value, now, live, absoluteOptions = ABSOLUTE_OPTIONS, lo
 	});
 	const absolute = date ? formatters.date(date, absoluteOptions, locale) : "—";
 	const text = date && clock !== null ? formatters.relativeTime(date, new Date(clock), locale) : absolute;
-	return /* @__PURE__ */ jsx("time", {
-		dateTime: isoDateTime(value),
-		title: absolute,
-		className: cn("tabular-nums", className),
-		"data-format": "relative",
-		"data-live": live ?? now === void 0 ? "" : void 0,
-		"data-relative": clock !== null ? "" : void 0,
-		children: render(text, children)
+	return /* @__PURE__ */ jsx(IconName, {
+		label: absolute,
+		hint: true,
+		children: /* @__PURE__ */ jsx("time", {
+			dateTime: isoDateTime(value),
+			className: cn("tabular-nums", className),
+			"data-format": "relative",
+			"data-live": live ?? now === void 0 ? "" : void 0,
+			"data-relative": clock !== null ? "" : void 0,
+			children: render(text, children)
+		})
 	});
 }
 //#endregion

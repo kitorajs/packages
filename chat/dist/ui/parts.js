@@ -8,6 +8,7 @@ import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { EmojiPicker } from "@kitora/pickers/ui";
 import { PresenceDot } from "@kitora/display";
 import { Attachment } from "@kitora/ui/attachment";
+import { IconName } from "@kitora/ui/icon-name";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { cn } from "@kitora/ui/utils";
 //#region src/ui/parts.tsx
@@ -138,16 +139,18 @@ function ReactionBar({ reactions, selfId, users, onToggle }) {
 		className: "mt-1 flex flex-wrap items-center gap-1",
 		children: [entries.map(([emoji, ids]) => {
 			const mine = ids.includes(selfId);
-			return /* @__PURE__ */ jsxs("button", {
-				type: "button",
-				"aria-pressed": mine,
-				title: `${ids.map(name).join(", ")} reacted with ${emoji}`,
-				onClick: () => onToggle(emoji),
-				className: cn("inline-flex h-6 items-center gap-1 rounded-full border px-1.5 text-xs tabular-nums transition-colors", mine ? "border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300" : "bg-muted/50 text-muted-foreground hover:border-border-strong hover:bg-muted"),
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "text-[13px] leading-none",
-					children: emoji
-				}), ids.length]
+			return /* @__PURE__ */ jsx(IconName, {
+				label: `${ids.map(name).join(", ")} reacted with ${emoji}`,
+				children: /* @__PURE__ */ jsxs("button", {
+					type: "button",
+					"aria-pressed": mine,
+					onClick: () => onToggle(emoji),
+					className: cn("inline-flex h-6 items-center gap-1 rounded-full border px-1.5 text-xs tabular-nums transition-colors", mine ? "border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300" : "bg-muted/50 text-muted-foreground hover:border-border-strong hover:bg-muted"),
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "text-[13px] leading-none",
+						children: emoji
+					}), ids.length]
+				})
 			}, emoji);
 		}), /* @__PURE__ */ jsx(EmojiPicker, {
 			onPick: onToggle,
@@ -181,31 +184,34 @@ function SeenReceipts({ userIds, users, max = 4 }) {
 	if (userIds.length === 0) return null;
 	const shown = userIds.slice(0, max);
 	const names = userIds.map((id) => users.find((u) => u.id === id)?.name ?? "Someone");
-	return /* @__PURE__ */ jsxs("div", {
-		className: "mt-0.5 flex items-center justify-end gap-1 text-[11px] text-muted-foreground",
-		title: `Seen by ${names.join(", ")}`,
-		children: [
-			/* @__PURE__ */ jsx("span", { children: "Seen" }),
-			/* @__PURE__ */ jsx("span", {
-				className: "flex -space-x-1",
-				children: shown.map((id) => {
-					const u = users.find((x) => x.id === id);
-					return u ? /* @__PURE__ */ jsx(ChatAvatar, {
-						user: u,
-						size: 14,
-						className: "rounded-sm ring-1 ring-background"
-					}, id) : null;
+	return /* @__PURE__ */ jsx(IconName, {
+		label: `Seen by ${names.join(", ")}`,
+		hint: true,
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mt-0.5 flex items-center justify-end gap-1 text-[11px] text-muted-foreground",
+			children: [
+				/* @__PURE__ */ jsx("span", { children: "Seen" }),
+				/* @__PURE__ */ jsx("span", {
+					className: "flex -space-x-1",
+					children: shown.map((id) => {
+						const u = users.find((x) => x.id === id);
+						return u ? /* @__PURE__ */ jsx(ChatAvatar, {
+							user: u,
+							size: 14,
+							className: "rounded-sm ring-1 ring-background"
+						}, id) : null;
+					})
+				}),
+				userIds.length > max ? /* @__PURE__ */ jsxs("span", {
+					className: "tabular-nums",
+					children: ["+", userIds.length - max]
+				}) : null,
+				/* @__PURE__ */ jsxs("span", {
+					className: "sr-only",
+					children: ["by ", names.join(", ")]
 				})
-			}),
-			userIds.length > max ? /* @__PURE__ */ jsxs("span", {
-				className: "tabular-nums",
-				children: ["+", userIds.length - max]
-			}) : null,
-			/* @__PURE__ */ jsxs("span", {
-				className: "sr-only",
-				children: ["by ", names.join(", ")]
-			})
-		]
+			]
+		})
 	});
 }
 /** The message's files as ui `Attachment` cards: an image as its thumbnail, everything else with a file icon, the size through the chat's formatters. `onRemove` adds a × on each card's corner (composer use). */

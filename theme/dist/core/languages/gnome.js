@@ -263,6 +263,16 @@ const GNOME_LANGUAGE = {
 					alpha: .2
 				}
 			},
+			hoverSurface: {
+				light: {
+					token: "foreground",
+					alpha: .04
+				},
+				dark: {
+					token: "foreground",
+					alpha: .07
+				}
+			},
 			kits: "slot"
 		},
 		badge: {

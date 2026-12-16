@@ -18,6 +18,27 @@ function quietTarget(el) {
 		focus: () => el.focus({ preventScroll: true })
 	};
 }
+/** Whether a region clips and scrolls its content (it is taller or wider than its box, and its overflow is not visible). */
+function scrolls(el) {
+	if (el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth) return false;
+	const style = el.ownerDocument.defaultView?.getComputedStyle(el);
+	return style != null && style.overflowY !== "visible" && style.overflowX !== "visible";
+}
+/**
+* Whether `el` shows without scrolling any region between it and `container` (the container included). A layout-free
+* environment has no overflow, so the answer there is yes and nothing changes.
+*/
+function visibleWithoutScrolling(el, container) {
+	const box = el.getBoundingClientRect();
+	for (let node = el.parentElement; node; node = node.parentElement) {
+		if (scrolls(node)) {
+			const room = node.getBoundingClientRect();
+			if (box.top < room.top - 1 || box.bottom > room.bottom + 1 || box.left < room.left - 1 || box.right > room.right + 1) return false;
+		}
+		if (node === container) break;
+	}
+	return true;
+}
 /** Containers with a live trap: a release that finds its container trapped again (a quick reopen) leaves focus to the new trap. */
 const trapped = /* @__PURE__ */ new WeakSet();
 /** Starts a trap and focuses inside it. */
@@ -91,7 +112,8 @@ function trapFocus(options) {
 	if (initial !== false && !composedContains(container, previouslyFocused)) {
 		const resolved = typeof initial === "function" ? initial() : initial;
 		if (resolved !== false) {
-			const target = isHtmlElement(resolved) ? resolved : stops()[0] ?? container;
+			const first = stops()[0];
+			const target = isHtmlElement(resolved) ? resolved : first && visibleWithoutScrolling(first, container) ? first : container;
 			target.focus({ preventScroll: target === container });
 		}
 	}
@@ -127,4 +149,4 @@ function trapFocus(options) {
 	} };
 }
 //#endregion
-export { trapFocus };
+export { trapFocus, visibleWithoutScrolling };

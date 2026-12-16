@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useRef } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowUp, Paperclip, Square } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
-import { IconButton } from "@kitora/ui/icon-button";
+import { IconButton, IconName } from "@kitora/ui/icon-button";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/composer.tsx
 const ComposerContext = /* @__PURE__ */ createContext(null);
@@ -184,23 +184,27 @@ function ComposerAttachButton({ className, label = "Attach files", children }) {
 /** Send while idle, Stop while a reply streams (Esc in the input also stops). */
 function ComposerSubmit({ className, sendLabel = "Send message", stopLabel = "Stop generating" }) {
 	const { streaming, canSend, submit, stop } = useComposerContext();
-	return streaming ? /* @__PURE__ */ jsx("button", {
-		type: "button",
-		onClick: stop,
-		"aria-label": stopLabel,
-		title: "Stop (Esc)",
-		"data-composer-submit": "stop",
-		className: cn("inline-flex size-7 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-85", className),
-		children: /* @__PURE__ */ jsx(Square, { className: "size-3 fill-current" })
-	}) : /* @__PURE__ */ jsx("button", {
-		type: "button",
-		onClick: submit,
-		disabled: !canSend,
-		"aria-label": sendLabel,
-		title: "Send (Enter)",
-		"data-composer-submit": "send",
-		className: cn("inline-flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-35", className),
-		children: /* @__PURE__ */ jsx(ArrowUp, { className: "size-4" })
+	return streaming ? /* @__PURE__ */ jsx(IconName, {
+		label: "Stop (Esc)",
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick: stop,
+			"aria-label": stopLabel,
+			"data-composer-submit": "stop",
+			className: cn("inline-flex size-7 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-85", className),
+			children: /* @__PURE__ */ jsx(Square, { className: "size-3 fill-current" })
+		})
+	}) : /* @__PURE__ */ jsx(IconName, {
+		label: "Send (Enter)",
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick: submit,
+			disabled: !canSend,
+			"aria-label": sendLabel,
+			"data-composer-submit": "send",
+			className: cn("inline-flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-35", className),
+			children: /* @__PURE__ */ jsx(ArrowUp, { className: "size-4" })
+		})
 	});
 }
 function ComposerFootnote({ children, className }) {

@@ -23,5 +23,7 @@
 @import "@kitora/ui/tailwind/search-input.css";
 @import "@kitora/ui/tailwind/select.css";
 @import "@kitora/ui/tailwind/toolbar.css";
+@import "@kitora/ui/tailwind/tooltip.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

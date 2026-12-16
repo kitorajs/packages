@@ -4,6 +4,7 @@
      @import "@kitora/primitives/styles.css";
      @import "@kitora/ui/tailwind/choice-card.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
+@import "./choice-card-clamp.css";
 @import "./choice-styles.css";
 @import "./utils.css";
 @source "../dist/choice-card.js";

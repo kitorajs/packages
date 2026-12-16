@@ -2,6 +2,7 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Badge } from "@kitora/ui/badge";
 import { CloseButton } from "@kitora/ui/close-button";
 //#region src/ui/badges.tsx
@@ -168,10 +169,13 @@ function TagList({ tags, max, onRemove, className }) {
 				onRemove: onRemove ? () => onRemove(tag) : void 0,
 				children: tag.label
 			})
-		}, tag.id)), rest > 0 ? /* @__PURE__ */ jsxs("li", {
-			className: "inline-flex h-6 items-center rounded-md px-1.5 text-[12px] text-muted-foreground tabular-nums",
-			title: tags.slice(shown.length).map((t) => t.label).join(", "),
-			children: ["+", rest]
+		}, tag.id)), rest > 0 ? /* @__PURE__ */ jsx(IconName, {
+			label: tags.slice(shown.length).map((t) => t.label).join(", "),
+			hint: true,
+			children: /* @__PURE__ */ jsxs("li", {
+				className: "inline-flex h-6 items-center rounded-md px-1.5 text-[12px] text-muted-foreground tabular-nums",
+				children: ["+", rest]
+			})
 		}) : null]
 	});
 }

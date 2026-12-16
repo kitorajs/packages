@@ -11,8 +11,11 @@ import { cn } from "@kitora/ui/utils";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@kitora/ui/context-menu";
 import { DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { Highlight } from "@kitora/ui/highlight";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/nav-row.tsx
 const CONTROL = { [NAV_CONTROL_ATTR]: "" };
+/** The tree row a cut label belongs to: resting the pointer on it or focusing it shows the whole label. */
+const ROW_HOST = "[data-nav-row]";
 /** Skeleton bar widths, % of the row, cycled per row (S71). */
 const SKELETON_WIDTHS = [
 	62,
@@ -135,8 +138,10 @@ function NavRowView({ row, state, options = {} }) {
 							className: cn("transition-transform rtl:-scale-x-100", state.expanded && "rotate-90 rtl:rotate-90")
 						})
 					}),
-					/* @__PURE__ */ jsx("span", {
-						className: "min-w-0 flex-1 truncate",
+					/* @__PURE__ */ jsx(TruncatedText, {
+						host: ROW_HOST,
+						side: "inline-end",
+						className: "flex-1",
 						children: label
 					}),
 					!state.expanded ? /* @__PURE__ */ jsx(NavBadgeView, { badge: state.badge }) : null,
@@ -186,8 +191,10 @@ function NavRowView({ row, state, options = {} }) {
 				size: 13,
 				className: "shrink-0"
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: "min-w-0 flex-1 truncate",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				host: ROW_HOST,
+				side: "inline-end",
+				className: "flex-1",
 				children: row.text || messages.loadFailed
 			}),
 			/* @__PURE__ */ jsx("span", {
@@ -203,8 +210,10 @@ function NavRowView({ row, state, options = {} }) {
 		children: row.kind === "more" ? /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(Glyph, {
 			name: "updown",
 			size: 12
-		}), row.showingAll ? messages.showLess : messages.showMore(row.hidden)] }) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
-			className: "min-w-0 truncate italic",
+		}), row.showingAll ? messages.showLess : messages.showMore(row.hidden)] }) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(TruncatedText, {
+			host: ROW_HOST,
+			side: "inline-end",
+			className: "italic",
 			children: row.text
 		}), row.action ? /* @__PURE__ */ jsxs("span", {
 			"data-nav-empty-action": "",
@@ -260,21 +269,27 @@ function NavRowView({ row, state, options = {} }) {
 					onCommit: state.commitRename,
 					onCancel: state.cancelRename
 				}) : /* @__PURE__ */ jsxs("span", {
-					title: item.label,
 					className: cn("flex min-w-0 flex-1 flex-col justify-center", unread && !item.muted && "font-semibold"),
 					children: [state.link({
-						className: "pointer-events-none truncate outline-none",
-						children: /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(Highlight, {
-							text: item.label,
-							ranges: state.ranges,
-							variant: "none",
-							markClassName: SIDEBAR_MARK_CLASS
-						}), words ? /* @__PURE__ */ jsxs("span", {
-							className: "sr-only",
-							children: [", ", words]
-						}) : null] })
-					}), item.description ? /* @__PURE__ */ jsx("span", {
-						className: "truncate pt-0.5 text-[11px] font-normal text-[var(--sbc-muted)]",
+						className: "pointer-events-none flex min-w-0 outline-none",
+						children: /* @__PURE__ */ jsxs(TruncatedText, {
+							host: ROW_HOST,
+							side: "inline-end",
+							content: item.label,
+							children: [/* @__PURE__ */ jsx(Highlight, {
+								text: item.label,
+								ranges: state.ranges,
+								variant: "none",
+								markClassName: SIDEBAR_MARK_CLASS
+							}), words ? /* @__PURE__ */ jsxs("span", {
+								className: "sr-only",
+								children: [", ", words]
+							}) : null]
+						})
+					}), item.description ? /* @__PURE__ */ jsx(TruncatedText, {
+						host: ROW_HOST,
+						side: "bottom",
+						className: "pt-0.5 text-[11px] font-normal text-[var(--sbc-muted)]",
 						children: item.description
 					}) : null]
 				}),

@@ -1,13 +1,15 @@
 "use client";
 import { useDataGridUI } from "../ui-provider.js";
+import { hasDescription } from "./column-description.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Columns3, EyeOff } from "lucide-react";
 import { Button } from "@kitora/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuItemDescription, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/data-grid-column-visibility.tsx
 /**
 * Column visibility menu — toggles which columns appear. Skips any column
-* marked `meta.hideable === false`.
+* marked `meta.hideable === false`. A column's `meta.description` shows as its second line (and its item's description).
 */
 function DataGridColumnVisibility({ columns }) {
 	const { hiddenColumns, toggleColumn, setHiddenColumns } = useDataGridUI();
@@ -43,9 +45,15 @@ function DataGridColumnVisibility({ columns }) {
 						e.preventDefault();
 						toggleColumn(col.id);
 					},
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "flex-1 truncate",
-						children: col.meta?.label ?? (typeof col.header === "string" ? col.header : col.id)
+					children: [/* @__PURE__ */ jsxs("span", {
+						className: "flex min-w-0 flex-1 flex-col",
+						children: [/* @__PURE__ */ jsx(TruncatedText, {
+							className: "block",
+							children: col.meta?.label ?? (typeof col.header === "string" ? col.header : col.id)
+						}), hasDescription(col.meta?.description) ? /* @__PURE__ */ jsx(DropdownMenuItemDescription, {
+							"data-slot": "column-visibility-description",
+							children: col.meta?.description
+						}) : null]
 					}), hidden ? /* @__PURE__ */ jsx(EyeOff, { className: "ms-2 size-3 text-muted-foreground" }) : null]
 				}, col.id);
 			}),

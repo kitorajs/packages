@@ -7,7 +7,7 @@ Kitora's real-time collaboration primitives: presence with idle and away, live c
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/collab" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/collab" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `y-protocols`, `yjs`.
@@ -30,11 +30,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/collab` | 63.0 kB |
+| `@kitora/collab` | 63.0 kB (+ 0.2 kB loaded on demand) |
 | `@kitora/collab/core` | 4.0 kB |
 | `@kitora/collab/dom` | 0.9 kB |
 | `@kitora/collab/react` | 16.6 kB |
-| `@kitora/collab/ui` | 45.3 kB |
+| `@kitora/collab/ui` | 45.3 kB (+ 0.2 kB loaded on demand) |
 | `@kitora/collab/yjs` | 33.1 kB |
 
 ## Example

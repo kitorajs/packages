@@ -89,7 +89,7 @@ function PasswordChecklist({ rules, className, classNames, renderRule }) {
 	});
 }
 /** Password + meter + checklist, for sign-up, reset and change password. */
-function NewPasswordField({ value, onValueChange, label = "Password", name = "new-password", error, policy, estimator, userInputs, show, onAcceptableChange, autoFocus, className, classNames }) {
+function NewPasswordField({ value, onValueChange, label = "Password", hint, placeholder, name = "new-password", error, policy, estimator, userInputs, show, onAcceptableChange, autoFocus, className, classNames, ...slots }) {
 	const check = usePasswordStrength(value, {
 		policy,
 		estimator,
@@ -99,13 +99,17 @@ function NewPasswordField({ value, onValueChange, label = "Password", name = "ne
 		onAcceptableChange?.(check.acceptable);
 	}, [check.acceptable, onAcceptableChange]);
 	return /* @__PURE__ */ jsxs(AuthField, {
+		name,
 		label,
+		hint,
 		error,
 		className,
+		...slots,
 		children: [
 			/* @__PURE__ */ jsx(AuthPasswordInput, {
 				name,
 				autoComplete: "new-password",
+				placeholder,
 				value,
 				onChange: (e) => onValueChange(e.target.value),
 				autoFocus,

@@ -3,7 +3,7 @@ import { sharedWord } from "../core/messages.js";
 import { useMessages } from "../react/messages.js";
 import { useField } from "../react/hooks.js";
 import { ReadOnlyValue } from "./field-config.js";
-import { labelSlotsOf } from "./field-help.js";
+import { labelSlotsOf, useResolvedHelp } from "./field-help.js";
 import { FieldShell, ResultCount, describedBy } from "./field-shell.js";
 import "./option-select.js";
 import { fieldOptions } from "./field-options.js";
@@ -385,11 +385,30 @@ function CheckboxGroupField({ name, options, min, max, minMessage, maxMessage, o
 		})
 	});
 }
-/** The cards of one option list: icon, title, meta, description and the indicator, as `@kitora/ui`'s ChoiceCard parts. */
-function OptionCards({ options }) {
+/**
+* An option's help beside its card, through the same render hooks as a field's help (field, form, app), always as a
+* popover: inline help has no room inside a card, and the card itself cannot hold it.
+*/
+function OptionHelp({ name, option }) {
+	return useResolvedHelp({
+		name,
+		label: optionText(option),
+		help: option.help,
+		helpDisplay: "popover"
+	}).node;
+}
+/** The cards of one option list: icon, title, meta, description and the indicator, as `@kitora/ui`'s ChoiceCard parts; an option's `help` sits beside its card. */
+function OptionCards({ name, options }) {
 	return options.map((o) => /* @__PURE__ */ jsxs(ChoiceCard, {
 		value: o.value,
 		disabled: o.disabled,
+		help: o.help ? /* @__PURE__ */ jsx(OptionHelp, {
+			name,
+			option: {
+				...o,
+				help: o.help
+			}
+		}) : void 0,
 		children: [
 			o.icon ? /* @__PURE__ */ jsx(ChoiceCardIcon, { children: o.icon }) : null,
 			/* @__PURE__ */ jsx(ChoiceCardTitle, { children: o.label }),
@@ -474,16 +493,25 @@ function CardsFilter({ filter, controls }) {
 	});
 }
 /** The cards, flat in the group's grid, or under their group headings (each a `ChoiceCardSection` with the columns). */
-function CardBlocks({ options, columns }) {
+function CardBlocks({ name, options, columns }) {
 	const blocks = choiceBlocks(options);
-	if (!blocks.some((b) => b.group !== void 0)) return /* @__PURE__ */ jsx(OptionCards, { options });
+	if (!blocks.some((b) => b.group !== void 0)) return /* @__PURE__ */ jsx(OptionCards, {
+		name,
+		options
+	});
 	return blocks.map((b, i) => b.group === void 0 ? /* @__PURE__ */ jsx(ChoiceCardSection, {
 		columns,
-		children: /* @__PURE__ */ jsx(OptionCards, { options: b.options })
+		children: /* @__PURE__ */ jsx(OptionCards, {
+			name,
+			options: b.options
+		})
 	}, `_${i}`) : /* @__PURE__ */ jsx(ChoiceCardSection, {
 		heading: b.group,
 		columns,
-		children: /* @__PURE__ */ jsx(OptionCards, { options: b.options })
+		children: /* @__PURE__ */ jsx(OptionCards, {
+			name,
+			options: b.options
+		})
 	}, `${b.group}-${i}`));
 }
 const isGrouped = (options) => options.some((o) => o.group !== void 0);
@@ -492,10 +520,13 @@ const isGrouped = (options) => options.some((o) => o.group !== void 0);
 * `ChoiceCardGroup type="radio"`: the primitives' radio group gives the keys (one tab stop, arrows move and select,
 * disabled cards skipped, RTL flips ← →) and posts the value itself, so the shell does not post it again.
 */
-function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
+function RadioCardsField({ name, options, columns = 3, searchable, descriptionLines, ...rest }) {
 	const f = useField(name, fieldOptions(rest, "radioCards", {
 		options,
-		props: { columns }
+		props: descriptionLines === void 0 ? { columns } : {
+			columns,
+			descriptionLines
+		}
 	}));
 	const selected = options.find((o) => o.value === f.value);
 	const filter = useCardsFilter(options, typeof f.value === "string" ? [f.value] : [], searchable);
@@ -527,6 +558,7 @@ function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
 			type: "radio",
 			name: f.name,
 			columns: isGrouped(options) ? 1 : columns,
+			descriptionLines,
 			value: typeof f.value === "string" ? f.value : "",
 			onValueChange: (next) => f.setValue(next),
 			disabled: rest.disabled === true || f.disabled,
@@ -536,6 +568,7 @@ function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
 			onBlur: f.onBlur,
 			onFocus: f.onFocus,
 			children: /* @__PURE__ */ jsx(CardBlocks, {
+				name: f.name,
 				options: filter.shown,
 				columns
 			})
@@ -547,10 +580,13 @@ function RadioCardsField({ name, options, columns = 3, searchable, ...rest }) {
 * Space toggles). The value is `string[]` in option order; the shell posts it as `name.0`, `name.1`, like
 * `CheckboxGroupField`, so the cards carry no `name` of their own.
 */
-function CheckboxCardsField({ name, options, columns = 3, searchable, ...rest }) {
+function CheckboxCardsField({ name, options, columns = 3, searchable, descriptionLines, ...rest }) {
 	const f = useField(name, fieldOptions(rest, "checkboxCards", {
 		options,
-		props: { columns }
+		props: descriptionLines === void 0 ? { columns } : {
+			columns,
+			descriptionLines
+		}
 	}));
 	const values = Array.isArray(f.value) ? f.value : [];
 	const filter = useCardsFilter(options, values, searchable);
@@ -580,6 +616,7 @@ function CheckboxCardsField({ name, options, columns = 3, searchable, ...rest })
 			id: cardsId,
 			type: "checkbox",
 			columns: isGrouped(options) ? 1 : columns,
+			descriptionLines,
 			value: values,
 			onValueChange: (next) => f.setValue(ordered(options, next)),
 			disabled: rest.disabled === true || f.disabled,
@@ -587,6 +624,7 @@ function CheckboxCardsField({ name, options, columns = 3, searchable, ...rest })
 			onBlur: f.onBlur,
 			onFocus: f.onFocus,
 			children: /* @__PURE__ */ jsx(CardBlocks, {
+				name: f.name,
 				options: filter.shown,
 				columns
 			})

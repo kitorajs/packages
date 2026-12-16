@@ -7,7 +7,7 @@ Kitora's overlay stack: a headless core, React bindings, styled presets, a route
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/overlay" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" @tanstack/react-router react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/overlay" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" @tanstack/react-router react react-dom tailwindcss
 ```
 
 ## CSS

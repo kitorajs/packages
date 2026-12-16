@@ -9,6 +9,7 @@ import { AuthField, AuthMessage, LinkButton, SubmitButton } from "../parts.js";
 import { AuthPasswordInput } from "../password.js";
 import { OtpField } from "../otp.js";
 import { QrCode } from "../qr.js";
+import { authFieldProps } from "../field-settings.js";
 import { InlineConfirm } from "./confirm.js";
 import { useEffect, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -288,7 +289,7 @@ function TwoFactorSetup({ adapter, onEnabled, onCancel, className, step: stepPro
 	});
 }
 /** The whole two-step section: off → setup flow → on, with codes and turn off. */
-function TwoFactorStatus({ adapter, defaultEnabled = false, enabled: controlled, onEnabledChange, backupCodes, className, children }) {
+function TwoFactorStatus({ adapter, defaultEnabled = false, enabled: controlled, onEnabledChange, backupCodes, fields, className, children }) {
 	const api = useAccountAdapter(adapter);
 	const [own, setOwn] = useState(defaultEnabled);
 	const enabled = controlled ?? own;
@@ -391,14 +392,16 @@ function TwoFactorStatus({ adapter, defaultEnabled = false, enabled: controlled,
 				onSubmit: turnOff,
 				className: "grid max-w-sm gap-3",
 				children: [/* @__PURE__ */ jsx(AuthField, {
-					label: "Confirm your password",
+					name: "password",
+					...authFieldProps(fields?.password, { label: "Confirm your password" }),
 					error: disable.error ? disable.message : void 0,
 					children: /* @__PURE__ */ jsx(AuthPasswordInput, {
 						name: "password",
 						autoComplete: "current-password",
 						autoFocus: true,
 						value: password,
-						onChange: (e) => setPassword(e.target.value)
+						onChange: (e) => setPassword(e.target.value),
+						placeholder: fields?.password?.placeholder
 					})
 				}), /* @__PURE__ */ jsxs("div", {
 					className: "flex gap-2",

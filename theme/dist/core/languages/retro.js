@@ -346,6 +346,10 @@ const RETRO_LANGUAGE = {
 				light: { token: "primary" },
 				dark: { token: "primary" }
 			},
+			hoverSurface: {
+				light: { token: "accent" },
+				dark: { token: "accent" }
+			},
 			kits: "slot"
 		},
 		badge: {

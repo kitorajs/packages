@@ -9,6 +9,7 @@
 @import "@kitora/keyboard/tailwind.css";
 @import "@kitora/pickers/tailwind.css";
 @import "@kitora/ui/tailwind/button.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/segmented-control.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

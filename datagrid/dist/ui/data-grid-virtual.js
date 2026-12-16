@@ -11,6 +11,7 @@ import { useDataGridFreeFlowDragReorder } from "../state/use-free-flow-drag-reor
 import { DataGridReorderProvider, DataGridRowDragHandle } from "./data-grid-row-drag-handle.js";
 import { RowActionButtons } from "../actions/row-action-buttons.js";
 import { RowActionsMenu } from "../actions/row-actions-menu.js";
+import { COLUMN_DESCRIPTION_LABEL_CLASS, ColumnDescriptionTip, ColumnDescriptions, columnDescriptionId, hasDescription, headerDescriptions } from "./column-description.js";
 import { useRowContextMenu } from "../actions/use-row-context-menu.js";
 import { useDefaultRowActions } from "../actions/use-default-row-actions.js";
 import { useDataGridCellRange } from "./use-cell-range.js";
@@ -23,6 +24,7 @@ import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronDown, ChevronRight, GripVertical } from "lucide-react";
 import { Checkbox } from "@kitora/ui/checkbox";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { useVirtualizer } from "@tanstack/react-virtual";
 //#region src/ui/data-grid-virtual.tsx
 /**
@@ -46,7 +48,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 const GRIP_WIDTH_PX = 28;
 const CHECKBOX_WIDTH_PX = 36;
 /** A virtualized table that renders only the rows in view, for long lists and grouped lists in one scroll; fixed row height. */
-function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 32, groupBy, groupLabel, selectable = true, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, useAdapterDefaults = true, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle = "icon", className, cellSelection = false, copyHeaders = false, clipboardCodec, onPaste, columnGroups }) {
+function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 32, groupBy, groupLabel, selectable = true, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, rowMenuClassNames, useAdapterDefaults = true, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle = "icon", className, cellSelection = false, copyHeaders = false, clipboardCodec, onPaste, columnGroups }) {
 	const { rows, getRowId, loading: isLoading, mutators, capabilities, history } = useDataGrid();
 	const { isSelected, toggleSelected, setSelectedIds, selectedIds, hiddenColumns, columnOrder, density, groupByColumnId, isGroupCollapsed, toggleGroup, search, searchColumnIds } = useDataGridUI();
 	const highlightActiveIds = React.useMemo(() => {
@@ -170,6 +172,7 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 		return map;
 	}, [flat, getRowId]);
 	const gridRef = React.useRef(null);
+	const gridId = React.useId();
 	const cells = useDataGridCellRange({
 		enabled: cellSelection,
 		rowIds: navRowIds,
@@ -261,19 +264,34 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 							const col = visible[i];
 							const cell = level.find((c) => c.columnIds[0] === col.id);
 							if (cell?.group) {
-								const label = typeof cell.group.header === "string" ? cell.group.header : cell.group.id;
+								const group = cell.group;
+								const groupDescribed = hasDescription(group.description);
+								const groupDescriptionId = columnDescriptionId(gridId, `group-${group.id}`);
+								const groupHeader = typeof group.header === "function" ? group.header() : group.header;
 								parts.push(/* @__PURE__ */ jsx("div", {
 									...cellSelection ? {
 										role: "columnheader",
 										"aria-colindex": leadCount + i + 1,
 										"aria-colspan": cell.colSpan
 									} : {},
-									"aria-description": cell.group.description,
-									"data-column-group": cell.group.id,
-									className: cn("h-[var(--dk-table-head-h,auto)] shrink-0 truncate border-e border-b border-[color:var(--dk-table-divider,var(--color-border))] px-3 py-1.5 text-start font-mono text-[10px] uppercase tracking-wider text-muted-foreground [font-weight:var(--dk-table-head-weight,500)]", cell.group.className),
+									"aria-describedby": groupDescribed ? groupDescriptionId : void 0,
+									"data-column-group": group.id,
+									className: cn("h-[var(--dk-table-head-h,auto)] min-w-0 shrink-0 border-e border-b border-[color:var(--dk-table-divider,var(--color-border))] px-3 py-1.5 text-start font-mono text-[10px] uppercase tracking-wider text-muted-foreground [font-weight:var(--dk-table-head-weight,500)]", group.className),
 									style: { width: cell.columnIds.reduce((w, id) => w + widthOf(id), 0) },
-									title: cell.group.description ?? label,
-									children: typeof cell.group.header === "function" ? cell.group.header() : cell.group.header
+									children: groupDescribed ? /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(ColumnDescriptionTip, {
+										description: group.description,
+										descriptionId: groupDescriptionId,
+										render: /* @__PURE__ */ jsx("span", {
+											tabIndex: 0,
+											"data-slot": "column-group-label",
+											className: cn("block w-fit max-w-full truncate", COLUMN_DESCRIPTION_LABEL_CLASS)
+										}),
+										children: groupHeader
+									}) }) : /* @__PURE__ */ jsx(TruncatedText, {
+										"data-slot": "column-group-label",
+										className: "block",
+										children: groupHeader
+									})
 								}, cell.key));
 								i += cell.colSpan;
 							} else {
@@ -324,17 +342,34 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 									"aria-label": "Select all"
 								})
 							}) : null,
-							visible.map((col, ci) => /* @__PURE__ */ jsx("div", {
-								...cellSelection ? {
-									role: "columnheader",
-									"aria-colindex": leadCount + ci + 1
-								} : {},
-								className: cn("shrink-0 truncate px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_WEIGHT, col.meta?.align && COLUMN_ALIGN_CLASS[col.meta.align], col.meta?.className),
-								style: { width: col.size ?? 160 },
-								children: typeof col.header === "function" ? col.header() : col.header
-							}, col.id))
+							visible.map((col, ci) => {
+								const description = col.meta?.description;
+								const described = hasDescription(description);
+								const descriptionId = columnDescriptionId(gridId, col.id);
+								const headerContent = typeof col.header === "function" ? col.header() : col.header;
+								return /* @__PURE__ */ jsx("div", {
+									...cellSelection ? {
+										role: "columnheader",
+										"aria-colindex": leadCount + ci + 1
+									} : {},
+									"aria-describedby": described ? descriptionId : void 0,
+									className: cn("shrink-0 truncate px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground", HEAD_WEIGHT, col.meta?.align && COLUMN_ALIGN_CLASS[col.meta.align], col.meta?.className),
+									style: { width: col.size ?? 160 },
+									children: described ? /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(ColumnDescriptionTip, {
+										description,
+										descriptionId,
+										render: /* @__PURE__ */ jsx("span", {
+											tabIndex: 0,
+											"data-slot": "column-header-label",
+											className: COLUMN_DESCRIPTION_LABEL_CLASS
+										}),
+										children: headerContent
+									}) }) : headerContent
+								}, col.id);
+							})
 						]
 					}),
+					/* @__PURE__ */ jsx(ColumnDescriptions, { items: headerDescriptions(gridId, visible, groupRows.flat()) }),
 					/* @__PURE__ */ jsx("div", {
 						ref: parentRef,
 						className: "overflow-auto",
@@ -423,6 +458,7 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 									right: rightActions?.(item.row),
 									rightMenu: effectiveRightMenu?.(item.row) ?? [],
 									contextActions: effectiveContextMenu?.(item.row) ?? [],
+									rowMenuClassNames,
 									accent: rowAccent?.(item.row),
 									dragProps: reorderAvailable ? reorderItemProps(rid) : void 0,
 									wholeRowDrag: reorderAvailable && dragHandle === "whole-row",
@@ -444,13 +480,14 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 		})
 	});
 }
-function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, selectable, selected, onSelectChange, onRowClick, left, right, rightMenu, contextActions, accent, dragProps, wholeRowDrag, dropMark, isDragSource, showHandle, cells, ariaRowIndex, striped = false, leadCount, cellMenuActions }) {
+function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, selectable, selected, onSelectChange, onRowClick, left, right, rightMenu, contextActions, rowMenuClassNames, accent, dragProps, wholeRowDrag, dropMark, isDragSource, showHandle, cells, ariaRowIndex, striped = false, leadCount, cellMenuActions }) {
 	const ctx = useRowContextMenu({
 		row,
 		rowId,
 		actions: contextActions,
 		showCopyHelpers: true,
-		...cellMenuActions ? { leadActions: cellMenuActions } : {}
+		...cellMenuActions ? { leadActions: cellMenuActions } : {},
+		classNames: rowMenuClassNames
 	});
 	const utilityRole = cells ? "gridcell" : "presentation";
 	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
@@ -537,7 +574,8 @@ function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, select
 				className: "ms-auto flex shrink-0 items-center gap-0.5 px-2",
 				children: [right && right.length > 0 ? /* @__PURE__ */ jsx(RowActionButtons, { actions: right }) : null, rightMenu.length > 0 ? /* @__PURE__ */ jsx(RowActionsMenu, {
 					actions: rightMenu,
-					align: "end"
+					align: "end",
+					classNames: rowMenuClassNames
 				}) : null]
 			})
 		]

@@ -12,6 +12,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Copy, Plus, X } from "lucide-react";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/fields/availability.tsx
 /** The range a day gets when it is switched on. */
 const DEFAULT_SPAN = {
@@ -165,17 +166,19 @@ function WeeklyAvailabilityField({ name, stepMinutes = 15, dayLabels, ...rest })
 											onChange: (e) => editSpan(day, i, { to: e.target.value }),
 											className: timeClass
 										}),
-										/* @__PURE__ */ jsx("button", {
-											type: "button",
-											"aria-label": msg.t("availability.removeRange", {
-												day: label(day),
-												n
-											}),
-											title: msg.t("availability.removeRangeShort"),
-											disabled: off,
-											onClick: () => setDay(day, spans.filter((_, j) => j !== i)),
-											className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
-											children: /* @__PURE__ */ jsx(X, { className: "size-3.5" })
+										/* @__PURE__ */ jsx(IconName, {
+											label: msg.t("availability.removeRangeShort"),
+											children: /* @__PURE__ */ jsx("button", {
+												type: "button",
+												"aria-label": msg.t("availability.removeRange", {
+													day: label(day),
+													n
+												}),
+												disabled: off,
+												onClick: () => setDay(day, spans.filter((_, j) => j !== i)),
+												className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
+												children: /* @__PURE__ */ jsx(X, { className: "size-3.5" })
+											})
 										})
 									]
 								}, i);
@@ -186,22 +189,26 @@ function WeeklyAvailabilityField({ name, stepMinutes = 15, dayLabels, ...rest })
 						}),
 						on ? /* @__PURE__ */ jsxs("div", {
 							className: "order-2 ms-auto flex shrink-0 items-center gap-0.5 sm:order-3 sm:ms-0",
-							children: [/* @__PURE__ */ jsx("button", {
-								type: "button",
-								"aria-label": msg.t("availability.addRange", { day: label(day) }),
-								title: msg.t("availability.addRangeShort"),
-								disabled: off,
-								onClick: () => setDay(day, [...spans, nextSpan(spans)]),
-								className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
-								children: /* @__PURE__ */ jsx(Plus, { className: "size-3.5" })
-							}), /* @__PURE__ */ jsx("button", {
-								type: "button",
-								"aria-label": msg.t("availability.copyDay", { day: label(day) }),
-								title: msg.t("availability.copyDayShort"),
-								disabled: off,
-								onClick: () => store(copyDayToAll(value, day)),
-								className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
-								children: /* @__PURE__ */ jsx(Copy, { className: "size-3.5" })
+							children: [/* @__PURE__ */ jsx(IconName, {
+								label: msg.t("availability.addRangeShort"),
+								children: /* @__PURE__ */ jsx("button", {
+									type: "button",
+									"aria-label": msg.t("availability.addRange", { day: label(day) }),
+									disabled: off,
+									onClick: () => setDay(day, [...spans, nextSpan(spans)]),
+									className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
+									children: /* @__PURE__ */ jsx(Plus, { className: "size-3.5" })
+								})
+							}), /* @__PURE__ */ jsx(IconName, {
+								label: msg.t("availability.copyDayShort"),
+								children: /* @__PURE__ */ jsx("button", {
+									type: "button",
+									"aria-label": msg.t("availability.copyDay", { day: label(day) }),
+									disabled: off,
+									onClick: () => store(copyDayToAll(value, day)),
+									className: "inline-flex size-7 items-center justify-center rounded-[var(--dk-button-radius,calc(var(--radius)*0.75))] text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-50",
+									children: /* @__PURE__ */ jsx(Copy, { className: "size-3.5" })
+								})
 							})]
 						}) : null
 					]

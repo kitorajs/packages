@@ -25,7 +25,12 @@ export interface FocusTrapOptions {
    * from the layer's `onFocusCapture` mark.
    */
   readonly acceptsEvent?: (event: FocusEvent) => boolean;
-  /** Default: the first tab stop in the container, else the container itself. */
+  /**
+   * Default: the first tab stop in the container, else the container itself. The first tab stop is skipped for the
+   * container when it lies outside the visible part of a region that scrolls inside the container (a tall panel whose
+   * only tab stop is a link at its end): focusing it would scroll the panel and hide its top, its title. An element
+   * picked here is focused as picked.
+   */
   readonly initialFocus?: InitialFocus;
   /** Default: the element that was focused when the trap started. */
   readonly returnFocus?: ReturnFocus;

@@ -1,4 +1,5 @@
 import { ActionItem } from "./types.js";
+import { RowMenuClassNames } from "./row-action-content.js";
 import * as React from "react";
 //#region src/actions/use-row-context-menu.d.ts
 interface Options<TRow> {
@@ -12,6 +13,8 @@ interface Options<TRow> {
   showCopyHelpers?: boolean;
   /** A first group above `actions` (a grid with `cellSelection` puts its copy and paste items here). */
   leadActions?: ActionItem[];
+  /** Classes for the menu's parts: `content` the popup (a `max-w-*` changes its width limit), `item`, `icon`, `label`, `description`. */
+  classNames?: RowMenuClassNames;
 }
 /**
  * Right-click row context menu. Self-contained portal — sidesteps base-ui's
@@ -21,7 +24,7 @@ interface Options<TRow> {
  *   - `triggerProps` — spread on the `<tr>` to capture contextmenu
  *   - `menu`         — portal'd to document.body
  */
-export declare function useRowContextMenu<TRow>({ row, rowId, actions, showCopyHelpers, leadActions }: Options<TRow>): {
+export declare function useRowContextMenu<TRow>({ row, rowId, actions, showCopyHelpers, leadActions, classNames }: Options<TRow>): {
   triggerProps: {
     onContextMenu: (e: React.MouseEvent) => void;
   };

@@ -8,6 +8,8 @@ import { usePickersMessages } from "./messages.js";
 import { CALENDAR_CAPTION_PLACE, CALENDAR_CELL_RADIUS } from "./parts.js";
 import { Fragment, createContext, memo, useContext, useId, useMemo } from "react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { interpolate } from "@kitora/i18n/core";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -250,45 +252,47 @@ function DayButton({ d, dayLabel, dayNumber, reason, idBase, labelled, rangeMode
 	const ends = d.rangeStart || d.rangeEnd || rangeMode && d.selected;
 	const decoration = children ?? renderDay?.(d.iso);
 	const label = d.datum?.label;
-	return /* @__PURE__ */ jsxs("button", {
-		type: "button",
-		"data-slot": "calendar-day",
-		"data-iso": d.iso,
-		...dayData(d),
-		...attributes,
-		tabIndex: d.focused ? 0 : -1,
-		"aria-disabled": d.disabled || void 0,
-		"aria-current": d.today ? "date" : void 0,
-		"aria-label": label ? `${dayLabel}, ${label}` : dayLabel,
-		"aria-describedby": reason ? reasonId(idBase, d.iso) : void 0,
-		title: reason,
-		onClick: () => events.click(d.iso),
-		onFocus: () => events.focus(d.iso),
-		onPointerEnter: () => events.hover(d.iso),
-		onPointerDown: d.draggable ? (e) => {
-			if (e.button === 0) events.beginDrag(d.iso);
-		} : void 0,
-		className: cn("relative flex flex-col items-center justify-center rounded-[var(--dk-calendar-day-radius,calc(var(--radius)*0.75))] tabular-nums outline-none transition-colors", labelled ? LABELLED_DAY_SIZE : "size-[var(--dk-calendar-day,calc(var(--spacing)*7))]", d.draggable && "cursor-grab touch-none select-none", dragging && "cursor-grabbing", "hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", !d.inMonth && "text-muted-foreground", d.inRange && !ends && "bg-[color:var(--dk-calendar-range-day,transparent)]", d.weekHovered && !d.selected && !d.inRange && "bg-muted", d.today && "after:pointer-events-none after:absolute after:bottom-0.5 after:size-1 after:rounded-full after:bg-current after:[display:var(--dk-calendar-today-dot,none)]", d.today && !d.selected && "font-[weight:var(--dk-calendar-today-weight,600)] text-[color:var(--dk-calendar-today-fg,var(--primary))] shadow-[shadow:var(--dk-calendar-today-ring,0_0_#0000)]", (d.selected || ends) && "bg-[color:var(--dk-calendar-selected,var(--primary))] font-medium text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))] hover:bg-[color:color-mix(in_oklab,var(--dk-calendar-selected,var(--primary))_90%,transparent)]", d.disabled && "cursor-not-allowed text-muted-foreground/40 line-through hover:bg-transparent", partClass, className),
-		children: [
-			/* @__PURE__ */ jsx("span", {
-				className: "leading-none",
-				children: dayNumber
-			}),
-			labelled ? d.loading ? /* @__PURE__ */ jsx("span", {
-				"data-slot": "calendar-day-label",
-				"aria-hidden": "true",
-				className: "h-2 w-5 animate-pulse rounded-sm bg-muted-foreground/20 motion-reduce:animate-none"
-			}) : /* @__PURE__ */ jsx("span", {
-				"data-slot": "calendar-day-label",
-				"aria-hidden": "true",
-				className: cn("h-2.5 text-[9px] leading-none font-medium", d.selected || ends ? "text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))]" : d.disabled ? "text-muted-foreground" : TONE_CLASS[d.datum?.tone ?? "default"]),
-				children: label ?? ""
-			}) : null,
-			decoration ? /* @__PURE__ */ jsx("span", {
-				className: "absolute bottom-0.5 flex h-1 items-center gap-0.5",
-				children: decoration
-			}) : null
-		]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: reason,
+		children: /* @__PURE__ */ jsxs("button", {
+			type: "button",
+			"data-slot": "calendar-day",
+			"data-iso": d.iso,
+			...dayData(d),
+			...attributes,
+			tabIndex: d.focused ? 0 : -1,
+			"aria-disabled": d.disabled || void 0,
+			"aria-current": d.today ? "date" : void 0,
+			"aria-label": label ? `${dayLabel}, ${label}` : dayLabel,
+			"aria-describedby": reason ? reasonId(idBase, d.iso) : void 0,
+			onClick: () => events.click(d.iso),
+			onFocus: () => events.focus(d.iso),
+			onPointerEnter: () => events.hover(d.iso),
+			onPointerDown: d.draggable ? (e) => {
+				if (e.button === 0) events.beginDrag(d.iso);
+			} : void 0,
+			className: cn("relative flex flex-col items-center justify-center rounded-[var(--dk-calendar-day-radius,calc(var(--radius)*0.75))] tabular-nums outline-none transition-colors", labelled ? LABELLED_DAY_SIZE : "size-[var(--dk-calendar-day,calc(var(--spacing)*7))]", d.draggable && "cursor-grab touch-none select-none", dragging && "cursor-grabbing", "hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", !d.inMonth && "text-muted-foreground", d.inRange && !ends && "bg-[color:var(--dk-calendar-range-day,transparent)]", d.weekHovered && !d.selected && !d.inRange && "bg-muted", d.today && "after:pointer-events-none after:absolute after:bottom-0.5 after:size-1 after:rounded-full after:bg-current after:[display:var(--dk-calendar-today-dot,none)]", d.today && !d.selected && "font-[weight:var(--dk-calendar-today-weight,600)] text-[color:var(--dk-calendar-today-fg,var(--primary))] shadow-[shadow:var(--dk-calendar-today-ring,0_0_#0000)]", (d.selected || ends) && "bg-[color:var(--dk-calendar-selected,var(--primary))] font-medium text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))] hover:bg-[color:color-mix(in_oklab,var(--dk-calendar-selected,var(--primary))_90%,transparent)]", d.disabled && "cursor-not-allowed text-muted-foreground/40 line-through hover:bg-transparent", partClass, className),
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: "leading-none",
+					children: dayNumber
+				}),
+				labelled ? d.loading ? /* @__PURE__ */ jsx("span", {
+					"data-slot": "calendar-day-label",
+					"aria-hidden": "true",
+					className: "h-2 w-5 animate-pulse rounded-sm bg-muted-foreground/20 motion-reduce:animate-none"
+				}) : /* @__PURE__ */ jsx("span", {
+					"data-slot": "calendar-day-label",
+					"aria-hidden": "true",
+					className: cn("h-2.5 text-[9px] leading-none font-medium", d.selected || ends ? "text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))]" : d.disabled ? "text-muted-foreground" : TONE_CLASS[d.datum?.tone ?? "default"]),
+					children: label ?? ""
+				}) : null,
+				decoration ? /* @__PURE__ */ jsx("span", {
+					className: "absolute bottom-0.5 flex h-1 items-center gap-0.5",
+					children: decoration
+				}) : null
+			]
+		})
 	});
 }
 /** The texts and calendar-wide flags of a day button, read from the calendar's context. */
@@ -535,29 +539,31 @@ function PeriodView({ view, className, drill = true, onCaptionClick }) {
 			children: cells.map((cell) => {
 				const { text, label } = cellText(cell);
 				const reason = cell.block ? blockTextIn(state, cell.block, msg) : void 0;
-				return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("button", {
-					type: "button",
-					"data-period": cell.key,
-					"data-selected": cell.selected || void 0,
-					"data-disabled": cell.disabled || void 0,
-					"data-in-range": cell.inRange || void 0,
-					"data-range-start": cell.rangeStart || void 0,
-					"data-range-end": cell.rangeEnd || void 0,
-					"data-current": cell.current || void 0,
-					"data-focused": cell.focused || void 0,
-					"data-compare": cell.inCompare || void 0,
-					tabIndex: cell.focused ? 0 : -1,
-					"aria-pressed": cell.selected || cell.inRange,
-					"aria-disabled": cell.disabled || void 0,
-					"aria-label": label,
-					"aria-describedby": reason ? reasonId(idBase, cell.key) : void 0,
-					title: reason,
-					"data-blocked": cell.block?.code,
-					onFocus: () => state.focusPeriod(cell),
-					onClick: () => state.pickPeriod(view, cell),
-					onPointerEnter: selecting ? () => state.setHover(cell.start) : void 0,
-					className: cn("h-[var(--dk-calendar-cell,calc(var(--spacing)*8))] tabular-nums outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", CALENDAR_CELL_RADIUS, cell.current && cn("relative after:inset-x-0 after:mx-auto", "after:pointer-events-none after:absolute after:bottom-0.5 after:size-1 after:rounded-full after:bg-current after:[display:var(--dk-calendar-today-dot,none)]"), cell.current && !cell.selected && "font-[weight:var(--dk-calendar-today-weight,600)] text-[color:var(--dk-calendar-today-fg,var(--primary))] shadow-[shadow:var(--dk-calendar-today-ring,0_0_#0000)]", cell.inRange && !cell.selected && "bg-[color:var(--dk-calendar-tint,color-mix(in_oklab,var(--primary)_10%,transparent))] dark:bg-[color:var(--dk-calendar-tint,color-mix(in_oklab,var(--primary)_20%,transparent))]", cell.selected && "bg-[color:var(--dk-calendar-selected,var(--primary))] font-medium text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))] hover:bg-[color:color-mix(in_oklab,var(--dk-calendar-selected,var(--primary))_90%,transparent)]", cell.disabled && "cursor-not-allowed text-muted-foreground/40 hover:bg-transparent", cell.inCompare && "underline decoration-muted-foreground/60 decoration-2 underline-offset-4", classNames.period),
-					children: text
+				return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(IconName, {
+					label: reason,
+					children: /* @__PURE__ */ jsx("button", {
+						type: "button",
+						"data-period": cell.key,
+						"data-selected": cell.selected || void 0,
+						"data-disabled": cell.disabled || void 0,
+						"data-in-range": cell.inRange || void 0,
+						"data-range-start": cell.rangeStart || void 0,
+						"data-range-end": cell.rangeEnd || void 0,
+						"data-current": cell.current || void 0,
+						"data-focused": cell.focused || void 0,
+						"data-compare": cell.inCompare || void 0,
+						tabIndex: cell.focused ? 0 : -1,
+						"aria-pressed": cell.selected || cell.inRange,
+						"aria-disabled": cell.disabled || void 0,
+						"aria-label": label,
+						"aria-describedby": reason ? reasonId(idBase, cell.key) : void 0,
+						"data-blocked": cell.block?.code,
+						onFocus: () => state.focusPeriod(cell),
+						onClick: () => state.pickPeriod(view, cell),
+						onPointerEnter: selecting ? () => state.setHover(cell.start) : void 0,
+						className: cn("h-[var(--dk-calendar-cell,calc(var(--spacing)*8))] tabular-nums outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", CALENDAR_CELL_RADIUS, cell.current && cn("relative after:inset-x-0 after:mx-auto", "after:pointer-events-none after:absolute after:bottom-0.5 after:size-1 after:rounded-full after:bg-current after:[display:var(--dk-calendar-today-dot,none)]"), cell.current && !cell.selected && "font-[weight:var(--dk-calendar-today-weight,600)] text-[color:var(--dk-calendar-today-fg,var(--primary))] shadow-[shadow:var(--dk-calendar-today-ring,0_0_#0000)]", cell.inRange && !cell.selected && "bg-[color:var(--dk-calendar-tint,color-mix(in_oklab,var(--primary)_10%,transparent))] dark:bg-[color:var(--dk-calendar-tint,color-mix(in_oklab,var(--primary)_20%,transparent))]", cell.selected && "bg-[color:var(--dk-calendar-selected,var(--primary))] font-medium text-[color:var(--dk-calendar-selected-fg,var(--primary-foreground))] hover:bg-[color:color-mix(in_oklab,var(--dk-calendar-selected,var(--primary))_90%,transparent)]", cell.disabled && "cursor-not-allowed text-muted-foreground/40 hover:bg-transparent", cell.inCompare && "underline decoration-muted-foreground/60 decoration-2 underline-offset-4", classNames.period),
+						children: text
+					})
 				}), reason ? /* @__PURE__ */ jsx("span", {
 					id: reasonId(idBase, cell.key),
 					className: "sr-only",
@@ -637,10 +643,9 @@ function CalendarReason({ className }) {
 				className: "rounded-sm font-medium underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring",
 				children: msg.retry
 			})]
-		}) : /* @__PURE__ */ jsx("span", {
+		}) : /* @__PURE__ */ jsx(TruncatedText, {
 			"aria-hidden": "true",
-			className: "truncate",
-			title: notice || void 0,
+			focusable: false,
 			children: notice || (state.dayData.loading ? msg.dayDataLoading : "")
 		}), live]
 	});

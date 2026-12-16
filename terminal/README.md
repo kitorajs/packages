@@ -7,7 +7,7 @@ Kitora's developer views: a terminal emulator view (ANSI colours, cursor, scroll
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/terminal" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/terminal" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/terminal` | 47.2 kB |
+| `@kitora/terminal` | 47.2 kB (+ 26.7 kB loaded on demand) |
 | `@kitora/terminal/core` | 17.4 kB |
 | `@kitora/terminal/dom` | 0.3 kB |
 | `@kitora/terminal/react` | 22.3 kB |
-| `@kitora/terminal/ui` | 40.5 kB |
+| `@kitora/terminal/ui` | 40.5 kB (+ 26.7 kB loaded on demand) |
 
 ## Example
 

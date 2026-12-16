@@ -49,19 +49,21 @@ function ChoiceCardSection({ heading, columns = 1, children, className, classNam
 }
 /** The group of cards (see the module comment). */
 function ChoiceCardGroup(props) {
-	const { type, name, form, disabled, readOnly = false, required = false, columns = 1, orientation, className, children, value, defaultValue, onValueChange, ...rest } = props;
+	const { type, name, form, disabled, readOnly = false, required = false, columns = 1, orientation, descriptionLines, className, children, value, defaultValue, onValueChange, ...rest } = props;
 	const context = React.useMemo(() => ({
 		type,
 		name,
 		form,
 		readOnly,
-		required
+		required,
+		descriptionLines
 	}), [
 		type,
 		name,
 		form,
 		readOnly,
-		required
+		required,
+		descriptionLines
 	]);
 	const shared = {
 		"data-slot": "choice-card-group",
@@ -135,10 +137,14 @@ function CheckboxRequired(props) {
 		onValueChange: change
 	}, proxy) });
 }
-/** The card face: the `card` slot's corner, surface and edges, a 44px minimum height, the checked edge and ring. */
-const cardClassName = "group/choice-card relative grid min-h-11 cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto_auto] items-start rounded-[var(--dk-card-radius,calc(var(--radius)*1.25))] border border-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] bg-[color:var(--dk-card-bg,var(--card))] p-3 text-start text-sm text-card-foreground outline-none transition-[border-color,box-shadow,background-color] hover:border-[color:var(--dk-card-edge-hover,color-mix(in_oklab,var(--foreground)_20%,transparent))] focus-visible:ring-2 focus-visible:ring-ring data-checked:border-primary data-checked:bg-primary/5 data-checked:ring-1 data-checked:ring-primary data-checked:hover:border-primary data-checked:focus-visible:ring-2 data-checked:focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:border-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] data-readonly:cursor-default data-invalid:border-destructive data-invalid:ring-1 data-invalid:ring-destructive/20 motion-reduce:transition-none";
+/**
+* The card face: the `card` slot's corner, surface and edges, a 44px minimum height, the checked edge and ring. The text
+* stays at the top of a card taller than its content (`content-start`); an enabled card that is not chosen takes the
+* slot's hover surface under the pointer (`--dk-card-bg-hover`, the `accent` token by default).
+*/
+const cardClassName = "group/choice-card relative grid min-h-11 cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto_auto] content-start items-start rounded-[var(--dk-card-radius,calc(var(--radius)*1.25))] border border-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] bg-[color:var(--dk-card-bg,var(--card))] p-3 text-start text-sm text-card-foreground outline-none transition-[border-color,box-shadow,background-color] hover:border-[color:var(--dk-card-edge-hover,color-mix(in_oklab,var(--foreground)_20%,transparent))] not-data-checked:not-data-disabled:not-data-readonly:hover:bg-[color:var(--dk-card-bg-hover,var(--accent))] focus-visible:ring-2 focus-visible:ring-ring data-checked:border-primary data-checked:bg-primary/5 data-checked:ring-1 data-checked:ring-primary data-checked:hover:border-primary data-checked:focus-visible:ring-2 data-checked:focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:border-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] data-readonly:cursor-default data-invalid:border-destructive data-invalid:ring-1 data-invalid:ring-destructive/20 motion-reduce:transition-none";
 /** One card: the radio or the checkbox of its group. */
-function ChoiceCard({ value, disabled, className, children, id, ...props }) {
+function ChoiceCard({ value, disabled, className, classNames, children, id, help, ...props }) {
 	const group = React.useContext(GroupContext);
 	if (!group) throw new Error("ChoiceCard must be inside a ChoiceCardGroup");
 	const baseId = React.useId();
@@ -160,6 +166,7 @@ function ChoiceCard({ value, disabled, className, children, id, ...props }) {
 			[part]: current[part] - 1
 		}));
 	}, []);
+	const hasHelp = help !== void 0 && help !== null && help !== false;
 	const labelledBy = props["aria-labelledby"] ?? (parts.title > 0 ? titleId : void 0);
 	const describedBy = [
 		props["aria-describedby"],
@@ -187,22 +194,32 @@ function ChoiceCard({ value, disabled, className, children, id, ...props }) {
 		id,
 		disabled,
 		"data-slot": "choice-card",
+		...hasHelp ? { "data-help": "" } : {},
 		...labelledBy === void 0 ? {} : { "aria-labelledby": labelledBy },
 		...describedBy === void 0 ? {} : { "aria-describedby": describedBy },
-		className: cn(cardClassName, className),
+		className: cn(cardClassName, hasHelp && "pe-10", className),
 		render: renderFace,
 		children
 	};
-	if (group.type === "radio") return /* @__PURE__ */ jsx(Radio.Root, {
+	const card = group.type === "radio" ? /* @__PURE__ */ jsx(Radio.Root, {
 		...shared,
 		value
-	});
-	return /* @__PURE__ */ jsx(Checkbox.Root, {
+	}) : /* @__PURE__ */ jsx(Checkbox.Root, {
 		...shared,
 		value,
 		name: group.name,
 		form: group.form,
 		readOnly: group.readOnly
+	});
+	if (!hasHelp) return card;
+	return /* @__PURE__ */ jsxs("div", {
+		"data-slot": "choice-card-cell",
+		className: cn("relative grid", classNames?.cell),
+		children: [card, /* @__PURE__ */ jsx("div", {
+			"data-slot": "choice-card-help",
+			className: cn("absolute end-2.5 top-2.5 flex items-center", classNames?.help),
+			children: help
+		})]
 	});
 }
 /** The card's icon, at the start. */
@@ -240,14 +257,50 @@ function ChoiceCardMeta({ className, ...props }) {
 		...props
 	});
 }
-/** More about the choice under the title, announced with the card. */
-function ChoiceCardDescription({ className, ...props }) {
+/** The clamped description's measure and tooltip, loaded only when a card clamps (`descriptionLines` / `lines`). */
+const LazyTruncatedText = /* @__PURE__ */ React.lazy(() => import("./choice-card-clamp.js"));
+/** The clamp classes, also used while the measure loads. */
+const CLAMP = {
+	1: "truncate",
+	2: "line-clamp-2",
+	3: "line-clamp-3"
+};
+/**
+* More about the choice under the title, announced with the card. Clamped (group `descriptionLines` or `lines`), it is a
+* `TruncatedText`: the whole text stays the card's description, and the tooltip shows it while it is cut.
+*/
+function ChoiceCardDescription({ className, lines, children, ...props }) {
 	const card = useRegister("description");
-	return /* @__PURE__ */ jsx("span", {
+	const group = React.useContext(GroupContext);
+	const clamp = lines === false ? void 0 : lines ?? group?.descriptionLines;
+	const classes = cn("col-span-2 col-start-2 row-start-2 mt-0.5 text-xs text-muted-foreground", className);
+	if (clamp === void 0) return /* @__PURE__ */ jsx("span", {
 		id: card.descriptionId,
 		"data-slot": "choice-card-description",
-		className: cn("col-span-2 col-start-2 row-start-2 mt-0.5 text-xs text-muted-foreground", className),
-		...props
+		className: classes,
+		...props,
+		children
+	});
+	const { ref: _ref, ...rest } = props;
+	const loading = /* @__PURE__ */ jsx("span", {
+		id: card.descriptionId,
+		"data-slot": "choice-card-description",
+		"data-lines": clamp,
+		className: cn("min-w-0", CLAMP[clamp], classes),
+		...rest,
+		children
+	});
+	return /* @__PURE__ */ jsx(React.Suspense, {
+		fallback: loading,
+		children: /* @__PURE__ */ jsx(LazyTruncatedText, {
+			...rest,
+			id: card.descriptionId,
+			"data-slot": "choice-card-description",
+			"data-lines": clamp,
+			lines: clamp,
+			className: classes,
+			children
+		})
 	});
 }
 /** The radio dot or the checkbox tick at the end of the card, drawn with the controls' own classes. Optional. */

@@ -5,6 +5,7 @@ import { useKeepCurrentInView } from "./keep-current-in-view.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/page.tsx
 /** Width caps for the page header and body. */
 const PAGE_WIDTHS = [
@@ -66,10 +67,28 @@ function PageHeading({ children, actions, className }) {
 		}) : null]
 	});
 }
-/** The page's `h1`. */
-function PageTitle({ children, className }) {
-	return /* @__PURE__ */ jsx("h1", {
-		className: cn("truncate text-[17px] leading-6 font-semibold tracking-tight", className),
+/** The title's type, shared by the wrapping and the cut form. */
+const TITLE_CLASS = "min-w-0 text-[17px] leading-6 font-semibold tracking-tight";
+/**
+* The page's `h1`. It wraps by default (a record's name a person typed can be long, and the page is often the only place
+* it shows whole), breaking a name without spaces anywhere rather than running out of the row. `lines` cuts it instead:
+* 1 to one line with an ellipsis, 2 to 6 to that many lines, the whole title then in Kitora's tooltip on hover and
+* keyboard focus (`TruncatedText`).
+*/
+function PageTitle({ children, className, lines }) {
+	if (lines === void 0) return /* @__PURE__ */ jsx("h1", {
+		"data-slot": "page-title",
+		className: cn(TITLE_CLASS, "[overflow-wrap:anywhere]", className),
+		children
+	});
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: (props) => /* @__PURE__ */ jsx("h1", {
+			...props,
+			children: props.children
+		}),
+		"data-slot": "page-title",
+		lines,
+		className: cn(TITLE_CLASS, className),
 		children
 	});
 }
@@ -150,7 +169,7 @@ function PageTabs({ tabs, active, defaultActive, onSelect, renderLink, label, cl
 	});
 }
 /** The preset page: header and body. The title is the page's `h1`. */
-function ShellPage({ title, kicker, description, actions, tabs, children, maxWidth = "full", flush = false, className, classNames = {} }) {
+function ShellPage({ title, kicker, description, titleLines, actions, tabs, children, maxWidth = "full", flush = false, className, classNames = {} }) {
 	return /* @__PURE__ */ jsxs(Page.Root, {
 		className: cn(className, classNames.root),
 		children: [/* @__PURE__ */ jsxs(Page.Header, {
@@ -165,6 +184,7 @@ function ShellPage({ title, kicker, description, actions, tabs, children, maxWid
 				/* @__PURE__ */ jsxs(Page.Heading, {
 					actions,
 					children: [/* @__PURE__ */ jsx(Page.Title, {
+						lines: titleLines,
 						className: classNames.title,
 						children: title
 					}), description ? /* @__PURE__ */ jsx(Page.Description, {

@@ -9,6 +9,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { matchActive } from "@kitora/sidebar";
 import { EnsureOverlayUi, Popover } from "@kitora/overlay";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { Bell, Menu, PanelLeft, PanelRight, Search } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
@@ -228,8 +229,9 @@ function ShellUserMenu({ name, email, avatarUrl, actions, open, defaultOpen = fa
 				children: [/* @__PURE__ */ jsx("span", {
 					className: "font-medium text-foreground",
 					children: name
-				}), email ? /* @__PURE__ */ jsx("span", {
-					className: "truncate text-[11.5px] font-normal",
+				}), email ? /* @__PURE__ */ jsx(TruncatedText, {
+					focusable: false,
+					className: "text-[11.5px] font-normal",
 					children: email
 				}) : null]
 			}) }), actions.map((action, i) => /* @__PURE__ */ jsxs(Fragment, { children: [action.separatorBefore || i === 0 ? /* @__PURE__ */ jsx(DropdownMenuSeparator, {}) : null, /* @__PURE__ */ jsxs(DropdownMenuItem, {

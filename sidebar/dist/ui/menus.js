@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/menus.tsx
 function MenuActions({ actions }) {
 	return actions.map((a) => /* @__PURE__ */ jsxs(Fragment, { children: [a.separatorBefore ? /* @__PURE__ */ jsx(DropdownMenuSeparator, {}) : null, /* @__PURE__ */ jsxs(DropdownMenuItem, {
@@ -32,8 +33,9 @@ function WorkspaceSwitcher({ workspaces, current, onSelect, actions = [], traili
 			children: [/* @__PURE__ */ jsx(NavIconView, {
 				icon: ws.icon,
 				size: rail ? 24 : 20
-			}), rail ? null : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
-				className: "min-w-0 flex-1 truncate text-[13.5px] font-semibold",
+			}), rail ? null : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(TruncatedText, {
+				side: "bottom",
+				className: "flex-1 text-[13.5px] font-semibold",
 				children: ws.name
 			}), /* @__PURE__ */ jsx(Glyph, {
 				name: "updown",
@@ -57,11 +59,13 @@ function WorkspaceSwitcher({ workspaces, current, onSelect, actions = [], traili
 						}),
 						/* @__PURE__ */ jsxs("span", {
 							className: "flex min-w-0 flex-1 flex-col",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "truncate",
+							children: [/* @__PURE__ */ jsx(TruncatedText, {
+								side: "inline-end",
 								children: w.name
-							}), w.detail ? /* @__PURE__ */ jsx("span", {
-								className: "truncate text-[11px] text-muted-foreground",
+							}), w.detail ? /* @__PURE__ */ jsx(TruncatedText, {
+								side: "inline-end",
+								tooltip: false,
+								className: "text-[11px] text-muted-foreground",
 								children: w.detail
 							}) : null]
 						}),
@@ -95,11 +99,14 @@ function UserMenu({ name, email, avatar, presence, status, actions = [] }) {
 			}), presence ? /* @__PURE__ */ jsx(PresenceDot, { presence }) : null]
 		}), rail ? null : /* @__PURE__ */ jsxs("span", {
 			className: "flex min-w-0 flex-1 flex-col",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "truncate text-[13px] font-medium",
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				side: "top",
+				className: "text-[13px] font-medium",
 				children: name
-			}), status ? /* @__PURE__ */ jsx("span", {
-				className: "truncate text-[11px] text-[var(--sbc-muted)]",
+			}), status ? /* @__PURE__ */ jsx(TruncatedText, {
+				side: "bottom",
+				tooltip: false,
+				className: "text-[11px] text-[var(--sbc-muted)]",
 				children: status
 			}) : null]
 		})]

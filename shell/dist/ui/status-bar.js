@@ -1,6 +1,8 @@
 "use client";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/status-bar.tsx
 const TONE_DOT = {
 	neutral: "bg-muted-foreground/60",
@@ -41,25 +43,28 @@ function StatusItem({ children, tone, icon, onClick, title, className }) {
 			className: cn("size-1.5 shrink-0 rounded-full", TONE_DOT[tone])
 		}) : null,
 		icon,
-		/* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children
-		})
+		/* @__PURE__ */ jsx(TruncatedText, { children })
 	] });
 	const cls = cn("flex h-5 min-w-0 items-center gap-1 rounded-sm px-1.5 whitespace-nowrap [&_svg]:size-3", onClick ? "outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring" : "", className);
-	if (onClick) return /* @__PURE__ */ jsx("button", {
-		type: "button",
-		title,
-		onClick,
-		"data-tone": tone,
-		className: cls,
-		children: inner
+	if (onClick) return /* @__PURE__ */ jsx(IconName, {
+		label: title,
+		hint: true,
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			onClick,
+			"data-tone": tone,
+			className: cls,
+			children: inner
+		})
 	});
-	return /* @__PURE__ */ jsx("span", {
-		title,
-		"data-tone": tone,
-		className: cls,
-		children: inner
+	return /* @__PURE__ */ jsx(IconName, {
+		label: title,
+		hint: true,
+		children: /* @__PURE__ */ jsx("span", {
+			"data-tone": tone,
+			className: cls,
+			children: inner
+		})
 	});
 }
 /** The status bar compound parts. */

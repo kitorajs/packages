@@ -9,6 +9,7 @@ import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Folder, FolderOpen } from "lucide-react";
 import { Highlight } from "@kitora/ui/highlight";
 import { interpolate } from "@kitora/i18n/core";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { fileKind, formatBytes } from "@kitora/upload/core";
 import { FileKindIcon } from "@kitora/upload/ui";
 //#region src/ui/file-tree.tsx
@@ -70,9 +71,9 @@ function FileRowContent({ node, state, query, renderIcon, hint }) {
 	}) : /* @__PURE__ */ jsx(FileNodeIcon, {
 		node,
 		expanded: state.expanded
-	}), state.renaming ? /* @__PURE__ */ jsx(TreeView.Rename, { select: node.kind === "file" ? "stem" : "all" }) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
-		className: "min-w-0 flex-1 truncate",
-		title: node.label,
+	}), state.renaming ? /* @__PURE__ */ jsx(TreeView.Rename, { select: node.kind === "file" ? "stem" : "all" }) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(TruncatedText, {
+		className: "flex-1",
+		content: node.label,
 		children: /* @__PURE__ */ jsx(Highlight, {
 			text: node.label,
 			query

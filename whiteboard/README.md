@@ -7,7 +7,7 @@ Kitora's whiteboard: an SVG infinite canvas (shapes, freehand, select / move / r
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/whiteboard" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/whiteboard" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/whiteboard` | 101.1 kB |
+| `@kitora/whiteboard` | 101.1 kB (+ 0.2 kB loaded on demand) |
 | `@kitora/whiteboard/core` | 14.2 kB |
 | `@kitora/whiteboard/dom` | 1.6 kB |
 | `@kitora/whiteboard/react` | 24.5 kB |
-| `@kitora/whiteboard/ui` | 99.3 kB |
+| `@kitora/whiteboard/ui` | 99.3 kB (+ 0.2 kB loaded on demand) |
 
 ## Example
 

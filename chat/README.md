@@ -7,7 +7,7 @@ Kitora's messaging and collaboration kit: a framework-free chat core (timeline g
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/chat" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/chat" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/chat` | 182.8 kB (+ 11.7 kB loaded on demand) |
+| `@kitora/chat` | 186.0 kB (+ 11.7 kB loaded on demand) |
 | `@kitora/chat/core` | 7.1 kB |
 | `@kitora/chat/dom` | 0.6 kB |
 | `@kitora/chat/react` | 16.7 kB |
-| `@kitora/chat/ui` | 179.1 kB (+ 11.7 kB loaded on demand) |
+| `@kitora/chat/ui` | 182.5 kB (+ 11.7 kB loaded on demand) |
 
 ## Example
 

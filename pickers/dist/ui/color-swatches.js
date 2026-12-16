@@ -2,6 +2,7 @@
 import { normalizeHex, parseColor, readableOn } from "../core/color.js";
 import { usePickersMessages } from "./messages.js";
 import { CHECKERBOARD_STYLE } from "./color-sliders.js";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { CheckIcon } from "lucide-react";
 import { jsx } from "react/jsx-runtime";
@@ -96,26 +97,28 @@ function ColorSwatches({ swatches = DEFAULT_COLOR_SWATCHES, value, onChange, col
 		style: { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` },
 		children: list.map((s, i) => {
 			const pressed = i === selected;
-			return /* @__PURE__ */ jsx("button", {
-				type: "button",
-				"data-swatch-index": i,
-				"data-roving-item": "",
-				"aria-pressed": pressed,
-				"aria-label": s.label,
-				title: s.label === s.hex ? s.hex : `${s.label} ${s.hex}`,
-				disabled,
-				onClick: () => onChange(s.hex),
-				className: "relative aspect-square min-w-5 overflow-hidden rounded-md outline-none ring-1 ring-black/10 ring-inset transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 dark:ring-white/15",
-				style: CHECKERBOARD_STYLE,
-				children: /* @__PURE__ */ jsx("span", {
-					"aria-hidden": true,
-					className: "absolute inset-0 flex items-center justify-center rounded-md ring-1 ring-black/15 ring-inset dark:ring-white/15",
-					style: { backgroundColor: s.hex },
-					children: pressed ? /* @__PURE__ */ jsx(CheckIcon, {
-						size: 12,
-						color: s.check,
-						strokeWidth: 2.25
-					}) : null
+			return /* @__PURE__ */ jsx(IconName, {
+				label: s.label === s.hex ? s.hex : `${s.label} ${s.hex}`,
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					"data-swatch-index": i,
+					"data-roving-item": "",
+					"aria-pressed": pressed,
+					"aria-label": s.label,
+					disabled,
+					onClick: () => onChange(s.hex),
+					className: "relative aspect-square min-w-5 overflow-hidden rounded-md outline-none ring-1 ring-black/10 ring-inset transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 dark:ring-white/15",
+					style: CHECKERBOARD_STYLE,
+					children: /* @__PURE__ */ jsx("span", {
+						"aria-hidden": true,
+						className: "absolute inset-0 flex items-center justify-center rounded-md ring-1 ring-black/15 ring-inset dark:ring-white/15",
+						style: { backgroundColor: s.hex },
+						children: pressed ? /* @__PURE__ */ jsx(CheckIcon, {
+							size: 12,
+							color: s.check,
+							strokeWidth: 2.25
+						}) : null
+					})
 				})
 			}, `${s.hex}-${i}`);
 		})

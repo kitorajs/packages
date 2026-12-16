@@ -10,6 +10,8 @@ import { AuthCard, AuthDivider, AuthField, AuthInput, AuthMessage, LinkButton, S
 import { AuthPasswordInput, NewPasswordField } from "./password.js";
 import { OtpField } from "./otp.js";
 import { OAuthButtons } from "./oauth.js";
+import { authFieldProps } from "./field-settings.js";
+import { AuthFieldsHelp } from "./fields-help.js";
 import { useReducer, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowLeft, KeyRound, MailCheck, MessageSquareText, ShieldCheck, Smartphone } from "lucide-react";
@@ -41,7 +43,11 @@ function Screen({ slots, title, description, footer, children }) {
 			}),
 			/* @__PURE__ */ jsx(AuthCard.Body, {
 				className: cls?.body,
-				children
+				children: /* @__PURE__ */ jsx(AuthFieldsHelp, {
+					renderHelp: slots.renderHelp,
+					helpDisplay: slots.helpDisplay,
+					children
+				})
 			}),
 			shownFooter ? /* @__PURE__ */ jsx(AuthCard.Footer, {
 				className: cls?.footer,
@@ -57,7 +63,7 @@ const prevent = (fn) => (e) => {
 /** The first factors `SignInForm` can offer: a password, or an emailed magic link. */
 const SIGN_IN_METHODS = ["password", "magic-link"];
 /** The sign-in screen: OAuth buttons, then email with a password or a magic link, and links to reset or sign up. */
-function SignInForm({ adapter: adapterProp, providers: providersProp, methods = SIGN_IN_METHODS, method: methodProp, onMethodChange, defaultEmail = "", remember: showRemember = true, onSignedIn, onMfaRequired, onForgotPassword, onSignUp, ...slots }) {
+function SignInForm({ adapter: adapterProp, providers: providersProp, methods = SIGN_IN_METHODS, method: methodProp, onMethodChange, defaultEmail = "", remember: showRemember = true, onSignedIn, onMfaRequired, onForgotPassword, onSignUp, fields, ...slots }) {
 	const adapter = useAuthAdapter(adapterProp);
 	const kit = useAuthKit();
 	const providers = providersProp ?? kit.providers ?? [];
@@ -173,7 +179,8 @@ function SignInForm({ adapter: adapterProp, providers: providersProp, methods = 
 			children: [
 				error ? /* @__PURE__ */ jsx(AuthMessage, { children: error }) : null,
 				/* @__PURE__ */ jsx(AuthField, {
-					label: "Email",
+					name: "email",
+					...authFieldProps(fields?.email, { label: "Email" }),
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						type: "email",
 						name: "email",
@@ -181,11 +188,12 @@ function SignInForm({ adapter: adapterProp, providers: providersProp, methods = 
 						required: true,
 						value: email,
 						onChange: (e) => setEmail(e.target.value),
-						placeholder: "you@company.com"
+						placeholder: fields?.email?.placeholder ?? "you@company.com"
 					})
 				}),
 				method === "password" ? /* @__PURE__ */ jsx(AuthField, {
-					label: "Password",
+					name: "password",
+					...authFieldProps(fields?.password, { label: "Password" }),
 					aside: onForgotPassword ? /* @__PURE__ */ jsx(LinkButton, {
 						className: "text-[12px]",
 						onClick: () => onForgotPassword(email),
@@ -196,7 +204,8 @@ function SignInForm({ adapter: adapterProp, providers: providersProp, methods = 
 						autoComplete: "current-password",
 						required: true,
 						value: password,
-						onChange: (e) => setPassword(e.target.value)
+						onChange: (e) => setPassword(e.target.value),
+						placeholder: fields?.password?.placeholder
 					})
 				}) : null,
 				method === "password" && showRemember ? /* @__PURE__ */ jsxs("label", {
@@ -227,7 +236,7 @@ function SignInForm({ adapter: adapterProp, providers: providersProp, methods = 
 	});
 }
 /** The sign-up screen: OAuth buttons, then name, email and a new password with meter and checklist, and optional terms. */
-function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEmail = "", policy, estimator, terms, askName = true, onSignedUp, onSignedIn, onSignIn, ...slots }) {
+function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEmail = "", policy, estimator, terms, askName = true, onSignedUp, onSignedIn, onSignIn, fields, ...slots }) {
 	const adapter = useAuthAdapter(adapterProp);
 	const kit = useAuthKit();
 	const providers = providersProp ?? kit.providers ?? [];
@@ -276,18 +285,20 @@ function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEma
 			children: [
 				bannerError ? /* @__PURE__ */ jsx(AuthMessage, { children: bannerError }) : null,
 				askName ? /* @__PURE__ */ jsx(AuthField, {
-					label: "Full name",
+					name: "name",
+					...authFieldProps(fields?.name, { label: "Full name" }),
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						name: "name",
 						autoComplete: "name",
 						required: true,
 						value: name,
 						onChange: (e) => setName(e.target.value),
-						placeholder: "Ada Lovelace"
+						placeholder: fields?.name?.placeholder ?? "Ada Lovelace"
 					})
 				}) : null,
 				/* @__PURE__ */ jsx(AuthField, {
-					label: "Work email",
+					name: "email",
+					...authFieldProps(fields?.email, { label: "Work email" }),
 					error: emailError,
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						type: "email",
@@ -297,10 +308,11 @@ function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEma
 						value: email,
 						onChange: (e) => setEmail(e.target.value),
 						onBlur: () => setTouched(true),
-						placeholder: "you@company.com"
+						placeholder: fields?.email?.placeholder ?? "you@company.com"
 					})
 				}),
 				/* @__PURE__ */ jsx(NewPasswordField, {
+					...authFieldProps(fields?.password, { label: "Password" }),
 					value: password,
 					onValueChange: setPassword,
 					policy,
@@ -329,7 +341,7 @@ function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEma
 	});
 }
 /** The forgot-password screen: asks for the email, sends a reset link, then offers a resend after a cooldown. */
-function ForgotPasswordForm({ adapter: adapterProp, defaultEmail = "", onBack, cooldown: cooldownSeconds = 30, ...slots }) {
+function ForgotPasswordForm({ adapter: adapterProp, defaultEmail = "", onBack, cooldown: cooldownSeconds = 30, fields, ...slots }) {
 	const adapter = useAuthAdapter(adapterProp);
 	const [email, setEmail] = useState(defaultEmail);
 	const [sent, setSent] = useState(false);
@@ -391,7 +403,8 @@ function ForgotPasswordForm({ adapter: adapterProp, defaultEmail = "", onBack, c
 			children: [
 				action.message ? /* @__PURE__ */ jsx(AuthMessage, { children: action.message }) : null,
 				/* @__PURE__ */ jsx(AuthField, {
-					label: "Email",
+					name: "email",
+					...authFieldProps(fields?.email, { label: "Email" }),
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						type: "email",
 						name: "email",
@@ -400,7 +413,7 @@ function ForgotPasswordForm({ adapter: adapterProp, defaultEmail = "", onBack, c
 						autoFocus: slots.autoFocus ?? true,
 						value: email,
 						onChange: (e) => setEmail(e.target.value),
-						placeholder: "you@company.com"
+						placeholder: fields?.email?.placeholder ?? "you@company.com"
 					})
 				}),
 				/* @__PURE__ */ jsx(SubmitButton, {
@@ -413,7 +426,7 @@ function ForgotPasswordForm({ adapter: adapterProp, defaultEmail = "", onBack, c
 	});
 }
 /** The reset-password screen opened from the emailed link: a new password with meter and checklist, and a confirm field. */
-function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, userInputs, confirm = true, onDone, onRequestNew, ...slots }) {
+function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, userInputs, confirm = true, onDone, onRequestNew, fields, ...slots }) {
 	const adapter = useAuthAdapter(adapterProp);
 	const [password, setPassword] = useState("");
 	const [again, setAgain] = useState("");
@@ -464,7 +477,7 @@ function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, use
 					children: "Send a new link"
 				})] }) : null] }) : null,
 				/* @__PURE__ */ jsx(NewPasswordField, {
-					label: "New password",
+					...authFieldProps(fields?.password, { label: "New password" }),
 					value: password,
 					onValueChange: setPassword,
 					policy,
@@ -474,7 +487,8 @@ function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, use
 					autoFocus: slots.autoFocus ?? true
 				}),
 				confirm ? /* @__PURE__ */ jsx(AuthField, {
-					label: "Confirm password",
+					name: "confirm",
+					...authFieldProps(fields?.confirm, { label: "Confirm password" }),
 					error: mismatch,
 					children: /* @__PURE__ */ jsx(AuthPasswordInput, {
 						name: "confirm-password",
@@ -482,7 +496,8 @@ function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, use
 						required: true,
 						value: again,
 						onChange: (e) => setAgain(e.target.value),
-						capsLockHint: false
+						capsLockHint: false,
+						placeholder: fields?.confirm?.placeholder
 					})
 				}) : null,
 				/* @__PURE__ */ jsx(SubmitButton, {
@@ -521,7 +536,7 @@ const MFA_ICON = {
 	backup: KeyRound
 };
 /** The second-factor screen: a code from the authenticator app, a text, an email or a backup code, with resend and "trust this device". */
-function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodProp, onMethodChange, autoSubmit = true, trustDevice: offerTrust = true, onVerified, onCancel, ...slots }) {
+function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodProp, onMethodChange, autoSubmit = true, trustDevice: offerTrust = true, onVerified, onCancel, fields, ...slots }) {
 	const adapter = useAuthAdapter(adapterProp);
 	const [method, setMethod] = useControllableState({
 		value: methodProp,
@@ -573,7 +588,8 @@ function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodPro
 			children: [
 				action.message ? /* @__PURE__ */ jsx(AuthMessage, { children: action.message }) : null,
 				method === "backup" ? /* @__PURE__ */ jsx(AuthField, {
-					label: "Backup code",
+					name: "backupCode",
+					...authFieldProps(fields?.backupCode, { label: "Backup code" }),
 					children: /* @__PURE__ */ jsx(AuthInput, {
 						name: "backup-code",
 						...NOT_A_CREDENTIAL_ATTRS,
@@ -581,7 +597,7 @@ function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodPro
 						className: "font-mono tracking-wider uppercase",
 						value: code,
 						onChange: (e) => setCode(e.target.value),
-						placeholder: "XXXXX-XXXXX",
+						placeholder: fields?.backupCode?.placeholder ?? "XXXXX-XXXXX",
 						autoFocus: slots.autoFocus ?? true
 					})
 				}) : /* @__PURE__ */ jsx("div", {

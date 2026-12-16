@@ -1,5 +1,6 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/node-card.tsx
 /** Card header height and per-row height, in px; `rowPorts` positions ports with the same numbers. */
 const CARD_HEADER = 34;
@@ -76,11 +77,14 @@ function NodeCard({ title, subtitle, icon, accent, selected, status, ports, chil
 							children: subtitle
 						})]
 					}),
-					trailing ?? (status && /* @__PURE__ */ jsx("span", {
-						className: cn("size-2 shrink-0 rounded-full", STATUS_DOT[status], classNames?.status),
-						title: status,
-						role: "img",
-						"aria-label": `Status: ${status}`
+					trailing ?? (status && /* @__PURE__ */ jsx(IconName, {
+						label: status,
+						hint: true,
+						children: /* @__PURE__ */ jsx("span", {
+							className: cn("size-2 shrink-0 rounded-full", STATUS_DOT[status], classNames?.status),
+							role: "img",
+							"aria-label": `Status: ${status}`
+						})
 					}))
 				]
 			}),

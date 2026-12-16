@@ -3,7 +3,7 @@ import { cn, splitPositionerProps } from "./utils.js";
 import { Button } from "./button.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
 import { PopoverContent, PopoverTitle } from "./popover.js";
-import { Popover, useControlled } from "@kitora/primitives/react";
+import { Popover, useControlled, useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
 import { CircleHelpIcon, ExternalLinkIcon, XIcon } from "lucide-react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -172,7 +172,7 @@ function Deferred({ render }) {
 /** The panel: the popover panel with the help's width, height limit, placement and the optional arrow and close button. */
 function ContextualHelpPanel(props) {
 	const d = useUIDefaults("contextualHelp");
-	const { side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, ...rest } = withDefaults({
+	const { side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, initialFocus, ref, ...rest } = withDefaults({
 		side: d.side,
 		align: d.align,
 		sideOffset: d.sideOffset,
@@ -185,7 +185,12 @@ function ContextualHelpPanel(props) {
 	}, props);
 	const { labels } = React.useContext(ContextualHelpContext);
 	const [positionerProps, popupProps] = splitPositionerProps(rest);
+	const panelRef = React.useRef(null);
+	const mergedRef = useMergedRefs(panelRef, ref);
+	const focusPanel = React.useCallback(() => panelRef.current ?? true, []);
 	return /* @__PURE__ */ jsxs(PopoverContent, {
+		ref: mergedRef,
+		initialFocus: initialFocus ?? focusPanel,
 		"data-slot": "contextual-help-content",
 		"data-close-button": closeButton ? "" : void 0,
 		side,
@@ -319,7 +324,7 @@ function ContextualHelpClose(props) {
 * hover a `Tooltip`. Built from the `ContextualHelp*` parts, which compose any other layout.
 */
 function ContextualHelp(props) {
-	const { label, title, children, sections, links, renderSection, renderLink, footer, trigger, icon, size, openOnHover, delay, closeDelay, side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, fallback, container, classNames, className, contentClassName, ...rest } = withDefaults(useUIDefaults("contextualHelp"), props);
+	const { label, title, children, sections, links, renderSection, renderLink, footer, trigger, icon, size, openOnHover, delay, closeDelay, side, align, sideOffset, alignOffset, width, maxHeight, arrow, closeButton, initialFocus, fallback, container, classNames, className, contentClassName, ...rest } = withDefaults(useUIDefaults("contextualHelp"), props);
 	const [positionerProps, rootProps] = splitPositionerProps(rest);
 	const cls = classNames ?? {};
 	return /* @__PURE__ */ jsxs(ContextualHelpRoot, {
@@ -343,6 +348,7 @@ function ContextualHelp(props) {
 			arrow,
 			closeButton,
 			container,
+			initialFocus,
 			...positionerProps,
 			className: cn(contentClassName, cls.panel),
 			closeClassName: cls.close,

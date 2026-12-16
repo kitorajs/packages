@@ -71,6 +71,21 @@
       "import": "./dist/defaults.js",
       "default": "./dist/defaults.js"
     },
+    "./icon-name": {
+      "types": "./dist/icon-name.d.ts",
+      "import": "./dist/icon-name.js",
+      "default": "./dist/icon-name.js"
+    },
+    "./icon-name-tooltip": {
+      "types": "./dist/icon-name-tooltip.d.ts",
+      "import": "./dist/icon-name-tooltip.js",
+      "default": "./dist/icon-name-tooltip.js"
+    },
+    "./choice-card-clamp": {
+      "types": "./dist/choice-card-clamp.d.ts",
+      "import": "./dist/choice-card-clamp.js",
+      "default": "./dist/choice-card-clamp.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js",
@@ -83,7 +98,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0 || ^1.0.0",

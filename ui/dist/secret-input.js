@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { MASKING_MODES, PasswordInputInput, PasswordInputRoot, PasswordInputToggle, TEXT_MASKING_HINT, supportsTextMasking, usePasswordInputDescription } from "./password-input.js";
 import { useControlled } from "@kitora/primitives/react";
 import * as React from "react";
@@ -119,17 +120,19 @@ const SecretInput = /* @__PURE__ */ React.forwardRef((inProps, ref) => {
 				onChange?.(e);
 			},
 			className: cn(pasteButton && "pe-16", className),
-			children: [pasteButton ? /* @__PURE__ */ jsx("button", {
-				type: "button",
-				"data-slot": "secret-paste",
-				"aria-label": text.paste,
-				title: text.paste,
-				disabled: disabled || readOnly,
-				onClick: () => void pasteFromClipboard(),
-				className: "absolute end-8 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
-				children: /* @__PURE__ */ jsx(ClipboardPaste, {
-					className: "size-3.5",
-					"aria-hidden": "true"
+			children: [pasteButton ? /* @__PURE__ */ jsx(IconName, {
+				label: text.paste,
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					"data-slot": "secret-paste",
+					"aria-label": text.paste,
+					disabled: disabled || readOnly,
+					onClick: () => void pasteFromClipboard(),
+					className: "absolute end-8 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50",
+					children: /* @__PURE__ */ jsx(ClipboardPaste, {
+						className: "size-3.5",
+						"aria-hidden": "true"
+					})
 				})
 			}) : null, /* @__PURE__ */ jsx(PasswordInputToggle, {
 				labels: {

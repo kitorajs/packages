@@ -1,5 +1,6 @@
 import { ApiKeyCardDefaults } from "./api-key-card.js";
 import { BulkActionBarDefaults } from "./bulk-action-bar.js";
+import { IconButtonDefaults } from "./icon-button.js";
 import { ContextualHelpDefaults } from "./contextual-help.js";
 import { FilterBarDefaults } from "./filter-bar.js";
 import { NumberFieldDefaults } from "./number-field.js";
@@ -29,6 +30,8 @@ export interface UIDefaults {
   filterBar?: FilterBarDefaults;
   /** `ApiKeyCard`: how much of a masked key shows, the mask's length and every word. */
   apiKeyCard?: ApiKeyCardDefaults;
+  /** `IconButton` and `IconName`: how an icon-only control shows its name on hover (`title`, `tooltip` or `none`). */
+  iconButton?: IconButtonDefaults;
 }
 /** One part's key in {@link UIDefaults}. */
 export type UIDefaultsKey = keyof UIDefaults;

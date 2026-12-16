@@ -215,6 +215,7 @@ function fromJSON(json, opts) {
 					if (isRecord(n.options) && typeof n.options.resource === "string") {
 						if (loaders && !loaders.has(n.options.resource)) throw new FormModelError("unknown resource", `${here}: no loader named "${n.options.resource}"`);
 					} else if (n.options !== void 0 && !Array.isArray(n.options)) pushExpr(n.options, `${here}.options`);
+					else if (Array.isArray(n.options)) n.options.forEach((o, k) => isRecord(o) && o.help !== void 0 && checkHelp(o.help, `${here}.options.${k}.help`));
 					if (n.help !== void 0) checkHelp(n.help, `${here}.help`);
 					break;
 				case "group":

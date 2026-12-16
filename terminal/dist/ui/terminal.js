@@ -6,6 +6,7 @@ import { useId } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDown, Copy, Eraser } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/terminal.tsx
 /** A dark theme close to VS Code's integrated terminal. */
 const TERMINAL_THEME_DARK = {
@@ -99,25 +100,29 @@ function TerminalActions({ className }) {
 	const { terminal } = useTerminalContext();
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("flex items-center gap-0.5", className),
-		children: [/* @__PURE__ */ jsx("button", {
-			type: "button",
-			className: ICON_BUTTON,
-			"aria-label": "Copy all output",
-			title: "Copy all output",
-			onClick: () => terminal.copy(terminal.buffer.lines.map(terminalLineText).join("\n")),
-			children: /* @__PURE__ */ jsx(Copy, {
-				className: "size-3",
-				"aria-hidden": "true"
+		children: [/* @__PURE__ */ jsx(IconName, {
+			label: "Copy all output",
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				className: ICON_BUTTON,
+				"aria-label": "Copy all output",
+				onClick: () => terminal.copy(terminal.buffer.lines.map(terminalLineText).join("\n")),
+				children: /* @__PURE__ */ jsx(Copy, {
+					className: "size-3",
+					"aria-hidden": "true"
+				})
 			})
-		}), /* @__PURE__ */ jsx("button", {
-			type: "button",
-			className: ICON_BUTTON,
-			"aria-label": "Clear (Ctrl+L)",
-			title: "Clear (Ctrl+L)",
-			onClick: () => terminal.clear(),
-			children: /* @__PURE__ */ jsx(Eraser, {
-				className: "size-3",
-				"aria-hidden": "true"
+		}), /* @__PURE__ */ jsx(IconName, {
+			label: "Clear (Ctrl+L)",
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				className: ICON_BUTTON,
+				"aria-label": "Clear (Ctrl+L)",
+				onClick: () => terminal.clear(),
+				children: /* @__PURE__ */ jsx(Eraser, {
+					className: "size-3",
+					"aria-hidden": "true"
+				})
 			})
 		})]
 	});

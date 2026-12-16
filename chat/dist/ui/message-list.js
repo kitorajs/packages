@@ -11,6 +11,7 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Toolbar, useDefaultTimeZone, useToolbarRootContext } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { EmojiPicker } from "@kitora/pickers/ui";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { MessageSquareText, Pencil, Trash2 } from "lucide-react";
 import { MessageScroller, MessageScrollerContent, MessageScrollerJump, MessageScrollerViewport, useMessageScroller } from "@kitora/ui/message-scroller";
@@ -310,13 +311,15 @@ function ToolbarStop({ children }) {
 	return /* @__PURE__ */ jsx(Toolbar.Button, { render: children });
 }
 function ActionButton({ label, onClick, icon, danger }) {
-	return /* @__PURE__ */ jsx(ToolbarStop, { children: /* @__PURE__ */ jsx("button", {
-		type: "button",
-		"aria-label": label,
-		title: label,
-		onClick,
-		className: cn("grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground", danger && "hover:text-destructive"),
-		children: icon
+	return /* @__PURE__ */ jsx(ToolbarStop, { children: /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			"aria-label": label,
+			onClick,
+			className: cn("grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground", danger && "hover:text-destructive"),
+			children: icon
+		})
 	}) });
 }
 /** "[avatars] 3 replies  Last reply 5m ago" under a thread root. */

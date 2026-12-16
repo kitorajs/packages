@@ -155,11 +155,21 @@ export type WhenDisabled = (typeof WHEN_DISABLED)[number];
 export declare const ON_STALE: readonly ["clear", "keep", "first"];
 /** What a value no longer among its options becomes: `clear`, `keep` or the `first` option (see {@link ON_STALE}). */
 export type OnStale = (typeof ON_STALE)[number];
-/** One choice of an options field: the stored value, its label and whether it can be picked. */
+/**
+ * One choice of an options field: the stored value, its label and whether it can be picked. The cards widgets
+ * (`radioCards`, `checkboxCards`) also draw a `description` under the title, a `meta` fact beside it and a `help` "?"
+ * beside the card; other widgets ignore what they cannot show.
+ */
 export interface OptionItem {
   value: Json;
   label: Text;
   disabled?: boolean;
+  /** More about the choice, under its title on a card. */
+  description?: Text;
+  /** A short fact beside the title on a card (a price, a limit). */
+  meta?: Text;
+  /** The choice's longer help, drawn as a "?" beside its card (see {@link FieldHelp}). */
+  help?: FieldHelp;
 }
 /** A named async loader reference. Loaders are code, supplied to the store by name. */
 export interface ResourceRef {

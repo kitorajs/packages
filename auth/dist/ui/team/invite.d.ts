@@ -1,5 +1,6 @@
 import { Member, Role, TeamAdapter } from "../../core/roles.js";
 import "../../core/index.js";
+import { AuthFields } from "../field-settings.js";
 import { ReactNode } from "react";
 //#region src/ui/team/invite.d.ts
 /** Why a chip is marked. */
@@ -35,11 +36,16 @@ export interface InviteMembersProps {
    * @default 50
    */
   readonly max?: number;
+  /**
+   * Per field (`emails`, `role`, `note`): its label, the line under it (the emails field's count line stays when unset),
+   * a placeholder, its help and label-row slots.
+   */
+  readonly fields?: AuthFields<"emails" | "role" | "note">;
   /** Classes for the form. */
   readonly className?: string;
 }
 /** The inline invite form: pasted or typed emails become chips, then a role, an optional note and Send. */
-export declare function InviteMembers({ roles, defaultRoleId, existing, adapter, onInvited, withMessage, max, className }: InviteMembersProps): import("react/jsx-runtime").JSX.Element;
+export declare function InviteMembers({ roles, defaultRoleId, existing, adapter, onInvited, withMessage, max, fields, className }: InviteMembersProps): import("react/jsx-runtime").JSX.Element;
 export interface InviteDialogProps extends InviteMembersProps {
   /** The trigger's content. Default "Invite people". */
   readonly trigger?: ReactNode;

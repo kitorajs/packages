@@ -23,6 +23,7 @@
 @import "@kitora/ui/tailwind/select.css";
 @import "@kitora/ui/tailwind/shimmer.css";
 @import "@kitora/ui/tailwind/tabs.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @import "@kitora/upload/tailwind.css";
 @source "./dist";

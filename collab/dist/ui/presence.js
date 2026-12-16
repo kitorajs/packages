@@ -6,6 +6,7 @@ import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { StatusDot } from "@kitora/display";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/presence.tsx
 /** Avatar sizes in px. Canonical list. */
 const AVATAR_SIZES = {
@@ -134,16 +135,19 @@ function PresenceOverflow({ peers, size = "sm", className }) {
 	if (peers.length === 0) return null;
 	const px = AVATAR_SIZES[size];
 	const names = peers.map((p) => p.user.name).join(", ");
-	return /* @__PURE__ */ jsxs("span", {
-		role: "listitem",
-		"aria-label": `${peers.length} more: ${names}`,
-		title: names,
-		className: cn("inline-flex items-center justify-center rounded-full bg-muted text-[10px] font-medium text-muted-foreground tabular-nums ring-2 ring-background", className),
-		style: {
-			width: px,
-			height: px
-		},
-		children: ["+", peers.length]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: names,
+		hint: true,
+		children: /* @__PURE__ */ jsxs("span", {
+			role: "listitem",
+			"aria-label": `${peers.length} more: ${names}`,
+			className: cn("inline-flex items-center justify-center rounded-full bg-muted text-[10px] font-medium text-muted-foreground tabular-nums ring-2 ring-background", className),
+			style: {
+				width: px,
+				height: px
+			},
+			children: ["+", peers.length]
+		})
 	});
 }
 /** The preset: one avatar per person in the room (tabs collapse), status dots, overflow, click-to-follow. Built only from the parts above. */

@@ -1,6 +1,7 @@
 import { PasswordPolicy, RuleResult, StrengthEstimator, StrengthResult, StrengthScore } from "../core/password.js";
 import "../core/index.js";
 import { ReactNode } from "react";
+import { LabelSlotProps } from "@kitora/form/fields";
 import { PasswordInputProps } from "@kitora/ui/password-input";
 //#region src/ui/password.d.ts
 /**
@@ -53,7 +54,7 @@ export interface PasswordChecklistProps {
 }
 /** The password policy as a list of rules, each ticked once the typed value passes it. */
 export declare function PasswordChecklist({ rules, className, classNames, renderRule }: PasswordChecklistProps): import("react/jsx-runtime").JSX.Element;
-export interface NewPasswordFieldProps {
+export interface NewPasswordFieldProps extends LabelSlotProps {
   /** The typed password. */
   readonly value: string;
   /** Called on every keystroke, with the new value. */
@@ -62,7 +63,11 @@ export interface NewPasswordFieldProps {
    * The field's label.
    * @default "Password"
    */
-  readonly label?: string;
+  readonly label?: ReactNode;
+  /** A line under the field, while there is no error (the meter and checklist stay). */
+  readonly hint?: ReactNode;
+  /** The input's placeholder. */
+  readonly placeholder?: string;
   /**
    * The input's `name`.
    * @default "new-password"
@@ -95,5 +100,5 @@ export interface NewPasswordFieldProps {
   };
 }
 /** Password + meter + checklist, for sign-up, reset and change password. */
-export declare function NewPasswordField({ value, onValueChange, label, name, error, policy, estimator, userInputs, show, onAcceptableChange, autoFocus, className, classNames }: NewPasswordFieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function NewPasswordField({ value, onValueChange, label, hint, placeholder, name, error, policy, estimator, userInputs, show, onAcceptableChange, autoFocus, className, classNames, ...slots }: NewPasswordFieldProps): import("react/jsx-runtime").JSX.Element;
 //#endregion

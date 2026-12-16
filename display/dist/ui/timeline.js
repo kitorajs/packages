@@ -4,6 +4,7 @@ import { useDisplayAdapters } from "../react/adapters.js";
 import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/timeline.tsx
 /** The timeline dot tones, matching the badge tones. */
 const TIMELINE_TONES = [
@@ -104,11 +105,14 @@ function TimelineTime({ time, label, className }) {
 	const { formatters } = useDisplayAdapters();
 	const absolute = time ? formatters.dateTime(time) : void 0;
 	const text = label ?? (time && now ? formatters.relativeTime(time, now) : absolute);
-	return /* @__PURE__ */ jsx("time", {
-		dateTime: time?.toISOString(),
-		title: absolute,
-		className: cn("shrink-0 text-[11.5px] whitespace-nowrap text-muted-foreground tabular-nums", className),
-		children: text
+	return /* @__PURE__ */ jsx(IconName, {
+		label: absolute,
+		hint: true,
+		children: /* @__PURE__ */ jsx("time", {
+			dateTime: time?.toISOString(),
+			className: cn("shrink-0 text-[11.5px] whitespace-nowrap text-muted-foreground tabular-nums", className),
+			children: text
+		})
 	});
 }
 /** The preset: events grouped by `group`, each an Item with its Dot and Content › Time. Built only from the public parts. */

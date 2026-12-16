@@ -6,6 +6,7 @@ import { TypeIcon } from "./icons.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useDraggable } from "@kitora/dnd";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Search } from "lucide-react";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/palette.tsx
@@ -77,24 +78,27 @@ function PaletteItem({ entry, index, classNames, renderEntry }) {
 		"data-palette-type": entry.type,
 		"data-dnd-a11y": "none",
 		"data-dragging": isDragging || void 0,
-		children: /* @__PURE__ */ jsx("button", {
-			type: "button",
-			...handleProps,
-			"data-roving-item": "",
-			"data-roving-label": entry.label,
-			onClick: () => add(entry.type),
-			title: entry.hint ? `${entry.hint} — drag onto the form, or click to add` : "Drag onto the form, or click to add",
-			className: cn("flex h-7 w-full cursor-grab items-center gap-2 rounded-md border border-transparent px-2 text-left text-[13px] select-none hover:border-border hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:cursor-grabbing", isDragging && "opacity-50", classNames?.entry),
-			children: renderEntry ? renderEntry({
-				entry,
-				isDragging
-			}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-				className: cn("flex size-5 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground", classNames?.entryIcon),
-				children: /* @__PURE__ */ jsx(TypeIcon, { type: entry.type })
-			}), /* @__PURE__ */ jsx("span", {
-				className: "truncate",
-				children: entry.label
-			})] })
+		children: /* @__PURE__ */ jsx(IconName, {
+			label: entry.hint ? `${entry.hint} — drag onto the form, or click to add` : "Drag onto the form, or click to add",
+			hint: true,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				...handleProps,
+				"data-roving-item": "",
+				"data-roving-label": entry.label,
+				onClick: () => add(entry.type),
+				className: cn("flex h-7 w-full cursor-grab items-center gap-2 rounded-md border border-transparent px-2 text-left text-[13px] select-none hover:border-border hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:cursor-grabbing", isDragging && "opacity-50", classNames?.entry),
+				children: renderEntry ? renderEntry({
+					entry,
+					isDragging
+				}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+					className: cn("flex size-5 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground", classNames?.entryIcon),
+					children: /* @__PURE__ */ jsx(TypeIcon, { type: entry.type })
+				}), /* @__PURE__ */ jsx("span", {
+					className: "truncate",
+					children: entry.label
+				})] })
+			})
 		})
 	});
 }

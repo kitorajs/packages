@@ -1,4 +1,5 @@
 import { ComponentProps, ReactNode } from "react";
+import { LabelSlotProps } from "@kitora/form/fields";
 import { ButtonProps } from "@kitora/ui/button";
 //#region src/ui/parts.d.ts
 /** The card frame of an auth screen; holds the logo, header, body and footer. */
@@ -39,11 +40,13 @@ export declare function fieldControlProps(field: FieldIds | null): {
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 };
-export interface AuthFieldProps {
+export interface AuthFieldProps extends LabelSlotProps {
   /** The field's label. */
   readonly label: ReactNode;
-  /** Right of the label ("Forgot password?"). */
+  /** At the far end of the label's line ("Forgot password?"), after `labelEnd`. */
   readonly aside?: ReactNode;
+  /** The field's name, handed to a `renderHelp` hook. @default the control's id */
+  readonly name?: string;
   /** Help text under the control, hidden while there is an error. */
   readonly hint?: ReactNode;
   /** The error under the control; marks the field invalid when set. */
@@ -62,8 +65,13 @@ export interface AuthFieldProps {
   /** The control, usually an `AuthInput` or `AuthPasswordInput`. */
   readonly children: ReactNode;
 }
-/** A label, the control, then the hint or the error, with ids wired for screen readers. */
-export declare function AuthField({ label, aside, hint, error, id, className, classNames, children }: AuthFieldProps): import("react/jsx-runtime").JSX.Element;
+/**
+ * A label, the control, then the hint or the error, with ids wired for screen readers. The label's line takes the form
+ * kit's slots: `help` (data, drawn as a "?" right after the label, or inline in place of the hint, through the same
+ * field / form / app hooks as the form kit's fields), `labelAddon` beside the label and `labelEnd` at the far end, all
+ * outside the `<label>`, so the control's name stays the label alone.
+ */
+export declare function AuthField({ label, aside, hint, error, id, name, className, classNames, children, ...slots }: AuthFieldProps): import("react/jsx-runtime").JSX.Element;
 /** `@kitora/ui`'s `Input`, compact (13px) and wired to the enclosing field. */
 export declare function AuthInput({ className, ...props }: ComponentProps<"input">): import("react/jsx-runtime").JSX.Element;
 declare const TONE_CLASS: {

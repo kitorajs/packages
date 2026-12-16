@@ -13,11 +13,13 @@
 @import "@kitora/ui/tailwind/avatar.css";
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/marker.css";
 @import "@kitora/ui/tailwind/message-scroller.css";
 @import "@kitora/ui/tailwind/message.css";
 @import "@kitora/ui/tailwind/pagination.css";
 @import "@kitora/ui/tailwind/tabs.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @import "@kitora/upload/tailwind.css";
 @source "./dist";

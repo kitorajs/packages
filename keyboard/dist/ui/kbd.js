@@ -5,6 +5,7 @@ import { useCommandKeys, useKeyboardValue, useRunCommand } from "../react/hooks.
 import { ariaKeyShortcuts, bindingLabels, bindingText, spokenBinding } from "./glyphs.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/kbd.tsx
 /** The platform to draw keys for: the engine's after hydration, the server's before, so hydration text matches. */
 function useDisplayPlatform() {
@@ -103,18 +104,20 @@ function CommandButton({ command, showKey = true, args, className, children, tit
 		first === void 0 ? "" : `(${bindingText(first, platform)})`,
 		reason ? `— ${reason}` : ""
 	].filter(Boolean).join(" ");
-	return /* @__PURE__ */ jsxs("button", {
-		type: "button",
-		...rest,
-		title: tip,
-		"aria-keyshortcuts": ariaKeyShortcuts(keys, platform),
-		"aria-disabled": reason ? true : void 0,
-		"data-kb-command": command,
-		className: cn("inline-flex h-7 items-center gap-1.5 rounded-md border bg-background px-2 text-[12px] font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50", className),
-		onClick: () => {
-			if (!reason) run(command, "click", args);
-		},
-		children: [children ?? label, showKey && first !== void 0 ? /* @__PURE__ */ jsx(ProviderKbd, { binding: first }) : null]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: tip,
+		children: /* @__PURE__ */ jsxs("button", {
+			type: "button",
+			...rest,
+			"aria-keyshortcuts": ariaKeyShortcuts(keys, platform),
+			"aria-disabled": reason ? true : void 0,
+			"data-kb-command": command,
+			className: cn("inline-flex h-7 items-center gap-1.5 rounded-md border bg-background px-2 text-[12px] font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50", className),
+			onClick: () => {
+				if (!reason) run(command, "click", args);
+			},
+			children: [children ?? label, showKey && first !== void 0 ? /* @__PURE__ */ jsx(ProviderKbd, { binding: first }) : null]
+		})
 	});
 }
 //#endregion

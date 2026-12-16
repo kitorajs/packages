@@ -8,5 +8,6 @@
 @import "@kitora/overlay/tailwind.css";
 @import "@kitora/ui/tailwind/context-menu.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/windows/tailwind.css";
 @source "./dist";

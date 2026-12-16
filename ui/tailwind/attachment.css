@@ -5,6 +5,7 @@
      @import "@kitora/ui/tailwind/attachment.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./button.css";
+@import "./icon-name.css";
 @import "./progress.css";
 @import "./utils.css";
 @source "../dist/attachment.js";

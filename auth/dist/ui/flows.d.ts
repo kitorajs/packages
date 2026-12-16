@@ -3,7 +3,9 @@ import { AuthAdapter } from "../core/adapter.js";
 import { AuthFlowState } from "../core/flow.js";
 import { PasswordPolicy, StrengthEstimator } from "../core/password.js";
 import "../core/index.js";
+import { AuthFields, AuthHelpDisplay } from "./field-settings.js";
 import { ReactNode } from "react";
+import { RenderHelp } from "@kitora/form/react";
 //#region src/ui/flows.d.ts
 /** Slots every screen accepts: replace the heading, add a logo, change the footer, restyle the card. */
 export interface ScreenSlots {
@@ -23,6 +25,10 @@ export interface ScreenSlots {
   readonly bare?: boolean;
   /** Focus the first control on mount, as a standalone auth page should. Default true; turn off when the screen sits inside a longer page. */
   readonly autoFocus?: boolean;
+  /** Draws the help of every field on this screen yourself (a field's own `renderHelp` in `fields` wins). */
+  readonly renderHelp?: RenderHelp;
+  /** Where the help of every field on this screen shows: `popover` (a "?" beside the label) or `inline` (under the field). */
+  readonly helpDisplay?: AuthHelpDisplay;
 }
 /** Classes for each part of a screen's card: logo, header, title, description, body and footer. */
 export interface ScreenClassNames {
@@ -38,6 +44,8 @@ export declare const SIGN_IN_METHODS: readonly ["password", "magic-link"];
 /** A first factor of `SignInForm`: one of `SIGN_IN_METHODS`. */
 export type SignInMethod = (typeof SIGN_IN_METHODS)[number];
 export interface SignInFormProps extends ScreenSlots {
+  /** Per field (`email`, `password`): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"email" | "password">;
   /** The auth adapter calls this screen uses; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "signInWithPassword" | "sendMagicLink" | "signInWithOAuth" | "resendCode">;
   /** OAuth buttons; defaults to the provider's list. `[]` hides them. */
@@ -71,8 +79,10 @@ export interface SignInFormProps extends ScreenSlots {
   readonly onSignUp?: (email: string) => void;
 }
 /** The sign-in screen: OAuth buttons, then email with a password or a magic link, and links to reset or sign up. */
-export declare function SignInForm({ adapter: adapterProp, providers: providersProp, methods, method: methodProp, onMethodChange, defaultEmail, remember: showRemember, onSignedIn, onMfaRequired, onForgotPassword, onSignUp, ...slots }: SignInFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function SignInForm({ adapter: adapterProp, providers: providersProp, methods, method: methodProp, onMethodChange, defaultEmail, remember: showRemember, onSignedIn, onMfaRequired, onForgotPassword, onSignUp, fields, ...slots }: SignInFormProps): import("react/jsx-runtime").JSX.Element;
 export interface SignUpFormProps extends ScreenSlots {
+  /** Per field (`name`, `email`, `password`): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"name" | "email" | "password">;
   /** The auth adapter calls this screen uses; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "signUp" | "signInWithOAuth">;
   /** OAuth buttons; defaults to the provider's list. `[]` hides them. */
@@ -104,8 +114,10 @@ export interface SignUpFormProps extends ScreenSlots {
   readonly onSignIn?: (email: string) => void;
 }
 /** The sign-up screen: OAuth buttons, then name, email and a new password with meter and checklist, and optional terms. */
-export declare function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEmail, policy, estimator, terms, askName, onSignedUp, onSignedIn, onSignIn, ...slots }: SignUpFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function SignUpForm({ adapter: adapterProp, providers: providersProp, defaultEmail, policy, estimator, terms, askName, onSignedUp, onSignedIn, onSignIn, fields, ...slots }: SignUpFormProps): import("react/jsx-runtime").JSX.Element;
 export interface ForgotPasswordFormProps extends ScreenSlots {
+  /** Per field (`email`): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"email">;
   /** The auth adapter's `requestPasswordReset` call; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "requestPasswordReset">;
   /**
@@ -122,8 +134,10 @@ export interface ForgotPasswordFormProps extends ScreenSlots {
   readonly cooldown?: number;
 }
 /** The forgot-password screen: asks for the email, sends a reset link, then offers a resend after a cooldown. */
-export declare function ForgotPasswordForm({ adapter: adapterProp, defaultEmail, onBack, cooldown: cooldownSeconds, ...slots }: ForgotPasswordFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function ForgotPasswordForm({ adapter: adapterProp, defaultEmail, onBack, cooldown: cooldownSeconds, fields, ...slots }: ForgotPasswordFormProps): import("react/jsx-runtime").JSX.Element;
 export interface ResetPasswordFormProps extends ScreenSlots {
+  /** Per field (`password`, `confirm`): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"password" | "confirm">;
   /** The auth adapter's `resetPassword` call; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "resetPassword">;
   /** The token from the reset link. */
@@ -145,13 +159,15 @@ export interface ResetPasswordFormProps extends ScreenSlots {
   readonly onRequestNew?: () => void;
 }
 /** The reset-password screen opened from the emailed link: a new password with meter and checklist, and a confirm field. */
-export declare function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, userInputs, confirm, onDone, onRequestNew, ...slots }: ResetPasswordFormProps): import("react/jsx-runtime").JSX.Element;
+export declare function ResetPasswordForm({ adapter: adapterProp, token, policy, estimator, userInputs, confirm, onDone, onRequestNew, fields, ...slots }: ResetPasswordFormProps): import("react/jsx-runtime").JSX.Element;
 /** Copy per method; replace through `methodLabels`. */
 export declare const MFA_METHOD_COPY: { readonly [M in MfaMethod]: {
   readonly label: string;
   readonly prompt: string;
 }; };
 export interface TwoFactorChallengeProps extends ScreenSlots {
+  /** Per field (`backupCode`; the code boxes have no label line): its label, the line under it, a placeholder, its help and label-row slots. */
+  readonly fields?: AuthFields<"backupCode">;
   /** The auth adapter calls this screen uses; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "verifyMfa" | "resendCode">;
   /** What the server asked for: the methods offered and their masked destinations. */
@@ -176,7 +192,7 @@ export interface TwoFactorChallengeProps extends ScreenSlots {
   readonly onCancel?: () => void;
 }
 /** The second-factor screen: a code from the authenticator app, a text, an email or a backup code, with resend and "trust this device". */
-export declare function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodProp, onMethodChange, autoSubmit, trustDevice: offerTrust, onVerified, onCancel, ...slots }: TwoFactorChallengeProps): import("react/jsx-runtime").JSX.Element;
+export declare function TwoFactorChallenge({ adapter: adapterProp, challenge, method: methodProp, onMethodChange, autoSubmit, trustDevice: offerTrust, onVerified, onCancel, fields, ...slots }: TwoFactorChallengeProps): import("react/jsx-runtime").JSX.Element;
 export interface EmailVerificationProps extends ScreenSlots {
   /** The auth adapter calls this screen uses; the provider's adapter when omitted. */
   readonly adapter?: Pick<AuthAdapter, "verifyEmail" | "resendCode">;

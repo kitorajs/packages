@@ -7,7 +7,7 @@ Kitora's search and data tools: a framework-free search core (ranking, grouping,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/search" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/search" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/search` | 158.4 kB |
+| `@kitora/search` | 158.4 kB (+ 0.2 kB loaded on demand) |
 | `@kitora/search/core` | 7.0 kB |
 | `@kitora/search/dom` | 0.3 kB |
 | `@kitora/search/react` | 19.6 kB |
-| `@kitora/search/ui` | 155.5 kB |
+| `@kitora/search/ui` | 155.5 kB (+ 0.2 kB loaded on demand) |
 
 ## Example
 

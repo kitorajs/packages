@@ -496,6 +496,7 @@ const SLOT_SCHEMA = {
 		footer: oneOf(FOOTER_STYLES),
 		elevated: oneOf(ELEVATIONS),
 		hoverEdge: perScheme(fill),
+		hoverSurface: perScheme(fill),
 		kits: oneOf(KIT_FOLLOWS)
 	},
 	badge: {

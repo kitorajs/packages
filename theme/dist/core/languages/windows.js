@@ -283,6 +283,16 @@ const WINDOWS_LANGUAGE = {
 					alpha: .2
 				}
 			},
+			hoverSurface: {
+				light: {
+					token: "foreground",
+					alpha: .04
+				},
+				dark: {
+					token: "foreground",
+					alpha: .06
+				}
+			},
 			kits: "slot"
 		},
 		badge: {

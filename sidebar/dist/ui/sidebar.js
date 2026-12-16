@@ -12,6 +12,7 @@ import { NavRowView } from "./nav-row.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Sheet } from "@kitora/overlay";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
@@ -208,8 +209,9 @@ function FlyoutList({ items, depth, onNavigate, activeId }) {
 					size: 14,
 					className: "text-muted-foreground"
 				}),
-				/* @__PURE__ */ jsx("span", {
-					className: "min-w-0 flex-1 truncate",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					side: "inline-end",
+					className: "flex-1",
 					children: item.label
 				}),
 				/* @__PURE__ */ jsx(NavBadgeView, { badge: item.badge })

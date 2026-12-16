@@ -7,7 +7,7 @@ Kitora's docking engine: an n-ary layout model with a pure reducer and size solv
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261215-ca15e1a&path:/dock" "github:kitorajs/packages#snap-20261215-ca15e1a&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/dock" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `@kitora/keyboard`.
@@ -30,7 +30,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/dock` | 136.0 kB |
+| `@kitora/dock` | 136.0 kB (+ 4.4 kB loaded on demand) |
 | `@kitora/dock/keyboard` | 3.9 kB |
 | `@kitora/dock/popout` | 1.8 kB |
 | `@kitora/dock/devtools` | 3.7 kB |

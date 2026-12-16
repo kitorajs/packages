@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Check } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/filters/controls/boolean-control.tsx
 /**
 * Vertical-list True/False picker — same nav pattern as Select/MultiSelect
@@ -62,8 +63,9 @@ function BooleanControl({ value, onChange, onCommit, trueLabel = "True", falseLa
 				onMouseMove: () => nav.setActiveIndex(i),
 				onClick: () => commit(opt.value),
 				className: cn("flex h-7 w-full items-center gap-1.5 rounded-sm px-2 text-start text-xs outline-none hover:bg-accent", isActive && "bg-accent", isSelected && !isActive && "bg-accent/50"),
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "flex-1 truncate",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					className: "flex-1",
+					side: "inline-end",
 					children: opt.label
 				}), isSelected && /* @__PURE__ */ jsx(Check, { className: "size-2.5" })]
 			}, String(opt.value));

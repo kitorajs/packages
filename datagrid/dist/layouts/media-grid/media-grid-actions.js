@@ -1,4 +1,5 @@
 "use client";
+import { DataGridHint } from "../../ui/hint.js";
 import { cn } from "@kitora/ui/utils";
 import { jsx } from "react/jsx-runtime";
 //#region src/layouts/media-grid/media-grid-actions.tsx
@@ -20,17 +21,19 @@ function MediaGridActionOverlay({ row, actions, hidden }) {
 	if (visible.length === 0) return null;
 	return /* @__PURE__ */ jsx("div", {
 		className: cn("pointer-events-none absolute bottom-2 end-2 z-10 flex items-center gap-1 opacity-0 transition-opacity", "group-hover/mgcard:opacity-100 group-focus-within/mgcard:opacity-100", hidden && "invisible"),
-		children: visible.map((a) => /* @__PURE__ */ jsx("button", {
-			type: "button",
-			title: a.label,
-			"aria-label": a.label,
-			onClick: (e) => {
-				e.stopPropagation();
-				a.onClick(row);
-			},
-			onMouseDown: (e) => e.stopPropagation(),
-			className: "pointer-events-auto grid size-7 place-items-center rounded-full bg-background/85 text-foreground backdrop-blur transition-colors hover:bg-background",
-			children: /* @__PURE__ */ jsx(a.Icon, { size: 14 })
+		children: visible.map((a) => /* @__PURE__ */ jsx(DataGridHint, {
+			label: a.label,
+			children: /* @__PURE__ */ jsx("button", {
+				type: "button",
+				"aria-label": a.label,
+				onClick: (e) => {
+					e.stopPropagation();
+					a.onClick(row);
+				},
+				onMouseDown: (e) => e.stopPropagation(),
+				className: "pointer-events-auto grid size-7 place-items-center rounded-full bg-background/85 text-foreground backdrop-blur transition-colors hover:bg-background",
+				children: /* @__PURE__ */ jsx(a.Icon, { size: 14 })
+			})
 		}, a.id))
 	});
 }

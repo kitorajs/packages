@@ -93,15 +93,20 @@ function useWidgetOptions(path, node) {
 	const getServerResourceOptions = useCallback(() => store.getResourceAtStart(path).options, [store, path]);
 	const recordOptions = useSyncExternalStore(subscribe, getRecordOptions, getRecordOptions);
 	const resourceOptions = useSyncExternalStore(subscribe, getResourceOptions, getServerResourceOptions);
-	if (recordOptions) return recordOptions.map((o) => ({
-		value: String(o.value),
-		label: textOf(o.label, "", msg)
-	}));
+	if (recordOptions) return recordOptions.map((o) => toWidgetOption(o, msg));
 	if (resourceOptions) return resourceOptions.map(toSelectOption);
-	return Array.isArray(node.options) ? node.options.map((o) => ({
+	return Array.isArray(node.options) ? node.options.map((o) => toWidgetOption(o, msg)) : [];
+}
+/** A definition's option for a widget: its texts in the form's language, and what a card shows when the option has it. */
+function toWidgetOption(o, msg) {
+	return {
 		value: String(o.value),
-		label: textOf(o.label, "", msg)
-	})) : [];
+		label: textOf(o.label, "", msg),
+		...o.disabled === true ? { disabled: true } : {},
+		...o.description === void 0 ? {} : { description: textOf(o.description, "", msg) },
+		...o.meta === void 0 ? {} : { meta: textOf(o.meta, "", msg) },
+		...o.help === void 0 ? {} : { help: o.help }
+	};
 }
 /** One field node through the registry; an unknown type is a visible error (never silently nothing). */
 function AutoWidget({ node, scopes, labelOverride }) {

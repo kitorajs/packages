@@ -1,12 +1,13 @@
 "use client";
 import { AuthCard, AuthMessage, SubmitButton } from "./parts.js";
+import { fieldSlots } from "./field-settings.js";
 import { useEffect, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Building2 } from "lucide-react";
+import { TextField } from "@kitora/form/fields";
 import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
 import { Form, useForm, useFormValue } from "@kitora/form/react";
-import { TextField } from "@kitora/form/fields";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@kitora/ui/dialog";
 //#region src/ui/workspace.tsx
 /** The longest address {@link slugify} makes, and the form accepts. */
@@ -38,7 +39,7 @@ const SLUG_CHECK_DELAY_MS = 350;
 const isFieldError = (error) => typeof error === "object" && error !== null && "field" in error && "message" in error;
 const messageOf = (error) => error instanceof Error ? error.message : typeof error === "string" ? error : "Something went wrong.";
 /** The create-workspace form; see the file header. */
-function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, error, pending = false, slugify: toSlug = slugify, checkSlug, slugPrefix, onCancel, messages, autoFocus = true, className }) {
+function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, error, pending = false, slugify: toSlug = slugify, checkSlug, slugPrefix, onCancel, messages, autoFocus = true, className, fields, renderHelp, helpDisplay, children }) {
 	const m = {
 		...WORKSPACE_MESSAGES,
 		...messages
@@ -47,6 +48,7 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 	const startSlug = value?.slug ?? defaultValue?.slug ?? toSlug(startName);
 	const store = useForm({
 		defaultValues: {
+			...defaultValue,
 			name: startName,
 			slug: startSlug
 		},
@@ -110,7 +112,8 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 	const formError = error !== void 0 && error !== null && error !== false && !isFieldError(error) ? error : failure;
 	const [submitting, setSubmitting] = useState(false);
 	const busy = pending || submitting;
-	const submit = async (workspace) => {
+	const submit = async (values) => {
+		const workspace = values;
 		setFailure(null);
 		setSubmitting(true);
 		try {
@@ -120,6 +123,7 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 				return;
 			}
 			await onSubmit({
+				...workspace,
 				name: workspace.name.trim(),
 				slug: workspace.slug
 			});
@@ -132,14 +136,18 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 	return /* @__PURE__ */ jsxs(Form, {
 		form: store,
 		onSubmit: submit,
+		renderHelp,
+		helpDisplay,
 		className: cn("flex flex-col gap-4", className),
 		"data-slot": "create-workspace-form",
 		"aria-busy": busy || void 0,
 		children: [
 			/* @__PURE__ */ jsx(TextField, {
 				name: "name",
-				label: m.name,
-				placeholder: m.namePlaceholder,
+				label: fields?.name?.label ?? m.name,
+				description: fields?.name?.description,
+				placeholder: fields?.name?.placeholder ?? m.namePlaceholder,
+				...fieldSlots(fields?.name),
 				required: true,
 				maxLength: 80,
 				autoFocus,
@@ -148,8 +156,10 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 			}),
 			/* @__PURE__ */ jsx(TextField, {
 				name: "slug",
-				label: m.slug,
-				description: checking ? m.checking : m.slugHint,
+				label: fields?.slug?.label ?? m.slug,
+				description: checking ? m.checking : fields?.slug?.description ?? m.slugHint,
+				placeholder: fields?.slug?.placeholder,
+				...fieldSlots(fields?.slug),
 				prefix: slugPrefix,
 				required: true,
 				maxLength: 48,
@@ -161,6 +171,7 @@ function CreateWorkspaceForm({ onSubmit, value, onValueChange, defaultValue, err
 				disabled: busy,
 				autoComplete: "off"
 			}),
+			children,
 			formError ? /* @__PURE__ */ jsx(AuthMessage, { children: formError }) : null,
 			/* @__PURE__ */ jsxs("div", {
 				className: cn("flex gap-2", onCancel ? "justify-end" : ""),
