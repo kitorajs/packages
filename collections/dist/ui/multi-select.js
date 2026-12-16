@@ -12,6 +12,7 @@ import { Combobox } from "@kitora/primitives/react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { formatMessage, interpolate } from "@kitora/i18n/core";
 import { useLocale } from "@kitora/i18n/react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/multi-select.tsx
 const DEFAULT_POPUP_HEIGHT = 300;
 /** See the file header. */
@@ -124,8 +125,8 @@ function MultiSelect({ items, loadItems, match, value, defaultValue = [], onChan
 					const chipLabel = itemOf(sid)?.label ?? sid;
 					return /* @__PURE__ */ jsxs(Combobox.Chip, {
 						className: chipClass,
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "truncate",
+						children: [/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
 							children: chipLabel
 						}), disabled ? null : /* @__PURE__ */ jsx(Combobox.ChipRemove, {
 							"aria-label": interpolate(msg.removeItem, { label: chipLabel }),

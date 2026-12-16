@@ -11,9 +11,11 @@
 @import "@kitora/ui/tailwind/avatar.css";
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/input.css";
 @import "@kitora/ui/tailwind/prose.css";
 @import "@kitora/ui/tailwind/toolbar.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @import "@kitora/upload/tailwind.css";
 @source "./dist";

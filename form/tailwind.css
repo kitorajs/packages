@@ -29,6 +29,7 @@
 @import "@kitora/ui/tailwind/slider.css";
 @import "@kitora/ui/tailwind/switch.css";
 @import "@kitora/ui/tailwind/textarea.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @import "@kitora/upload/tailwind.css";
 @source "./dist";

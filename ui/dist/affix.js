@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { IconName } from "./icon-name.js";
 import { Portal, mergeProps, useRender } from "@kitora/primitives/react";
 import * as React from "react";
 import { ArrowUpIcon } from "lucide-react";
@@ -169,19 +170,21 @@ function BackToTop({ threshold = 300, target, label = "Back to top", scrolled: s
 		withinPortal,
 		"data-slot": "back-to-top",
 		className: affixClassName,
-		children: /* @__PURE__ */ jsx(Button, {
-			variant: "outline",
-			size: "icon",
-			"aria-label": label,
-			title: label,
-			"data-float-button": "",
-			className: cn(floatButtonVariants({
-				size: "xs",
-				shape: "circle"
-			}), "animate-in fade-in-0 duration-200 motion-reduce:animate-none", className),
-			onClick: scrollToTop,
-			...props,
-			children: children ?? /* @__PURE__ */ jsx(ArrowUpIcon, {})
+		children: /* @__PURE__ */ jsx(IconName, {
+			label,
+			children: /* @__PURE__ */ jsx(Button, {
+				variant: "outline",
+				size: "icon",
+				"aria-label": label,
+				"data-float-button": "",
+				className: cn(floatButtonVariants({
+					size: "xs",
+					shape: "circle"
+				}), "animate-in fade-in-0 duration-200 motion-reduce:animate-none", className),
+				onClick: scrollToTop,
+				...props,
+				children: children ?? /* @__PURE__ */ jsx(ArrowUpIcon, {})
+			})
 		})
 	});
 }

@@ -8,7 +8,7 @@ export interface SegmentedProps<T extends string> {
   readonly onChange: (value: T) => void;
   /** The text of each option. */
   readonly labels: Readonly<Record<T, string>>;
-  /** Tooltip per option (a shortcut hint). */
+  /** A hint per option (a shortcut), shown on hover and focus the app's way (`UIDefaultsProvider iconButton.name`). */
   readonly titles?: Partial<Record<T, string>>;
   /** Accessible name of the group ("View", "Zoom"). */
   readonly label: string;

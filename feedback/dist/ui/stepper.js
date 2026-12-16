@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Check, X } from "lucide-react";
 import { STEP_TRIGGER_CLASS, STEP_TRIGGER_REACHABLE_CLASS, cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/stepper.tsx
 /** The list's accessible name when the host gives none. */
 const DEFAULT_STEPPER_LABEL = "Progress";
@@ -106,20 +107,22 @@ function Indicator({ className, children }) {
 	});
 }
 /** The step's name, dimmed while upcoming or disabled and red on error. */
-function Title({ className, ...props }) {
+function Title({ className, children, ...props }) {
 	const { state } = useItemContext();
-	return /* @__PURE__ */ jsx("span", {
+	return /* @__PURE__ */ jsx(TruncatedText, {
 		"data-state": state,
 		"data-step-title": "",
-		className: cn("block truncate leading-5 font-medium", state === "upcoming" || state === "disabled" ? "text-muted-foreground" : "text-foreground", state === "error" && "text-destructive", className),
-		...props
+		className: cn("block leading-5 font-medium", state === "upcoming" || state === "disabled" ? "text-muted-foreground" : "text-foreground", state === "error" && "text-destructive", className),
+		...props,
+		children
 	});
 }
 /** A smaller muted line under the step's title. */
-function Description({ className, ...props }) {
-	return /* @__PURE__ */ jsx("span", {
-		className: cn("block truncate text-[12px] leading-4 text-muted-foreground", className),
-		...props
+function Description({ className, children, ...props }) {
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		className: cn("block text-[12px] leading-4 text-muted-foreground", className),
+		...props,
+		children
 	});
 }
 /** The line joining a step to the next, filled once the step is complete; nothing on the last step. */

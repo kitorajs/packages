@@ -3,8 +3,8 @@ import { CopyButton } from "./copy.js";
 import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Info } from "lucide-react";
-import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { cn } from "@kitora/ui/utils";
 //#region src/ui/description-list.tsx
 /** The description list layouts: `inline` (term left, value right), `stacked` (term over value) and `grid` (columns of stacked pairs). */
 const DESCRIPTION_LAYOUTS = [

@@ -6,5 +6,6 @@
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./native-select.css";
 @import "./search-input.css";
+@import "./truncate.css";
 @import "./utils.css";
 @source "../dist/list-detail.js";

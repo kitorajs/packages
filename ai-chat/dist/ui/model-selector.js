@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Badge } from "@kitora/ui/badge";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@kitora/ui/select";
 //#region src/ui/model-selector.tsx
@@ -93,10 +94,7 @@ function ModelSelector({ models, value, defaultValue = null, onValueChange, name
 						"aria-hidden": true,
 						className: "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4",
 						children: model.icon
-					}) : null, /* @__PURE__ */ jsx("span", {
-						className: "truncate",
-						children: model.label
-					})] });
+					}) : null, /* @__PURE__ */ jsx(TruncatedText, { children: model.label })] });
 				}
 			})
 		}), /* @__PURE__ */ jsx(SelectContent, {

@@ -5,6 +5,7 @@ import { Input } from "@kitora/ui/input";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Check, Loader2, Search } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/filters/controls/relation-control.tsx
 /**
 * Server-side combobox shared between single + multi relation pickers.
@@ -123,8 +124,9 @@ function RelationControlBase({ value, onChange, onCommit, loadOptions, mode, sea
 								children: isSel && /* @__PURE__ */ jsx(Check, { className: "size-3 text-primary-foreground" })
 							}) : null,
 							Icon && /* @__PURE__ */ jsx(Icon, { className: "size-4" }),
-							/* @__PURE__ */ jsx("span", {
-								className: "flex-1 truncate",
+							/* @__PURE__ */ jsx(TruncatedText, {
+								measure: "rest",
+								className: "flex-1",
 								children: opt.label
 							}),
 							mode === "single" && isSel && /* @__PURE__ */ jsx(Check, { className: "size-3.5" })

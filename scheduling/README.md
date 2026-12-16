@@ -7,7 +7,7 @@ Kitora's scheduling kit: an event calendar (month, week, day, agenda, resource t
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/scheduling" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/scheduling" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

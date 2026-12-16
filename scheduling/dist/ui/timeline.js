@@ -11,6 +11,7 @@ import { useDefaultTimeZone } from "@kitora/primitives/react";
 import { directionOf } from "@kitora/keyboard/roving";
 import { Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/timeline.tsx
@@ -205,8 +206,10 @@ function ResourceTimeline(props) {
 								insetInlineStart: i * dayWidth,
 								width: dayWidth
 							},
-							children: [count > 1 ? /* @__PURE__ */ jsxs("div", {
-								className: cn("sticky start-0 truncate px-1.5 pt-1 text-[12px] font-semibold", isSameDay(d, now) && "text-primary"),
+							children: [count > 1 ? /* @__PURE__ */ jsxs(TruncatedText, {
+								measure: "rest",
+								render: /* @__PURE__ */ jsx("div", {}),
+								className: cn("sticky start-0 px-1.5 pt-1 text-[12px] font-semibold", isSameDay(d, now) && "text-primary"),
 								children: [
 									fmt.weekday(d),
 									" ",
@@ -262,11 +265,13 @@ function ResourceTimeline(props) {
 									}),
 									/* @__PURE__ */ jsxs("span", {
 										className: "min-w-0",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "block truncate font-medium",
+										children: [/* @__PURE__ */ jsx(TruncatedText, {
+											measure: "rest",
+											className: "block font-medium",
 											children: resource.title
-										}), resource.subtitle ? /* @__PURE__ */ jsx("span", {
-											className: "block truncate text-[11px] text-muted-foreground",
+										}), resource.subtitle ? /* @__PURE__ */ jsx(TruncatedText, {
+											measure: "rest",
+											className: "block text-[11px] text-muted-foreground",
 											children: resource.subtitle
 										}) : null]
 									}),
@@ -288,7 +293,7 @@ function ResourceTimeline(props) {
 								onPointerDown: (e) => startCreate(e, resource.id),
 								"data-sched-resource": resource.id,
 								children: [creating?.resourceId === resource.id ? /* @__PURE__ */ jsxs("div", {
-									className: "pointer-events-none absolute z-10 truncate rounded-md border border-dashed border-primary bg-primary/10 px-1.5 text-[11px] leading-[22px] font-medium text-primary tabular-nums",
+									className: "pointer-events-none absolute z-10 rounded-md border whitespace-nowrap border-dashed border-primary bg-primary/10 px-1.5 text-[11px] leading-[22px] font-medium text-primary tabular-nums",
 									style: {
 										insetInlineStart: xOf(creating.start),
 										width: Math.max(8, xOf(creating.end) - xOf(creating.start)),

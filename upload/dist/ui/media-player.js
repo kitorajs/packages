@@ -8,6 +8,8 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Loader2, Maximize, Minimize, Pause, PictureInPicture2, Play, Volume1, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
+import { IconName } from "@kitora/ui/icon-name";
 import { Slider } from "@kitora/ui/slider";
 //#region src/ui/media-player.tsx
 /** Playback speeds the speed button cycles through. */
@@ -146,15 +148,18 @@ function RateButton({ media, tone }) {
 		const i = PLAYBACK_RATES.findIndex((r) => r === media.rate);
 		media.setRate(PLAYBACK_RATES[(i + 1) % PLAYBACK_RATES.length] ?? 1);
 	};
-	return /* @__PURE__ */ jsxs(Button, {
-		type: "button",
-		size: "xs",
-		variant: "ghost",
-		onClick: next,
-		"aria-label": `Playback speed ${media.rate}×`,
-		title: "Playback speed",
-		className: cn("min-w-9 px-1 text-[12px] tabular-nums", tone === "light" ? "text-white hover:bg-white/15 hover:text-white" : "text-muted-foreground"),
-		children: [media.rate, "×"]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Playback speed",
+		hint: true,
+		children: /* @__PURE__ */ jsxs(Button, {
+			type: "button",
+			size: "xs",
+			variant: "ghost",
+			onClick: next,
+			"aria-label": `Playback speed ${media.rate}×`,
+			className: cn("min-w-9 px-1 text-[12px] tabular-nums", tone === "light" ? "text-white hover:bg-white/15 hover:text-white" : "text-muted-foreground"),
+			children: [media.rate, "×"]
+		})
 	});
 }
 /** A video with custom controls that hide while playing. */
@@ -390,12 +395,12 @@ function AudioPlayer({ src, title, subtitle, artwork, waveform = true, transcrip
 					/* @__PURE__ */ jsxs("div", {
 						className: "flex items-baseline gap-2 text-[13px]",
 						children: [
-							/* @__PURE__ */ jsx("span", {
-								className: "truncate font-medium",
+							/* @__PURE__ */ jsx(TruncatedText, {
+								className: "font-medium",
 								children: title
 							}),
-							subtitle ? /* @__PURE__ */ jsx("span", {
-								className: "truncate text-[12px] text-muted-foreground",
+							subtitle ? /* @__PURE__ */ jsx(TruncatedText, {
+								className: "text-[12px] text-muted-foreground",
 								children: subtitle
 							}) : null,
 							/* @__PURE__ */ jsxs("span", {

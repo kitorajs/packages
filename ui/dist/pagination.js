@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { IconName } from "./icon-name.js";
 import { Input as Input$1 } from "./input.js";
 import { Select as Select$1, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js";
 import { usePagination } from "@kitora/primitives/react";
@@ -93,20 +94,26 @@ function PaginationNext({ className, text = "Next", ...props }) {
 }
 /** Jump to the first page: an icon chip (double chevron, mirrored in right-to-left text). */
 function PaginationFirst({ ...props }) {
-	return /* @__PURE__ */ jsx(PaginationLink, {
-		"aria-label": "Go to first page",
-		"data-slot": "pagination-first",
-		...props,
-		children: /* @__PURE__ */ jsx(ChevronsLeftIcon, { className: "rtl:rotate-180" })
+	return /* @__PURE__ */ jsx(IconName, {
+		label: props["aria-label"] ?? "Go to first page",
+		children: /* @__PURE__ */ jsx(PaginationLink, {
+			"aria-label": "Go to first page",
+			"data-slot": "pagination-first",
+			...props,
+			children: /* @__PURE__ */ jsx(ChevronsLeftIcon, { className: "rtl:rotate-180" })
+		})
 	});
 }
 /** Jump to the last page: an icon chip (double chevron, mirrored in right-to-left text). */
 function PaginationLast({ ...props }) {
-	return /* @__PURE__ */ jsx(PaginationLink, {
-		"aria-label": "Go to last page",
-		"data-slot": "pagination-last",
-		...props,
-		children: /* @__PURE__ */ jsx(ChevronsRightIcon, { className: "rtl:rotate-180" })
+	return /* @__PURE__ */ jsx(IconName, {
+		label: props["aria-label"] ?? "Go to last page",
+		children: /* @__PURE__ */ jsx(PaginationLink, {
+			"aria-label": "Go to last page",
+			"data-slot": "pagination-last",
+			...props,
+			children: /* @__PURE__ */ jsx(ChevronsRightIcon, { className: "rtl:rotate-180" })
+		})
 	});
 }
 /** The gap between page runs: a "…" icon, hidden from screen readers, with `label` as screen-reader text. */

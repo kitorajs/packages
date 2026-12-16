@@ -4,6 +4,7 @@ import { useDefaultLocale, useHydrated } from "@kitora/primitives/react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronsDownUp, ChevronsUpDown, Columns2, FileDiff, Rows3 } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/diff-viewer.tsx
 /** Row background per line type; the word highlight sits on top of it. */
 const DIFF_TONE = {
@@ -73,8 +74,9 @@ function DiffViewerRow({ row, index, gutterWidth, classNames: cls = {}, renderTo
 		index,
 		rowHeight,
 		className: cn(base, "bg-sky-500/10 text-sky-800 dark:bg-sky-400/10 dark:text-sky-300", cls.hunk),
-		children: /* @__PURE__ */ jsx("span", {
-			className: "flex-1 truncate whitespace-pre px-3",
+		children: /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "flex-1 whitespace-pre px-3",
 			children: row.header
 		})
 	});
@@ -135,7 +137,18 @@ function DiffViewerRow({ row, index, gutterWidth, classNames: cls = {}, renderTo
 				className: "w-4 shrink-0 select-none text-center text-muted-foreground",
 				children: line ? sign(line.type) : ""
 			}),
-			cell(line, "overflow-hidden text-ellipsis")
+			line ? /* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				render: (p) => /* @__PURE__ */ jsx(DiffView.Cell, {
+					line,
+					renderToken,
+					renderLine,
+					changedClassName: cn(wordTone(line.type), cls.changedWord),
+					...p
+				}),
+				className: cn(CELL, "whitespace-pre", cls.cell),
+				children: line.text
+			}) : cell(line)
 		]
 	});
 	return /* @__PURE__ */ jsxs(DiffView.Row, {
@@ -161,8 +174,8 @@ function DiffViewer(props) {
 			className: cn("flex h-9 shrink-0 items-center gap-2 border-b bg-muted/30 px-2 font-sans", cls.header),
 			children: ({ added, removed, ms }) => /* @__PURE__ */ jsxs(Fragment, { children: [
 				/* @__PURE__ */ jsx(FileDiff, { className: "size-3.5 shrink-0 text-muted-foreground" }),
-				title ? /* @__PURE__ */ jsx("span", {
-					className: "min-w-0 truncate font-mono text-[12px] font-medium",
+				title ? /* @__PURE__ */ jsx(TruncatedText, {
+					className: "font-mono text-[12px] font-medium",
 					children: title
 				}) : null,
 				/* @__PURE__ */ jsx(DiffStatsBadge, {

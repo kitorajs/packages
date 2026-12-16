@@ -76,6 +76,16 @@
       "import": "./dist/icon-name.js",
       "default": "./dist/icon-name.js"
     },
+    "./icon-name-context": {
+      "types": "./dist/icon-name-context.d.ts",
+      "import": "./dist/icon-name-context.js",
+      "default": "./dist/icon-name-context.js"
+    },
+    "./hover-tip": {
+      "types": "./dist/hover-tip.d.ts",
+      "import": "./dist/hover-tip.js",
+      "default": "./dist/hover-tip.js"
+    },
     "./icon-name-tooltip": {
       "types": "./dist/icon-name-tooltip.d.ts",
       "import": "./dist/icon-name-tooltip.js",
@@ -98,7 +108,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0 || ^1.0.0",

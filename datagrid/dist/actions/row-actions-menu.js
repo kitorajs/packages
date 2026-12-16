@@ -1,6 +1,7 @@
 "use client";
+import { useProviderRowMenuClassNames } from "../ui-provider.js";
 import { ConfirmDialog } from "./confirm-dialog.js";
-import { RowActionContent, anyActionIcon, hasActionDescription, rowActionItemClass } from "./row-action-content.js";
+import { ROW_MENU_MAX_WIDTH_CLASS, RowActionContent, anyActionIcon, hasActionDescription, mergeRowMenuClassNames, rowActionItemClass } from "./row-action-content.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -11,11 +12,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuItemDe
 /**
 * Ellipsis dropdown menu for a row. Confirm-style actions automatically
 * open `<ConfirmDialog>` before firing. Each label stays on one line: the menu grows to the longest one up to its width
-* limit (20rem, or the room on screen), and a label past it is cut with an ellipsis, its whole text in a tooltip on hover
+* limit (24rem, never wider than the screen), and a label past it is cut with an ellipsis, its whole text in a tooltip on hover
 * and on the item's keyboard highlight. When some items have an icon, the ones without keep its space so every label
 * starts at the same inset.
 */
-function RowActionsMenu({ actions, align = "end", iconOrientation = "horizontal", className, ariaLabel = "Row actions", classNames }) {
+function RowActionsMenu({ actions, align = "end", iconOrientation = "horizontal", className, ariaLabel = "Row actions", classNames: ownClassNames }) {
+	const classNames = mergeRowMenuClassNames(useProviderRowMenuClassNames(), ownClassNames);
 	const [confirming, setConfirming] = React.useState(null);
 	if (actions.length === 0) return null;
 	const inset = anyActionIcon(actions);
@@ -33,7 +35,7 @@ function RowActionsMenu({ actions, align = "end", iconOrientation = "horizontal"
 	}), /* @__PURE__ */ jsx(DropdownMenuContent, {
 		align,
 		"data-row-actions-menu": "",
-		className: cn("min-w-32 p-0.5", classNames?.content),
+		className: cn("min-w-32 p-0.5", ROW_MENU_MAX_WIDTH_CLASS, classNames?.content),
 		onClick: (e) => e.stopPropagation(),
 		children: actions.map((action, i) => /* @__PURE__ */ jsx(ActionRow, {
 			action,

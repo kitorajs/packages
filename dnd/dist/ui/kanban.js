@@ -9,6 +9,7 @@ import { GAP_COLLISION } from "./sortable-list.js";
 import "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/kanban.tsx
 /** Where a card dropped outside every column goes: home (`revert`) or nowhere (`remove`). */
 const SPILL_POLICIES = ["revert", "remove"];
@@ -111,10 +112,7 @@ function Column({ column, items, board, template }) {
 		className: "flex w-56 shrink-0 flex-col rounded-lg border bg-muted/40",
 		children: [/* @__PURE__ */ jsxs("header", {
 			className: "flex h-7 items-center justify-between gap-2 border-b px-2 text-[12px] font-medium",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "truncate",
-				children: column.title
-			}), /* @__PURE__ */ jsx("span", {
+			children: [/* @__PURE__ */ jsx(TruncatedText, { children: column.title }), /* @__PURE__ */ jsx("span", {
 				className: "font-mono text-[11px] text-muted-foreground tabular-nums",
 				children: items.length
 			})]

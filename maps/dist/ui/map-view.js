@@ -5,6 +5,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Compass, Loader2, Minus, Plus, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/map-view.tsx
 /** Tailwind for the engine's own chrome (attribution, canvas focus ring), so it matches light and dark. */
 const MAP_CHROME_CLASS = /* @__PURE__ */ cn("bg-muted text-[13px]", "[&_.maplibregl-canvas]:outline-none [&_.maplibregl-canvas:focus-visible]:ring-2 [&_.maplibregl-canvas:focus-visible]:ring-ring [&_.maplibregl-canvas:focus-visible]:ring-inset", "[&_.maplibregl-ctrl-attrib]:!bg-background/80 [&_.maplibregl-ctrl-attrib]:text-[10px] [&_.maplibregl-ctrl-attrib]:text-muted-foreground [&_.maplibregl-ctrl-attrib_*]:!text-muted-foreground", "dark:[&_.maplibregl-ctrl-attrib-button]:invert");
@@ -165,8 +166,9 @@ function MapPopupCard({ title, children, className, classNames, onClose, ...popu
 		children: [
 			/* @__PURE__ */ jsxs("div", {
 				className: "flex items-start gap-2",
-				children: [/* @__PURE__ */ jsx("div", {
-					className: cn("min-w-0 flex-1 truncate font-medium", classNames?.title),
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					render: /* @__PURE__ */ jsx("div", {}),
+					className: cn("flex-1 font-medium", classNames?.title),
 					children: title
 				}), onClose ? /* @__PURE__ */ jsx("button", {
 					type: "button",

@@ -12,6 +12,7 @@ import { Button } from "@kitora/ui/button";
 import { CloseButton } from "@kitora/ui/close-button";
 import { TOAST_TYPE_LOOK } from "@kitora/ui/toast";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/toaster.tsx
 /** Distance from the viewport (or container) edge, px. */
 const TOAST_OFFSET_PX = 16;
@@ -186,10 +187,7 @@ function Title({ className, count = true }) {
 	return /* @__PURE__ */ jsxs("div", {
 		"data-part": "title",
 		className: cn("flex items-center gap-1.5 leading-5 font-medium", look.classNames.title, className),
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "min-w-0 truncate",
-			children: t.title
-		}), count ? /* @__PURE__ */ jsx(Count, {}) : null]
+		children: [/* @__PURE__ */ jsx(TruncatedText, { children: t.title }), count ? /* @__PURE__ */ jsx(Count, {}) : null]
 	});
 }
 /** The ×N badge of a deduped toast; nothing for a fresh one. */

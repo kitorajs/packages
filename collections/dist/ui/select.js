@@ -10,6 +10,7 @@ import { createContext, useContext, useMemo, useRef } from "react";
 import { Select } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { interpolate } from "@kitora/i18n/core";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Select as Select$1, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@kitora/ui/select";
 //#region src/ui/select.tsx
 const SelectContext = /* @__PURE__ */ createContext(null);
@@ -125,17 +126,14 @@ function SelectTrigger$1({ className, children }) {
 function SelectValue$1({ className, children }) {
 	const ctx = useSelectContext("Value");
 	return /* @__PURE__ */ jsx(SelectValue, {
-		className: cn("min-w-0 items-center gap-2 truncate", ctx.classNames.value, className),
+		className: cn("min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap", ctx.classNames.value, className),
 		children: () => ctx.currentLabel === null ? /* @__PURE__ */ jsx("span", {
 			className: cn(mutedClass, ctx.classNames.placeholder),
 			children: ctx.placeholder
 		}) : children ?? /* @__PURE__ */ jsxs(Fragment$1, { children: [ctx.currentIcon ? /* @__PURE__ */ jsx("span", {
 			className: "grid size-4 place-items-center text-muted-foreground [&_svg]:size-3.5",
 			children: ctx.currentIcon
-		}) : null, /* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children: ctx.currentLabel
-		})] })
+		}) : null, /* @__PURE__ */ jsx(TruncatedText, { children: ctx.currentLabel })] })
 	});
 }
 /** An × that clears the value; renders nothing while empty. */

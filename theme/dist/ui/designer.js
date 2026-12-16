@@ -12,6 +12,7 @@ import { ThemeSampler } from "./sampler.js";
 import { createContext, useContext, useId, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Check, Copy, Download, RotateCcw } from "lucide-react";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
 import { Slider } from "@kitora/ui/slider";
@@ -89,12 +90,14 @@ function BrandField({ presets = BRAND_PRESETS, className, renderPreset }) {
 				if (preset) s.update({ brand: preset.color });
 			},
 			className: "mt-0.5 flex-wrap",
-			children: presets.map((p) => /* @__PURE__ */ jsx(ToggleGroupItem, {
-				value: p.id,
-				"aria-label": p.label,
-				title: p.label,
-				className: "size-5 min-w-0 rounded-full p-0 ring-1 ring-black/10 ring-inset transition-transform hover:scale-110 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:ring-1 focus-visible:ring-offset-0 aria-pressed:outline-2 aria-pressed:outline-solid aria-pressed:outline-offset-1 aria-pressed:outline-foreground dark:ring-white/15",
-				style: { background: formatOklch(p.color) }
+			children: presets.map((p) => /* @__PURE__ */ jsx(IconName, {
+				label: p.label,
+				children: /* @__PURE__ */ jsx(ToggleGroupItem, {
+					value: p.id,
+					"aria-label": p.label,
+					className: "size-5 min-w-0 rounded-full p-0 ring-1 ring-black/10 ring-inset transition-transform hover:scale-110 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:ring-1 focus-visible:ring-offset-0 aria-pressed:outline-2 aria-pressed:outline-solid aria-pressed:outline-offset-1 aria-pressed:outline-foreground dark:ring-white/15",
+					style: { background: formatOklch(p.color) }
+				})
 			}, p.id))
 		})]
 	});

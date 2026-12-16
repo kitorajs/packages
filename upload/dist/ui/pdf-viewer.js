@@ -3,6 +3,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Download, ExternalLink, FileType2 } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { buttonVariants } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/pdf-viewer.tsx
 /** True when the browser says it renders PDFs inline (`navigator.pdfViewerEnabled`); unknown counts as yes. */
 function canRenderPdfInline() {
@@ -28,8 +29,8 @@ function PdfViewer({ src, name = "document.pdf", page, hideBrowserToolbar, class
 					className: "size-3.5 text-red-600 dark:text-red-400",
 					"aria-hidden": true
 				}),
-				/* @__PURE__ */ jsx("span", {
-					className: "truncate font-medium",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					className: "font-medium",
 					children: name
 				}),
 				/* @__PURE__ */ jsxs("a", {

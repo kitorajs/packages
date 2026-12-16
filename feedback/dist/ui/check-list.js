@@ -1,5 +1,5 @@
 "use client";
-import { CHECK_STATUS_LABELS, CHECK_STATUS_OUTCOME } from "../core/check-list.js";
+import { CHECK_STATUS_ALIASES, CHECK_STATUS_LABELS, CHECK_STATUS_OUTCOME, canonicalCheckStatus } from "../core/check-list.js";
 import { Spinner } from "./progress.js";
 import { createContext, useContext, useId, useMemo } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -14,8 +14,9 @@ const CHECK_STATUS_TONE = {
 	passed: "success",
 	failed: "danger",
 	skipped: "neutral",
-	delegated: "info",
-	limited: "warning"
+	elsewhere: "info",
+	limited: "warning",
+	delegated: "info"
 };
 /** The definitions a list hands its lines, merged from the provider and the list (names folded in as `label`s). */
 const StatusesContext = /* @__PURE__ */ createContext({});
@@ -79,19 +80,33 @@ function mergeStatuses(base, over) {
 	};
 	return out;
 }
-const isBuiltIn = (status) => Object.hasOwn(CHECK_STATUS_LABELS, status);
+const isBuiltIn = (status) => Object.hasOwn(CHECK_STATUS_LABELS, status) && !Object.hasOwn(CHECK_STATUS_ALIASES, status);
+/** The other name of a renamed status (`delegated` for `elsewhere` and back), else undefined. */
+function otherName(status) {
+	for (const [old, now] of Object.entries(CHECK_STATUS_ALIASES)) {
+		if (status === old) return now;
+		if (status === now) return old;
+	}
+}
 /**
 * The status as a line inside a `CheckList` draws it: the line's own settings over the list's and the provider's
 * definitions, over the built-ins (an app status nobody defined reads its own name, neutral, with a dash).
 */
 function useCheckStatus(status, own) {
-	const def = useContext(StatusesContext)[status];
-	const builtIn = isBuiltIn(status);
+	const definitions = useContext(StatusesContext);
+	const other = otherName(status);
+	const exact = definitions[status];
+	const def = other !== void 0 && definitions[other] ? {
+		...definitions[other],
+		...exact
+	} : exact;
+	const name = canonicalCheckStatus(status);
+	const builtIn = isBuiltIn(name);
 	return {
-		label: own?.label ?? def?.label ?? (builtIn ? CHECK_STATUS_LABELS[status] : status),
-		tone: own?.tone ?? def?.tone ?? (builtIn ? CHECK_STATUS_TONE[status] : "neutral"),
-		icon: own?.icon ?? def?.icon ?? /* @__PURE__ */ jsx(StatusIcon, { status: builtIn ? status : "skipped" }),
-		outcome: own?.outcome ?? def?.outcome ?? (builtIn ? CHECK_STATUS_OUTCOME[status] : "neutral")
+		label: own?.label ?? def?.label ?? (builtIn ? CHECK_STATUS_LABELS[name] : status),
+		tone: own?.tone ?? def?.tone ?? (builtIn ? CHECK_STATUS_TONE[name] : "neutral"),
+		icon: own?.icon ?? def?.icon ?? /* @__PURE__ */ jsx(StatusIcon, { status: builtIn ? name : "skipped" }),
+		outcome: own?.outcome ?? def?.outcome ?? (builtIn ? CHECK_STATUS_OUTCOME[name] : "neutral")
 	};
 }
 const ICON_CLASS = "size-4";
@@ -105,7 +120,7 @@ function StatusIcon({ status }) {
 		className: ICON_CLASS,
 		strokeWidth: 2.5
 	});
-	if (status === "delegated") return /* @__PURE__ */ jsx(Info, {
+	if (status === "elsewhere") return /* @__PURE__ */ jsx(Info, {
 		className: ICON_CLASS,
 		strokeWidth: 2.25
 	});

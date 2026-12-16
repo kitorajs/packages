@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { TruncatedText } from "./truncate.js";
 import { InputGroup, InputGroupAddon } from "./input-group.js";
 import { Autocomplete, useIsoLayoutEffect } from "@kitora/primitives/react";
 import * as React from "react";
@@ -312,12 +313,18 @@ function CommandItemDescription({ className, id: idProp, ...props }) {
 		setDescriptionId(id);
 		return () => setDescriptionId(void 0);
 	}, [id, setDescriptionId]);
+	const { children, ...rest } = props;
 	return /* @__PURE__ */ jsx("span", {
 		id,
 		"aria-hidden": true,
 		"data-slot": "command-item-description",
-		className: cn("block truncate text-xs text-muted-foreground", className),
-		...props
+		className: cn("block text-xs text-muted-foreground", className),
+		...rest,
+		children: /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "block",
+			children
+		})
 	});
 }
 /** A row's keyboard shortcut hint, at the row's end. */

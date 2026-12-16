@@ -7,6 +7,7 @@ import { section } from "@kitora/collections/core";
 import { memo, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Combobox, useCurrentTime, useDefaultLocale, useDefaultTimeZone } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { cn } from "@kitora/ui/utils";
 import { ChevronDown, GlobeIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -80,10 +81,7 @@ function TimeZonePicker({ value: controlled, defaultValue, onChange, locale, zon
 					size: 14,
 					className: "shrink-0 text-muted-foreground"
 				}),
-				/* @__PURE__ */ jsx("span", {
-					className: "truncate",
-					children: current.city
-				}),
+				/* @__PURE__ */ jsx(TruncatedText, { children: current.city }),
 				/* @__PURE__ */ jsx("span", {
 					className: "text-muted-foreground tabular-nums",
 					children: current.offsetLabel
@@ -298,11 +296,13 @@ const ZoneRows = /* @__PURE__ */ memo(function ZoneRows({ rows, total, value, lo
 			className: cn("flex shrink-0 cursor-default items-center gap-2 rounded-md px-2", "data-[highlighted]:bg-muted data-[selected]:bg-muted", row.item.id === value && "text-primary"),
 			children: [/* @__PURE__ */ jsxs("span", {
 				className: "flex min-w-0 flex-1 flex-col leading-tight",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "truncate font-medium",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "font-medium",
 					children: row.item.city
-				}), /* @__PURE__ */ jsx("span", {
-					className: "truncate text-[11px] text-muted-foreground",
+				}), /* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "text-[11px] text-muted-foreground",
 					children: row.item.longName || row.item.id
 				})]
 			}), /* @__PURE__ */ jsxs("span", {

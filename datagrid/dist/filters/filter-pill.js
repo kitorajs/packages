@@ -5,6 +5,7 @@ import { FilterValuePopover } from "./filter-value-popover.js";
 import * as React from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { X } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/filters/filter-pill.tsx
 /** One active filter in the filter bar: field, operator and value, with a popover to edit it and a button to remove it. */
 function FilterPill({ field, condition, onUpdate, onRemove }) {
@@ -37,8 +38,8 @@ function FilterPill({ field, condition, onUpdate, onRemove }) {
 					className: "text-muted-foreground",
 					children: operatorLabel[condition.operator]
 				}),
-				valueLabel && /* @__PURE__ */ jsx("span", {
-					className: "max-w-[10rem] truncate font-medium text-foreground",
+				valueLabel && /* @__PURE__ */ jsx(TruncatedText, {
+					className: "max-w-[10rem] font-medium text-foreground",
 					children: valueLabel
 				})
 			]

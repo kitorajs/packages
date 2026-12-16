@@ -1,6 +1,7 @@
 "use client";
 import { POPUP_VIEWPORT_CLASS, asChildProp, cn, splitPositionerProps } from "./utils.js";
 import { Button } from "./button.js";
+import { IconNameShownContext } from "./icon-name-context.js";
 import { Popover, Tooltip as Tooltip$1 } from "@kitora/primitives/react";
 import * as React from "react";
 import { InfoIcon } from "lucide-react";
@@ -19,10 +20,17 @@ function TooltipProvider({ delay = 0, ...props }) {
 	});
 }
 /** The root of a tooltip: holds the open state and connects the trigger and the content; `Tooltip.Root` from @kitora/primitives. */
-function Tooltip({ ...props }) {
+function Tooltip({ children, ...props }) {
 	return /* @__PURE__ */ jsx(Tooltip$1.Root, {
 		"data-slot": "tooltip",
-		...props
+		...props,
+		children: typeof children === "function" ? (payload) => /* @__PURE__ */ jsx(IconNameShownContext, {
+			value: true,
+			children: children(payload)
+		}) : /* @__PURE__ */ jsx(IconNameShownContext, {
+			value: true,
+			children
+		})
 	});
 }
 /** The element the tooltip describes, shown on hover and keyboard focus; `asChild` renders your own element as the trigger. */
@@ -60,10 +68,13 @@ function TooltipContent({ className, side = "top", sideOffset = 4, align = "cent
 				"data-slot": "tooltip-content",
 				className: cn(TOOLTIP_POPUP_CLASS, morph && ["h-(--popup-height,auto) transition-[height] ease-[var(--default-transition-timing-function)] motion-reduce:transition-none", "w-(--popup-width,fit) duration-200"], className),
 				...props,
-				children: [morph ? /* @__PURE__ */ jsx(TooltipViewport, {
-					className: "*:inline-flex *:items-center *:gap-1.5",
-					children
-				}) : children, arrow ? /* @__PURE__ */ jsx(Tooltip$1.Arrow, { className: TOOLTIP_ARROW_CLASS }) : null]
+				children: [/* @__PURE__ */ jsx(IconNameShownContext, {
+					value: false,
+					children: morph ? /* @__PURE__ */ jsx(TooltipViewport, {
+						className: "*:inline-flex *:items-center *:gap-1.5",
+						children
+					}) : children
+				}), arrow ? /* @__PURE__ */ jsx(Tooltip$1.Arrow, { className: TOOLTIP_ARROW_CLASS }) : null]
 			})
 		})
 	});
@@ -134,5 +145,36 @@ function Toggletip({ children, label = "More information", icon, trigger, classN
 }
 /** Connects a `Tooltip` with triggers that sit elsewhere in the tree (`handle` on the root and on each trigger), and opens it from code. */
 const createTooltipHandle = Tooltip$1.createHandle;
+/**
+* One tooltip shown against any element, with no trigger of its own: for a long list that shares a single tooltip among
+* its rows (a grid's cells, a virtual list's labels) instead of mounting a tooltip per row. The caller decides when it
+* shows (`open`) and against what (`anchor`, usually the element under the pointer or with keyboard focus). The popup is
+* `aria-hidden` by default: what it shows must also reach screen readers another way (the element's own text or an
+* `aria-describedby` of the caller's). Looks like `TooltipContent`.
+*/
+function AnchoredTooltip({ anchor, open, children, side = "top", align = "center", sideOffset = 4, arrow = true, className, container, "aria-hidden": ariaHidden = true, ...rest }) {
+	const shown = open && anchor !== null;
+	return /* @__PURE__ */ jsx(Tooltip$1.Root, {
+		open: shown,
+		children: /* @__PURE__ */ jsx(Tooltip$1.Portal, {
+			container,
+			children: /* @__PURE__ */ jsx(Tooltip$1.Positioner, {
+				anchor,
+				side,
+				align,
+				sideOffset,
+				className: "isolate z-50",
+				children: /* @__PURE__ */ jsxs(Tooltip$1.Popup, {
+					"data-slot": "tooltip-content",
+					"data-anchored": "",
+					"aria-hidden": ariaHidden || void 0,
+					className: cn(TOOLTIP_POPUP_CLASS, className),
+					...rest,
+					children: [children, arrow ? /* @__PURE__ */ jsx(Tooltip$1.Arrow, { className: TOOLTIP_ARROW_CLASS }) : null]
+				})
+			})
+		})
+	});
+}
 //#endregion
-export { Toggletip, ToggletipLiveRegion, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipViewport, createTooltipHandle };
+export { AnchoredTooltip, Toggletip, ToggletipLiveRegion, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipViewport, createTooltipHandle };

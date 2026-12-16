@@ -6,6 +6,7 @@ import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 //#region src/filters/filter-value-popover.tsx
 /**
@@ -59,9 +60,9 @@ function FilterValuePopover({ field, initialOperator, initialValue, controlled =
 				/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center justify-between gap-2 border-b px-3 py-2",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-2 truncate",
-						children: [field.icon && /* @__PURE__ */ jsx(field.icon, { className: "size-3.5 shrink-0" }), /* @__PURE__ */ jsx("span", {
-							className: "truncate text-sm font-medium",
+						className: "flex min-w-0 items-center gap-2 overflow-hidden",
+						children: [field.icon && /* @__PURE__ */ jsx(field.icon, { className: "size-3.5 shrink-0" }), /* @__PURE__ */ jsx(TruncatedText, {
+							className: "text-sm font-medium",
 							children: field.label
 						})]
 					}), showOperatorPicker ? /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {

@@ -1,5 +1,6 @@
 "use client";
 import { useControllable } from "./state/use-controllable.js";
+import { resolveDataGridMessages } from "./messages.js";
 import { rangeOf } from "@kitora/spreadsheet/core";
 import * as React from "react";
 import { jsx } from "react/jsx-runtime";
@@ -52,7 +53,7 @@ function resolveCellRange(selection, axes) {
 const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
 const DataGridUIContext = /* @__PURE__ */ React.createContext(null);
 /** Holds a grid's UI state (search, filters, sort, paging, density, layout, columns, selection) for every part below it. Wrap `DataGridProvider` in it. */
-function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFilters = [], defaultDensity = "comfortable", defaultLayoutId = "table", defaultHiddenColumns = [], defaultColumnOrder = [], defaultGroupByColumnId = null, cellSelection: cellSelectionProp, defaultCellSelection = null, onCellSelectionChange, children }) {
+function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFilters = [], defaultDensity = "comfortable", defaultLayoutId = "table", defaultHiddenColumns = [], defaultColumnOrder = [], defaultGroupByColumnId = null, cellSelection: cellSelectionProp, defaultCellSelection = null, onCellSelectionChange, rowMenuClassNames, editHint, columnMeaning, messages: messagesProp, children }) {
 	const [search, setSearchState] = React.useState("");
 	const [searchColumnIds, setSearchColumnIds] = React.useState(null);
 	const toggleSearchColumn = React.useCallback((id) => {
@@ -311,12 +312,31 @@ function DataGridUIProvider({ defaultPageSize = 20, defaultSort = [], defaultFil
 		clearCellSelection,
 		selectedCellRange: React.useMemo(() => resolveCellRange(cellSelection, cellAxes), [cellSelection, cellAxes]),
 		cellAxes,
-		setCellAxes
+		setCellAxes,
+		rowMenuClassNames,
+		editHint,
+		columnMeaning,
+		messages: React.useMemo(() => resolveDataGridMessages(messagesProp), [messagesProp])
 	};
 	return /* @__PURE__ */ jsx(DataGridUIContext.Provider, {
 		value,
 		children
 	});
+}
+/**
+* The nearest `DataGridUIProvider`'s `rowMenuClassNames`, or undefined outside one: the row menus read it themselves, so
+* every row menu inside the provider gets it (a grid's rows, kanban cards, a `RowActionsMenu` of your own).
+*/
+function useProviderRowMenuClassNames() {
+	return React.useContext(DataGridUIContext)?.rowMenuClassNames;
+}
+/** The nearest `DataGridUIProvider`'s `columnMeaning`, or undefined when it leaves it unset or outside one. */
+function useProviderColumnMeaning() {
+	return React.useContext(DataGridUIContext)?.columnMeaning;
+}
+/** The nearest `DataGridUIProvider`'s `editHint` as given, or undefined when it leaves it unset or outside one. */
+function useProviderEditHint() {
+	return React.useContext(DataGridUIContext)?.editHint;
 }
 /** Reads the nearest `DataGridUIProvider`'s UI state and setters; throws outside one. */
 function useDataGridUI() {
@@ -325,4 +345,4 @@ function useDataGridUI() {
 	return ctx;
 }
 //#endregion
-export { DataGridUIProvider, resolveCellRange, useDataGridUI };
+export { DataGridUIProvider, resolveCellRange, useDataGridUI, useProviderColumnMeaning, useProviderEditHint, useProviderRowMenuClassNames };

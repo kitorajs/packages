@@ -174,8 +174,8 @@ function CustomiseSidebarMenu({ nav, locked = [], className }) {
 		children: [/* @__PURE__ */ jsx(Glyph, {
 			name: "sliders",
 			size: 14
-		}), rail ? null : /* @__PURE__ */ jsx("span", {
-			className: "flex-1 truncate text-start",
+		}), rail ? null : /* @__PURE__ */ jsx(TruncatedText, {
+			className: "flex-1 text-start",
 			children: messages.customise
 		})]
 	}), /* @__PURE__ */ jsx(SidebarMenuContent, {

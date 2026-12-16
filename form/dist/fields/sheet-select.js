@@ -5,6 +5,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Combobox, useListboxHighlight } from "@kitora/primitives/react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Check, ChevronDown } from "lucide-react";
 //#region src/fields/sheet-select.tsx
 /** Trigger + sheet listbox; the caller owns the field binding. */
@@ -29,10 +30,7 @@ function SheetSelect({ id, labelledBy, value, options, onChange, title, placehol
 		"data-slot": "sheet-select-trigger",
 		className: cn("inline-flex h-7 w-full items-center justify-between gap-2 rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] border border-input bg-transparent px-2 text-start text-[13px] dark:bg-input/30", "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-invalid:border-destructive disabled:opacity-50", !selected && "text-muted-foreground", className),
 		onClick: () => setOpen(true),
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children: selected ? selected.label : placeholder
-		}), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
+		children: [/* @__PURE__ */ jsx(TruncatedText, { children: selected ? selected.label : placeholder }), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
 	}), /* @__PURE__ */ jsx(FieldSheet, {
 		open,
 		onOpenChange: setOpen,
@@ -168,10 +166,7 @@ function SheetSearchSelect({ id, labelledBy, value, options, onChange, title, pl
 		"data-slot": "sheet-select-trigger",
 		className: cn("inline-flex h-7 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] border border-input bg-transparent px-2 text-start text-[13px] dark:bg-input/30", "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-invalid:border-destructive disabled:opacity-50", !selected && "text-muted-foreground"),
 		onClick: () => setOpen(true),
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children: selected ? selected.label : placeholder
-		}), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
+		children: [/* @__PURE__ */ jsx(TruncatedText, { children: selected ? selected.label : placeholder }), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
 	}), /* @__PURE__ */ jsx(FieldSheet, {
 		open,
 		onOpenChange: setOpen,

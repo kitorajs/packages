@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { IconName } from "./icon-name.js";
 import { toggleVariants } from "./toggle.js";
 import { ToggleGroup as ToggleGroup$1, ToggleGroupItem, toggleGroupClasses, toggleGroupItemClasses, toggleGroupTrackClasses } from "./toggle-group.js";
 import { Radio, RadioGroup, useControlled, useDirection, useIsoLayoutEffect, useMergedRefs } from "@kitora/primitives/react";
@@ -67,12 +68,14 @@ function SegmentedControl({ value: valueProp, defaultValue, onValueChange, seman
 		classNames?.item
 	]);
 	const face = useFace(rootRef, indicator ? current : void 0);
-	const segments = options ? options.map((o) => /* @__PURE__ */ jsx(SegmentedControlItem, {
-		value: o.value,
-		disabled: o.disabled,
-		"aria-label": o.title,
-		title: o.title,
-		children: o.label
+	const segments = options ? options.map((o) => /* @__PURE__ */ jsx(IconName, {
+		label: typeof o.label === "string" && o.label === o.title ? "" : o.title,
+		children: /* @__PURE__ */ jsx(SegmentedControlItem, {
+			value: o.value,
+			disabled: o.disabled,
+			"aria-label": o.title,
+			children: o.label
+		})
 	}, o.value)) : children;
 	const indicatorElement = indicator && face ? /* @__PURE__ */ jsx("span", {
 		"aria-hidden": true,

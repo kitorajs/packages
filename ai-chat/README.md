@@ -7,7 +7,7 @@ Kitora's AI chat UI: a framework-free chat core (message tree with branches, str
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/ai-chat" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/ai-chat" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/ai-chat` | 165.0 kB (+ 0.2 kB loaded on demand) |
+| `@kitora/ai-chat` | 165.0 kB (+ 2.4 kB loaded on demand) |
 | `@kitora/ai-chat/core` | 6.8 kB |
 | `@kitora/ai-chat/dom` | 1.9 kB |
 | `@kitora/ai-chat/react` | 34.7 kB |
-| `@kitora/ai-chat/ui` | 163.4 kB (+ 0.2 kB loaded on demand) |
+| `@kitora/ai-chat/ui` | 163.4 kB (+ 2.4 kB loaded on demand) |
 
 ## Example
 

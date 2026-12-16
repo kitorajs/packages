@@ -15,6 +15,7 @@ import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kitora/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@kitora/ui/table";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/shortcuts-editor.tsx
 const SOURCE_LABEL = {
 	default: "Default",
@@ -337,12 +338,14 @@ function EditorRowView({ row, index, selected, editing, characterKeys, onSelect,
 			/* @__PURE__ */ jsx(TableCell, {
 				className: "max-w-0 px-2 py-1",
 				children: /* @__PURE__ */ jsxs("div", {
-					className: "flex items-baseline gap-2 truncate",
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "truncate font-medium",
+					className: "flex min-w-0 items-baseline gap-2 overflow-hidden whitespace-nowrap",
+					children: [/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "font-medium",
 						children: row.title
-					}), /* @__PURE__ */ jsx("span", {
-						className: "truncate font-mono text-[11px] text-muted-foreground",
+					}), /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "font-mono text-[11px] text-muted-foreground",
 						children: row.commandId
 					})]
 				})
@@ -369,13 +372,17 @@ function EditorRowView({ row, index, selected, editing, characterKeys, onSelect,
 				})
 			}),
 			/* @__PURE__ */ jsx(TableCell, {
-				className: "max-w-0 truncate px-2 py-1 font-mono text-[11px] text-muted-foreground",
+				className: "max-w-0 px-2 py-1 font-mono text-[11px] text-muted-foreground",
 				onDoubleClick: (event) => {
 					if (!row.rule || row.when === "(function)") return;
 					event.stopPropagation();
 					onEdit("when");
 				},
-				children: row.when ?? ""
+				children: /* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "block",
+					children: row.when ?? ""
+				})
 			}),
 			/* @__PURE__ */ jsx(TableCell, {
 				className: "px-2 py-1",

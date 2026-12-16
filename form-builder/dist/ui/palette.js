@@ -8,6 +8,7 @@ import { useDraggable } from "@kitora/dnd";
 import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
 import { Search } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/palette.tsx
 /** The palette, grouped, with a filter box. */
@@ -94,10 +95,7 @@ function PaletteItem({ entry, index, classNames, renderEntry }) {
 				}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
 					className: cn("flex size-5 shrink-0 items-center justify-center rounded bg-muted text-muted-foreground", classNames?.entryIcon),
 					children: /* @__PURE__ */ jsx(TypeIcon, { type: entry.type })
-				}), /* @__PURE__ */ jsx("span", {
-					className: "truncate",
-					children: entry.label
-				})] })
+				}), /* @__PURE__ */ jsx(TruncatedText, { children: entry.label })] })
 			})
 		})
 	});

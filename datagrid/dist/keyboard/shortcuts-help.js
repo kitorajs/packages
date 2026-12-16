@@ -7,7 +7,7 @@ import { Kbd, useOptionalKeyboard } from "@kitora/keyboard";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { EnsureOverlayUi, Modal } from "@kitora/overlay";
 //#region src/keyboard/shortcuts-help.tsx
-/** The grid's built-in shortcut sections: navigation, toolbar, lists and the boolean filter. */
+/** The grid's built-in shortcut sections: navigation, cells, toolbar, lists and the boolean filter. */
 const defaultShortcuts = [
 	{
 		title: "Navigation",
@@ -31,6 +31,17 @@ const defaultShortcuts = [
 				label: "Open the focused card or row (cards, kanban, virtual)"
 			}
 		]
+	},
+	{
+		title: "Cells",
+		rows: [{
+			keys: ["Enter", "F2"],
+			label: "Edit the focused editable cell (or double-click it)",
+			command: DATAGRID_COMMANDS.editCell
+		}, {
+			keys: ["Escape"],
+			label: "Cancel the edit"
+		}]
 	},
 	{
 		title: "Toolbar",

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Laptop, Monitor, Smartphone, Tablet } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { SettingsSection } from "@kitora/shell";
 //#region src/ui/settings/sessions.tsx
 /** Loads the sessions once and exposes revoke actions; the list updates optimistically after each. */
@@ -101,8 +102,9 @@ function Meta({ session, now, className }) {
 		session.ip,
 		session.current ? "Active now" : `Last active ${relativeTime(session.lastActiveAt, now)}`
 	].filter(Boolean);
-	return /* @__PURE__ */ jsx("div", {
-		className: cn("truncate text-[12px] text-muted-foreground tabular-nums", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: /* @__PURE__ */ jsx("div", {}),
+		className: cn("text-[12px] text-muted-foreground tabular-nums", className),
 		children: parts.join(" · ")
 	});
 }

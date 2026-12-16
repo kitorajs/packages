@@ -5,6 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Save, Trash2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/task-list-saved-views.tsx
 /**
 * Saved views dropdown — captures current search + filters into a named
@@ -41,8 +42,8 @@ function TaskListSavedViews() {
 			}) : savedViews.map((v) => /* @__PURE__ */ jsxs(DropdownMenuItem, {
 				onClick: () => applyView(v),
 				className: "group",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "flex-1 truncate",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					className: "flex-1",
 					children: v.name
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",

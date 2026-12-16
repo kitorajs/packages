@@ -8,6 +8,7 @@ import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { cn } from "@kitora/ui/utils";
 import { HANDLE_PROPS, applyMove } from "@kitora/dnd";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/task-list-board.tsx
 /** A board of task lists: drag tasks within and across lists, reorder, collapse, rename and delete lists, add tasks inline, select and paginate. */
 function TaskListBoard({ groups, onGroupsChange, onTaskMove, onListReorder, onListDelete, onListCollapse, onTaskToggle, onTaskStatusChange, onTaskOpen, onAddList, onAddTask, onRenameTask, onDuplicateTask, onDeleteTask, onAddSubtask, onRenameList, onDuplicateList, onLoadMoreTasks, pagerSlot, taskListVirt, selectedIds, onSelectionChange, expandedIds, onToggleExpand, className }) {
@@ -133,16 +134,16 @@ function TaskListBoard({ groups, onGroupsChange, onTaskMove, onListReorder, onLi
 									className: "flex min-w-0 flex-1 items-center gap-2 text-left",
 									children: [
 										/* @__PURE__ */ jsx(ChevronDown, { className: cn("size-3.5 shrink-0 text-muted-foreground transition-transform", g.collapsed && "-rotate-90") }),
-										/* @__PURE__ */ jsx("span", {
-											className: "truncate text-sm font-semibold tracking-tight",
+										/* @__PURE__ */ jsx(TruncatedText, {
+											className: "text-sm font-semibold tracking-tight",
 											children: g.title
 										}),
 										/* @__PURE__ */ jsx("span", {
 											className: "font-mono text-[10px] tabular-nums text-muted-foreground",
 											children: g.totalCount != null && g.totalCount > g.tasks.length ? `${g.tasks.length} / ${g.totalCount}` : g.tasks.length
 										}),
-										g.description ? /* @__PURE__ */ jsxs("span", {
-											className: "truncate text-[11px] text-muted-foreground",
+										g.description ? /* @__PURE__ */ jsxs(TruncatedText, {
+											className: "text-[11px] text-muted-foreground",
 											children: ["· ", g.description]
 										}) : null
 									]

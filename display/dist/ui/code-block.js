@@ -8,7 +8,9 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { useRoving } from "@kitora/keyboard/roving";
 import { WrapText } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/code-block.tsx
 /** Whole-line background for a diff line, a highlighted line, and an error or warning line. */
 const LINE_BG = {
@@ -58,8 +60,8 @@ function CodeBlockHeader({ children, className }) {
 	});
 }
 function CodeBlockTitle({ children, className }) {
-	return /* @__PURE__ */ jsx("span", {
-		className: cn("min-w-0 flex-1 truncate font-medium text-foreground/90", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		className: cn("flex-1 font-medium text-foreground/90", className),
 		children
 	});
 }
@@ -74,18 +76,20 @@ function CodeBlockLanguage({ className }) {
 }
 function CodeBlockWrapToggle({ className, label = "Wrap lines" }) {
 	const { wrap, setWrap } = useCodeBlockContext();
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		variant: "ghost",
-		size: "icon-xs",
-		"aria-pressed": wrap,
-		"aria-label": label,
-		title: label,
-		onClick: () => setWrap(!wrap),
-		className: cn("text-muted-foreground", wrap && "bg-muted text-foreground", className),
-		children: /* @__PURE__ */ jsx(WrapText, {
-			className: "size-3.5",
-			"aria-hidden": true
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			type: "button",
+			variant: "ghost",
+			size: "icon-xs",
+			"aria-pressed": wrap,
+			"aria-label": label,
+			onClick: () => setWrap(!wrap),
+			className: cn("text-muted-foreground", wrap && "bg-muted text-foreground", className),
+			children: /* @__PURE__ */ jsx(WrapText, {
+				className: "size-3.5",
+				"aria-hidden": true
+			})
 		})
 	});
 }

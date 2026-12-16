@@ -10,6 +10,7 @@ import { useMemo, useRef, useState } from "react";
 import { Combobox } from "@kitora/primitives/react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { interpolate } from "@kitora/i18n/core";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/tags-input.tsx
 /** See the file header. */
 function TagsInput({ value, defaultValue = [], onChange, onReject, suggestions, placeholder: placeholderProp, id, disabled = false, invalid = false, name, form, required, onFocus, onBlur, removeLabel: removeLabelProp, className, delimiters = DEFAULT_TAG_DELIMITERS, unique, max, validate, ...aria }) {
@@ -105,8 +106,8 @@ function TagsInput({ value, defaultValue = [], onChange, onReject, suggestions, 
 			className: cn(fieldClass, "flex-wrap py-[3px]", className),
 			children: [tags.map((tag, index) => /* @__PURE__ */ jsxs(Combobox.Chip, {
 				className: chipClass,
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "truncate",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
 					children: tag
 				}), disabled ? null : /* @__PURE__ */ jsx(Combobox.ChipRemove, {
 					"aria-label": removeLabel(tag),

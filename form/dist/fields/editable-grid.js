@@ -9,6 +9,7 @@ import { SheetSelect } from "./sheet-select.js";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Plus } from "lucide-react";
@@ -163,8 +164,8 @@ function GridCell({ store, path, column, pos, active, edit, gridId, onActivate, 
 			style: { width: column.width ?? 140 },
 			onMouseDown: () => onActivate(pos),
 			onDoubleClick: () => column.readOnly ? void 0 : onEdit(pos),
-			children: [editing ? editor : /* @__PURE__ */ jsx("span", {
-				className: "truncate",
+			children: [editing ? editor : /* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
 				children: displayOf(column, value)
 			}), errId ? /* @__PURE__ */ jsx("span", {
 				id: errId,

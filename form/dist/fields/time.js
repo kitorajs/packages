@@ -12,6 +12,7 @@ import { useMemo, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { useCurrentTime, useDefaultLocale } from "@kitora/primitives/react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { DatePicker, TimeZoneList } from "@kitora/pickers/ui";
 import { ChevronDown, Clock, LocateFixed } from "lucide-react";
@@ -270,10 +271,7 @@ function TimezoneField({ name, ...rest }) {
 						"aria-describedby": describedBy(f.id, f.error, rest.description),
 						onFocus: f.onFocus,
 						className: cn("inline-flex h-7 min-w-0 flex-1 items-center justify-between gap-2 rounded-[var(--dk-input-radius,calc(var(--radius)*0.75))] border border-input bg-transparent px-2 text-[13px] dark:bg-input/30", "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-invalid:border-destructive disabled:opacity-50", !shown && "text-muted-foreground"),
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "truncate",
-							children: shown ? shown.replace(/_/g, " ") : rest.placeholder ?? msg.t("timezone.search")
-						}), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
+						children: [/* @__PURE__ */ jsx(TruncatedText, { children: shown ? shown.replace(/_/g, " ") : rest.placeholder ?? msg.t("timezone.search") }), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0 opacity-60" })]
 					})
 				}), /* @__PURE__ */ jsx(FieldOverlay, {
 					surface,

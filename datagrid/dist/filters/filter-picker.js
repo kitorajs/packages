@@ -211,9 +211,9 @@ function ValueEditor({ field, initialOperator, initialValue, onBack, onApply }) 
 					children: /* @__PURE__ */ jsx(ArrowLeft, { className: "size-3.5 rtl:rotate-180" })
 				}),
 				/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-1 items-center gap-1.5 truncate",
-					children: [field.icon && /* @__PURE__ */ jsx(field.icon, { className: "size-3.5 shrink-0" }), /* @__PURE__ */ jsx("span", {
-						className: "truncate text-sm font-medium",
+					className: "flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden",
+					children: [field.icon && /* @__PURE__ */ jsx(field.icon, { className: "size-3.5 shrink-0" }), /* @__PURE__ */ jsx(TruncatedText, {
+						className: "text-sm font-medium",
 						children: field.label
 					})]
 				}),

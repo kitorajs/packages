@@ -5,5 +5,6 @@
      @import "@kitora/ui/tailwind/command.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./input-group.css";
+@import "./truncate.css";
 @import "./utils.css";
 @source "../dist/command.js";

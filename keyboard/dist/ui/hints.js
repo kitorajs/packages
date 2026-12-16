@@ -9,6 +9,7 @@ import { liveRules } from "./cheatsheet.js";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/hints.tsx
 const noop = () => () => {};
 /** True while `modifier` is the only key held (so typing `Mod+K` does not flash the hints). */
@@ -73,10 +74,7 @@ function HeldModifierPanel({ className }) {
 			className: "grid grid-cols-2 gap-x-4 gap-y-0.5 sm:grid-cols-3",
 			children: entries.map(([id, key]) => /* @__PURE__ */ jsxs("li", {
 				className: "flex h-6 items-center justify-between gap-2",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "truncate",
-					children: titleOf(keyboard, id)
-				}), /* @__PURE__ */ jsx(ProviderKbd, { binding: key })]
+				children: [/* @__PURE__ */ jsx(TruncatedText, { children: titleOf(keyboard, id) }), /* @__PURE__ */ jsx(ProviderKbd, { binding: key })]
 			}, id))
 		})]
 	});
@@ -178,10 +176,7 @@ function WhichKey({ className, title }) {
 					children: [/* @__PURE__ */ jsx(ProviderKbd, {
 						binding: entry.key,
 						className: "min-w-10"
-					}), /* @__PURE__ */ jsx("span", {
-						className: "truncate",
-						children: entry.title
-					})]
+					}), /* @__PURE__ */ jsx(TruncatedText, { children: entry.title })]
 				}, `${entry.full}:${entry.title}`))
 			}),
 			view.fallback ? /* @__PURE__ */ jsxs("p", {

@@ -198,9 +198,12 @@ function DataGridSort({ options, showShortcut = true }) {
 								/* @__PURE__ */ jsx("button", {
 									type: "button",
 									onClick: () => toggleDirection(rule.fieldId),
-									className: "flex-1 truncate text-start outline-none",
+									className: "min-w-0 flex-1 text-start outline-none",
 									tabIndex: -1,
-									children: opt?.label ?? rule.fieldId
+									children: /* @__PURE__ */ jsx(TruncatedText, {
+										className: "block",
+										children: opt?.label ?? rule.fieldId
+									})
 								}),
 								/* @__PURE__ */ jsx("button", {
 									type: "button",

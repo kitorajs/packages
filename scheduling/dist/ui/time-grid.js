@@ -13,6 +13,7 @@ import { useCurrentTime, useDefaultLocale, useDefaultTimeZone } from "@kitora/pr
 import { directionOf } from "@kitora/keyboard/roving";
 import { Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/time-grid.tsx
@@ -274,15 +275,15 @@ function TimeGridView(props) {
 										minutes: snapMinutes,
 										vertical: false
 									}, props) && e.preventDefault(),
-									className: cn("absolute flex items-center truncate rounded px-1.5 text-start text-[12px] font-medium", c.solid, FOCUS_RING, bar.continuesBefore && "rounded-s-none", bar.continuesAfter && "rounded-e-none", selectedKey === o.key && "ring-2 ring-foreground/70", preview?.key === o.key && "shadow-lg opacity-90", editable(o) && "cursor-grab", classNames?.event, selectedKey === o.key && classNames?.selected),
+									className: cn("absolute flex items-center overflow-hidden rounded px-1.5 text-start text-[12px] font-medium whitespace-nowrap", c.solid, FOCUS_RING, bar.continuesBefore && "rounded-s-none", bar.continuesAfter && "rounded-e-none", selectedKey === o.key && "ring-2 ring-foreground/70", preview?.key === o.key && "shadow-lg opacity-90", editable(o) && "cursor-grab", classNames?.event, selectedKey === o.key && classNames?.selected),
 									style: {
 										insetInlineStart: `calc(${bar.startIndex / count * 100}% + 2px)`,
 										width: `calc(${(bar.endIndex - bar.startIndex + 1) / count * 100}% - 4px)`,
 										top: 3 + bar.lane * LANE_PX,
 										height: 19
 									},
-									children: renderEvent ? renderEvent(o) : /* @__PURE__ */ jsx("span", {
-										className: "truncate",
+									children: renderEvent ? renderEvent(o) : /* @__PURE__ */ jsx(TruncatedText, {
+										measure: "rest",
 										children: o.event.title
 									})
 								}, o.key);
@@ -400,20 +401,22 @@ function TimedEvent({ seg, props, ppm, startMin, snapMinutes, selected, dragging
 				children: renderEvent ? renderEvent(o) : /* @__PURE__ */ jsxs(Fragment, { children: [
 					/* @__PURE__ */ jsxs("span", {
 						className: "flex w-full min-w-0 items-center gap-1 text-[12px] font-medium",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "truncate",
+						children: [/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
 							children: o.event.title || "(No title)"
 						}), o.recurring ? /* @__PURE__ */ jsx(Repeat, {
 							className: "size-2.5 shrink-0 opacity-60",
 							"aria-hidden": true
 						}) : null]
 					}),
-					/* @__PURE__ */ jsxs("span", {
-						className: cn("truncate text-[11px] opacity-80 tabular-nums", compact && "shrink-0"),
+					/* @__PURE__ */ jsxs(TruncatedText, {
+						measure: "rest",
+						className: cn("text-[11px] opacity-80 tabular-nums", compact && "shrink-0"),
 						children: [fmt.time(o.start), compact ? "" : ` – ${fmt.time(o.end)}`]
 					}),
-					!compact && height > 52 && o.event.location ? /* @__PURE__ */ jsx("span", {
-						className: "truncate text-[11px] opacity-80",
+					!compact && height > 52 && o.event.location ? /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "text-[11px] opacity-80",
 						children: o.event.location
 					}) : null
 				] })

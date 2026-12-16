@@ -9,6 +9,7 @@ import { useLayoutEffect } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { X } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/field-overlay.tsx
 /** The sheet's own height cap: room above it for the page it covers. */
 const SHEET_MAX_HEIGHT = "max-h-[85dvh]";
@@ -53,8 +54,8 @@ function FieldSheetBody({ title, children, initialFocus, closeLabel, closeButton
 	return /* @__PURE__ */ jsxs(Fragment, { children: [
 		/* @__PURE__ */ jsx(OverlayHeader, {
 			className: "items-center border-b-0 pt-1 pb-2",
-			title: /* @__PURE__ */ jsx("span", {
-				className: "block truncate",
+			title: /* @__PURE__ */ jsx(TruncatedText, {
+				className: "block",
 				children: title
 			}),
 			closeButton: false,

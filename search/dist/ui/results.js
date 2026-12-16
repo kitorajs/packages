@@ -7,6 +7,7 @@ import { ChevronDownIcon, ChevronRightIcon, XIcon } from "@kitora/collections";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Input } from "@kitora/ui/input";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@kitora/ui/pagination";
@@ -58,8 +59,9 @@ function FacetSection({ facet, onToggle, valueLabel, limit, filterAbove, hideEmp
 							onCheckedChange: () => onToggle(facet.id, value.value),
 							className: "size-3.5"
 						}),
-						/* @__PURE__ */ jsx("span", {
-							className: cn("min-w-0 flex-1 truncate", value.count === 0 && "text-muted-foreground"),
+						/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							className: cn("flex-1", value.count === 0 && "text-muted-foreground"),
 							children: label(value.value)
 						}),
 						/* @__PURE__ */ jsx("span", {

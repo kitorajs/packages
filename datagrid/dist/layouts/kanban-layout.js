@@ -8,6 +8,7 @@ import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { DndProvider, ROVING_ATTR, stackedPreview, useDraggable, useDroppable, useRovingFocus } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/layouts/kanban-layout.tsx
 /**
 * Kanban layout — groups rows by an arbitrary key and lets the user drag
@@ -187,8 +188,10 @@ function KanbanCardImpl({ row, rowIndex, rowId, selected, onSelectChange, accent
 					children: [headlineCol ? /* @__PURE__ */ jsx("div", {
 						className: "font-medium tracking-tight text-foreground",
 						children: headlineCol.cell(row, rowIndex)
-					}) : null, subheadCol ? /* @__PURE__ */ jsx("div", {
-						className: "mt-0.5 truncate text-[11px] text-muted-foreground",
+					}) : null, subheadCol ? /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						render: (props) => /* @__PURE__ */ jsx("div", { ...props }),
+						className: "mt-0.5 block text-[11px] text-muted-foreground",
 						children: subheadCol.cell(row, rowIndex)
 					}) : null]
 				}),

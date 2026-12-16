@@ -118,8 +118,8 @@ function ShellSearch({ onOpen, placeholder = "Search…", hint = "⌘K", shortcu
 				className: cn("flex shrink-0 [&_svg]:size-3.5", classNames.icon),
 				children: icon ?? /* @__PURE__ */ jsx(Search, {})
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: cn("flex-1 truncate text-start", classNames.placeholder),
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("flex-1 text-start", classNames.placeholder),
 				children: placeholder
 			}),
 			hint ? /* @__PURE__ */ jsx("kbd", {

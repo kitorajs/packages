@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Check, ChevronDown, ChevronRight, LoaderCircle, Plus, Search, X } from "lucide-react";
 import { Highlight } from "@kitora/ui/highlight";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/parts.tsx
 /** The default glyph size: 14px. Dropped when the host passes `size`, because a CSS size class beats the svg's width/height attributes and would swallow it. */
 const GLYPH_SIZE_CLASS = "size-3.5";
@@ -56,8 +57,9 @@ function ItemContent({ item, query }) {
 			className: cn("grid size-4 shrink-0 place-items-center [&_svg]:size-3.5", mutedClass),
 			children: item.icon
 		}) : null,
-		/* @__PURE__ */ jsxs("span", {
-			className: "min-w-0 flex-1 truncate",
+		/* @__PURE__ */ jsxs(TruncatedText, {
+			measure: "rest",
+			className: "flex-1",
 			children: [/* @__PURE__ */ jsx(Highlight, {
 				text: item.label,
 				query

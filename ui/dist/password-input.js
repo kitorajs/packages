@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { Input as Input$1 } from "./input.js";
 import { useIsoLayoutEffect, useLabelableContext, useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
@@ -229,18 +230,21 @@ function PasswordInputToggle({ labels, renderIcon, className, onClick, ...props 
 		...PASSWORD_INPUT_LABELS,
 		...labels
 	};
-	return /* @__PURE__ */ jsx("button", {
-		type: "button",
-		"data-slot": "password-toggle",
-		onClick: (e) => {
-			onClick?.(e);
-			if (!e.defaultPrevented) setRevealed(!revealed);
-		},
-		"aria-label": revealed ? text.hide : text.show,
-		"aria-pressed": revealed,
-		className: cn("absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground", className),
-		...props,
-		children: renderIcon ? renderIcon(revealed) : revealed ? /* @__PURE__ */ jsx(EyeOff, { className: "size-3.5" }) : /* @__PURE__ */ jsx(Eye, { className: "size-3.5" })
+	return /* @__PURE__ */ jsx(IconName, {
+		label: props["aria-label"] ?? (revealed ? text.hide : text.show),
+		children: /* @__PURE__ */ jsx("button", {
+			type: "button",
+			"data-slot": "password-toggle",
+			onClick: (e) => {
+				onClick?.(e);
+				if (!e.defaultPrevented) setRevealed(!revealed);
+			},
+			"aria-label": revealed ? text.hide : text.show,
+			"aria-pressed": revealed,
+			className: cn("absolute end-1.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground", className),
+			...props,
+			children: renderIcon ? renderIcon(revealed) : revealed ? /* @__PURE__ */ jsx(EyeOff, { className: "size-3.5" }) : /* @__PURE__ */ jsx(Eye, { className: "size-3.5" })
+		})
 	});
 }
 /** A warning shown while Caps Lock is on (read from the input's key events, so it appears once the user types); announced with the input. Children default to {@link CAPS_LOCK_LABEL}. */

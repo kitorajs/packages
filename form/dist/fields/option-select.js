@@ -1,6 +1,7 @@
 "use client";
 import { jsx } from "react/jsx-runtime";
 import { Select } from "@kitora/collections/ui";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/fields/option-select.tsx
 /** The collections items for a `SelectOption` list. */
 function optionSelectItems(options) {
@@ -24,14 +25,12 @@ function OptionSelect({ options, value, onChange, ...rest }) {
 		items: optionSelectItems(options),
 		value: value || null,
 		onChange: (v) => v === null ? void 0 : onChange(v),
-		renderItem: (item) => /* @__PURE__ */ jsx("span", {
-			className: "min-w-0 flex-1 truncate",
+		renderItem: (item) => /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "flex-1",
 			children: item.node
 		}),
-		renderValue: (item) => /* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children: item.node
-		})
+		renderValue: (item) => /* @__PURE__ */ jsx(TruncatedText, { children: item.node })
 	});
 }
 //#endregion

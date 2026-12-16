@@ -1,8 +1,9 @@
 "use client";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { X } from "lucide-react";
-import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Badge } from "@kitora/ui/badge";
 import { CloseButton } from "@kitora/ui/close-button";
 //#region src/ui/badges.tsx
@@ -129,10 +130,7 @@ function Tag({ children, color, onRemove, removeLabel, onClick, selected, classN
 		className: "size-2 shrink-0 rounded-full",
 		style: { backgroundColor: color },
 		"aria-hidden": true
-	}) : null, /* @__PURE__ */ jsx("span", {
-		className: "truncate",
-		children
-	})] });
+	}) : null, /* @__PURE__ */ jsx(TruncatedText, { children })] });
 	const base = cn("inline-flex h-6 max-w-48 items-center gap-1.5 rounded-[var(--dk-chip-radius,var(--radius))] border bg-background ps-2 text-[12px] text-foreground/90", onRemove ? "pe-0.5" : "pe-2", selected && "border-primary/50 bg-primary/8", className);
 	return /* @__PURE__ */ jsxs("span", {
 		className: base,

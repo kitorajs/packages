@@ -6,7 +6,8 @@ export interface DataGridColumnVisibilityProps<TRow> {
 }
 /**
  * Column visibility menu — toggles which columns appear. Skips any column
- * marked `meta.hideable === false`. A column's `meta.description` shows as its second line (and its item's description).
+ * marked `meta.hideable === false`. A column's meaning shows as its second line (and its item's description): its
+ * `meta.description`, else the body of its `meta.help`.
  */
 export declare function DataGridColumnVisibility<TRow>({ columns }: DataGridColumnVisibilityProps<TRow>): import("react/jsx-runtime").JSX.Element;
 //#endregion

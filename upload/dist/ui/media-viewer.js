@@ -9,6 +9,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button, buttonVariants } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { EnsureOverlayUi, Modal } from "@kitora/overlay";
 //#region src/ui/media-viewer.tsx
 /** Renders the right viewer for `item.kind`; kinds with no viewer get a download panel. */
@@ -115,8 +116,8 @@ function MediaPreviewDialog({ item, items = item ? [item] : [], onItemChange }) 
 			children: [/* @__PURE__ */ jsx(FileKindIcon, {
 				kind: current.kind,
 				className: "size-6 shrink-0 [&_svg]:size-3.5"
-			}), /* @__PURE__ */ jsx("span", {
-				className: "truncate text-[13px] font-semibold",
+			}), /* @__PURE__ */ jsx(TruncatedText, {
+				className: "text-[13px] font-semibold",
 				children: current.name
 			})]
 		}) : "",

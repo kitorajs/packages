@@ -3,6 +3,7 @@ import { progressPercent } from "../core/progress.js";
 import { Children, Fragment, createContext, isValidElement, useContext } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { ProgressIndicator, ProgressRoot, ProgressValue } from "@kitora/ui/progress";
 import { Skeleton } from "@kitora/ui/skeleton";
 import { arcGeometry } from "@kitora/charts/core";
@@ -42,9 +43,9 @@ function LinearProgress({ value, min = 0, max = 100, buffer, tone = "default", s
 		className: cn("w-full text-[12px]", classNames.root, className),
 		children: [label && showValue ? /* @__PURE__ */ jsxs("div", {
 			className: "mb-1 flex justify-between gap-2",
-			children: [/* @__PURE__ */ jsx("span", {
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
 				"data-part": "label",
-				className: cn("truncate text-foreground", classNames.label),
+				className: cn("text-foreground", classNames.label),
 				children: label
 			}), !indeterminate ? /* @__PURE__ */ jsx("span", {
 				"data-part": "value",
@@ -151,9 +152,9 @@ function ProgressSectionsRoot({ min = 0, max = 100, size = "sm", label, showValu
 		children: [
 			label && showValue ? /* @__PURE__ */ jsxs("div", {
 				className: "mb-1 flex justify-between gap-2",
-				children: [/* @__PURE__ */ jsx("span", {
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
 					"data-part": "label",
-					className: cn("truncate text-foreground", classNames.label),
+					className: cn("text-foreground", classNames.label),
 					children: label
 				}), /* @__PURE__ */ jsx("span", {
 					"data-part": "value",

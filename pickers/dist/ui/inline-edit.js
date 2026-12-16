@@ -4,6 +4,7 @@ import { useInlineEdit } from "../react/use-inline-edit.js";
 import { usePickersMessages } from "./messages.js";
 import { createContext, useContext, useEffect, useId, useRef } from "react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { cn } from "@kitora/ui/utils";
 import { CheckIcon, PencilIcon, XIcon } from "lucide-react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
@@ -137,8 +138,8 @@ function createInlineEdit({ codec: defaultCodec } = {}) {
 				event.preventDefault();
 				edit.start();
 			},
-			children: [/* @__PURE__ */ jsxs("span", {
-				className: "min-w-0 truncate",
+			children: [/* @__PURE__ */ jsxs(TruncatedText, {
+				content: empty ? placeholder ?? msg.empty : shown,
 				children: [label ? /* @__PURE__ */ jsxs("span", {
 					className: "sr-only",
 					children: [label, ": "]

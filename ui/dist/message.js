@@ -1,6 +1,8 @@
 "use client";
 import { cn } from "./utils.js";
 import { BUTTON_HIT_AREA_CLASS } from "./button.js";
+import { IconName } from "./icon-name.js";
+import { TruncatedText } from "./truncate.js";
 import { Toolbar as Toolbar$1, ToolbarButton } from "./toolbar.js";
 import { useDefaultLocale, useDefaultTimeZone } from "@kitora/primitives/react";
 import * as React from "react";
@@ -122,8 +124,12 @@ function MessageHeader({ name, time, timeLabel, className, children, ...props })
 		children: [
 			/* @__PURE__ */ jsx("span", {
 				"data-slot": "message-name",
-				className: "min-w-0 truncate text-[13px] font-semibold",
-				children: name
+				className: "min-w-0 text-[13px] font-semibold",
+				children: /* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "block",
+					children: name
+				})
 			}),
 			time === void 0 && timeLabel === void 0 ? null : /* @__PURE__ */ jsx("time", {
 				"data-slot": "message-time",
@@ -232,14 +238,16 @@ function MessageActions({ visible = "auto", label = "Message actions", placement
 }
 /** One icon button of `MessageActions`: a 24px ghost toolbar button with a name (44×44 hit area on touch). */
 function MessageAction({ label, className, variant = "ghost", ...props }) {
-	return /* @__PURE__ */ jsx(ToolbarButton, {
-		"data-slot": "message-action",
-		"aria-label": label,
-		title: label,
-		variant,
-		size: "icon-xs",
-		className: cn("text-muted-foreground hover:text-foreground", className),
-		...props
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(ToolbarButton, {
+			"data-slot": "message-action",
+			"aria-label": label,
+			variant,
+			size: "icon-xs",
+			className: cn("text-muted-foreground hover:text-foreground", className),
+			...props
+		})
 	});
 }
 //#endregion

@@ -2,6 +2,7 @@
 import { TONE_DOT_CLASS } from "./badges.js";
 import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 //#region src/ui/status-dot.tsx
 /** The status dot sizes, smallest first. */
@@ -52,17 +53,19 @@ function StatusDotIndicator({ label, className, haloClassName }) {
 	const { tone, pulse, size } = useContext(StatusDotContext);
 	const a11y = label === void 0 ? { "aria-hidden": true } : {
 		role: "img",
-		"aria-label": label,
-		title: label
+		"aria-label": label
 	};
-	return /* @__PURE__ */ jsxs("span", {
-		className: cn("relative inline-flex shrink-0", DOT_SIZE[size], className),
-		"data-status-indicator": "",
-		...a11y,
-		children: [pulse ? /* @__PURE__ */ jsx("span", {
-			className: cn("absolute inset-0 rounded-full opacity-70 motion-safe:animate-ping", TONE_DOT_CLASS[tone], haloClassName),
-			"data-status-halo": ""
-		}) : null, /* @__PURE__ */ jsx("span", { className: cn("relative size-full rounded-full", TONE_DOT_CLASS[tone]) })]
+	return /* @__PURE__ */ jsx(IconName, {
+		label: label ?? "",
+		children: /* @__PURE__ */ jsxs("span", {
+			className: cn("relative inline-flex shrink-0", DOT_SIZE[size], className),
+			"data-status-indicator": "",
+			...a11y,
+			children: [pulse ? /* @__PURE__ */ jsx("span", {
+				className: cn("absolute inset-0 rounded-full opacity-70 motion-safe:animate-ping", TONE_DOT_CLASS[tone], haloClassName),
+				"data-status-halo": ""
+			}) : null, /* @__PURE__ */ jsx("span", { className: cn("relative size-full rounded-full", TONE_DOT_CLASS[tone]) })]
+		})
 	});
 }
 /** Visible text beside the dot, sized with the root. */

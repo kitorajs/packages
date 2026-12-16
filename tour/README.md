@@ -7,7 +7,7 @@ Kitora's onboarding kit: a framework-free tour machine (steps, progress, resume,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/tour" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/tour" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/tour` | 49.6 kB |
+| `@kitora/tour` | 52.8 kB (+ 18.5 kB loaded on demand) |
 | `@kitora/tour/core` | 2.7 kB |
 | `@kitora/tour/dom` | 1.2 kB |
 | `@kitora/tour/react` | 17.9 kB |
-| `@kitora/tour/ui` | 32.1 kB |
+| `@kitora/tour/ui` | 36.5 kB (+ 18.5 kB loaded on demand) |
 
 ## Example
 

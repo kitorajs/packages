@@ -22,17 +22,18 @@ export interface RowActionsMenuProps {
    */
   ariaLabel?: string;
   /**
-   * Classes for the menu's parts: `content` the popup (pass a `max-w-*` to change its width limit), `item`, `icon`,
-   * `label`, `description`. `DataGrid`'s `rowMenuClassNames` passes the same to every row's menu.
+   * Classes for the menu's parts: `content` the popup (pass a `max-w-*` to change its width limit, 24rem within the screen by default), `item`, `icon`,
+   * `label`, `description`. `DataGrid`'s `rowMenuClassNames` passes the same to every row's menu; the nearest
+   * `DataGridUIProvider rowMenuClassNames` applies under these, part by part.
    */
   classNames?: RowMenuClassNames;
 }
 /**
  * Ellipsis dropdown menu for a row. Confirm-style actions automatically
  * open `<ConfirmDialog>` before firing. Each label stays on one line: the menu grows to the longest one up to its width
- * limit (20rem, or the room on screen), and a label past it is cut with an ellipsis, its whole text in a tooltip on hover
+ * limit (24rem, never wider than the screen), and a label past it is cut with an ellipsis, its whole text in a tooltip on hover
  * and on the item's keyboard highlight. When some items have an icon, the ones without keep its space so every label
  * starts at the same inset.
  */
-export declare function RowActionsMenu({ actions, align, iconOrientation, className, ariaLabel, classNames }: RowActionsMenuProps): import("react/jsx-runtime").JSX.Element | null;
+export declare function RowActionsMenu({ actions, align, iconOrientation, className, ariaLabel, classNames: ownClassNames }: RowActionsMenuProps): import("react/jsx-runtime").JSX.Element | null;
 //#endregion

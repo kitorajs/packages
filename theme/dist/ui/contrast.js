@@ -6,6 +6,7 @@ import { ColorField, SegmentedControl } from "./controls.js";
 import { createContext, useCallback, useContext, useId, useMemo } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { ArrowLeftRight, Check, Wand2, X } from "lucide-react";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Badge } from "@kitora/ui/badge";
 import { Button } from "@kitora/ui/button";
@@ -133,15 +134,17 @@ function BackgroundField({ className, id }) {
 /** A button that swaps the text and background colours. */
 function Swap({ className }) {
 	const s = useContrastChecker();
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		variant: "ghost",
-		size: "icon-sm",
-		"aria-label": "Swap colours",
-		title: "Swap colours",
-		className,
-		onClick: () => s.setPair(s.bg, s.fg),
-		children: /* @__PURE__ */ jsx(ArrowLeftRight, {})
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Swap colours",
+		children: /* @__PURE__ */ jsx(Button, {
+			type: "button",
+			variant: "ghost",
+			size: "icon-sm",
+			"aria-label": "Swap colours",
+			className,
+			onClick: () => s.setPair(s.bg, s.fg),
+			children: /* @__PURE__ */ jsx(ArrowLeftRight, {})
+		})
 	});
 }
 /** The sentence {@link Sample} shows when given none. */
@@ -233,7 +236,6 @@ function Fix({ className, target: targetLevel = "AA" }) {
 		disabled: passes,
 		className,
 		onClick: () => s.setFg(fixed),
-		title: passes ? `Already ${targetLevel}` : `Set text to ${formatOklch(fixed)}`,
 		children: [
 			/* @__PURE__ */ jsx(Wand2, {}),
 			" ",

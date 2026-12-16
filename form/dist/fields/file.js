@@ -7,6 +7,7 @@ import { FieldShell } from "./field-shell.js";
 import { fieldOptions } from "./field-options.js";
 import { useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { RotateCw, X } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { describeAccept } from "@kitora/upload/core";
@@ -198,8 +199,8 @@ function FileField({ name, multiple = false, upload, uploadStrategy, accept, max
 			className: "mt-2 space-y-1 text-[13px]",
 			children: [files.map((file, i) => /* @__PURE__ */ jsxs("li", {
 				className: "flex items-center justify-between rounded border border-input px-2 py-1",
-				children: [/* @__PURE__ */ jsxs("span", {
-					className: "truncate",
+				children: [/* @__PURE__ */ jsxs(TruncatedText, {
+					measure: "rest",
 					children: [
 						file.name,
 						" ",

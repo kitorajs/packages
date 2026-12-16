@@ -3,22 +3,22 @@ import { useCopy } from "../react/copy.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 //#region src/ui/copy.tsx
 /** An icon button that copies a value through the clipboard adapter, shows a check (or a failure) briefly and announces the result. */
-function CopyButton({ value, label = "Copy", className, showText = false, renderIcon, clipboard, onCopy, disabled = false, onClick, ...rest }) {
+function CopyButton({ value, label = "Copy", className, showText = false, renderIcon, clipboard, onCopy, disabled = false, display, onClick, ...rest }) {
 	const { state, copy } = useCopy({
 		clipboard,
 		onCopy
 	});
 	const text = state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : label;
-	return /* @__PURE__ */ jsxs(Button, {
+	const button = /* @__PURE__ */ jsxs(Button, {
 		type: "button",
 		...rest,
 		variant: "ghost",
 		size: "xs",
 		"aria-label": text,
-		title: text,
 		"data-copy-state": state,
 		disabled,
 		onClick: (event) => {
@@ -41,6 +41,11 @@ function CopyButton({ value, label = "Copy", className, showText = false, render
 				children: state === "idle" ? "" : text
 			})
 		]
+	});
+	return showText ? button : /* @__PURE__ */ jsx(IconName, {
+		label: text,
+		display,
+		children: button
 	});
 }
 //#endregion

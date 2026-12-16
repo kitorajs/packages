@@ -12,6 +12,7 @@ import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowUp, BringToFront, C
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { Button } from "@kitora/ui/button";
 import { ColorSwatches } from "@kitora/pickers";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/board-controls.tsx
 /** Each tool's icon and name, in TOOLS order. */
 const TOOL_META = {
@@ -372,15 +373,18 @@ function WhiteboardZoomControls({ className, keymap }) {
 					onClick: () => store.run("zoomOut", viewport),
 					children: /* @__PURE__ */ jsx(Minus, {})
 				}),
-				/* @__PURE__ */ jsxs(Button, {
-					variant: "ghost",
-					size: "sm",
-					"data-roving-item": "",
-					"aria-label": "Reset zoom",
-					title: "Reset zoom",
-					onClick: () => store.run("zoomReset", viewport),
-					className: "min-w-12 px-1 text-[12px] tabular-nums text-foreground/80",
-					children: [Math.round(zoom * 100), "%"]
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Reset zoom",
+					hint: true,
+					children: /* @__PURE__ */ jsxs(Button, {
+						variant: "ghost",
+						size: "sm",
+						"data-roving-item": "",
+						"aria-label": "Reset zoom",
+						onClick: () => store.run("zoomReset", viewport),
+						className: "min-w-12 px-1 text-[12px] tabular-nums text-foreground/80",
+						children: [Math.round(zoom * 100), "%"]
+					})
 				}),
 				/* @__PURE__ */ jsx(IconButton, {
 					label: "Zoom in",

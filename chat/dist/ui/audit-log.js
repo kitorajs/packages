@@ -9,9 +9,9 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Filter, Search, X } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { directionOf } from "@kitora/keyboard/roving";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { Button } from "@kitora/ui/button";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem } from "@kitora/ui/pagination";
 //#region src/ui/audit-log.tsx
@@ -344,8 +344,9 @@ function AuditLogViewer({ entries, users, initialPageSize = 25, now, className, 
 								}),
 								/* @__PURE__ */ jsx("td", {
 									className: "max-w-56 px-2 py-1",
-									children: /* @__PURE__ */ jsxs("span", {
-										className: "block truncate",
+									children: /* @__PURE__ */ jsxs(TruncatedText, {
+										measure: "rest",
+										className: "block",
 										children: [
 											/* @__PURE__ */ jsx("span", {
 												className: "text-muted-foreground",

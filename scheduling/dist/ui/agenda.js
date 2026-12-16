@@ -10,6 +10,7 @@ import { useDefaultTimeZone } from "@kitora/primitives/react";
 import { ROVING_ITEM_ATTR, useRoving } from "@kitora/keyboard/roving";
 import { CalendarX2, MapPin, Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { jsx, jsxs } from "react/jsx-runtime";
 //#region src/ui/agenda.tsx
 /** A list of the coming days' events, one section per day with times, for small screens and quick scans. */
@@ -94,12 +95,14 @@ function AgendaView(props) {
 									className: cn("size-2 shrink-0 rounded-full", c.dot),
 									"aria-hidden": true
 								}),
-								/* @__PURE__ */ jsx("span", {
-									className: "w-32 shrink-0 truncate text-[12px] text-muted-foreground tabular-nums",
+								/* @__PURE__ */ jsx(TruncatedText, {
+									measure: "rest",
+									className: "w-32 shrink-0 text-[12px] text-muted-foreground tabular-nums",
 									children: continues ? "Continues" : formatTimeRange(o, fmt)
 								}),
-								/* @__PURE__ */ jsx("span", {
-									className: "min-w-0 truncate font-medium",
+								/* @__PURE__ */ jsx(TruncatedText, {
+									measure: "rest",
+									className: "font-medium",
 									children: o.event.title || "(No title)"
 								}),
 								o.recurring ? /* @__PURE__ */ jsx(Repeat, {
@@ -107,11 +110,14 @@ function AgendaView(props) {
 									"aria-label": "Repeats"
 								}) : null,
 								o.event.location ? /* @__PURE__ */ jsxs("span", {
-									className: "ms-auto hidden min-w-0 shrink items-center gap-1 truncate text-[12px] text-muted-foreground sm:flex",
+									className: "ms-auto hidden min-w-0 shrink items-center gap-1 text-[12px] text-muted-foreground sm:flex",
 									children: [/* @__PURE__ */ jsx(MapPin, {
 										className: "size-3 shrink-0",
 										"aria-hidden": true
-									}), o.event.location]
+									}), /* @__PURE__ */ jsx(TruncatedText, {
+										measure: "rest",
+										children: o.event.location
+									})]
 								}) : null
 							]
 						}) }, o.key);

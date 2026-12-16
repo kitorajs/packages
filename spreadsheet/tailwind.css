@@ -7,6 +7,7 @@
 @import "@kitora/keyboard/tailwind.css";
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/input.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

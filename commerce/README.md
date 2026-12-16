@@ -7,7 +7,7 @@ Kitora's commerce kit: pricing tables with a billing toggle and comparison matri
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/commerce" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/commerce" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/commerce` | 171.4 kB (+ 21.0 kB loaded on demand) |
+| `@kitora/commerce` | 171.4 kB (+ 24.3 kB loaded on demand) |
 | `@kitora/commerce/core` | 9.1 kB |
 | `@kitora/commerce/dom` | 1.9 kB |
 | `@kitora/commerce/react` | 12.0 kB |
-| `@kitora/commerce/ui` | 167.3 kB (+ 21.1 kB loaded on demand) |
+| `@kitora/commerce/ui` | 167.3 kB (+ 24.3 kB loaded on demand) |
 
 ## Example
 

@@ -1,7 +1,10 @@
+import { DataGridColumnMeaning } from "./column-help.js";
 import { DataGridColumn, DataGridColumnGroup, SortDirection } from "../types.js";
 import { DataGridPasteResult } from "./cell-clipboard.js";
 import { ActionItem } from "../actions/types.js";
 import { RowMenuClassNames } from "../actions/row-action-content.js";
+import { DataGridMessages } from "../messages.js";
+import { DataGridEditHintSetting } from "../ui-provider.js";
 import { ClipboardCodec } from "@kitora/spreadsheet/core";
 import * as React from "react";
 //#region src/ui/data-grid.d.ts
@@ -51,9 +54,26 @@ export interface DataGridProps<TRow> {
   contextMenuActions?: (row: TRow) => ActionItem[];
   /**
    * Classes for the parts of every row's menu ("…") and context menu: `content` (a `max-w-*` changes the width limit,
-   * 20rem by default), `item`, `icon`, `label`, `description`.
+   * 24rem within the screen by default), `item`, `icon`, `label`, `description`. Wins part by part over
+   * `DataGridUIProvider rowMenuClassNames`.
    */
   rowMenuClassNames?: RowMenuClassNames;
+  /**
+   * Editable cells say how to edit them (`messages.editHint`): one Kitora tooltip for the grid, on pointer rest and on
+   * keyboard focus of an editable cell, and the cell's accessible description. `"description"` keeps only the
+   * description (no tooltip); `false` turns both off.
+   * @default the `DataGridUIProvider`'s `editHint`, else true ("description" when the app turned tooltips off with `UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  editHint?: DataGridEditHintSetting;
+  /**
+   * The form a column's meaning (`meta.description`, a group's `description`) takes in this grid's headers: `"tooltip"`
+   * (on the label), `"help"` (the body of a "?" help popover beside the label; no tooltip) or `"both"`. A column's
+   * `meta.meaning` wins.
+   * @default the `DataGridUIProvider`'s `columnMeaning`, else "tooltip" ("help" when the app turned tooltips off with `UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  columnMeaning?: DataGridColumnMeaning;
+  /** The grid's own words (`editHint`, `columnHelp`, ...), key by key over `DataGridUIProvider messages`. */
+  messages?: Partial<DataGridMessages>;
   /** Hide the built-in Copy ID / Copy as JSON in the context menu. */
   hideCopyHelpers?: boolean;
   /**
@@ -111,7 +131,7 @@ export declare function ariaSortOf(direction: 'asc' | 'desc' | undefined): 'asce
  * affordance. Filters, sort UI, pagination, and savedViews live in
  * neighbouring plug-in components that read the same providers.
  */
-export declare function DataGrid<TRow>({ columns, selectable, stickyHeader, empty, loading, onRowClick, rowClassName, className, enableColumnResize, enableColumnReorder, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, rowMenuClassNames, hideCopyHelpers, useAdapterDefaults, onEditRow, rowLabel, enableRowReorder, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridProps<TRow>): import("react/jsx-runtime").JSX.Element;
+export declare function DataGrid<TRow>({ columns, selectable, stickyHeader, empty, loading, onRowClick, rowClassName, className, enableColumnResize, enableColumnReorder, leftActions, rightActions, leftMenuActions, rightMenuActions, contextMenuActions, rowMenuClassNames: rowMenuClassNamesProp, editHint: editHintProp, columnMeaning: columnMeaningProp, messages: messagesProp, hideCopyHelpers, useAdapterDefaults, onEditRow, rowLabel, enableRowReorder, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridProps<TRow>): import("react/jsx-runtime").JSX.Element;
 export interface ColumnHeaderMenuProps<TRow> {
   /** The column this menu belongs to. */
   col: DataGridColumn<TRow>;

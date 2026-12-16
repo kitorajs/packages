@@ -9,7 +9,7 @@ import { InlineConfirm } from "./confirm.js";
 import { useCallback, useEffect, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
-import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { SettingsSection } from "@kitora/shell";
 //#region src/ui/settings/connections.tsx
 /** Labels for the providers the fake returns; pass `providers` for your own. */
@@ -87,8 +87,9 @@ function ConnectedAccounts({ adapter, providers = CONNECTION_PROVIDERS, classNam
 								children: [/* @__PURE__ */ jsx("div", {
 									className: "font-medium",
 									children: label(c.provider)
-								}), /* @__PURE__ */ jsx("div", {
-									className: cn("truncate text-[12px]", "text-muted-foreground"),
+								}), /* @__PURE__ */ jsx(TruncatedText, {
+									render: /* @__PURE__ */ jsx("div", {}),
+									className: "text-[12px] text-muted-foreground",
 									children: connected ? `${c.handle}${c.connectedAt ? ` · connected ${relativeTime(c.connectedAt, now)}` : ""}` : "Not connected"
 								})]
 							}),

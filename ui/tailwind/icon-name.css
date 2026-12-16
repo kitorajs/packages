@@ -5,5 +5,7 @@
      @import "@kitora/ui/tailwind/icon-name.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./defaults.css";
+@import "./hover-tip.css";
+@import "./icon-name-context.css";
 @import "./icon-name-tooltip.css";
 @source "../dist/icon-name.js";

@@ -1,5 +1,6 @@
 import { ButtonProps } from "./button.js";
-import { IconName, IconNameDisplay, IconNameProps } from "./icon-name.js";
+import { IconNameShownContext } from "./icon-name-context.js";
+import { IconName, IconNameDisplay, IconNameProps, IconNameSide, isLabelOnly, useNameTooltip } from "./icon-name.js";
 import * as React from "react";
 //#region src/icon-button.d.ts
 /** The icon sizes, mapped onto `Button`'s icon sizes: xs 24px, sm 28px, default 32px, lg 36px. */
@@ -26,23 +27,31 @@ export interface IconButtonProps extends Omit<ButtonProps, 'size' | 'aria-label'
   /** 24 / 28 / 32 / 36px square; the default `sm` (28px) is the compact toolbar size. @default "sm" */
   readonly size?: IconButtonSize;
   /**
-   * `undefined` (default): the app's choice, `UIDefaultsProvider iconButton.name` (unset: the native `title` shows
-   * `label`). `true`: a styled tooltip showing `label`. A node: a styled tooltip showing that node (for example the
-   * label plus a key cap). `false`: no tooltip and no `title`.
+   * `undefined` (default): the app's choice, `UIDefaultsProvider iconButton.name` (unset: Kitora's tooltip shows
+   * `label`; inside a `Tooltip` of the app's, nothing). `true`: a styled tooltip showing `label`. A node: a styled
+   * tooltip showing that node (for example the label plus a key cap). `false`: no tooltip and no `title`. An app on
+   * `name: "label"` gets no tooltip from this either, unless this use sets `display`.
    */
   readonly tooltip?: React.ReactNode;
   /** Tooltip side when a styled tooltip is drawn. @default "top" */
   readonly tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
+  /**
+   * How this button shows its name: `"tooltip"` (Kitora's), `"title"` (the browser's) or `"label"` (nothing visible,
+   * the accessible label only). @default the app's `UIDefaultsProvider iconButton.name`, else "tooltip"
+   */
+  readonly display?: IconNameDisplay;
 }
-/** How an icon-only control shows its name on hover: the browser's `title`, Kitora's `Tooltip`, or not at all. */
 /** App-wide defaults for icon-only controls (`UIDefaultsProvider iconButton`). */
 export interface IconButtonDefaults {
-  /** How an icon-only control shows its name on hover when its own `tooltip` is unset. @default "title" */
+  /**
+   * How every icon-only control in the library shows its name: `"tooltip"` (Kitora's), `"title"` (the browser's) or
+   * `"label"` (nothing visible: no tooltip and no `title` anywhere, a kit's own hints included). @default "tooltip"
+   */
   readonly name?: IconNameDisplay;
   /** The tooltip's side when the name shows in Kitora's tooltip. @default "top" */
   readonly tooltipSide?: 'top' | 'bottom' | 'left' | 'right';
 }
-/** An icon-only `Button` (ghost by default) with a required accessible name, an optional pressed state that makes it a toggle, and a native title or a styled tooltip. */
-export declare function IconButton({ label, pressed, defaultPressed, onPressedChange, size, variant, tooltip: tooltipProp, tooltipSide: tooltipSideProp, type, disabled, focusableWhenDisabled, className, children, ...rest }: IconButtonProps): import("react/jsx-runtime").JSX.Element;
+/** An icon-only `Button` (ghost by default) with a required accessible name, an optional pressed state that makes it a toggle, and its name in Kitora's tooltip (or a native title). */
+export declare function IconButton({ label, pressed, defaultPressed, onPressedChange, size, variant, tooltip: tooltipProp, tooltipSide: tooltipSideProp, display, type, disabled, focusableWhenDisabled, className, children, ...rest }: IconButtonProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
-export { IconName, type IconNameDisplay, type IconNameProps };
+export { IconName, type IconNameDisplay, type IconNameProps, IconNameShownContext, type IconNameSide, isLabelOnly, useNameTooltip };

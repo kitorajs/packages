@@ -6,6 +6,7 @@
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./button.css";
 @import "./defaults.css";
+@import "./icon-name.css";
 @import "./input.css";
 @import "./utils.css";
 @source "../dist/number-field.js";

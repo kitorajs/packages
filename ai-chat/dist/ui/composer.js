@@ -7,6 +7,7 @@ import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowUp, Paperclip, Square } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { IconButton, IconName } from "@kitora/ui/icon-button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/composer.tsx
 const ComposerContext = /* @__PURE__ */ createContext(null);
@@ -146,8 +147,9 @@ function CommandList({ className, renderCommand, hints = true }) {
 						className: "font-mono text-[11px] text-[color:var(--row-muted,var(--muted-foreground))]",
 						children: c.hint
 					}) : null,
-					/* @__PURE__ */ jsx("span", {
-						className: "ms-auto truncate text-[color:var(--row-muted,var(--muted-foreground))]",
+					/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "ms-auto text-[color:var(--row-muted,var(--muted-foreground))]",
 						children: c.description
 					})
 				] })

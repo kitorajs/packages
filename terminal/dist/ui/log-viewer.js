@@ -4,6 +4,8 @@ import { useDefaultLocale, useHydrated } from "@kitora/primitives/react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDown, Check, ChevronDown, ChevronRight, ChevronUp, Clock, Copy, Download, ListEnd, WrapText } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/log-viewer.tsx
 /** Default level colours, light and dark. Merge your own through `levelClassNames`. */
 const LOG_LEVEL_STYLES = {
@@ -92,15 +94,21 @@ function LogViewer(props) {
 						children: [
 							/* @__PURE__ */ jsx(LogView.Search, { className: cn(inputClass, "w-full min-w-16", cx?.search) }),
 							/* @__PURE__ */ jsx(LogView.SearchCount, { className: "px-1.5 text-[11px] whitespace-nowrap text-muted-foreground tabular-nums data-[empty]:text-red-700 dark:data-[empty]:text-red-400" }),
-							/* @__PURE__ */ jsx(LogView.SearchStep, {
-								direction: -1,
-								className: cn(iconButton, cx?.button),
-								children: /* @__PURE__ */ jsx(ChevronUp, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Previous hit",
+								children: /* @__PURE__ */ jsx(LogView.SearchStep, {
+									direction: -1,
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(ChevronUp, {})
+								})
 							}),
-							/* @__PURE__ */ jsx(LogView.SearchStep, {
-								direction: 1,
-								className: cn(iconButton, cx?.button),
-								children: /* @__PURE__ */ jsx(ChevronDown, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Next hit",
+								children: /* @__PURE__ */ jsx(LogView.SearchStep, {
+									direction: 1,
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(ChevronDown, {})
+								})
 							})
 						]
 					}),
@@ -108,25 +116,34 @@ function LogViewer(props) {
 						className: "ml-auto flex shrink-0 items-center gap-0.5",
 						children: [
 							props.toolbarEnd,
-							/* @__PURE__ */ jsx(LogView.TimeToggle, {
-								className: cn(iconButton, cx?.button),
-								title: "Relative / absolute timestamps",
-								children: /* @__PURE__ */ jsx(Clock, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Relative / absolute timestamps",
+								children: /* @__PURE__ */ jsx(LogView.TimeToggle, {
+									"aria-label": "Relative timestamps",
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(Clock, {})
+								})
 							}),
-							/* @__PURE__ */ jsx(LogView.WrapToggle, {
-								className: cn(iconButton, cx?.button),
-								title: "Wrap long lines",
-								children: /* @__PURE__ */ jsx(WrapText, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Wrap long lines",
+								children: /* @__PURE__ */ jsx(LogView.WrapToggle, {
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(WrapText, {})
+								})
 							}),
-							/* @__PURE__ */ jsx(LogView.FollowButton, {
-								className: cn(iconButton, cx?.button),
-								title: "Follow tail",
-								children: /* @__PURE__ */ jsx(ListEnd, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Follow tail",
+								children: /* @__PURE__ */ jsx(LogView.FollowButton, {
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(ListEnd, {})
+								})
 							}),
-							/* @__PURE__ */ jsx(LogView.ExportButton, {
-								className: cn(iconButton, cx?.button),
-								title: "Export visible lines",
-								children: /* @__PURE__ */ jsx(Download, {})
+							/* @__PURE__ */ jsx(IconName, {
+								label: "Export visible lines",
+								children: /* @__PURE__ */ jsx(LogView.ExportButton, {
+									className: cn(iconButton, cx?.button),
+									children: /* @__PURE__ */ jsx(Download, {})
+								})
 							})
 						]
 					})
@@ -189,7 +206,15 @@ function LogViewerRow({ row, classNames: cx, levelClassNames }) {
 				}),
 				/* @__PURE__ */ jsx(LogView.Time, { className: cn("w-[12ch] shrink-0 text-muted-foreground tabular-nums", cx?.time) }),
 				/* @__PURE__ */ jsx(LogView.Level, { className: cn("w-[5ch] shrink-0 self-start text-center text-[11px] font-semibold", style.text, cx?.level) }),
-				/* @__PURE__ */ jsx(LogView.Source, { className: cn("w-[10ch] shrink-0 truncate text-violet-700 dark:text-violet-400", cx?.source) }),
+				/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					render: (p) => /* @__PURE__ */ jsx(LogView.Source, {
+						...p,
+						title: void 0
+					}),
+					className: cn("w-[10ch] shrink-0 text-violet-700 dark:text-violet-400", cx?.source),
+					children: row.entry.source ?? ""
+				}),
 				/* @__PURE__ */ jsx(LogView.Message, {
 					markClassName: "rounded-[2px] bg-yellow-300/70 text-foreground data-[active]:bg-orange-400 data-[active]:text-black dark:bg-yellow-500/40 dark:data-[active]:bg-orange-400",
 					className: cn("min-w-0 flex-1 overflow-hidden", cx?.message)

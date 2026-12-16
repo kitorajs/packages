@@ -1,10 +1,12 @@
 "use client";
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
+import { useUIDefaults } from "./defaults.js";
+import { isLabelOnly } from "./icon-name.js";
 import { Affix, floatButtonVariants } from "./affix.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu.js";
-import { Tooltip as Tooltip$1, TooltipContent, TooltipTrigger } from "./tooltip.js";
 import { Indicator } from "./indicator.js";
+import { Tooltip as Tooltip$1, TooltipContent, TooltipTrigger } from "./tooltip.js";
 import { DirectionProvider, useDirection, useIsoLayoutEffect } from "@kitora/primitives/react";
 import * as React from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -16,9 +18,14 @@ import { jsx, jsxs } from "react/jsx-runtime";
 */
 function FloatButton({ icon, label, description, tooltip, tooltipSide, variant = "default", shape = "circle", size = "default", href, badge, badgeLabel, position = "bottom-end", offset, zIndex, withinPortal, affixClassName, className, render, ...props }) {
 	const extended = description != null && description !== false;
-	const showTooltip = tooltip === void 0 ? !extended : tooltip !== false && tooltip !== null;
+	const app = useUIDefaults("iconButton").name;
+	const quiet = isLabelOnly(app);
+	const own = (app ?? "tooltip") === "tooltip";
+	const showTooltip = !quiet && (tooltip === void 0 ? !extended && own : tooltip !== false && tooltip !== null);
+	const native = !quiet && !own && tooltip === void 0 && !extended ? { title: label } : null;
 	const button = /* @__PURE__ */ jsxs(Button, {
 		...props,
+		...native,
 		render: href ? /* @__PURE__ */ jsx("a", {
 			href,
 			"aria-label": extended ? void 0 : label

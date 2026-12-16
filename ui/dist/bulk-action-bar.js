@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { useUIDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { Toolbar as Toolbar$1, ToolbarButton } from "./toolbar.js";
 import { useMergedRefs, usePresence } from "@kitora/primitives/react";
 import * as React from "react";
@@ -76,12 +77,15 @@ function BulkActionBar({ count, onClear, children, className, total, onSelectAll
 				children
 			}),
 			/* @__PURE__ */ jsx("span", { className: "h-4 w-px bg-border" }),
-			/* @__PURE__ */ jsx(ToolbarButton, {
-				variant: "ghost",
-				size: "icon-xs",
-				onClick: onClear,
-				"aria-label": labels.clear,
-				children: /* @__PURE__ */ jsx(X, {})
+			/* @__PURE__ */ jsx(IconName, {
+				label: labels.clear,
+				children: /* @__PURE__ */ jsx(ToolbarButton, {
+					variant: "ghost",
+					size: "icon-xs",
+					onClick: onClear,
+					"aria-label": labels.clear,
+					children: /* @__PURE__ */ jsx(X, {})
+				})
 			})
 		]
 	});

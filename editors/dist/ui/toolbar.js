@@ -5,6 +5,7 @@ import { jsx } from "react/jsx-runtime";
 import { ToolbarSpacer } from "@kitora/ui/toolbar";
 import { ToolbarButton } from "@kitora/collections";
 import { useRoving } from "@kitora/keyboard/roving";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/toolbar.tsx
 /** A horizontal toolbar: Tab lands on one button, ←/→, Home and End move between them. */
 function EditorToolbar({ label, className, children, controls }) {
@@ -31,18 +32,20 @@ function EditorToolbar({ label, className, children, controls }) {
 const EDITOR_TOOL_CLASS = "h-6 min-w-6 shrink-0 gap-1 whitespace-nowrap rounded border border-transparent px-1 text-[12px] font-normal text-muted-foreground select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40 aria-[pressed=true]:bg-accent aria-[pressed=true]:text-foreground [&_svg:not([class*='size-'])]:size-3";
 /** A 24px icon button for an editor toolbar. Mousedown never steals the editor's focus. */
 function ToolbarButton$1({ label, keyText, pressed, className, children, onMouseDown, ...rest }) {
-	return /* @__PURE__ */ jsx(ToolbarButton, {
-		"aria-label": label,
-		title: keyText ? `${label} (${keyText})` : label,
-		"aria-pressed": pressed,
-		"data-state": pressed === void 0 ? void 0 : pressed ? "on" : "off",
-		onMouseDown: (event) => {
-			event.preventDefault();
-			onMouseDown?.(event);
-		},
-		className: cn(EDITOR_TOOL_CLASS, pressed && "bg-accent text-foreground", className),
-		...rest,
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label: keyText ? `${label} (${keyText})` : label,
+		children: /* @__PURE__ */ jsx(ToolbarButton, {
+			"aria-label": label,
+			"aria-pressed": pressed,
+			"data-state": pressed === void 0 ? void 0 : pressed ? "on" : "off",
+			onMouseDown: (event) => {
+				event.preventDefault();
+				onMouseDown?.(event);
+			},
+			className: cn(EDITOR_TOOL_CLASS, pressed && "bg-accent text-foreground", className),
+			...rest,
+			children
+		})
 	});
 }
 /** A thin vertical rule between toolbar groups. */

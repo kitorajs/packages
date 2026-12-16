@@ -7,7 +7,7 @@ Kitora's date, time and colour pickers: typed-segment date and time fields, cale
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/pickers" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/pickers" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/pickers` | 218.9 kB (+ 11.7 kB loaded on demand) |
+| `@kitora/pickers` | 218.9 kB (+ 15.0 kB loaded on demand) |
 | `@kitora/pickers/core` | 33.6 kB |
 | `@kitora/pickers/dom` | 0.5 kB |
 | `@kitora/pickers/react` | 47.1 kB |
-| `@kitora/pickers/ui` | 212.8 kB (+ 11.7 kB loaded on demand) |
+| `@kitora/pickers/ui` | 212.8 kB (+ 15.0 kB loaded on demand) |
 
 ## Example
 

@@ -9,6 +9,7 @@ import { cn } from "@kitora/ui/utils";
 import { Minus, Plus, ShoppingBag, Tag, Trash2, X } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/cart.tsx
 const CartContext = /* @__PURE__ */ createContext(null);
 /** The `CartApi` shared by the nearest `Cart.Root`; throws outside one. Use it in your own cart parts. */
@@ -135,11 +136,15 @@ function Line({ line, classNames, readOnly }) {
 				className: "flex items-start gap-2",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "min-w-0 flex-1",
-					children: [/* @__PURE__ */ jsx("p", {
-						className: cn("truncate text-[13px] font-medium", classNames?.name),
+					children: [/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						render: /* @__PURE__ */ jsx("p", {}),
+						className: cn("text-[13px] font-medium", classNames?.name),
 						children: line.name
-					}), /* @__PURE__ */ jsxs("p", {
-						className: cn("truncate text-[12px] text-muted-foreground", classNames?.variant),
+					}), /* @__PURE__ */ jsxs(TruncatedText, {
+						measure: "rest",
+						render: /* @__PURE__ */ jsx("p", {}),
+						className: cn("text-[12px] text-muted-foreground", classNames?.variant),
 						children: [line.variant ? `${line.variant} · ` : "", /* @__PURE__ */ jsx(MoneyText, {
 							value: line.unitPrice,
 							className: classNames?.price
@@ -235,8 +240,8 @@ function Coupon({ className, placeholder = "Discount code" }) {
 					className: "font-mono font-semibold",
 					children: cart.coupon.code
 				}),
-				/* @__PURE__ */ jsx("span", {
-					className: "truncate text-muted-foreground",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					className: "text-muted-foreground",
 					children: cart.coupon.label
 				})
 			]

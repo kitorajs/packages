@@ -2,6 +2,7 @@
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { useControlled } from "@kitora/primitives/react";
 import * as React from "react";
 import { Check, CircleAlert, Copy, Eye, EyeOff, RotateCw } from "lucide-react";
@@ -171,26 +172,34 @@ function ApiKeyCardActions({ className, children, ...props }) {
 /** Toggles the reveal state; its name says what a press does next ("Reveal key" / "Hide key"), so it carries no `aria-pressed`. */
 function ApiKeyCardRevealButton(props) {
 	const { revealed, setRevealed, labels } = useApiKeyCard();
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "outline",
-		size: "icon-sm",
-		onClick: () => setRevealed(!revealed),
-		"aria-label": revealed ? labels.hide : labels.reveal,
-		...props,
-		children: revealed ? /* @__PURE__ */ jsx(EyeOff, {}) : /* @__PURE__ */ jsx(Eye, {})
+	const label = props["aria-label"] ?? (revealed ? labels.hide : labels.reveal);
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "outline",
+			size: "icon-sm",
+			onClick: () => setRevealed(!revealed),
+			...props,
+			"aria-label": label,
+			children: revealed ? /* @__PURE__ */ jsx(EyeOff, {}) : /* @__PURE__ */ jsx(Eye, {})
+		})
 	});
 }
 /** Copies the key; the icon shows the result (check, alert) for a moment while the live region announces it. */
 function ApiKeyCardCopyButton(props) {
 	const { copy, copyState, labels } = useApiKeyCard();
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "outline",
-		size: "icon-sm",
-		onClick: copy,
-		"aria-label": labels.copy,
-		"data-copy-state": copyState,
-		...props,
-		children: copyState === "copied" ? /* @__PURE__ */ jsx(Check, {}) : copyState === "failed" ? /* @__PURE__ */ jsx(CircleAlert, { className: "text-destructive" }) : /* @__PURE__ */ jsx(Copy, {})
+	const label = props["aria-label"] ?? labels.copy;
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "outline",
+			size: "icon-sm",
+			onClick: copy,
+			"data-copy-state": copyState,
+			...props,
+			"aria-label": label,
+			children: copyState === "copied" ? /* @__PURE__ */ jsx(Check, {}) : copyState === "failed" ? /* @__PURE__ */ jsx(CircleAlert, { className: "text-destructive" }) : /* @__PURE__ */ jsx(Copy, {})
+		})
 	});
 }
 /**
@@ -199,14 +208,18 @@ function ApiKeyCardCopyButton(props) {
 */
 function ApiKeyCardRotateButton(props) {
 	const { onRotate, rotating, labels } = useApiKeyCard();
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "outline",
-		size: "icon-sm",
-		onClick: onRotate,
-		loading: rotating,
-		"aria-label": labels.rotate,
-		...props,
-		children: /* @__PURE__ */ jsx(RotateCw, {})
+	const label = props["aria-label"] ?? labels.rotate;
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "outline",
+			size: "icon-sm",
+			onClick: onRotate,
+			loading: rotating,
+			...props,
+			"aria-label": label,
+			children: /* @__PURE__ */ jsx(RotateCw, {})
+		})
 	});
 }
 /** The preset: header, then the value and the stock buttons in one row. */

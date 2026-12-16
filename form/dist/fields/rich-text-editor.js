@@ -9,6 +9,7 @@ import { cn } from "@kitora/ui/utils";
 import { ToolbarButton } from "@kitora/collections/ui";
 import { Input } from "@kitora/ui/input";
 import { Bold, Code, Heading2, Heading3, Italic, Link2, List, ListOrdered, Quote, Redo2, SquareCode, Strikethrough, Undo2 } from "lucide-react";
+import { IconName } from "@kitora/ui/icon-name";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 //#region src/fields/rich-text-editor.tsx
@@ -313,16 +314,18 @@ function RichTextEditor({ id, labelledBy, describedBy, invalid, value, format, e
 				children: toolbarGroups.flatMap((group, g) => [...g > 0 ? [/* @__PURE__ */ jsx("span", {
 					"aria-hidden": true,
 					className: "mx-0.5 h-4 w-px bg-border"
-				}, `divider-${group[0].key}`)] : [], ...group.map((a) => /* @__PURE__ */ jsx(ToolbarButton, {
-					tabIndex: -1,
-					"aria-label": a.label,
-					title: a.label,
-					"aria-pressed": a.pressed,
-					disabled: a.disabled,
-					onMouseDown: keepSelection,
-					onClick: a.run,
-					className: EDITOR_BUTTON_CLASS,
-					children: a.icon
+				}, `divider-${group[0].key}`)] : [], ...group.map((a) => /* @__PURE__ */ jsx(IconName, {
+					label: a.label,
+					children: /* @__PURE__ */ jsx(ToolbarButton, {
+						tabIndex: -1,
+						"aria-label": a.label,
+						"aria-pressed": a.pressed,
+						disabled: a.disabled,
+						onMouseDown: keepSelection,
+						onClick: a.run,
+						className: EDITOR_BUTTON_CLASS,
+						children: a.icon
+					})
 				}, a.key))])
 			}) : null,
 			editable && linkDraft !== null ? /* @__PURE__ */ jsxs("div", {

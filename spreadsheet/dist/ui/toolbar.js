@@ -5,22 +5,25 @@ import { cn } from "@kitora/ui/utils";
 import { AlignCenter, AlignLeft, AlignRight, ArrowDownAZ, ArrowDownZA, Bold, CalendarDays, ChevronDown, DecimalsArrowLeft, DecimalsArrowRight, DollarSign, Hash, Italic, Percent, Redo2, Snowflake, Undo2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/toolbar.tsx
 /** A toolbar button that never takes focus from the grid (mousedown is cancelled). Use it for your own actions. */
 function SpreadsheetToolButton({ label, shortcut, pressed, disabled, onClick, className, children }) {
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		variant: "ghost",
-		size: "icon-sm",
-		"aria-label": label,
-		"aria-pressed": pressed,
-		"data-pressed": pressed || void 0,
-		title: shortcut ? `${label} (${shortcut})` : label,
-		disabled,
-		onMouseDown: (e) => e.preventDefault(),
-		onClick,
-		className: cn("w-auto min-w-7 px-1.5 text-[12px] font-normal text-muted-foreground active:translate-y-0 disabled:opacity-40", pressed && "bg-primary/15 text-foreground hover:bg-primary/20", className),
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label: shortcut ? `${label} (${shortcut})` : label,
+		children: /* @__PURE__ */ jsx(Button, {
+			type: "button",
+			variant: "ghost",
+			size: "icon-sm",
+			"aria-label": label,
+			"aria-pressed": pressed,
+			"data-pressed": pressed || void 0,
+			disabled,
+			onMouseDown: (e) => e.preventDefault(),
+			onClick,
+			className: cn("w-auto min-w-7 px-1.5 text-[12px] font-normal text-muted-foreground active:translate-y-0 disabled:opacity-40", pressed && "bg-primary/15 text-foreground hover:bg-primary/20", className),
+			children
+		})
 	});
 }
 /** A thin vertical rule between toolbar groups. */

@@ -1,12 +1,13 @@
 "use client";
+import { useProviderRowMenuClassNames } from "../ui-provider.js";
 import { ConfirmDialog } from "./confirm-dialog.js";
-import { ROW_CONTEXT_MENU_WIDTH_CLASS, RowActionContent, anyActionIcon, hasActionDescription, rowActionItemClass } from "./row-action-content.js";
+import { ROW_CONTEXT_MENU_WIDTH_CLASS, RowActionContent, anyActionIcon, hasActionDescription, mergeRowMenuClassNames, rowActionItemClass } from "./row-action-content.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { usePortalTarget } from "@kitora/primitives/react";
 import { Clipboard, Copy } from "lucide-react";
 import { createPortal } from "react-dom";
-import { usePortalTarget } from "@kitora/primitives/react";
 //#region src/actions/use-row-context-menu.tsx
 /**
 * Right-click row context menu. Self-contained portal — sidesteps base-ui's
@@ -16,7 +17,8 @@ import { usePortalTarget } from "@kitora/primitives/react";
 *   - `triggerProps` — spread on the `<tr>` to capture contextmenu
 *   - `menu`         — portal'd to document.body
 */
-function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadActions = [], classNames }) {
+function useRowContextMenu({ row, rowId, actions, showCopyHelpers = true, leadActions = [], classNames: ownClassNames }) {
+	const classNames = mergeRowMenuClassNames(useProviderRowMenuClassNames(), ownClassNames);
 	const [coords, setCoords] = React.useState(null);
 	const [confirming, setConfirming] = React.useState(null);
 	const open = coords !== null;

@@ -13,6 +13,7 @@ import { useCallback, useId, useMemo, useState } from "react";
 import { HiddenInputs, RequiredProxy, useFieldControl } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { interpolate } from "@kitora/i18n/core";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/tree-select.tsx
 const DEFAULT_POPUP_HEIGHT = 280;
 /** See the file header. */
@@ -134,8 +135,8 @@ function TreeSelect({ items, selectionMode = "single", value, defaultValue = [],
 						children: ["+", selected.length - chips.length]
 					}) : null,
 					/* @__PURE__ */ jsx("span", { className: "flex-1" })
-				] }) : single.length > 0 ? /* @__PURE__ */ jsxs("span", {
-					className: "min-w-0 flex-1 truncate",
+				] }) : single.length > 0 ? /* @__PURE__ */ jsxs(TruncatedText, {
+					className: "flex-1",
 					children: [single.slice(0, -1).map((p) => /* @__PURE__ */ jsxs("span", {
 						className: mutedClass,
 						children: [

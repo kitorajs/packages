@@ -14,9 +14,9 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDownAZ, ArrowUpAZ, Check, ChevronRight, CloudUpload, Download, Folder, FolderInput, FolderOpen, FolderPlus, Grid2x2, Library, List, Search, Trash2, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { ToggleGroup, ToggleGroupItem } from "@kitora/ui/toggle-group";
 import { Confirm, EnsureOverlayUi } from "@kitora/overlay";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { gridColumnsOf, gridIndex, gridMove, listIndex, listMove, useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/media-library.tsx
@@ -398,8 +398,8 @@ function MediaLibrary(props) {
 						children: [/* @__PURE__ */ jsx("nav", {
 							"aria-label": "Breadcrumb",
 							className: "flex min-w-0 items-center gap-0.5 text-[13px]",
-							children: search ? /* @__PURE__ */ jsxs("span", {
-								className: "truncate text-muted-foreground",
+							children: search ? /* @__PURE__ */ jsxs(TruncatedText, {
+								className: "text-muted-foreground",
 								children: [
 									"Results for “",
 									search,
@@ -410,8 +410,8 @@ function MediaLibrary(props) {
 								size: "xs",
 								variant: "ghost",
 								onClick: () => openFolder(null),
-								className: cn("min-w-0 truncate px-1 text-[13px]", crumbs.length === 0 ? "font-semibold" : "font-normal text-muted-foreground"),
-								children: rootLabel
+								className: cn("min-w-0 px-1 text-[13px]", crumbs.length === 0 ? "font-semibold" : "font-normal text-muted-foreground"),
+								children: /* @__PURE__ */ jsx(TruncatedText, { children: rootLabel })
 							}), crumbs.map((f, i) => /* @__PURE__ */ jsxs("span", {
 								className: "flex min-w-0 items-center gap-0.5",
 								children: [/* @__PURE__ */ jsx(ChevronRight, {
@@ -423,8 +423,8 @@ function MediaLibrary(props) {
 									variant: "ghost",
 									onClick: () => openFolder(f.id),
 									"aria-current": i === crumbs.length - 1 ? "page" : void 0,
-									className: cn("min-w-0 truncate px-1 text-[13px]", i === crumbs.length - 1 ? "font-semibold" : "font-normal text-muted-foreground"),
-									children: f.name
+									className: cn("min-w-0 px-1 text-[13px]", i === crumbs.length - 1 ? "font-semibold" : "font-normal text-muted-foreground"),
+									children: /* @__PURE__ */ jsx(TruncatedText, { children: f.name })
 								})]
 							}, f.id))] })
 						}), /* @__PURE__ */ jsxs("div", {
@@ -562,8 +562,9 @@ function MediaLibrary(props) {
 										className: "size-4 shrink-0 fill-amber-400/30 text-amber-500",
 										"aria-hidden": true
 									}),
-									/* @__PURE__ */ jsx("span", {
-										className: "truncate font-medium",
+									/* @__PURE__ */ jsx(TruncatedText, {
+										measure: "rest",
+										className: "font-medium",
 										children: f.name
 									}),
 									/* @__PURE__ */ jsx("span", {
@@ -705,8 +706,8 @@ function MediaLibrary(props) {
 										}) : /* @__PURE__ */ jsx(FileKindIcon, {
 											kind: item.kind,
 											className: "size-6 [&_svg]:size-3.5"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "truncate",
+										}), /* @__PURE__ */ jsx(TruncatedText, {
+											measure: "rest",
 											children: item.name
 										})]
 									}),
@@ -785,8 +786,8 @@ function FolderRow({ label, icon, active, count, depth, onClick }) {
 					className: cn("shrink-0", active ? "text-primary" : "text-muted-foreground"),
 					children: icon
 				}),
-				/* @__PURE__ */ jsx("span", {
-					className: "truncate",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
 					children: label
 				}),
 				/* @__PURE__ */ jsx("span", {

@@ -16,10 +16,12 @@
 @import "@kitora/ui/tailwind/checkbox.css";
 @import "@kitora/ui/tailwind/close-button.css";
 @import "@kitora/ui/tailwind/defaults.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/meter.css";
 @import "@kitora/ui/tailwind/progress.css";
 @import "@kitora/ui/tailwind/skeleton.css";
 @import "@kitora/ui/tailwind/tabs.css";
 @import "@kitora/ui/tailwind/toast.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

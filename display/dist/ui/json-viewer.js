@@ -6,7 +6,9 @@ import { createContext, useContext, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/json-viewer.tsx
 /** Indent per depth level, in px. */
 const INDENT_PX = 14;
@@ -88,15 +90,17 @@ function JsonViewerMatchCount({ className }) {
 	});
 }
 function ToolButton({ label, onClick, children, className }) {
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		variant: "ghost",
-		size: "icon-xs",
-		"aria-label": label,
-		title: label,
-		onClick,
-		className: cn("shrink-0 text-muted-foreground", className),
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			type: "button",
+			variant: "ghost",
+			size: "icon-xs",
+			"aria-label": label,
+			onClick,
+			className: cn("shrink-0 text-muted-foreground", className),
+			children
+		})
 	});
 }
 function JsonViewerExpandAll({ className }) {
@@ -175,6 +179,8 @@ function JsonViewerRow({ line, className, renderActions }) {
 	const match = search.matches.has(line.key);
 	const current = line.key === currentMatch;
 	const onToggle = () => toggle(line.key);
+	const valueText = line.container ? "" : JSON.stringify(line.value);
+	const tip = `${label === void 0 ? "" : `${typeof label === "number" ? label : JSON.stringify(label)}: `}${line.container ? line.open ? kind === "array" ? "[" : "{" : jsonPreview(line.value) : typeof line.value === "string" && valueText.length > maxStringLength && !full ? `${valueText.slice(0, maxStringLength)}…` : valueText}`;
 	const actions = renderActions === null ? null : renderActions ? renderActions(line) : /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(CopyButton, {
 		value: formatJsonPath(line.path, pathFormat),
 		label: "Copy path",
@@ -214,8 +220,10 @@ function JsonViewerRow({ line, className, renderActions }) {
 				className: "w-4 shrink-0",
 				"aria-hidden": true
 			}),
-			/* @__PURE__ */ jsxs("span", {
-				className: "min-w-0 flex-1 truncate",
+			/* @__PURE__ */ jsxs(TruncatedText, {
+				measure: "rest",
+				content: tip,
+				className: "flex-1",
 				children: [
 					label !== void 0 ? /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
 						className: typeof label === "number" ? "text-muted-foreground tabular-nums" : "text-blue-800 dark:text-blue-200",

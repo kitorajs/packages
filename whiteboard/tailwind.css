@@ -10,7 +10,9 @@
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
 @import "@kitora/ui/tailwind/icon-button.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/search-input.css";
 @import "@kitora/ui/tailwind/separator.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

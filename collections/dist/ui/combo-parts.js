@@ -8,6 +8,7 @@ import { VirtualHeading, VirtualRows, rowSize } from "./virtual-options.js";
 import { Children, useRef } from "react";
 import { Combobox } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/combo-parts.tsx
 /** What the "Create …" row's entry in the primitives' `items` is, and the action row's: no item of a host's collection has either id. */
 const CREATE_VALUE = "\0collections:create";
@@ -157,8 +158,8 @@ function ComboCreateRow({ afterOptions, className, children }) {
 		value: CREATE_VALUE,
 		"data-create": "",
 		className: cn(rowClass, afterOptions && "mt-1", OPTION_CLASS, className),
-		children: [/* @__PURE__ */ jsx(PlusIcon, { className: "text-muted-foreground" }), /* @__PURE__ */ jsx("span", {
-			className: "truncate",
+		children: [/* @__PURE__ */ jsx(PlusIcon, { className: "text-muted-foreground" }), /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
 			children
 		})]
 	});
@@ -170,8 +171,8 @@ function ComboActionRow({ afterOptions, busy, className, children }) {
 		"data-action": "",
 		disabled: busy,
 		className: cn(rowClass, afterOptions && "mt-1", busy && "opacity-60", OPTION_CLASS, className),
-		children: [busy ? /* @__PURE__ */ jsx(SpinnerIcon, { className: "text-muted-foreground" }) : /* @__PURE__ */ jsx(PlusIcon, { className: "text-muted-foreground" }), /* @__PURE__ */ jsx("span", {
-			className: "truncate",
+		children: [busy ? /* @__PURE__ */ jsx(SpinnerIcon, { className: "text-muted-foreground" }) : /* @__PURE__ */ jsx(PlusIcon, { className: "text-muted-foreground" }), /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
 			children
 		})]
 	});

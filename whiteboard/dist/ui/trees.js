@@ -7,14 +7,16 @@ import { cn } from "@kitora/ui/utils";
 import { ChevronDown, ChevronUp, FoldVertical, Maximize, Minus, Plus, Trash2, UnfoldVertical } from "lucide-react";
 import { Avatar, AvatarFallback } from "@kitora/ui/avatar";
 import { SearchInput } from "@kitora/ui/search-input";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/trees.tsx
 const SURFACE = "relative h-full w-full overflow-hidden bg-background text-[13px] select-none";
 /** Topic wrapper classes by depth and state; `--topic-color` carries the branch colour. */
 const TOPIC_CLASS = /* @__PURE__ */ cn("flex cursor-default items-center rounded-lg transition-shadow", "data-[depth=0]:justify-center data-[depth=0]:rounded-xl data-[depth=0]:bg-foreground data-[depth=0]:px-3 data-[depth=0]:text-[15px] data-[depth=0]:font-semibold data-[depth=0]:text-background", "data-[depth=1]:border-2 data-[depth=1]:border-[var(--topic-color)] data-[depth=1]:bg-[color-mix(in_oklab,var(--topic-color)_10%,var(--background))] data-[depth=1]:px-2.5 data-[depth=1]:font-medium", "[&:not([data-depth='0']):not([data-depth='1'])]:border-b-2 [&:not([data-depth='0']):not([data-depth='1'])]:rounded-none [&:not([data-depth='0']):not([data-depth='1'])]:border-[var(--topic-color)] [&:not([data-depth='0']):not([data-depth='1'])]:px-1.5", "data-selected:ring-2 data-selected:ring-primary data-selected:ring-offset-2 data-selected:ring-offset-background");
 /** The mind map preset's topic content: the text, plus a fold button that shows the hidden count on a folded branch. */
 function DefaultTopic({ node, isRoot, hiddenCount, controller }) {
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-		className: "min-w-0 flex-1 truncate",
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(TruncatedText, {
+		measure: "rest",
+		className: "flex-1",
 		children: node.text
 	}), !isRoot && node.children.length > 0 ? /* @__PURE__ */ jsx("button", {
 		type: "button",
@@ -152,16 +154,19 @@ function DefaultOrgCard({ node, collapsed, total, controller }) {
 			/* @__PURE__ */ jsxs("span", {
 				className: "flex min-w-0 flex-col leading-tight",
 				children: [
-					/* @__PURE__ */ jsx("span", {
-						className: "truncate font-medium",
+					/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "font-medium",
 						children: p.name
 					}),
-					p.title ? /* @__PURE__ */ jsx("span", {
-						className: "truncate text-[12px] text-muted-foreground",
+					p.title ? /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "text-[12px] text-muted-foreground",
 						children: p.title
 					}) : null,
-					p.department ? /* @__PURE__ */ jsx("span", {
-						className: "truncate text-[11px] text-muted-foreground",
+					p.department ? /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "text-[11px] text-muted-foreground",
 						children: p.department
 					}) : null
 				]

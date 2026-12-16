@@ -7,7 +7,7 @@ Kitora's application shell: a thin composition of @kitora/sidebar with a header 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/shell" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/shell" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,7 +28,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/shell` | 129.4 kB (+ 11.7 kB loaded on demand) |
+| `@kitora/shell` | 129.4 kB (+ 15.0 kB loaded on demand) |
 | `@kitora/shell/core` | 2.0 kB |
 | `@kitora/shell/dom` | 1.4 kB |
 | `@kitora/shell/react` | 17.4 kB |

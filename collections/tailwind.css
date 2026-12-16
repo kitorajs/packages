@@ -11,6 +11,8 @@
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/checkbox.css";
 @import "@kitora/ui/tailwind/highlight.css";
+@import "@kitora/ui/tailwind/icon-button.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/input.css";
 @import "@kitora/ui/tailwind/item.css";
 @import "@kitora/ui/tailwind/select.css";

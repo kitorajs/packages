@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "./utils.js";
+import { TruncatedText } from "./truncate.js";
 import { NativeSelect } from "./native-select.js";
 import { SearchInput } from "./search-input.js";
 import * as React from "react";
@@ -186,11 +187,13 @@ function ListDetailRow({ value, label, description, badge, attention, active, on
 			"aria-current": active ? "true" : void 0,
 			onClick: onChoose,
 			className: "flex min-w-0 flex-1 flex-col items-start text-start outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-sm",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: cn("w-full truncate text-sm", active && "font-medium"),
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: cn("w-full text-sm", active && "font-medium"),
 				children: label
-			}), description && /* @__PURE__ */ jsx("span", {
-				className: cn("w-full truncate text-xs", attention ? "text-destructive" : "text-muted-foreground"),
+			}), description && /* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: cn("w-full text-xs", attention ? "text-destructive" : "text-muted-foreground"),
 				children: description
 			})]
 		}), badge && /* @__PURE__ */ jsx("span", {

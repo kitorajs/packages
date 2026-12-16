@@ -7,5 +7,6 @@
 @import "./button.css";
 @import "./icon-name.css";
 @import "./progress.css";
+@import "./truncate.css";
 @import "./utils.css";
 @source "../dist/attachment.js";

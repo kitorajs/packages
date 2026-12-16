@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { SortableList } from "@kitora/dnd";
 import { Button } from "@kitora/ui/button";
+import { IconButton } from "@kitora/ui/icon-button";
 import { Input } from "@kitora/ui/input";
 import { Textarea } from "@kitora/ui/textarea";
 //#region src/ui/key-value-editor.tsx
@@ -245,13 +246,9 @@ function Remove({ className, children }) {
 	const { editor, messages, classNames, disabled, focusKey } = useRootCtx("Remove");
 	const { row, index } = useRowCtx("Remove");
 	const name = messages.remove(messages.rowLabel(row.key, index + 1));
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		variant: "ghost",
-		size: "icon-sm",
+	return /* @__PURE__ */ jsx(IconButton, {
 		disabled,
-		"aria-label": name,
-		title: name,
+		label: name,
 		"data-part": "remove",
 		onClick: () => {
 			const neighbour = editor.rows[index + 1] ?? editor.rows[index - 1];

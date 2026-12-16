@@ -19,6 +19,7 @@ import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { NOT_A_CREDENTIAL_ATTRS, VERBATIM_INPUT_ATTRS } from "@kitora/ui/secret-input";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/flows.tsx
 function Screen({ slots, title, description, footer, children }) {
 	const shownFooter = slots.footer === void 0 ? footer : slots.footer;
@@ -879,11 +880,13 @@ function SignedIn({ user, onSignOut, className }) {
 				children: user.name.slice(0, 1).toUpperCase()
 			}), /* @__PURE__ */ jsxs("div", {
 				className: "min-w-0 flex-1",
-				children: [/* @__PURE__ */ jsxs("p", {
-					className: "truncate font-medium",
+				children: [/* @__PURE__ */ jsxs(TruncatedText, {
+					render: /* @__PURE__ */ jsx("p", {}),
+					className: "font-medium",
 					children: ["Signed in as ", user.name]
-				}), /* @__PURE__ */ jsx("p", {
-					className: "truncate text-[12px] text-muted-foreground",
+				}), /* @__PURE__ */ jsx(TruncatedText, {
+					render: /* @__PURE__ */ jsx("p", {}),
+					className: "text-[12px] text-muted-foreground",
 					children: user.email
 				})]
 			})]

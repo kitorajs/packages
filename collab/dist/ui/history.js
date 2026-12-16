@@ -4,6 +4,8 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Redo2, Undo2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/history.tsx
 /** Row states. Canonical list. */
 const HISTORY_ROW_STATES = {
@@ -27,24 +29,28 @@ function HistoryControls({ source, labels, icons, className, classNames }) {
 		"data-can-undo": snap.canUndo || void 0,
 		"data-can-redo": snap.canRedo || void 0,
 		className: cn("flex items-center gap-0.5", className),
-		children: [/* @__PURE__ */ jsx(Button, {
-			variant: "ghost",
-			size: "icon-sm",
-			"aria-label": undo,
-			title: `${undo} (${mod}Z)`,
-			disabled: !snap.canUndo,
-			onClick: () => source.undo(),
-			className: classNames?.undo,
-			children: icons?.undo ?? /* @__PURE__ */ jsx(Undo2, {})
-		}), /* @__PURE__ */ jsx(Button, {
-			variant: "ghost",
-			size: "icon-sm",
-			"aria-label": redo,
-			title: `${redo} (${isMac() ? "⇧⌘Z" : "Ctrl+Y"})`,
-			disabled: !snap.canRedo,
-			onClick: () => source.redo(),
-			className: classNames?.redo,
-			children: icons?.redo ?? /* @__PURE__ */ jsx(Redo2, {})
+		children: [/* @__PURE__ */ jsx(IconName, {
+			label: `${undo} (${mod}Z)`,
+			children: /* @__PURE__ */ jsx(Button, {
+				variant: "ghost",
+				size: "icon-sm",
+				"aria-label": undo,
+				disabled: !snap.canUndo,
+				onClick: () => source.undo(),
+				className: classNames?.undo,
+				children: icons?.undo ?? /* @__PURE__ */ jsx(Undo2, {})
+			})
+		}), /* @__PURE__ */ jsx(IconName, {
+			label: `${redo} (${isMac() ? "⇧⌘Z" : "Ctrl+Y"})`,
+			children: /* @__PURE__ */ jsx(Button, {
+				variant: "ghost",
+				size: "icon-sm",
+				"aria-label": redo,
+				disabled: !snap.canRedo,
+				onClick: () => source.redo(),
+				className: classNames?.redo,
+				children: icons?.redo ?? /* @__PURE__ */ jsx(Redo2, {})
+			})
 		})]
 	});
 }
@@ -104,8 +110,9 @@ function HistoryList({ source, formatTime = formatClock, renderEntry, emptyLabel
 					className: cn(row, classNames?.row),
 					children: renderEntry ? renderEntry(entry, state) : /* @__PURE__ */ jsxs(Fragment, { children: [
 						/* @__PURE__ */ jsx("span", { className: cn("size-1.5 shrink-0 rounded-full", state === HISTORY_ROW_STATES.undone ? "bg-muted-foreground/30" : "bg-primary") }),
-						/* @__PURE__ */ jsx("span", {
-							className: "min-w-0 flex-1 truncate",
+						/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							className: "flex-1",
 							children: entry.label
 						}),
 						entry.size > 1 ? /* @__PURE__ */ jsxs("span", {

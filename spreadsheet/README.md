@@ -7,7 +7,7 @@ Kitora's spreadsheet grid in layers: a framework-free sheet model (addresses, a 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/spreadsheet" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/spreadsheet" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/spreadsheet` | 75.9 kB |
+| `@kitora/spreadsheet` | 75.9 kB (+ 3.3 kB loaded on demand) |
 | `@kitora/spreadsheet/core` | 11.9 kB |
 | `@kitora/spreadsheet/dom` | 4.0 kB |
 | `@kitora/spreadsheet/react` | 11.3 kB |
-| `@kitora/spreadsheet/ui` | 66.1 kB |
+| `@kitora/spreadsheet/ui` | 66.1 kB (+ 3.3 kB loaded on demand) |
 
 ## Example
 

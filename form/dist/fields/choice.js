@@ -14,6 +14,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { useUIDefaults } from "@kitora/ui/defaults";
 import { Chip, Listbox } from "@kitora/collections/ui";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { ChevronDown } from "lucide-react";
@@ -208,10 +209,7 @@ function MultiSelectField({ name, options, max, searchable, ...rest }) {
 					},
 					onBlur: f.onBlur,
 					onFocus: f.onFocus,
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "truncate",
-						children: value.length ? msg.t("picker.selectedCount", { n: value.length }) : rest.placeholder ?? msg.t("picker.choose")
-					}), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0" })]
+					children: [/* @__PURE__ */ jsx(TruncatedText, { children: value.length ? msg.t("picker.selectedCount", { n: value.length }) : rest.placeholder ?? msg.t("picker.choose") }), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5 shrink-0" })]
 				})]
 			}), /* @__PURE__ */ jsxs(FieldOverlay, {
 				surface,

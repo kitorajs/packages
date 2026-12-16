@@ -13,6 +13,7 @@ import { useDefaultLocale } from "@kitora/primitives/react";
 import { directionOf } from "@kitora/keyboard/roving";
 import { ChevronRight, Diamond } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 //#region src/ui/gantt.tsx
@@ -286,8 +287,10 @@ function Gantt(props) {
 							style: { insetInlineStart: listWidth },
 							children: c.label
 						})
-					}, c.key)), scale.bottom.map((c) => /* @__PURE__ */ jsx("div", {
-						className: cn("absolute truncate border-t border-s text-center text-[10px] leading-6 text-muted-foreground tabular-nums", c.weekend && "bg-muted/50", c.today && "font-semibold text-primary"),
+					}, c.key)), scale.bottom.map((c) => /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						render: /* @__PURE__ */ jsx("div", {}),
+						className: cn("absolute border-t border-s text-center text-[10px] leading-6 text-muted-foreground tabular-nums", c.weekend && "bg-muted/50", c.today && "font-semibold text-primary"),
 						style: {
 							insetInlineStart: c.x,
 							width: c.width,
@@ -480,8 +483,9 @@ function Gantt(props) {
 												onClick: () => click(t),
 												onKeyDown: (e) => onBarKey(e, t),
 												className: cn("relative flex size-full items-center overflow-hidden rounded-[5px] px-1.5 text-start text-[11px] font-medium", FOCUS_RING, editable && "cursor-grab active:cursor-grabbing", "text-foreground"),
-												children: w > 60 ? /* @__PURE__ */ jsx("span", {
-													className: "truncate rounded-sm bg-background/90 px-1 leading-4 text-foreground",
+												children: w > 60 ? /* @__PURE__ */ jsx(TruncatedText, {
+													measure: "rest",
+													className: "rounded-sm bg-background/90 px-1 leading-4 text-foreground",
 													children: t.name
 												}) : null
 											}),
@@ -609,10 +613,13 @@ function ListCell({ row, index, width, sortable, collapsed, onToggle, onSelect, 
 					className: cn("flex size-5 shrink-0 items-center justify-center rounded hover:bg-muted", FOCUS_RING),
 					children: /* @__PURE__ */ jsx(ChevronRight, { className: cn("size-3.5 transition-transform rtl:-scale-x-100", !collapsed && "rotate-90") })
 				}) : /* @__PURE__ */ jsx("span", { className: "size-5 shrink-0" }),
-				/* @__PURE__ */ jsx("button", {
-					type: "button",
-					onClick: onSelect,
-					className: cn("min-w-0 truncate rounded text-start", row.hasChildren && "font-semibold", FOCUS_RING),
+				/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					render: /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: onSelect
+					}),
+					className: cn("rounded text-start", row.hasChildren && "font-semibold", FOCUS_RING),
 					children: t.name
 				}),
 				t.assignee ? /* @__PURE__ */ jsx("span", {
@@ -621,8 +628,9 @@ function ListCell({ row, index, width, sortable, collapsed, onToggle, onSelect, 
 				}) : null
 			]
 		}),
-		/* @__PURE__ */ jsx("span", {
-			className: "truncate text-[12px] text-muted-foreground tabular-nums",
+		/* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "text-[12px] text-muted-foreground tabular-nums",
 			children: start
 		}),
 		/* @__PURE__ */ jsx("span", {

@@ -1,6 +1,7 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/node-card.tsx
 /** Card header height and per-row height, in px; `rowPorts` positions ports with the same numbers. */
 const CARD_HEADER = 34;
@@ -69,11 +70,15 @@ function NodeCard({ title, subtitle, icon, accent, selected, status, ports, chil
 					}),
 					/* @__PURE__ */ jsxs("div", {
 						className: "min-w-0 flex-1 leading-tight",
-						children: [/* @__PURE__ */ jsx("div", {
-							className: cn("truncate text-[12.5px] font-medium", classNames?.title),
+						children: [/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							render: /* @__PURE__ */ jsx("div", {}),
+							className: cn("text-[12.5px] font-medium", classNames?.title),
 							children: title
-						}), subtitle && /* @__PURE__ */ jsx("div", {
-							className: cn("truncate text-[11px] text-muted-foreground", classNames?.subtitle),
+						}), subtitle && /* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							render: /* @__PURE__ */ jsx("div", {}),
+							className: cn("text-[11px] text-muted-foreground", classNames?.subtitle),
 							children: subtitle
 						})]
 					}),
@@ -97,11 +102,12 @@ function NodeCard({ title, subtitle, icon, accent, selected, status, ports, chil
 						index: i,
 						...inputs[i] ? { input: inputs[i] } : {},
 						...outputs[i] ? { output: outputs[i] } : {}
-					}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-						className: "truncate",
+					}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
 						children: inputs[i]?.label ?? ""
-					}), /* @__PURE__ */ jsx("span", {
-						className: "truncate text-right",
+					}), /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "text-right",
 						children: outputs[i]?.label ?? ""
 					})] })
 				}, i))

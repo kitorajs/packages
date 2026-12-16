@@ -11,6 +11,7 @@ import { useColorScheme } from "./color-scheme.js";
 import { DEFAULT_MAP_CENTER, OPENFREEMAP_STYLES, supportsWebGL } from "./location-model.js";
 import { Suspense, lazy, useEffect, useId, useMemo, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { MapPin, Search, X } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@kitora/ui/input-group";
@@ -171,8 +172,8 @@ function LocationField({ name, geocoder, mapStyle = OPENFREEMAP_STYLES, defaultC
 								children: [/* @__PURE__ */ jsx(MapPin, {
 									"aria-hidden": true,
 									className: "size-3.5 shrink-0 text-muted-foreground"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "truncate",
+								}), /* @__PURE__ */ jsx(TruncatedText, {
+									measure: "rest",
 									children: r.label
 								})]
 							}) }, `${r.label}-${r.lat}-${r.lng}`))

@@ -54,7 +54,8 @@ function Title({ hidden, description, className }) {
 		className: hidden ? "sr-only" : "min-w-0 flex-1",
 		children: [/* @__PURE__ */ jsx("div", {
 			id: titleId,
-			className: cx("truncate text-[13px] font-medium leading-7", classNames.title, className),
+			"data-part": "chart-title",
+			className: cx("py-1 text-[13px] font-medium leading-5 [overflow-wrap:anywhere]", classNames.title, className),
 			children: title
 		}), description ? /* @__PURE__ */ jsx(Description, { children: description }) : null]
 	});

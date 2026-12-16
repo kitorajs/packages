@@ -1,6 +1,9 @@
 "use client";
 import { cn } from "./utils.js";
+import { TruncatedText } from "./truncate.js";
 import { mergeProps, useRender } from "@kitora/primitives/react";
+import "react";
+import { jsx } from "react/jsx-runtime";
 import { cva } from "class-variance-authority";
 //#region src/typography.tsx
 /** The heading classes by `size`, for a host that styles its own element as a heading. */
@@ -70,18 +73,20 @@ const LINE_CLAMP_CLASS = "overflow-hidden [display:-webkit-box] [-webkit-box-ori
 /**
 * Body text: a `<p>` by default. `size` (`xs` 12px, `sm` 13px default, `md` 14px, `lg` 16px), `tone` (`foreground`,
 * `muted`, `destructive`; none inherits the colour around it), `weight`, `truncate` (one line with an ellipsis) and
-* `lineClamp` (N lines, then an ellipsis). `render` swaps the element (`render={<span />}` for inline text).
+* `lineClamp` (N lines, then an ellipsis). `render` swaps the element (`render={<span />}` for inline text). A `truncate`
+* text is a `TruncatedText`: while it is cut, Kitora's tooltip shows the whole text on hover and keyboard focus.
 */
 function Text({ size, tone, weight, truncate = false, lineClamp, className, style, render, ...props }) {
 	const clamp = lineClamp !== void 0 && lineClamp > 0 ? Math.floor(lineClamp) : void 0;
-	return useRender({
+	const cut = truncate && clamp === void 0;
+	const element = useRender({
 		defaultTagName: "p",
 		props: mergeProps({
 			className: cn(textVariants({
 				size,
 				tone,
 				weight
-			}), clamp ? LINE_CLAMP_CLASS : truncate && "truncate", className),
+			}), clamp ? LINE_CLAMP_CLASS : void 0, className),
 			style: clamp ? {
 				WebkitLineClamp: clamp,
 				...style
@@ -92,9 +97,15 @@ function Text({ size, tone, weight, truncate = false, lineClamp, className, styl
 			slot: "text",
 			size: size ?? "sm",
 			tone: tone ?? void 0,
-			truncate: clamp ? void 0 : truncate || void 0,
+			truncate: cut || void 0,
 			clamp
 		}
+	});
+	if (!cut) return element;
+	const drawn = element;
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: drawn,
+		children: drawn.props.children
 	});
 }
 /** A quotation: a `<blockquote>` with a start-edge rule (mirrors in right-to-left text). Put the source in `cite` and a `<footer>` inside. */

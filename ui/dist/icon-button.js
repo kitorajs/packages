@@ -2,11 +2,11 @@
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
 import { useUIDefaults } from "./defaults.js";
-import { IconName } from "./icon-name.js";
-import { Tooltip as Tooltip$1, TooltipContent, TooltipTrigger } from "./tooltip.js";
+import { IconNameShownContext } from "./icon-name-context.js";
+import { IconName, isLabelOnly, useNameTooltip } from "./icon-name.js";
 import { Toggle } from "@kitora/primitives/react";
 import * as React from "react";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 //#region src/icon-button.tsx
 /** The icon sizes, mapped onto `Button`'s icon sizes: xs 24px, sm 28px, default 32px, lg 36px. */
 const ICON_SIZE = {
@@ -19,10 +19,12 @@ const ICON_SIZE = {
 const GHOST_ICON_CLASS = "text-muted-foreground hover:text-foreground";
 /** The pressed state uses the primary tint so toggles read at a glance, on any variant. */
 const PRESSED_CLASS = "data-pressed:bg-primary/12 data-pressed:text-primary";
-/** An icon-only `Button` (ghost by default) with a required accessible name, an optional pressed state that makes it a toggle, and a native title or a styled tooltip. */
-function IconButton({ label, pressed, defaultPressed, onPressedChange, size = "sm", variant = "ghost", tooltip: tooltipProp, tooltipSide: tooltipSideProp, type, disabled, focusableWhenDisabled, className, children, ...rest }) {
+/** An icon-only `Button` (ghost by default) with a required accessible name, an optional pressed state that makes it a toggle, and its name in Kitora's tooltip (or a native title). */
+function IconButton({ label, pressed, defaultPressed, onPressedChange, size = "sm", variant = "ghost", tooltip: tooltipProp, tooltipSide: tooltipSideProp, display, type, disabled, focusableWhenDisabled, className, children, ...rest }) {
 	const d = useUIDefaults("iconButton");
-	const tooltip = tooltipProp !== void 0 ? tooltipProp : d.name === "tooltip" ? true : d.name === "none" ? false : void 0;
+	const shown = React.useContext(IconNameShownContext);
+	const name = display ?? (shown ? "label" : d.name ?? "tooltip");
+	const tooltip = (display ?? d.name) === "label" ? false : tooltipProp !== void 0 ? tooltipProp : name === "tooltip" ? true : isLabelOnly(name) ? false : void 0;
 	const tooltipSide = tooltipSideProp ?? d.tooltipSide ?? "top";
 	const styled = tooltip !== void 0 && tooltip !== false && tooltip !== null;
 	const isToggle = pressed !== void 0 || defaultPressed !== void 0 || onPressedChange !== void 0;
@@ -44,14 +46,8 @@ function IconButton({ label, pressed, defaultPressed, onPressedChange, size = "s
 		disabled,
 		render: /* @__PURE__ */ jsx(Button, { ...buttonProps })
 	}) : /* @__PURE__ */ jsx(Button, { ...buttonProps });
-	if (!styled) return React.cloneElement(element, void 0, children);
-	return /* @__PURE__ */ jsxs(Tooltip$1, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
-		render: element,
-		children
-	}), /* @__PURE__ */ jsx(TooltipContent, {
-		side: tooltipSide,
-		children: tooltip === true ? label : tooltip
-	})] });
+	const tip = useNameTooltip(tooltip === true ? label : tooltip, tooltipSide, styled);
+	return /* @__PURE__ */ jsxs(Fragment, { children: [React.cloneElement(element, tip.attributes ?? void 0, children), tip.tooltip] });
 }
 //#endregion
-export { IconButton, IconName };
+export { IconButton, IconName, IconNameShownContext, isLabelOnly, useNameTooltip };

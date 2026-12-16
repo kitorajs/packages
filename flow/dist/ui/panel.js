@@ -7,6 +7,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { Maximize, Minus, Plus, Redo2, Undo2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/panel.tsx
 /** Where an overlay panel can be pinned on the canvas. */
 const PANEL_POSITIONS = [
@@ -52,65 +53,78 @@ function FlowControls({ position = "bottom-left", history = false, orientation =
 			"data-orientation": orientation,
 			className: cn(PANEL_SURFACE, "flex p-0.5", orientation === "vertical" ? "flex-col" : "flex-row items-center", classNames?.toolbar, className),
 			children: [
-				/* @__PURE__ */ jsx(Button, {
-					variant: "ghost",
-					size: "icon-sm",
-					className: classNames?.button,
-					"aria-label": "Zoom in",
-					title: "Zoom in (+)",
-					onClick: () => flow.zoomBy(ZOOM_STEP),
-					disabled: flow.state.viewport.zoom >= flow.zoomLimits.maxZoom,
-					children: /* @__PURE__ */ jsx(Plus, {})
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Zoom in (+)",
+					children: /* @__PURE__ */ jsx(Button, {
+						variant: "ghost",
+						size: "icon-sm",
+						className: classNames?.button,
+						"aria-label": "Zoom in",
+						onClick: () => flow.zoomBy(ZOOM_STEP),
+						disabled: flow.state.viewport.zoom >= flow.zoomLimits.maxZoom,
+						children: /* @__PURE__ */ jsx(Plus, {})
+					})
 				}),
-				/* @__PURE__ */ jsx(Button, {
-					variant: "ghost",
-					size: "icon-sm",
-					className: classNames?.button,
-					"aria-label": "Zoom out",
-					title: "Zoom out (−)",
-					onClick: () => flow.zoomBy(1 / ZOOM_STEP),
-					disabled: flow.state.viewport.zoom <= flow.zoomLimits.minZoom,
-					children: /* @__PURE__ */ jsx(Minus, {})
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Zoom out (−)",
+					children: /* @__PURE__ */ jsx(Button, {
+						variant: "ghost",
+						size: "icon-sm",
+						className: classNames?.button,
+						"aria-label": "Zoom out",
+						onClick: () => flow.zoomBy(1 / ZOOM_STEP),
+						disabled: flow.state.viewport.zoom <= flow.zoomLimits.minZoom,
+						children: /* @__PURE__ */ jsx(Minus, {})
+					})
 				}),
-				/* @__PURE__ */ jsxs(Button, {
-					variant: "ghost",
-					size: "sm",
-					className: cn("h-6 px-1 font-mono text-[10px] tabular-nums text-muted-foreground", classNames?.zoom),
-					"aria-label": `Zoom ${zoom}%, reset to 100%`,
-					title: "Reset to 100% (⌘0)",
-					onClick: () => flow.zoomTo(1),
-					children: [zoom, "%"]
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Reset to 100% (⌘0)",
+					hint: true,
+					children: /* @__PURE__ */ jsxs(Button, {
+						variant: "ghost",
+						size: "sm",
+						className: cn("h-6 px-1 font-mono text-[10px] tabular-nums text-muted-foreground", classNames?.zoom),
+						"aria-label": `Zoom ${zoom}%, reset to 100%`,
+						onClick: () => flow.zoomTo(1),
+						children: [zoom, "%"]
+					})
 				}),
-				/* @__PURE__ */ jsx(Button, {
-					variant: "ghost",
-					size: "icon-sm",
-					className: classNames?.button,
-					"aria-label": "Fit view",
-					title: "Fit view (F)",
-					onClick: () => flow.fitView(),
-					children: /* @__PURE__ */ jsx(Maximize, {})
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Fit view (F)",
+					children: /* @__PURE__ */ jsx(Button, {
+						variant: "ghost",
+						size: "icon-sm",
+						className: classNames?.button,
+						"aria-label": "Fit view",
+						onClick: () => flow.fitView(),
+						children: /* @__PURE__ */ jsx(Maximize, {})
+					})
 				}),
 				history && /* @__PURE__ */ jsxs(Fragment, { children: [
 					/* @__PURE__ */ jsx("span", { className: cn("bg-border", orientation === "vertical" ? "mx-1 my-0.5 h-px" : "mx-0.5 h-4 w-px", classNames?.separator) }),
-					/* @__PURE__ */ jsx(Button, {
-						variant: "ghost",
-						size: "icon-sm",
-						className: classNames?.button,
-						"aria-label": "Undo",
-						title: "Undo (⌘Z)",
-						onClick: () => flow.undo(),
-						disabled: !flow.canUndo,
-						children: /* @__PURE__ */ jsx(Undo2, {})
+					/* @__PURE__ */ jsx(IconName, {
+						label: "Undo (⌘Z)",
+						children: /* @__PURE__ */ jsx(Button, {
+							variant: "ghost",
+							size: "icon-sm",
+							className: classNames?.button,
+							"aria-label": "Undo",
+							onClick: () => flow.undo(),
+							disabled: !flow.canUndo,
+							children: /* @__PURE__ */ jsx(Undo2, {})
+						})
 					}),
-					/* @__PURE__ */ jsx(Button, {
-						variant: "ghost",
-						size: "icon-sm",
-						className: classNames?.button,
-						"aria-label": "Redo",
-						title: "Redo (⇧⌘Z)",
-						onClick: () => flow.redo(),
-						disabled: !flow.canRedo,
-						children: /* @__PURE__ */ jsx(Redo2, {})
+					/* @__PURE__ */ jsx(IconName, {
+						label: "Redo (⇧⌘Z)",
+						children: /* @__PURE__ */ jsx(Button, {
+							variant: "ghost",
+							size: "icon-sm",
+							className: classNames?.button,
+							"aria-label": "Redo",
+							onClick: () => flow.redo(),
+							disabled: !flow.canRedo,
+							children: /* @__PURE__ */ jsx(Redo2, {})
+						})
 					})
 				] }),
 				children

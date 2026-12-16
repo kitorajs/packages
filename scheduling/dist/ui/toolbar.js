@@ -6,7 +6,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { directionOf } from "@kitora/keyboard/roving";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/toolbar.tsx
 /** The text of each view's segment in the view switcher. */
 const VIEW_LABELS = {
@@ -31,27 +33,35 @@ function StepButtons({ onPrev, onNext, className, classNames }) {
 		ref,
 		className: cn("flex", className),
 		"data-sched-part": "step",
-		children: [/* @__PURE__ */ jsx(CalendarButton, {
-			className: cn("w-7 rounded-e-none px-0", classNames?.prev),
-			onClick: onPrev,
-			"aria-label": "Previous",
-			title: rtl ? "Previous (→)" : "Previous (←)",
-			"data-sched-part": "prev",
-			children: /* @__PURE__ */ jsx(ChevronLeft, { className: "size-4 rtl:rotate-180" })
-		}), /* @__PURE__ */ jsx(CalendarButton, {
-			className: cn("-ms-px w-7 rounded-s-none px-0", classNames?.next),
-			onClick: onNext,
-			"aria-label": "Next",
-			title: rtl ? "Next (←)" : "Next (→)",
-			"data-sched-part": "next",
-			children: /* @__PURE__ */ jsx(ChevronRight, { className: "size-4 rtl:rotate-180" })
+		children: [/* @__PURE__ */ jsx(IconName, {
+			label: rtl ? "Previous (→)" : "Previous (←)",
+			children: /* @__PURE__ */ jsx(CalendarButton, {
+				className: cn("w-7 rounded-e-none px-0", classNames?.prev),
+				onClick: onPrev,
+				"aria-label": "Previous",
+				"data-sched-part": "prev",
+				children: /* @__PURE__ */ jsx(ChevronLeft, { className: "size-4 rtl:rotate-180" })
+			})
+		}), /* @__PURE__ */ jsx(IconName, {
+			label: rtl ? "Next (←)" : "Next (→)",
+			children: /* @__PURE__ */ jsx(CalendarButton, {
+				className: cn("-ms-px w-7 rounded-s-none px-0", classNames?.next),
+				onClick: onNext,
+				"aria-label": "Next",
+				"data-sched-part": "next",
+				children: /* @__PURE__ */ jsx(ChevronRight, { className: "size-4 rtl:rotate-180" })
+			})
 		})]
 	});
 }
 /** The range title, announced politely when it changes. */
 function ToolbarTitle({ children, className }) {
-	return /* @__PURE__ */ jsx("h2", {
-		className: cn("min-w-0 truncate text-[14px] font-semibold tabular-nums", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: (props) => /* @__PURE__ */ jsx("h2", {
+			...props,
+			children: props.children
+		}),
+		className: cn("text-[14px] font-semibold tabular-nums", className),
 		"aria-live": "polite",
 		"data-sched-part": "title",
 		children
@@ -81,11 +91,14 @@ function CalendarToolbar({ title, view, views, onViewChange, onPrev, onNext, onT
 	return /* @__PURE__ */ jsxs(ToolbarFrame, {
 		className,
 		children: [
-			/* @__PURE__ */ jsx(CalendarButton, {
-				onClick: onToday,
-				title: "Today (T)",
-				"data-sched-part": "today",
-				children: "Today"
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Today (T)",
+				hint: true,
+				children: /* @__PURE__ */ jsx(CalendarButton, {
+					onClick: onToday,
+					"data-sched-part": "today",
+					children: "Today"
+				})
 			}),
 			/* @__PURE__ */ jsx(StepButtons, {
 				onPrev,

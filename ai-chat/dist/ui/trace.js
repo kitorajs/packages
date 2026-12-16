@@ -4,6 +4,7 @@ import { Children, createContext, useContext, useEffect, useState } from "react"
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { Bot, Check, ChevronRight, Clock, Loader2, Minus, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Shimmer } from "@kitora/ui/shimmer";
 //#region src/ui/trace.tsx
 /** "4.2s", "1m 3s": short durations for reasoning, tool and step timings. */
@@ -138,7 +139,7 @@ function TraceStep({ status = "pending", title, description, icon, startedAt, en
 	const spoken = statusLabel === false ? null : statusLabel ?? TRACE_STATUS[status].label.toLowerCase();
 	const Item = inList ? "li" : "div";
 	const summary = /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsxs("span", {
-		className: "flex items-center gap-1.5 truncate",
+		className: "flex min-w-0 items-center gap-1.5",
 		children: [
 			/* @__PURE__ */ jsx("span", {
 				"aria-hidden": true,
@@ -148,9 +149,12 @@ function TraceStep({ status = "pending", title, description, icon, startedAt, en
 					className: "size-3.5 shrink-0"
 				})
 			}),
-			/* @__PURE__ */ jsx(Shimmer, {
-				active: status === "running",
-				children: title
+			/* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				children: /* @__PURE__ */ jsx(Shimmer, {
+					active: status === "running",
+					children: title
+				})
 			}),
 			spoken ? /* @__PURE__ */ jsxs("span", {
 				className: "sr-only",

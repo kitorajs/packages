@@ -19,7 +19,7 @@ export interface ShortcutSection {
   /** The section's rows. */
   rows: ShortcutRow[];
 }
-/** The grid's built-in shortcut sections: navigation, toolbar, lists and the boolean filter. */
+/** The grid's built-in shortcut sections: navigation, cells, toolbar, lists and the boolean filter. */
 export declare const defaultShortcuts: ShortcutSection[];
 export interface DataGridShortcutsHelpProps {
   /**

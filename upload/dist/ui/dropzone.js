@@ -8,6 +8,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { AlertCircle, CloudUpload, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/dropzone.tsx
 const DropzoneContext = /* @__PURE__ */ createContext(null);
 /** The nearest {@link DropzoneRoot}'s state; throws outside one, so a misplaced part fails loudly instead of rendering inert. */
@@ -120,8 +121,12 @@ function DropzoneHint({ className, children }) {
 	const format = useUploadFormatters();
 	const text = children ?? rulesHint(options, format);
 	if (!text) return null;
-	return /* @__PURE__ */ jsx("span", {
-		className: cn("text-[12px] tabular-nums", size === "compact" ? "ms-auto min-w-0 truncate" : "block", className),
+	const cls = cn("text-[12px] tabular-nums", size === "compact" ? "ms-auto" : "block", className);
+	return size === "compact" ? /* @__PURE__ */ jsx(TruncatedText, {
+		className: cls,
+		children: text
+	}) : /* @__PURE__ */ jsx("span", {
+		className: cls,
 		children: text
 	});
 }
@@ -227,11 +232,13 @@ function RejectionList({ rejections, onDismiss, className, renderReason = defaul
 			children: rejections.map((r, i) => /* @__PURE__ */ jsxs("li", {
 				"data-codes": r.errors.map((e) => e.code).join(" "),
 				className: "flex min-w-0 gap-2",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "max-w-[45%] shrink-0 truncate font-medium text-foreground",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "max-w-[45%] shrink-0 font-medium text-foreground",
 					children: r.file.name
-				}), /* @__PURE__ */ jsx("span", {
-					className: "truncate text-muted-foreground",
+				}), /* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "text-muted-foreground",
 					children: renderReason(r)
 				})]
 			}, `${r.file.name}-${i}`))

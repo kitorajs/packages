@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kitora/ui/tabs";
 import { cn } from "@kitora/ui/utils";
 import { CopyButton } from "@kitora/display";
 import { IconButton } from "@kitora/ui/icon-button";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/artifact-panel.tsx
 /** File extension per language, for Download's file name; unknown languages fall back to `.txt`. */
 const EXTENSIONS = {
@@ -89,8 +90,12 @@ function ArtifactPanel({ artifact, onClose, view: viewProp, defaultView, onViewC
 		className: cn("flex h-10 shrink-0 items-center gap-2 border-b px-2.5", classNames?.header),
 		children: [
 			/* @__PURE__ */ jsx(Icon, { className: "size-3.5 shrink-0 text-muted-foreground" }),
-			/* @__PURE__ */ jsx("h2", {
-				className: "min-w-0 flex-1 truncate text-[13px] font-semibold",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				render: (props) => /* @__PURE__ */ jsx("h2", {
+					...props,
+					children: props.children
+				}),
+				className: "flex-1 text-[13px] font-semibold",
 				children: artifact.title
 			}),
 			previewable ? /* @__PURE__ */ jsx(TabsList, {

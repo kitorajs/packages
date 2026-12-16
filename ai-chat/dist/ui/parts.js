@@ -7,6 +7,7 @@ import { Fragment, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { AlertCircle, ChevronRight, Code2, FileText, Globe, PanelRight, Paperclip, Sparkles, Wrench } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Attachment } from "@kitora/ui/attachment";
 import { Button } from "@kitora/ui/button";
 //#region src/ui/parts.tsx
@@ -231,8 +232,8 @@ function SourceCard({ source, index, className }) {
 					children: index
 				}),
 				/* @__PURE__ */ jsx(Globe, { className: "size-3" }),
-				/* @__PURE__ */ jsx("span", {
-					className: "truncate",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
 					children: site
 				})
 			]
@@ -310,8 +311,9 @@ function ArtifactCard({ artifact, active, onOpen, className }) {
 			}),
 			/* @__PURE__ */ jsxs("span", {
 				className: "min-w-0 flex-1",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "block truncate font-medium",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "block font-medium",
 					children: artifact.title
 				}), /* @__PURE__ */ jsxs("span", {
 					className: "block text-[11px] text-muted-foreground tabular-nums",

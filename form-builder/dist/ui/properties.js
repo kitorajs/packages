@@ -14,6 +14,7 @@ import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
 import { Button } from "@kitora/ui/button";
 import { AlertTriangle, ArrowDown, ArrowUp, Copy, Lock, Plus, Trash2, X } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/properties.tsx
 /** The panel; follows the selection. `data-selection` names what it edits (`none`, `field`, `section`, `step`, `raw`). */
 function BuilderProperties({ className, classNames, empty }) {
@@ -54,49 +55,57 @@ function Header({ icon, title, sub, id }) {
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "min-w-0 flex-1",
-				children: [/* @__PURE__ */ jsx("div", {
-					className: "truncate text-[13px] font-medium",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					render: /* @__PURE__ */ jsx("div", {}),
+					className: "text-[13px] font-medium",
 					children: title
-				}), /* @__PURE__ */ jsx("div", {
-					className: "truncate text-[11px] text-muted-foreground",
+				}), /* @__PURE__ */ jsx(TruncatedText, {
+					render: /* @__PURE__ */ jsx("div", {}),
+					className: "text-[11px] text-muted-foreground",
 					children: sub
 				})]
 			}),
-			/* @__PURE__ */ jsx(Button, {
-				variant: "ghost",
-				size: "icon-sm",
-				"aria-label": "Duplicate",
-				title: "Duplicate (Ctrl/⌘ D)",
-				onClick: () => dispatch({
-					type: "duplicate",
-					id
-				}),
-				className: "text-muted-foreground",
-				children: /* @__PURE__ */ jsx(Copy, {})
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Duplicate (Ctrl/⌘ D)",
+				children: /* @__PURE__ */ jsx(Button, {
+					variant: "ghost",
+					size: "icon-sm",
+					"aria-label": "Duplicate",
+					onClick: () => dispatch({
+						type: "duplicate",
+						id
+					}),
+					className: "text-muted-foreground",
+					children: /* @__PURE__ */ jsx(Copy, {})
+				})
 			}),
-			/* @__PURE__ */ jsx(Button, {
-				variant: "ghost",
-				size: "icon-sm",
-				"aria-label": "Delete",
-				title: "Delete (Del)",
-				onClick: () => dispatch({
-					type: "remove",
-					id
-				}),
-				className: "text-muted-foreground hover:bg-destructive/10 hover:text-destructive",
-				children: /* @__PURE__ */ jsx(Trash2, {})
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Delete (Del)",
+				children: /* @__PURE__ */ jsx(Button, {
+					variant: "ghost",
+					size: "icon-sm",
+					"aria-label": "Delete",
+					onClick: () => dispatch({
+						type: "remove",
+						id
+					}),
+					className: "text-muted-foreground hover:bg-destructive/10 hover:text-destructive",
+					children: /* @__PURE__ */ jsx(Trash2, {})
+				})
 			}),
-			/* @__PURE__ */ jsx(Button, {
-				variant: "ghost",
-				size: "icon-sm",
-				"aria-label": "Close properties",
-				title: "Close (Esc)",
-				onClick: () => dispatch({
-					type: "select",
-					id: null
-				}),
-				className: "text-muted-foreground",
-				children: /* @__PURE__ */ jsx(X, {})
+			/* @__PURE__ */ jsx(IconName, {
+				label: "Close (Esc)",
+				children: /* @__PURE__ */ jsx(Button, {
+					variant: "ghost",
+					size: "icon-sm",
+					"aria-label": "Close properties",
+					onClick: () => dispatch({
+						type: "select",
+						id: null
+					}),
+					className: "text-muted-foreground",
+					children: /* @__PURE__ */ jsx(X, {})
+				})
 			})
 		]
 	});
@@ -522,15 +531,17 @@ function OptionsSection({ item }) {
 	});
 }
 function SmallIcon({ label, onClick, disabled, children }) {
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "ghost",
-		size: "icon-xs",
-		"aria-label": label,
-		title: label,
-		disabled,
-		onClick,
-		className: "text-muted-foreground",
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "ghost",
+			size: "icon-xs",
+			"aria-label": label,
+			disabled,
+			onClick,
+			className: "text-muted-foreground",
+			children
+		})
 	});
 }
 function DefaultSection({ item }) {

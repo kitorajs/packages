@@ -6,7 +6,9 @@
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./affix.css";
 @import "./button.css";
+@import "./defaults.css";
 @import "./dropdown-menu.css";
+@import "./icon-name.css";
 @import "./indicator.css";
 @import "./tooltip.css";
 @import "./utils.css";

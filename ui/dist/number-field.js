@@ -2,6 +2,7 @@
 import { cn } from "./utils.js";
 import { Button } from "./button.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { inputClassName } from "./input.js";
 import { NumberField as NumberField$1, numberFieldModelOptions } from "@kitora/primitives/react";
 import "react";
@@ -171,14 +172,20 @@ function NumberFieldControl(inProps) {
 					onBlur
 				}),
 				className: cn(classNames.input, inputClassName)
-			}), steppers ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(NumberFieldDecrement, {
-				"aria-label": labels.decrease,
-				className: classNames.decrement,
-				children: icons?.decrement
-			}), /* @__PURE__ */ jsx(NumberFieldIncrement, {
-				"aria-label": labels.increase,
-				className: classNames.increment,
-				children: icons?.increment
+			}), steppers ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(IconName, {
+				label: labels.decrease,
+				children: /* @__PURE__ */ jsx(NumberFieldDecrement, {
+					"aria-label": labels.decrease,
+					className: classNames.decrement,
+					children: icons?.decrement
+				})
+			}), /* @__PURE__ */ jsx(IconName, {
+				label: labels.increase,
+				children: /* @__PURE__ */ jsx(NumberFieldIncrement, {
+					"aria-label": labels.increase,
+					className: classNames.increment,
+					children: icons?.increment
+				})
 			})] }) : null]
 		})
 	});

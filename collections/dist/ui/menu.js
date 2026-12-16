@@ -8,6 +8,7 @@ import { CheckIcon, ChevronRightIcon } from "./parts.js";
 import { useMemo, useRef, useState } from "react";
 import { ContextMenu, Menu, Menubar } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/menu.tsx
 /** What a menu item does when activated: the menu model's item kinds. */
 const MENU_ITEM_TYPES = MENU_ITEM_KINDS;
@@ -66,12 +67,14 @@ function ItemContent({ item, indicator, branch }) {
 			className: cn("grid size-4 shrink-0 place-items-center [&_svg]:size-3.5", item.danger ? "" : mutedClass),
 			children: item.icon
 		}) : null,
-		/* @__PURE__ */ jsx("span", {
-			className: "min-w-0 flex-1 truncate",
+		/* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "flex-1",
 			children: item.label
 		}),
-		item.description ? /* @__PURE__ */ jsx("span", {
-			className: cn("truncate text-[12px]", mutedClass),
+		item.description ? /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: cn("text-[12px]", mutedClass),
 			children: item.description
 		}) : null,
 		item.hint ? /* @__PURE__ */ jsx("kbd", {

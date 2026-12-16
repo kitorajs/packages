@@ -8,6 +8,7 @@ import { createContext, useContext } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Crosshair, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/location-picker.tsx
 /** Zoom a picked point shows at when its place has no extent. */
 const PICKED_ZOOM = 15;
@@ -110,8 +111,8 @@ function PickerSummary({ formatPoint = formatLngLat, describe = describePickedLo
 		"aria-live": "polite",
 		"data-state": v ? "picked" : "empty",
 		children: v ? /* @__PURE__ */ jsxs(Fragment, { children: [
-			/* @__PURE__ */ jsx("span", {
-				className: cn("min-w-0 flex-1 truncate", classNames?.name),
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("flex-1", classNames?.name),
 				children: describe(v, ctx.reverse)
 			}),
 			/* @__PURE__ */ jsx("span", {

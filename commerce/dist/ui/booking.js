@@ -10,6 +10,7 @@ import { cn } from "@kitora/ui/utils";
 import { ArrowLeft, CalendarCheck, Clock, Globe, Video } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { SlotPicker } from "@kitora/pickers/ui";
 import { Textarea } from "@kitora/ui/textarea";
 //#region src/ui/booking.tsx
@@ -266,8 +267,9 @@ function Confirmation({ className, title = "You are scheduled" }) {
 						children: [/* @__PURE__ */ jsx(Video, {
 							className: "size-3.5 text-muted-foreground",
 							"aria-hidden": true
-						}), /* @__PURE__ */ jsx("dd", {
-							className: "truncate font-mono text-[11px]",
+						}), /* @__PURE__ */ jsx(TruncatedText, {
+							render: /* @__PURE__ */ jsx("dd", {}),
+							className: "font-mono text-[11px]",
 							children: b.booking.location
 						})]
 					}) : null

@@ -5,8 +5,10 @@ import { useBuilderStatus } from "../react/hooks.js";
 import { useShell } from "./slots.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { Button } from "@kitora/ui/button";
 import { AlertTriangle, Braces, Eye, Languages, PencilRuler, Redo2, Undo2 } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { useRoving } from "@kitora/keyboard/roving";
 //#region src/ui/toolbar.tsx
 const MODE_LABELS = {
@@ -78,32 +80,36 @@ const iconBtn = "text-muted-foreground";
 function BuilderUndoButton({ className, children }) {
 	const { dispatch } = useBuilder();
 	const { canUndo } = useBuilderStatus();
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "ghost",
-		size: "icon-sm",
-		"data-roving-item": "",
-		"aria-label": "Undo",
-		title: "Undo (⌘Z)",
-		disabled: !canUndo,
-		onClick: () => dispatch({ type: "undo" }),
-		className: cn(iconBtn, className),
-		children: children ?? /* @__PURE__ */ jsx(Undo2, {})
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Undo (⌘Z)",
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "ghost",
+			size: "icon-sm",
+			"data-roving-item": "",
+			"aria-label": "Undo",
+			disabled: !canUndo,
+			onClick: () => dispatch({ type: "undo" }),
+			className: cn(iconBtn, className),
+			children: children ?? /* @__PURE__ */ jsx(Undo2, {})
+		})
 	});
 }
 /** Redo (⌘/Ctrl ⇧ Z). */
 function BuilderRedoButton({ className, children }) {
 	const { dispatch } = useBuilder();
 	const { canRedo } = useBuilderStatus();
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "ghost",
-		size: "icon-sm",
-		"data-roving-item": "",
-		"aria-label": "Redo",
-		title: "Redo (⌘⇧Z)",
-		disabled: !canRedo,
-		onClick: () => dispatch({ type: "redo" }),
-		className: cn(iconBtn, className),
-		children: children ?? /* @__PURE__ */ jsx(Redo2, {})
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Redo (⌘⇧Z)",
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "ghost",
+			size: "icon-sm",
+			"data-roving-item": "",
+			"aria-label": "Redo",
+			disabled: !canRedo,
+			onClick: () => dispatch({ type: "redo" }),
+			className: cn(iconBtn, className),
+			children: children ?? /* @__PURE__ */ jsx(Redo2, {})
+		})
 	});
 }
 /** "3 fields". */
@@ -123,25 +129,28 @@ function BuilderProblemsButton({ className }) {
 	const { dispatch } = useBuilder();
 	const { problemCount } = useBuilderStatus();
 	if (problemCount === 0) return null;
-	return /* @__PURE__ */ jsxs(Button, {
-		variant: "ghost",
-		size: "xs",
-		"data-roving-item": "",
-		onClick: () => dispatch({
-			type: "select",
-			id: null
-		}),
-		title: "Show the problems",
-		className: cn("h-7 text-[12px] font-normal text-amber-700 hover:bg-amber-500/10 dark:text-amber-300", className),
-		children: [
-			/* @__PURE__ */ jsx(AlertTriangle, { "aria-hidden": true }),
-			/* @__PURE__ */ jsx("span", {
-				className: "tabular-nums",
-				children: problemCount
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Show the problems",
+		hint: true,
+		children: /* @__PURE__ */ jsxs(Button, {
+			variant: "ghost",
+			size: "xs",
+			"data-roving-item": "",
+			onClick: () => dispatch({
+				type: "select",
+				id: null
 			}),
-			" ",
-			problemCount === 1 ? "problem" : "problems"
-		]
+			className: cn("h-7 text-[12px] font-normal text-amber-700 hover:bg-amber-500/10 dark:text-amber-300", className),
+			children: [
+				/* @__PURE__ */ jsx(AlertTriangle, { "aria-hidden": true }),
+				/* @__PURE__ */ jsx("span", {
+					className: "tabular-nums",
+					children: problemCount
+				}),
+				" ",
+				problemCount === 1 ? "problem" : "problems"
+			]
+		})
 	});
 }
 /** Opens the JSON dialog: the root's (inside `FormBuilder.Root`) or `onClick`'s. Renders nothing when there is neither. */
@@ -174,8 +183,8 @@ function BuilderToolbar({ title, actions, onJson, className, classNames, childre
 		children: children ?? /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsxs("div", {
 				className: cn("mr-1 flex min-w-0 items-center gap-2", classNames?.title),
-				children: [title ? /* @__PURE__ */ jsx("span", {
-					className: "truncate text-[13px] font-medium",
+				children: [title ? /* @__PURE__ */ jsx(TruncatedText, {
+					className: "text-[13px] font-medium",
 					children: title
 				}) : null, /* @__PURE__ */ jsx(BuilderFieldCount, {})]
 			}),

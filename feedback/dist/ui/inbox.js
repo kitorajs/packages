@@ -10,9 +10,11 @@ import { EnsureOverlayUi, Popover } from "@kitora/overlay";
 import { Badge } from "@kitora/ui/badge";
 import { Button } from "@kitora/ui/button";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { CountBadge } from "@kitora/display";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger } from "@kitora/ui/tabs";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/inbox.tsx
 /**
 * The bell's red count; nothing at zero. Display's `CountBadge` (the one
@@ -215,8 +217,9 @@ function Item({ notification: n, now, formatTime: formatTimeProp, onOpen, classN
 				className: "min-w-0 flex-1 text-start outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: cn("flex items-baseline gap-2 leading-5", n.read ? "text-muted-foreground" : "font-medium text-foreground"),
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "min-w-0 flex-1 truncate",
+					children: [/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "flex-1",
 						children: n.title
 					}), /* @__PURE__ */ jsx("time", {
 						dateTime: new Date(n.createdAt).toISOString(),
@@ -238,24 +241,28 @@ function Item({ notification: n, now, formatTime: formatTimeProp, onOpen, classN
 					children: "Unread"
 				})] }) : null, /* @__PURE__ */ jsxs("div", {
 					className: "hidden gap-0.5 group-focus-within/row:flex group-hover/row:flex",
-					children: [/* @__PURE__ */ jsx(Button, {
-						type: "button",
-						size: "icon-xs",
-						variant: "ghost",
-						title: n.read ? "Mark unread" : "Mark read",
-						"aria-label": n.read ? `Mark "${n.title}" unread` : `Mark "${n.title}" read`,
-						onClick: () => store.markRead(n.id, !n.read),
-						className: "text-muted-foreground hover:bg-background",
-						children: /* @__PURE__ */ jsx(Check, { className: "size-3.5" })
-					}), /* @__PURE__ */ jsx(Button, {
-						type: "button",
-						size: "icon-xs",
-						variant: "ghost",
-						title: "Remove",
-						"aria-label": `Remove "${n.title}"`,
-						onClick: () => store.remove(n.id),
-						className: "text-muted-foreground hover:bg-background",
-						children: /* @__PURE__ */ jsx(X, { className: "size-3.5" })
+					children: [/* @__PURE__ */ jsx(IconName, {
+						label: n.read ? "Mark unread" : "Mark read",
+						children: /* @__PURE__ */ jsx(Button, {
+							type: "button",
+							size: "icon-xs",
+							variant: "ghost",
+							"aria-label": n.read ? `Mark "${n.title}" unread` : `Mark "${n.title}" read`,
+							onClick: () => store.markRead(n.id, !n.read),
+							className: "text-muted-foreground hover:bg-background",
+							children: /* @__PURE__ */ jsx(Check, { className: "size-3.5" })
+						})
+					}), /* @__PURE__ */ jsx(IconName, {
+						label: "Remove",
+						children: /* @__PURE__ */ jsx(Button, {
+							type: "button",
+							size: "icon-xs",
+							variant: "ghost",
+							"aria-label": `Remove "${n.title}"`,
+							onClick: () => store.remove(n.id),
+							className: "text-muted-foreground hover:bg-background",
+							children: /* @__PURE__ */ jsx(X, { className: "size-3.5" })
+						})
 					})]
 				})]
 			})

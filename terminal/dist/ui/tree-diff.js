@@ -1,9 +1,11 @@
 "use client";
+import { formatTreeDiffValue } from "../core/tree-diff.js";
 import { TreeDiffView, useTreeDiff, useTreeDiffContext } from "../react/tree-diff.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronDown, ChevronRight, ChevronUp, ChevronsDownUp, ChevronsUpDown, MoveRight } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/tree-diff.tsx
 /** Status colours shared by rows, badges and the legend. */
 const TREE_DIFF_TONE = {
@@ -77,8 +79,8 @@ function TreeDiffToolbar({ title, actions, className }) {
 	return /* @__PURE__ */ jsxs("div", {
 		className: cn("flex h-9 shrink-0 items-center gap-2 border-b bg-muted/30 px-2 text-[12px]", className),
 		children: [
-			title ? /* @__PURE__ */ jsx("span", {
-				className: "min-w-0 truncate font-mono font-medium",
+			title ? /* @__PURE__ */ jsx(TruncatedText, {
+				className: "font-mono font-medium",
 				children: title
 			}) : null,
 			/* @__PURE__ */ jsx(TreeDiffView.Counts, { children: (counts) => /* @__PURE__ */ jsx(TreeDiffCountBadges, { counts }) }),
@@ -137,6 +139,22 @@ function TreeDiffToolbar({ title, actions, className }) {
 		]
 	});
 }
+/** A value preview cut to its cell; the whole preview shows in the tooltip on pointer rest or row focus. */
+function CutValue({ row, side, format, className }) {
+	const value = (side ?? (row.node.status === "removed" ? "old" : "new")) === "old" ? row.node.oldValue : row.node.newValue;
+	const text = format ? format(value, row) : formatTreeDiffValue(value);
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		measure: "rest",
+		render: (p) => /* @__PURE__ */ jsx(TreeDiffView.Value, {
+			row,
+			side,
+			format,
+			...p
+		}),
+		className,
+		children: text
+	});
+}
 /** One styled row: indent, chevron, key, and the value (old → new for a change). */
 function TreeDiffRowView({ row, index, classNames: cls = {}, formatValue, rowHeight }) {
 	const { status, kind, children } = row.node;
@@ -170,26 +188,26 @@ function TreeDiffRowView({ row, index, classNames: cls = {}, formatValue, rowHei
 				})]
 			}),
 			showBoth ? /* @__PURE__ */ jsxs(Fragment, { children: [
-				/* @__PURE__ */ jsx(TreeDiffView.Value, {
+				/* @__PURE__ */ jsx(CutValue, {
 					row,
 					side: "old",
 					format: formatValue,
-					className: cn("min-w-0 truncate rounded-[2px] bg-rose-500/15 px-0.5 text-rose-800 line-through decoration-rose-500/50 dark:text-rose-300", cls.value)
+					className: cn("rounded-[2px] bg-rose-500/15 px-0.5 text-rose-800 line-through decoration-rose-500/50 dark:text-rose-300", cls.value)
 				}),
 				/* @__PURE__ */ jsx(MoveRight, {
 					"aria-label": "becomes",
 					className: "size-3 shrink-0 text-muted-foreground"
 				}),
-				/* @__PURE__ */ jsx(TreeDiffView.Value, {
+				/* @__PURE__ */ jsx(CutValue, {
 					row,
 					side: "new",
 					format: formatValue,
-					className: cn("min-w-0 truncate rounded-[2px] bg-emerald-500/15 px-0.5 text-emerald-800 dark:text-emerald-300", cls.value)
+					className: cn("rounded-[2px] bg-emerald-500/15 px-0.5 text-emerald-800 dark:text-emerald-300", cls.value)
 				})
-			] }) : /* @__PURE__ */ jsx(TreeDiffView.Value, {
+			] }) : /* @__PURE__ */ jsx(CutValue, {
 				row,
 				format: formatValue,
-				className: cn("min-w-0 truncate", kind === "value" ? "text-foreground" : "text-muted-foreground", status === "removed" && "line-through decoration-rose-500/50", cls.value)
+				className: cn(kind === "value" ? "text-foreground" : "text-muted-foreground", status === "removed" && "line-through decoration-rose-500/50", cls.value)
 			}),
 			row.node.moved || status === "moved" ? /* @__PURE__ */ jsxs("span", {
 				className: "ml-1 shrink-0 rounded bg-sky-500/15 px-1 text-[10px] text-sky-700 dark:text-sky-300",

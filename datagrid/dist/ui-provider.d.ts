@@ -1,4 +1,7 @@
+import { DataGridColumnMeaning } from "./ui/column-help.js";
 import { CellSelection, DataGridDensity, FilterCondition, PaginationState, SortRule } from "./types.js";
+import { RowMenuClassNames } from "./actions/row-action-content.js";
+import { DataGridMessages } from "./messages.js";
 import { CellRange } from "@kitora/spreadsheet/core";
 import * as React from "react";
 //#region src/ui-provider.d.ts
@@ -95,6 +98,17 @@ export interface DataGridUIContextValue {
   cellAxes: DataGridCellAxes | null;
   /** Called by the grid with its visible data rows and columns; hosts do not need it. */
   setCellAxes: (axes: DataGridCellAxes | null) => void;
+  /** The row menu classes every grid inside starts from (`rowMenuClassNames`); a grid's own prop wins part by part. */
+  rowMenuClassNames: RowMenuClassNames | undefined;
+  /**
+   * The provider's `editHint` as given: undefined when it leaves it unset (a grid's `editHint` prop wins; see
+   * `useDataGridEditHintSetting`).
+   */
+  editHint: DataGridEditHintSetting | undefined;
+  /** The provider's `columnMeaning` as given, undefined when unset (a grid's and a column's own setting win). */
+  columnMeaning: DataGridColumnMeaning | undefined;
+  /** The grid's words, the defaults with the provider's `messages` over them (a grid's `messages` prop wins). */
+  messages: DataGridMessages;
 }
 export interface DataGridUIProviderProps {
   /**
@@ -146,11 +160,47 @@ export interface DataGridUIProviderProps {
   defaultCellSelection?: CellSelection | null;
   /** Every change of the cell range, by pointer, keys or a clear, controlled or not. */
   onCellSelectionChange?: (next: CellSelection | null) => void;
+  /**
+   * Classes for the row menus ("…") and row context menus of every grid inside: `content` (a `max-w-*` changes the
+   * width limit, 24rem within the screen by default), `item`, `icon`, `label`, `description`. A grid's own
+   * `rowMenuClassNames` wins part by part.
+   */
+  rowMenuClassNames?: RowMenuClassNames;
+  /**
+   * Editable cells say how to edit them: Kitora's tooltip (one per grid) on pointer rest and keyboard focus, and the
+   * cell's accessible description. `"description"` keeps only the accessible description (no tooltip); `false` turns
+   * both off for every grid inside; a grid's `editHint` prop wins.
+   * @default true, or "description" when the app turned tooltips off (`UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  editHint?: DataGridEditHintSetting;
+  /**
+   * The form a column's meaning (`meta.description`) takes in every grid inside: `"tooltip"` (Kitora's tooltip on the
+   * header's label), `"help"` (the body of a help popover beside the label, under the header as its title; no tooltip)
+   * or `"both"`. A grid's `columnMeaning` and a column's `meta.meaning` win.
+   * @default "tooltip", or "help" when the app turned tooltips off (`UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  columnMeaning?: DataGridColumnMeaning;
+  /** The grid's own words for every grid inside (`editHint`, ...); a grid's `messages` prop wins key by key. */
+  messages?: Partial<DataGridMessages>;
   /** The data provider, grid and toolbar parts that share this UI state. */
   children: React.ReactNode;
 }
 /** Holds a grid's UI state (search, filters, sort, paging, density, layout, columns, selection) for every part below it. Wrap `DataGridProvider` in it. */
-export declare function DataGridUIProvider({ defaultPageSize, defaultSort, defaultFilters, defaultDensity, defaultLayoutId, defaultHiddenColumns, defaultColumnOrder, defaultGroupByColumnId, cellSelection: cellSelectionProp, defaultCellSelection, onCellSelectionChange, children }: DataGridUIProviderProps): import("react/jsx-runtime").JSX.Element;
+export declare function DataGridUIProvider({ defaultPageSize, defaultSort, defaultFilters, defaultDensity, defaultLayoutId, defaultHiddenColumns, defaultColumnOrder, defaultGroupByColumnId, cellSelection: cellSelectionProp, defaultCellSelection, onCellSelectionChange, rowMenuClassNames, editHint, columnMeaning, messages: messagesProp, children }: DataGridUIProviderProps): import("react/jsx-runtime").JSX.Element;
+/**
+ * The nearest `DataGridUIProvider`'s `rowMenuClassNames`, or undefined outside one: the row menus read it themselves, so
+ * every row menu inside the provider gets it (a grid's rows, kanban cards, a `RowActionsMenu` of your own).
+ */
+export declare function useProviderRowMenuClassNames(): RowMenuClassNames | undefined;
+/** The nearest `DataGridUIProvider`'s `columnMeaning`, or undefined when it leaves it unset or outside one. */
+export declare function useProviderColumnMeaning(): DataGridColumnMeaning | undefined;
+/** The nearest `DataGridUIProvider`'s `editHint` as given, or undefined when it leaves it unset or outside one. */
+export declare function useProviderEditHint(): DataGridEditHintSetting | undefined;
+/**
+ * Whether editable cells say how to edit them: `true` (Kitora's tooltip and the cell's accessible description),
+ * `"description"` (the accessible description only, no tooltip) or `false` (neither).
+ */
+export type DataGridEditHintSetting = boolean | 'description';
 /** Reads the nearest `DataGridUIProvider`'s UI state and setters; throws outside one. */
 export declare function useDataGridUI(): DataGridUIContextValue;
 //#endregion

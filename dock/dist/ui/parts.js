@@ -6,6 +6,7 @@ import { WindowsStyles, neutralChrome } from "@kitora/windows";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@kitora/ui/context-menu";
 import { IconName } from "@kitora/ui/icon-name";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/parts.tsx
 /** Puts the dock stylesheet into the document once; React dedupes it by `href`, on the server too. */
 function DockStyles() {
@@ -240,8 +241,9 @@ function PanelError({ panel, error, retry }) {
 				className: "text-[13px] font-medium text-foreground/80",
 				children: [panel.title, " stopped working"]
 			}),
-			/* @__PURE__ */ jsx("p", {
-				className: "max-w-80 truncate font-mono text-[11px]",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				render: /* @__PURE__ */ jsx("p", {}),
+				className: "max-w-80 font-mono text-[11px]",
 				children: error instanceof Error ? error.message : String(error)
 			}),
 			/* @__PURE__ */ jsx("button", {

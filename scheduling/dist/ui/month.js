@@ -11,6 +11,7 @@ import { useDefaultTimeZone } from "@kitora/primitives/react";
 import { directionOf } from "@kitora/keyboard/roving";
 import { Repeat } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 //#region src/ui/month.tsx
 /**
@@ -211,15 +212,15 @@ function MonthBar({ bar, props, selected, dragging, editable, onPointerDown, onC
 			minutes: 15,
 			vertical: false
 		}, props) && e.preventDefault(),
-		className: cn("absolute flex items-center gap-1 truncate rounded px-1.5 text-start text-[12px] leading-none", FOCUS_RING, solid ? cn(c.solid, "font-medium") : "hover:bg-muted", bar.continuesBefore && "rounded-s-none", bar.continuesAfter && "rounded-e-none", selected && "ring-2 ring-foreground/70", dragging && "z-10 shadow-lg opacity-90", editable && "cursor-grab", props.classNames?.event, selected && props.classNames?.selected),
+		className: cn("absolute flex items-center gap-1 overflow-hidden rounded px-1.5 text-start text-[12px] leading-none whitespace-nowrap", FOCUS_RING, solid ? cn(c.solid, "font-medium") : "hover:bg-muted", bar.continuesBefore && "rounded-s-none", bar.continuesAfter && "rounded-e-none", selected && "ring-2 ring-foreground/70", dragging && "z-10 shadow-lg opacity-90", editable && "cursor-grab", props.classNames?.event, selected && props.classNames?.selected),
 		style: {
 			insetInlineStart: `calc(${bar.startIndex / 7 * 100}% + 3px)`,
 			width: `calc(${(bar.endIndex - bar.startIndex + 1) / 7 * 100}% - 6px)`,
 			top: HEADER_PX + bar.lane * LANE_PX,
 			height: 24
 		},
-		children: renderEvent ? renderEvent(o) : solid ? /* @__PURE__ */ jsx("span", {
-			className: "truncate",
+		children: renderEvent ? renderEvent(o) : solid ? /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
 			children: o.event.title
 		}) : /* @__PURE__ */ jsxs(Fragment, { children: [
 			/* @__PURE__ */ jsx("span", {
@@ -230,8 +231,9 @@ function MonthBar({ bar, props, selected, dragging, editable, onPointerDown, onC
 				className: "shrink-0 text-muted-foreground tabular-nums",
 				children: fmt.time(o.start)
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: "truncate font-medium",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: "font-medium",
 				children: o.event.title
 			}),
 			o.recurring ? /* @__PURE__ */ jsx(Repeat, {

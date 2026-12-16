@@ -9,6 +9,7 @@
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/card.css";
 @import "@kitora/ui/tailwind/checkbox.css";
+@import "@kitora/ui/tailwind/defaults.css";
 @import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/input-group.css";
 @import "@kitora/ui/tailwind/input.css";
@@ -22,5 +23,6 @@
 @import "@kitora/ui/tailwind/textarea.css";
 @import "@kitora/ui/tailwind/toggle-group.css";
 @import "@kitora/ui/tailwind/tooltip.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

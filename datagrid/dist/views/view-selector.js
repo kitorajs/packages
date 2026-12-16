@@ -11,6 +11,7 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Bookmark, BookmarkCheck, Check, ChevronDown, Pin, PinOff, Plus, Star, StarOff, Trash2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/views/view-selector.tsx
 const ALL_LABEL = "All";
 /**
@@ -103,8 +104,8 @@ function DataGridViewSelector({ scope, storage, builtinViews, applyDefaultOnMoun
 			className: "h-7 gap-1.5 px-2 text-xs",
 			children: [
 				/* @__PURE__ */ jsx(Bookmark, { className: "size-3" }),
-				/* @__PURE__ */ jsx("span", {
-					className: "max-w-[10rem] truncate",
+				/* @__PURE__ */ jsx(TruncatedText, {
+					className: "max-w-[10rem]",
 					children: activeView?.name ?? ALL_LABEL
 				}),
 				modified && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(DataGridHint, {
@@ -170,8 +171,8 @@ function ViewRow({ view, active, onSelect, onSetDefault, onSetFavorite, onDelete
 		children: [
 			/* @__PURE__ */ jsx(Check, { className: cn("size-2.5 shrink-0", active ? "opacity-100" : "opacity-0") }),
 			view.isFavorite && /* @__PURE__ */ jsx(Star, { className: "size-2.5 shrink-0 fill-amber-500 text-amber-500" }),
-			/* @__PURE__ */ jsx("span", {
-				className: "flex-1 truncate",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: "flex-1",
 				children: view.name
 			}),
 			view.isDefault && /* @__PURE__ */ jsx("span", {

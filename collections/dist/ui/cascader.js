@@ -10,6 +10,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import { DirectionProvider, HiddenInputs, Menu, RequiredProxy, useDirection, useFieldControl } from "@kitora/primitives/react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { directionOf } from "@kitora/keyboard/roving";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/cascader.tsx
 const DEFAULT_COLUMN_HEIGHT = 224;
 /** The popup's gap from the field, in px. */
@@ -60,8 +61,9 @@ function RowContent({ item, end }) {
 			className: "grid size-4 shrink-0 place-items-center text-muted-foreground [&_svg]:size-3.5",
 			children: item.icon
 		}) : null,
-		/* @__PURE__ */ jsx("span", {
-			className: "min-w-0 flex-1 truncate",
+		/* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "flex-1",
 			children: item.label
 		}),
 		end
@@ -218,9 +220,9 @@ function Cascader({ items, value, defaultValue = [], onChange, changeOnSelect = 
 								className: "sr-only",
 								children: ariaLabel
 							}) : null,
-							/* @__PURE__ */ jsx("span", {
+							/* @__PURE__ */ jsx(TruncatedText, {
 								id: valueId,
-								className: cn("min-w-0 flex-1 truncate", picked.length > 0 && !disabled && "pe-[22px]"),
+								className: cn("flex-1", picked.length > 0 && !disabled && "pe-[22px]"),
 								children: text ?? /* @__PURE__ */ jsx("span", {
 									className: "text-[color:var(--row-muted,var(--muted-foreground))]",
 									children: placeholder

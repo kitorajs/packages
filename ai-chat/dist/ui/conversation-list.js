@@ -9,9 +9,9 @@ import { useCurrentTime, useDefaultTimeZone } from "@kitora/primitives/react";
 import { MessageSquare, Pencil, Pin, PinOff, Plus, Search, Trash2 } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { IconButton } from "@kitora/ui/icon-button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { useRoving } from "@kitora/keyboard/roving";
 import { Button } from "@kitora/ui/button";
-import { TruncatedText } from "@kitora/ui/truncate";
 /**
 * Selects the rename field's text once, when it mounts. A module-level function keeps one identity,
 * so React calls it only on mount and unmount; an inline `ref={(el) => el?.select()}` is a new

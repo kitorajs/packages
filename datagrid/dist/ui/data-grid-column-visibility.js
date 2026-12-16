@@ -1,6 +1,7 @@
 "use client";
 import { useDataGridUI } from "../ui-provider.js";
 import { hasDescription } from "./column-description.js";
+import { columnMeaningLine } from "./column-help.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Columns3, EyeOff } from "lucide-react";
 import { Button } from "@kitora/ui/button";
@@ -9,7 +10,8 @@ import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/data-grid-column-visibility.tsx
 /**
 * Column visibility menu — toggles which columns appear. Skips any column
-* marked `meta.hideable === false`. A column's `meta.description` shows as its second line (and its item's description).
+* marked `meta.hideable === false`. A column's meaning shows as its second line (and its item's description): its
+* `meta.description`, else the body of its `meta.help`.
 */
 function DataGridColumnVisibility({ columns }) {
 	const { hiddenColumns, toggleColumn, setHiddenColumns } = useDataGridUI();
@@ -40,6 +42,7 @@ function DataGridColumnVisibility({ columns }) {
 			/* @__PURE__ */ jsx(DropdownMenuGroup, { children: /* @__PURE__ */ jsx(DropdownMenuLabel, { children: "Toggle columns" }) }),
 			hideable.map((col) => {
 				const hidden = hiddenColumns.includes(col.id);
+				const meaning = columnMeaningLine(col.meta?.description, col.meta?.help);
 				return /* @__PURE__ */ jsxs(DropdownMenuItem, {
 					onClick: (e) => {
 						e.preventDefault();
@@ -50,9 +53,9 @@ function DataGridColumnVisibility({ columns }) {
 						children: [/* @__PURE__ */ jsx(TruncatedText, {
 							className: "block",
 							children: col.meta?.label ?? (typeof col.header === "string" ? col.header : col.id)
-						}), hasDescription(col.meta?.description) ? /* @__PURE__ */ jsx(DropdownMenuItemDescription, {
+						}), hasDescription(meaning) ? /* @__PURE__ */ jsx(DropdownMenuItemDescription, {
 							"data-slot": "column-visibility-description",
-							children: col.meta?.description
+							children: meaning
 						}) : null]
 					}), hidden ? /* @__PURE__ */ jsx(EyeOff, { className: "ms-2 size-3 text-muted-foreground" }) : null]
 				}, col.id);

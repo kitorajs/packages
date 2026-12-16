@@ -10,6 +10,7 @@ import { ColorSwatches, DEFAULT_COLOR_SWATCHES } from "./color-swatches.js";
 import { createContext, useContext, useId, useRef } from "react";
 import { HiddenInputs, RequiredProxy, useFieldControl } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { PipetteIcon } from "lucide-react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
@@ -23,19 +24,21 @@ function EyeDropperButton({ onPick, sampler, disabled, className, children }) {
 		const hex = await sample();
 		if (hex) onPick(hex);
 	};
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		size: "icon-sm",
-		variant: "ghost",
-		"aria-label": label,
-		title: label,
-		disabled,
-		onClick: () => void pick(),
-		className,
-		"data-slot": "color-sampler",
-		children: children ?? /* @__PURE__ */ jsx(PipetteIcon, {
-			size: 16,
-			strokeWidth: 1.5
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			type: "button",
+			size: "icon-sm",
+			variant: "ghost",
+			"aria-label": label,
+			disabled,
+			onClick: () => void pick(),
+			className,
+			"data-slot": "color-sampler",
+			children: children ?? /* @__PURE__ */ jsx(PipetteIcon, {
+				size: 16,
+				strokeWidth: 1.5
+			})
 		})
 	});
 }

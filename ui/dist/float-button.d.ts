@@ -8,11 +8,11 @@ export type FloatButtonSize = "xs" | "sm" | "default" | "lg";
 export type FloatButtonProps = Omit<React.ComponentProps<typeof Button>, "size" | "variant" | "children" | "aria-label" | "asChild"> & Pick<React.ComponentProps<typeof Affix>, "position" | "offset" | "zIndex" | "withinPortal"> & {
   /** The icon. */
   readonly icon?: React.ReactNode;
-  /** The accessible name, and the tooltip unless `tooltip={false}`. Required: an icon has no text. */
+  /** The accessible name, and the tooltip unless `tooltip={false}` (shown the app's way, `UIDefaultsProvider iconButton.name`). Required: an icon has no text. */
   readonly label: string;
   /** Text beside the icon: an extended floating button, named by this text. */
   readonly description?: React.ReactNode;
-  /** A styled tooltip showing `label` (`true`, the default without `description`), a node to show instead, or `false` for none. */
+  /** A styled tooltip showing `label` (`true`, the default without `description` when the app keeps Kitora's tooltip), a node to show instead, or `false` for none. An app on `iconButton.name: "label"` shows none. */
   readonly tooltip?: React.ReactNode;
   /** The tooltip's side. @default toward the page: `inline-start` in an end corner, `inline-end` in a start corner (mirrored in right-to-left text) */
   readonly tooltipSide?: "top" | "bottom" | "inline-start" | "inline-end";

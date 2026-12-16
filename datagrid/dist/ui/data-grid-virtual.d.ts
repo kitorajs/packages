@@ -1,7 +1,10 @@
+import { DataGridColumnMeaning } from "./column-help.js";
 import { DataGridColumn, DataGridColumnGroup } from "../types.js";
 import { DataGridPasteResult } from "./cell-clipboard.js";
 import { ActionItem } from "../actions/types.js";
 import { RowMenuClassNames } from "../actions/row-action-content.js";
+import { DataGridMessages } from "../messages.js";
+import { DataGridEditHintSetting } from "../ui-provider.js";
 import { ClipboardCodec } from "@kitora/spreadsheet/core";
 import * as React from "react";
 //#region src/ui/data-grid-virtual.d.ts
@@ -41,9 +44,26 @@ export interface DataGridVirtualProps<TRow> {
   contextMenuActions?: (row: TRow) => ActionItem[];
   /**
    * Classes for the parts of every row's menu ("…") and context menu: `content` (a `max-w-*` changes the width limit,
-   * 20rem by default), `item`, `icon`, `label`, `description`.
+   * 24rem within the screen by default), `item`, `icon`, `label`, `description`. Wins part by part over
+   * `DataGridUIProvider rowMenuClassNames`.
    */
   rowMenuClassNames?: RowMenuClassNames;
+  /**
+   * With `cellSelection` (the virtual grid edits cells only then): editable cells say how to edit them
+   * (`messages.editHint`), one Kitora tooltip for the grid on pointer rest and keyboard focus, and the cell's
+   * accessible description. `"description"` keeps only the description (no tooltip); `false` turns both off.
+   * @default the `DataGridUIProvider`'s `editHint`, else true ("description" when the app turned tooltips off with `UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  editHint?: DataGridEditHintSetting;
+  /**
+   * The form a column's meaning (`meta.description`, a group's `description`) takes in this grid's headers: `"tooltip"`
+   * (on the label), `"help"` (the body of a "?" help popover beside the label; no tooltip) or `"both"`. A column's
+   * `meta.meaning` wins.
+   * @default the `DataGridUIProvider`'s `columnMeaning`, else "tooltip" ("help" when the app turned tooltips off with `UIDefaultsProvider iconButton={{ name: "label" }}`)
+   */
+  columnMeaning?: DataGridColumnMeaning;
+  /** The grid's own words (`editHint`, `columnHelp`, ...), key by key over `DataGridUIProvider messages`. */
+  messages?: Partial<DataGridMessages>;
   /**
    * Use adapter-derived defaults for right menu + context menu.
    * @default true
@@ -103,5 +123,5 @@ export interface DataGridVirtualProps<TRow> {
   columnGroups?: readonly DataGridColumnGroup[];
 }
 /** A virtualized table that renders only the rows in view, for long lists and grouped lists in one scroll; fixed row height. */
-export declare function DataGridVirtual<TRow>({ columns, height, rowHeight, groupHeaderHeight, groupBy, groupLabel, selectable, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, rowMenuClassNames, useAdapterDefaults, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle, className, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridVirtualProps<TRow>): import("react/jsx-runtime").JSX.Element;
+export declare function DataGridVirtual<TRow>({ columns, height, rowHeight, groupHeaderHeight, groupBy, groupLabel, selectable, onRowClick, leftActions, rightActions, rightMenuActions, contextMenuActions, rowMenuClassNames: rowMenuClassNamesProp, editHint: editHintProp, columnMeaning: columnMeaningProp, messages: messagesProp, useAdapterDefaults, onEditRow, rowLabel, rowAccent, enableRowReorder, dragHandle, className, cellSelection, copyHeaders, clipboardCodec, onPaste, columnGroups }: DataGridVirtualProps<TRow>): import("react/jsx-runtime").JSX.Element;
 //#endregion

@@ -3,8 +3,8 @@ import { groupConsecutive } from "../core/groups.js";
 import { useDisplayAdapters } from "../react/adapters.js";
 import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { cn } from "@kitora/ui/utils";
 //#region src/ui/timeline.tsx
 /** The timeline dot tones, matching the badge tones. */
 const TIMELINE_TONES = [

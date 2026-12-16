@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal,
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { Confirm, EnsureOverlayUi } from "@kitora/overlay";
 import { Badge } from "@kitora/ui/badge";
@@ -361,13 +362,18 @@ function MembersTable({ roles, members: controlled, onMembersChange, adapter, ow
 										children: [/* @__PURE__ */ jsx(MemberAvatar, { member: m }), /* @__PURE__ */ jsxs("div", {
 											className: "min-w-0",
 											children: [/* @__PURE__ */ jsxs("div", {
-												className: "flex items-center gap-1.5 truncate font-medium",
-												children: [m.name, m.you ? /* @__PURE__ */ jsx("span", {
-													className: "rounded bg-primary/10 px-1 text-[10.5px] font-semibold text-primary",
+												className: "flex min-w-0 items-center gap-1.5 font-medium",
+												children: [/* @__PURE__ */ jsx(TruncatedText, {
+													measure: "rest",
+													children: m.name
+												}), m.you ? /* @__PURE__ */ jsx("span", {
+													className: "shrink-0 rounded bg-primary/10 px-1 text-[10.5px] font-semibold text-primary",
 													children: "You"
 												}) : null]
-											}), /* @__PURE__ */ jsx("div", {
-												className: "truncate text-[12px] text-muted-foreground",
+											}), /* @__PURE__ */ jsx(TruncatedText, {
+												measure: "rest",
+												render: /* @__PURE__ */ jsx("div", {}),
+												className: "text-[12px] text-muted-foreground",
 												children: m.email
 											})]
 										})]

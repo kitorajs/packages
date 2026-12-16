@@ -9,6 +9,7 @@
 @import "@kitora/overlay/tailwind.css";
 @import "@kitora/ui/tailwind/button.css";
 @import "@kitora/ui/tailwind/dropdown-menu.css";
+@import "@kitora/ui/tailwind/icon-name.css";
 @import "@kitora/ui/tailwind/pagination.css";
 @import "@kitora/ui/tailwind/select.css";
 @import "@kitora/ui/tailwind/slider.css";

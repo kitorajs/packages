@@ -8,6 +8,8 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { AlertCircle, Check, CircleSlash, Clock, Loader2, RotateCw, Trash2, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/upload-queue.tsx
 /**
 * Thin progress bar; `tone` colours it by status. It draws on the design language's `progress` slot, as ui's `Progress`
@@ -92,8 +94,9 @@ function UploadQueueRow({ item, onCancel, onRetry, onRemove, className }) {
 					/* @__PURE__ */ jsxs("div", {
 						className: "flex items-center gap-1.5 text-[13px]",
 						children: [
-							/* @__PURE__ */ jsx("span", {
-								className: "truncate font-medium",
+							/* @__PURE__ */ jsx(TruncatedText, {
+								measure: "rest",
+								className: "font-medium",
 								children: item.name
 							}),
 							/* @__PURE__ */ jsx(StatusIcon, { status: item.status }),
@@ -103,8 +106,10 @@ function UploadQueueRow({ item, onCancel, onRetry, onRemove, className }) {
 							})
 						]
 					}),
-					/* @__PURE__ */ jsx("div", {
-						className: cn("truncate text-[12px] tabular-nums", item.status === "error" ? "text-destructive" : "text-muted-foreground"),
+					/* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						render: /* @__PURE__ */ jsx("div", {}),
+						className: cn("text-[12px] tabular-nums", item.status === "error" ? "text-destructive" : "text-muted-foreground"),
 						children: /* @__PURE__ */ jsx("bdi", { children: detail(item, format) })
 					}),
 					item.status === "uploading" || item.status === "queued" && item.loaded > 0 || item.status === "error" ? /* @__PURE__ */ jsx(ProgressBar, {
@@ -118,33 +123,39 @@ function UploadQueueRow({ item, onCancel, onRetry, onRemove, className }) {
 			/* @__PURE__ */ jsxs("div", {
 				className: "flex shrink-0 items-center gap-0.5",
 				children: [
-					(item.status === "error" || item.status === "canceled") && onRetry ? /* @__PURE__ */ jsx(Button, {
-						type: "button",
-						size: "icon-xs",
-						variant: "ghost",
-						"aria-label": `Retry ${item.name}`,
-						title: "Retry",
-						onClick: () => onRetry(item.id),
-						children: /* @__PURE__ */ jsx(RotateCw, {})
+					(item.status === "error" || item.status === "canceled") && onRetry ? /* @__PURE__ */ jsx(IconName, {
+						label: "Retry",
+						children: /* @__PURE__ */ jsx(Button, {
+							type: "button",
+							size: "icon-xs",
+							variant: "ghost",
+							"aria-label": `Retry ${item.name}`,
+							onClick: () => onRetry(item.id),
+							children: /* @__PURE__ */ jsx(RotateCw, {})
+						})
 					}) : null,
-					active && onCancel ? /* @__PURE__ */ jsx(Button, {
-						type: "button",
-						size: "icon-xs",
-						variant: "ghost",
-						"aria-label": `Cancel ${item.name}`,
-						title: "Cancel",
-						onClick: () => onCancel(item.id),
-						children: /* @__PURE__ */ jsx(X, {})
+					active && onCancel ? /* @__PURE__ */ jsx(IconName, {
+						label: "Cancel",
+						children: /* @__PURE__ */ jsx(Button, {
+							type: "button",
+							size: "icon-xs",
+							variant: "ghost",
+							"aria-label": `Cancel ${item.name}`,
+							onClick: () => onCancel(item.id),
+							children: /* @__PURE__ */ jsx(X, {})
+						})
 					}) : null,
-					!active && onRemove ? /* @__PURE__ */ jsx(Button, {
-						type: "button",
-						size: "icon-xs",
-						variant: "ghost",
-						"aria-label": `Remove ${item.name}`,
-						title: "Remove",
-						className: "opacity-60 group-hover:opacity-100",
-						onClick: () => onRemove(item.id),
-						children: /* @__PURE__ */ jsx(Trash2, {})
+					!active && onRemove ? /* @__PURE__ */ jsx(IconName, {
+						label: "Remove",
+						children: /* @__PURE__ */ jsx(Button, {
+							type: "button",
+							size: "icon-xs",
+							variant: "ghost",
+							"aria-label": `Remove ${item.name}`,
+							className: "opacity-60 group-hover:opacity-100",
+							onClick: () => onRemove(item.id),
+							children: /* @__PURE__ */ jsx(Trash2, {})
+						})
 					}) : null
 				]
 			})
@@ -200,8 +211,8 @@ function UploadQueueTitle({ className, children }) {
 function UploadQueueSummary({ className, format }) {
 	const { queue } = useUploadQueueContext();
 	const formatters = useUploadFormatters();
-	return /* @__PURE__ */ jsx("span", {
-		className: cn("truncate text-[12px] text-muted-foreground tabular-nums", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		className: cn("text-[12px] text-muted-foreground tabular-nums", className),
 		"aria-live": "polite",
 		children: format ? format(queue.summary) : queueHeadline(queue.summary, formatters)
 	});

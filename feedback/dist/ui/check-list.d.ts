@@ -4,7 +4,10 @@ import { ComponentProps, ReactNode } from "react";
 import { BadgeTone } from "@kitora/display";
 //#region src/ui/check-list.d.ts
 /** The tone of each status in the kit's tone vocabulary (`BADGE_TONES`). */
-export declare const CHECK_STATUS_TONE: Readonly<Record<CheckStatus, BadgeTone>>;
+export declare const CHECK_STATUS_TONE: Readonly<Record<CheckStatus, BadgeTone>> & {
+  /** @deprecated Read `elsewhere`. */
+  readonly delegated: BadgeTone;
+};
 /** How one status looks and reads: a built-in's override, or an app's own status. */
 export interface CheckStatusDefinition {
   /** The spoken (visually hidden) name read before the title ("Waived"). @default the status name */

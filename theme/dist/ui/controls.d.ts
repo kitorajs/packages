@@ -34,7 +34,11 @@ export interface SegmentedControlProps<T extends string> {
   };
   /** The segment height and text size. @default "sm" */
   readonly size?: "xs" | "sm";
-  /** Show each option's `title` with Kitora's `Tooltip` (hover and keyboard focus) instead of the browser's `title`. @default false */
+  /**
+   * Always show each option's `title` in Kitora's `Tooltip` (hover and keyboard focus). Off, a title shows the app's way
+   * (`UIDefaultsProvider iconButton.name`), and not at all on an option whose text is its title. An app on `"label"`
+   * shows none either way. @default false
+   */
   readonly tooltip?: boolean;
   /** The side a tooltip opens on. @default "top" */
   readonly tooltipSide?: TooltipSide;
@@ -58,7 +62,7 @@ export interface ModeToggleProps {
   readonly display?: ModeToggleDisplay;
   /** What each segment shows (text or an icon); each keeps its English name as its accessible name. @default the words, or the icons with `display="icons"` */
   readonly labels?: Readonly<Record<ThemeMode, ReactNode>>;
-  /** Name each segment with Kitora's `Tooltip` (hover and keyboard focus) instead of the browser's `title`. @default true when any label is not plain text (the icon form included), else false */
+  /** Name each segment with Kitora's `Tooltip` (hover and keyboard focus) whatever the app's `iconButton.name`, except `"label"`; off, the app's way. @default true when any label is not plain text (the icon form included), else false */
   readonly tooltip?: boolean;
   /** The side a tooltip opens on. @default "top" */
   readonly tooltipSide?: TooltipSide;

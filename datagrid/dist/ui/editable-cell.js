@@ -1,6 +1,8 @@
 "use client";
 import { historyLabel } from "../state/edit-history.js";
 import { useDataGrid } from "../provider.js";
+import { joinIds } from "./column-description.js";
+import { useEditHintId } from "./edit-hint.js";
 import * as React from "react";
 import { Input } from "@kitora/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kitora/ui/select";
@@ -17,6 +19,16 @@ function readOwnField(row, key) {
 	const value = Reflect.get(row, key);
 	if (typeof value === "string" || typeof value === "number") return value;
 	return value == null ? null : String(value);
+}
+/**
+* Whether a cell of `col` in `row` can be edited: the column has `meta.edit`, the adapter can `updateRow`, and
+* `meta.canRead` / `meta.canEdit` allow it for the row. What `EditableCell` draws an editor for, and what a grid with
+* `cellSelection` names the edit hint on.
+*/
+function canEditCell(row, col, canUpdate) {
+	if (!col.meta?.edit || !canUpdate) return false;
+	if (col.meta.canRead && !col.meta.canRead(row)) return false;
+	return col.meta.canEdit ? col.meta.canEdit(row) : true;
 }
 /**
 * `meta.align` as classes for the cell's own controls. The `<td>` already sets
@@ -51,9 +63,10 @@ const ALIGN_CLASSES = {
 * Wraps a cell in a click-to-edit control when `col.meta.edit` is set.
 * Enter commits via `mutators.updateRow`. Esc cancels. Blur commits.
 */
-function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditingChange, tabIndex }) {
+function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditingChange, tabIndex, "aria-describedby": describedBy }) {
 	const editConfig = col.meta?.edit;
 	const { mutators, history } = useDataGrid();
+	const hintId = useEditHintId();
 	const [ownEditing, setOwnEditing] = React.useState(false);
 	const [typed, setTyped] = React.useState(null);
 	const [saving, setSaving] = React.useState(false);
@@ -78,6 +91,12 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 		e.stopPropagation();
 		setTyped(null);
 		setEditing(true);
+	};
+	const onDisplayKey = (e) => {
+		if (tabIndex === -1 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		if (e.key !== "Enter" && e.key !== "F2") return;
+		e.preventDefault();
+		enter(e);
 	};
 	const commit = async (value = draft) => {
 		const original = read(row);
@@ -105,7 +124,9 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 		type: "button",
 		onDoubleClick: enter,
 		onClick: (e) => e.stopPropagation(),
+		onKeyDown: onDisplayKey,
 		tabIndex,
+		"aria-describedby": joinIds(describedBy, tabIndex === -1 ? void 0 : hintId ?? void 0),
 		"data-dg-edit-display": "",
 		className: cn("group/edit relative -mx-1 inline-flex w-full items-center rounded px-1 py-0.5 [text-transform:inherit]", align.box, align.text, "hover:ring-1 hover:ring-border-strong", saving && "opacity-60"),
 		children: col.cell(row, rowIndex)
@@ -169,4 +190,4 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 	});
 }
 //#endregion
-export { EditableCell, readOwnField };
+export { EditableCell, canEditCell, readOwnField };

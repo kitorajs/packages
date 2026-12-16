@@ -6,6 +6,8 @@ import { useControllable, useOptionalTheme } from "../react/index.js";
 import { useCallback, useEffect, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useUIDefaults } from "@kitora/ui/defaults";
+import { isLabelOnly } from "@kitora/ui/icon-name";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@kitora/ui/input-group";
 import { SegmentedControl, SegmentedControlItem } from "@kitora/ui/segmented-control";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
@@ -31,16 +33,18 @@ function SegmentedControl$1({ value: valueProp, defaultValue, onChange: onChange
 	}, [onChangeProp]);
 	const [own, onChange] = useControllable(valueProp, defaultValue ?? first, report);
 	const value = own ?? first;
+	const quiet = isLabelOnly(useUIDefaults("iconButton").name);
+	const styled = tooltip && !quiet;
 	return /* @__PURE__ */ jsx(SegmentedControl, {
 		"aria-label": label,
 		"data-value": value,
 		value,
 		onValueChange: onChange,
-		options: tooltip ? void 0 : options,
+		options: styled ? void 0 : options,
 		size,
 		className: cn(ROOT_CLASSES, classNames?.root, className),
 		classNames: { item: cn(ITEM_CLASSES, classNames?.item) },
-		children: tooltip ? options.map((o) => o.title === void 0 ? /* @__PURE__ */ jsx(SegmentedControlItem, {
+		children: styled ? options.map((o) => o.title === void 0 ? /* @__PURE__ */ jsx(SegmentedControlItem, {
 			value: o.value,
 			children: o.label
 		}, o.value) : /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, { render: /* @__PURE__ */ jsx(SegmentedControlItem, {

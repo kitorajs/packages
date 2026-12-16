@@ -16,6 +16,7 @@ import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
 import { Button } from "@kitora/ui/button";
 import { AlertTriangle, Copy, Eye, Lock, MousePointerClick, Trash2 } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/canvas.tsx
 const CanvasClassContext = /* @__PURE__ */ createContext({});
 /** The canvas; the form as cards. */
@@ -123,8 +124,9 @@ function CardShell({ item, title, label, meta, children, tone = "field" }) {
 							id: item.id
 						});
 					},
-					children: [title !== void 0 ? /* @__PURE__ */ jsx("span", {
-						className: "min-w-0 shrink truncate font-medium",
+					children: [title !== void 0 ? /* @__PURE__ */ jsx(TruncatedText, {
+						measure: "rest",
+						className: "shrink font-medium",
 						children: title
 					}) : null, meta]
 				}),
@@ -174,17 +176,19 @@ function CardShell({ item, title, label, meta, children, tone = "field" }) {
 	});
 }
 function IconButton({ label, onClick, children, danger }) {
-	return /* @__PURE__ */ jsx(Button, {
-		variant: "ghost",
-		size: "icon-xs",
-		"aria-label": label,
-		title: label,
-		onClick: (e) => {
-			e.stopPropagation();
-			onClick();
-		},
-		className: cn("text-muted-foreground", danger && "hover:bg-destructive/10 hover:text-destructive"),
-		children
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(Button, {
+			variant: "ghost",
+			size: "icon-xs",
+			"aria-label": label,
+			onClick: (e) => {
+				e.stopPropagation();
+				onClick();
+			},
+			className: cn("text-muted-foreground", danger && "hover:bg-destructive/10 hover:text-destructive"),
+			children
+		})
 	});
 }
 function Chip({ children, title }) {
@@ -218,8 +222,9 @@ function FieldCard({ item }) {
 					className: "size-3"
 				}), entry.label]
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: "min-w-0 truncate font-mono text-[11px] font-normal text-muted-foreground",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: "font-mono text-[11px] font-normal text-muted-foreground",
 				children: node.name
 			}),
 			requiredWhen ? /* @__PURE__ */ jsx(Chip, {

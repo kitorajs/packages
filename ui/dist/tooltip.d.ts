@@ -5,7 +5,7 @@ import * as React from "react";
 /** Shares the open delay across the tooltips inside it, so moving between triggers shows the next at once; `Tooltip.Provider` from @kitora/primitives with `delay` 0 by default. */
 declare function TooltipProvider({ delay, ...props }: Tooltip$1.Provider.Props): import("react/jsx-runtime").JSX.Element;
 /** The root of a tooltip: holds the open state and connects the trigger and the content; `Tooltip.Root` from @kitora/primitives. */
-declare function Tooltip<Payload = unknown>({ ...props }: Tooltip$1.Root.Props<Payload>): import("react/jsx-runtime").JSX.Element;
+declare function Tooltip<Payload = unknown>({ children, ...props }: Tooltip$1.Root.Props<Payload>): import("react/jsx-runtime").JSX.Element;
 /** The element the tooltip describes, shown on hover and keyboard focus; `asChild` renders your own element as the trigger. */
 declare function TooltipTrigger<Payload = unknown>({ asChild, children, ...props }: Tooltip$1.Trigger.Props<Payload> & {
   /** Whether to render the child element as the trigger, with the trigger's props merged onto it. */
@@ -60,5 +60,24 @@ declare function Toggletip<Payload = unknown>({ children, label, icon, trigger, 
 declare const createTooltipHandle: typeof Tooltip$1.createHandle;
 /** What `createTooltipHandle` returns: pass it as `handle` to the root and to each detached trigger. */
 type TooltipHandle<Payload = unknown> = Tooltip$1.Handle<Payload>;
+/**
+ * One tooltip shown against any element, with no trigger of its own: for a long list that shares a single tooltip among
+ * its rows (a grid's cells, a virtual list's labels) instead of mounting a tooltip per row. The caller decides when it
+ * shows (`open`) and against what (`anchor`, usually the element under the pointer or with keyboard focus). The popup is
+ * `aria-hidden` by default: what it shows must also reach screen readers another way (the element's own text or an
+ * `aria-describedby` of the caller's). Looks like `TooltipContent`.
+ */
+declare function AnchoredTooltip({ anchor, open, children, side, align, sideOffset, arrow, className, container, "aria-hidden": ariaHidden, ...rest }: Omit<Tooltip$1.Popup.Props, "children"> & Pick<Tooltip$1.Positioner.Props, "align" | "side" | "sideOffset"> & Pick<Tooltip$1.Portal.Props, "container"> & {
+  /** What the tooltip points at. Nothing shows without it. */
+  anchor: Element | null;
+  /** Whether it shows. */
+  open: boolean;
+  /** What it shows. */
+  children?: React.ReactNode;
+  /** Draw the arrow pointing at the anchor. @default true */
+  arrow?: boolean;
+  /** Hide the popup from the accessibility tree (the anchor already carries the text). @default true */
+  "aria-hidden"?: boolean;
+}): import("react/jsx-runtime").JSX.Element;
 //#endregion
-export { Toggletip, ToggletipLiveRegion, type ToggletipProps, Tooltip, TooltipContent, type TooltipHandle, TooltipProvider, TooltipTrigger, TooltipViewport, createTooltipHandle };
+export { AnchoredTooltip, Toggletip, ToggletipLiveRegion, type ToggletipProps, Tooltip, TooltipContent, type TooltipHandle, TooltipProvider, TooltipTrigger, TooltipViewport, createTooltipHandle };

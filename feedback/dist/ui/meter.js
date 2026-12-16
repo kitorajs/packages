@@ -4,6 +4,7 @@ import { LINEAR_PROGRESS_SIZES, PROGRESS_TONE_BAR, PROGRESS_TONE_STROKE, ringGeo
 import { createContext, useContext } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { MeterIndicator, MeterLabel, MeterRoot, MeterTrack, MeterValue } from "@kitora/ui/meter";
 //#region src/ui/meter.tsx
 /** The tone each zone paints with; pass `tones` to change any of them. */
@@ -61,8 +62,11 @@ function Label({ className, children }) {
 	const { classNames } = useMeter();
 	return /* @__PURE__ */ jsx(MeterLabel, {
 		"data-part": "label",
-		className: cn("min-w-0 truncate text-[12px] font-normal text-foreground", classNames.label, className),
-		children
+		className: cn("min-w-0 text-[12px] font-normal text-foreground", classNames.label, className),
+		children: /* @__PURE__ */ jsx(TruncatedText, {
+			className: "block",
+			children
+		})
 	});
 }
 function Value({ className, children }) {

@@ -14,6 +14,7 @@ import { ArrowLeft, Check, CircleCheck, CreditCard, Lock, Truck } from "lucide-r
 import { mergeProps, useDefaultLocale, useDefaultTimeZone, useMask } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Select } from "@kitora/collections/ui";
 //#region src/ui/checkout.tsx
 const CheckoutContext = /* @__PURE__ */ createContext(null);
@@ -701,11 +702,13 @@ function Summary({ cart: cartProp, className }) {
 					}),
 					/* @__PURE__ */ jsxs("span", {
 						className: "min-w-0 flex-1",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "block truncate font-medium",
+						children: [/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							className: "block font-medium",
 							children: l.name
-						}), l.variant ? /* @__PURE__ */ jsx("span", {
-							className: "block truncate text-[11px] text-muted-foreground",
+						}), l.variant ? /* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							className: "block text-[11px] text-muted-foreground",
 							children: l.variant
 						}) : null]
 					}),
@@ -811,8 +814,9 @@ function OrderSummary({ order, className, classNames, locale }) {
 							line: l,
 							className: "size-8 text-[15px]"
 						}),
-						/* @__PURE__ */ jsxs("span", {
-							className: "min-w-0 flex-1 truncate",
+						/* @__PURE__ */ jsxs(TruncatedText, {
+							measure: "rest",
+							className: "flex-1",
 							children: [l.name, l.variant ? /* @__PURE__ */ jsxs("span", {
 								className: "text-muted-foreground",
 								children: [" · ", l.variant]

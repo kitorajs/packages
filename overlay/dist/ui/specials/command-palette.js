@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Drawer } from "@kitora/primitives/react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandItemDescription, CommandList, CommandShortcut } from "@kitora/ui/command";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/specials/command-palette.tsx
 /** Commands → groups in order of first appearance, ungrouped first; the order inside a group is the list's. */
 function groupCommands(commands) {
@@ -170,8 +171,8 @@ function PaletteBody({ commands, onRun, shortcut, closeRef, title, placeholder, 
 							command.icon,
 							/* @__PURE__ */ jsxs("span", {
 								className: "flex min-w-0 flex-col",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "truncate",
+								children: [/* @__PURE__ */ jsx(TruncatedText, {
+									measure: "rest",
 									children: command.labelContent ?? command.label
 								}), command.detail ? /* @__PURE__ */ jsx(CommandItemDescription, {
 									className: "text-[11px]",

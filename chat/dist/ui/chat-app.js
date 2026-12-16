@@ -15,6 +15,7 @@ import { PresenceDot } from "@kitora/display";
 import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Hash, Lock, Users, WifiOff, X } from "lucide-react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { MessageScroller, MessageScrollerContent, MessageScrollerJump, MessageScrollerViewport, useMessageScroller } from "@kitora/ui/message-scroller";
 import { Marker, MarkerContent } from "@kitora/ui/marker";
 import { EnsureOverlayUi, Sheet } from "@kitora/overlay";
@@ -189,8 +190,8 @@ function WorkspaceHeader({ name, className }) {
 				className: "grid size-6 place-items-center rounded-md bg-primary text-[11px] font-bold text-primary-foreground",
 				children: name[0]
 			}),
-			/* @__PURE__ */ jsx("span", {
-				className: "min-w-0 flex-1 truncate font-semibold",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: "flex-1 font-semibold",
 				children: name
 			}),
 			me.presence ? /* @__PURE__ */ jsx(PresenceDot, {
@@ -319,12 +320,17 @@ function ChannelHeader({ actions, className }) {
 				kind: channel?.kind ?? "channel",
 				className: "size-4 text-muted-foreground"
 			}),
-			/* @__PURE__ */ jsx("h2", {
-				className: "shrink-0 truncate text-sm font-semibold",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				render: (props) => /* @__PURE__ */ jsx("h2", {
+					...props,
+					children: props.children
+				}),
+				className: "shrink-0 text-sm font-semibold",
 				children: title
 			}),
-			channel?.topic ? /* @__PURE__ */ jsx("p", {
-				className: "hidden min-w-0 truncate border-s ps-2 text-xs text-muted-foreground md:block",
+			channel?.topic ? /* @__PURE__ */ jsx(TruncatedText, {
+				render: /* @__PURE__ */ jsx("p", {}),
+				className: "hidden border-s ps-2 text-xs text-muted-foreground md:block",
 				children: channel.topic
 			}) : null,
 			/* @__PURE__ */ jsxs("div", {
@@ -456,8 +462,8 @@ function ThreadBody({ rootId, onClose, className }) {
 						className: "text-sm font-semibold",
 						children: "Thread"
 					}),
-					channel ? /* @__PURE__ */ jsx("span", {
-						className: "truncate text-xs text-muted-foreground",
+					channel ? /* @__PURE__ */ jsx(TruncatedText, {
+						className: "text-xs text-muted-foreground",
 						children: channel.kind === "dm" ? title : `#${title}`
 					}) : null,
 					/* @__PURE__ */ jsx("button", {

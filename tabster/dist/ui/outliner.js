@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ChevronDown, ChevronRight, FileText, FolderPlus, Maximize2, Minimize2, Move, Pin, PinOff, Plus, SquarePlus, Trash2, X } from "lucide-react";
 import { DRAGGABLE_ATTR, DndProvider, useDraggable, useDroppable } from "@kitora/dnd";
 import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/outliner.tsx
 /**
 * <TabsterOutliner> — VSCode "Open Editors" / JetBrains tool-window
@@ -41,6 +42,13 @@ const RENAME_KEY = "F2";
 */
 const RENAME_ATTR = "data-tabster-rename";
 /** A rename target: groups and panels have separate id spaces. */
+/** The hint on a renamable name: the whole name (the row may cut it), then how to rename it. */
+function RenameHint({ name }) {
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+		className: "block font-medium [overflow-wrap:anywhere]",
+		children: name
+	}), "Double-click or F2 to rename"] });
+}
 function renameTarget(kind, id) {
 	return `${kind}:${id}`;
 }
@@ -346,7 +354,7 @@ function GroupRow({ groupId, isMaximized, groupPanels, activePanelId, api, dock,
 					},
 					onCancel: () => rename.end(target)
 				}) : /* @__PURE__ */ jsx(IconName, {
-					label: "Double-click or F2 to rename",
+					label: /* @__PURE__ */ jsx(RenameHint, { name: displayName }),
 					hint: true,
 					children: /* @__PURE__ */ jsx("span", {
 						className: "flex-1 cursor-text truncate font-medium",
@@ -492,7 +500,7 @@ function PanelRow({ id, groupId, index, title, component, active, api, dock, pan
 				onCommit: commit,
 				onCancel: () => rename.end(target)
 			}) : /* @__PURE__ */ jsx(IconName, {
-				label: "Double-click or F2 to rename",
+				label: /* @__PURE__ */ jsx(RenameHint, { name: title }),
 				hint: true,
 				children: /* @__PURE__ */ jsx("span", {
 					className: "flex-1 truncate",
@@ -544,10 +552,7 @@ function MoveGroupMenu({ dock, namesStore, sourceGroupId, onClose }) {
 				className: "rounded px-2 py-1 hover:bg-muted/60",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "mb-1 flex items-center gap-1.5 text-[12px] font-medium",
-					children: [/* @__PURE__ */ jsx("span", { className: cn("size-2 shrink-0 rounded-full", palette.dot) }), /* @__PURE__ */ jsx("span", {
-						className: "truncate",
-						children: targetName
-					})]
+					children: [/* @__PURE__ */ jsx("span", { className: cn("size-2 shrink-0 rounded-full", palette.dot) }), /* @__PURE__ */ jsx(TruncatedText, { children: targetName })]
 				}), /* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-1",
 					children: [

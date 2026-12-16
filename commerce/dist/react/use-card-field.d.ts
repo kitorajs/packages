@@ -31,7 +31,7 @@ export declare function useCardField(options: UseCardFieldOptions): {
     readonly expiry: string;
     readonly cvc: string;
   };
-  readonly brand: "unknown" | "visa" | "mastercard" | "amex" | "discover";
+  readonly brand: "visa" | "mastercard" | "amex" | "discover" | "unknown";
   readonly setField: (field: CardFieldName, raw: string) => void;
   readonly touch: (field: CardFieldName) => void;
   readonly errorFor: (field: CardFieldName) => string | null;

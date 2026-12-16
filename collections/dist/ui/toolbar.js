@@ -4,6 +4,7 @@ import { cn } from "./styles.js";
 import { Separator, Toggle, useToolbarRootContext } from "@kitora/primitives/react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarSpacer, ToolbarToggle, ToolbarToggleGroup, toolbarCompactItemClass } from "@kitora/ui/toolbar";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/toolbar.tsx
 /** Which way a toolbar lays out its controls and which arrow keys rove them. */
 const TOOLBAR_ORIENTATIONS = ["horizontal", "vertical"];
@@ -73,12 +74,14 @@ function ToolbarToggleGroup$1({ type, choices, value, defaultValue = [], onValue
 		multiple: type === "multiple",
 		value: selected,
 		onValueChange: (next) => setSelected(next),
-		children: choices.map((c) => /* @__PURE__ */ jsxs(ToolbarToggle$1, {
-			value: c.value,
-			"aria-label": showLabels ? void 0 : c.label,
-			title: showLabels ? void 0 : c.label,
-			disabled: c.disabled,
-			children: [c.icon, showLabels || !c.icon ? c.label : null]
+		children: choices.map((c) => /* @__PURE__ */ jsx(IconName, {
+			label: showLabels ? "" : c.label,
+			children: /* @__PURE__ */ jsxs(ToolbarToggle$1, {
+				value: c.value,
+				"aria-label": showLabels ? void 0 : c.label,
+				disabled: c.disabled,
+				children: [c.icon, showLabels || !c.icon ? c.label : null]
+			})
 		}, c.value))
 	});
 }

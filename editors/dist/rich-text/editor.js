@@ -17,6 +17,7 @@ import { createSuggestionStore } from "./suggestion-store.js";
 import { createContext, use, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
@@ -31,6 +32,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { Button } from "@kitora/ui/button";
 import { Input } from "@kitora/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/rich-text/editor.tsx
 /** The block types the "Text ▾" picker switches between. */
 const RICH_TEXT_BLOCK_KINDS = [
@@ -526,8 +528,8 @@ function RichTextBlockPicker({ className }) {
 		"data-roving-item": "",
 		"aria-label": `Block type: ${BLOCK_LABEL[state.block]}`,
 		className: cn(MENU_TRIGGER_CLASS, "w-[6.5rem] justify-between", className),
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "truncate text-foreground",
+		children: [/* @__PURE__ */ jsx(TruncatedText, {
+			className: "text-foreground",
 			children: BLOCK_LABEL[state.block]
 		}), /* @__PURE__ */ jsx(ChevronDown, { className: "size-3 opacity-60" })]
 	}), /* @__PURE__ */ jsx(DropdownMenuContent, {
@@ -548,12 +550,14 @@ function RichTextBlockPicker({ className }) {
 function RichTextMoreMenu({ className }) {
 	const { editor, pickMarkdownFile } = useRichTextContext();
 	if (!editor) return null;
-	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(DropdownMenuTrigger, {
-		"data-roving-item": "",
-		"aria-label": "More",
-		title: "More",
-		className: cn(MENU_TRIGGER_CLASS, className),
-		children: /* @__PURE__ */ jsx(MoreHorizontal, { className: "size-3.5" })
+	return /* @__PURE__ */ jsxs(DropdownMenu, { children: [/* @__PURE__ */ jsx(IconName, {
+		label: "More",
+		children: /* @__PURE__ */ jsx(DropdownMenuTrigger, {
+			"data-roving-item": "",
+			"aria-label": "More",
+			className: cn(MENU_TRIGGER_CLASS, className),
+			children: /* @__PURE__ */ jsx(MoreHorizontal, { className: "size-3.5" })
+		})
 	}), /* @__PURE__ */ jsxs(DropdownMenuContent, {
 		align: "end",
 		className: "w-48",
@@ -813,11 +817,13 @@ function RichTextSlashMenu({ className, renderItem }) {
 				children: /* @__PURE__ */ jsx(Icon, { className: "size-3.5" })
 			}), /* @__PURE__ */ jsxs("span", {
 				className: "min-w-0",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: "block truncate font-medium",
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "block font-medium",
 					children: item.title
-				}), item.description ? /* @__PURE__ */ jsx("span", {
-					className: "block truncate text-[11px] text-muted-foreground",
+				}), item.description ? /* @__PURE__ */ jsx(TruncatedText, {
+					measure: "rest",
+					className: "block text-[11px] text-muted-foreground",
 					children: item.description
 				}) : null]
 			})] });
@@ -836,11 +842,13 @@ function RichTextMentionMenu({ className, renderItem }) {
 		className,
 		renderItem: renderItem ?? ((item) => /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx(MentionAvatar, { item }), /* @__PURE__ */ jsxs("span", {
 			className: "min-w-0",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "block truncate font-medium",
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: "block font-medium",
 				children: item.label
-			}), item.description ? /* @__PURE__ */ jsx("span", {
-				className: "block truncate text-[11px] text-muted-foreground",
+			}), item.description ? /* @__PURE__ */ jsx(TruncatedText, {
+				measure: "rest",
+				className: "block text-[11px] text-muted-foreground",
 				children: item.description
 			}) : null]
 		})] }))

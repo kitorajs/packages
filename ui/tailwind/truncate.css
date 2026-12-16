@@ -4,6 +4,8 @@
      @import "@kitora/primitives/styles.css";
      @import "@kitora/ui/tailwind/truncate.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
-@import "./tooltip.css";
+@import "./defaults.css";
+@import "./hover-tip.css";
+@import "./icon-name-tooltip.css";
 @import "./utils.css";
 @source "../dist/truncate.js";

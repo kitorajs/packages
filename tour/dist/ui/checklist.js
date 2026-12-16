@@ -7,6 +7,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Check, ChevronDown, X } from "lucide-react";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { Progress } from "@kitora/ui/progress";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/checklist.tsx
 const ChecklistContext = /* @__PURE__ */ createContext(null);
 function useChecklistContext() {
@@ -42,8 +43,12 @@ function Header({ className, ...props }) {
 /** The checklist's heading; shows the "Get started" text unless given children. */
 function Title({ className, children, ...props }) {
 	const { messages } = useChecklistContext();
-	return /* @__PURE__ */ jsx("h2", {
-		className: cn("min-w-0 flex-1 truncate text-[13px] font-semibold", className),
+	return /* @__PURE__ */ jsx(TruncatedText, {
+		render: (props) => /* @__PURE__ */ jsx("h2", {
+			...props,
+			children: props.children
+		}),
+		className: cn("flex-1 text-[13px] font-semibold", className),
 		...props,
 		children: children ?? messages.checklistTitle
 	});

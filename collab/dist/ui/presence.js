@@ -4,9 +4,9 @@ import { useOptionalPresenceStore, usePeersIn } from "../react/index.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { IconName } from "@kitora/ui/icon-name";
 import { StatusDot } from "@kitora/display";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
-import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/presence.tsx
 /** Avatar sizes in px. Canonical list. */
 const AVATAR_SIZES = {

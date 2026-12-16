@@ -12,6 +12,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { BadgeCheck, Clock } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { Checkbox } from "@kitora/ui/checkbox";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { SettingsSection } from "@kitora/shell";
 //#region src/ui/settings/profile.tsx
@@ -88,11 +89,12 @@ function ProfileSettings({ user, adapter, onSaved, username = true, fields, rend
 									size: 44
 								}), /* @__PURE__ */ jsxs("div", {
 									className: "min-w-0 text-[12px] text-muted-foreground",
-									children: [/* @__PURE__ */ jsx("div", {
-										className: "truncate text-[13px] font-medium text-foreground",
+									children: [/* @__PURE__ */ jsx(TruncatedText, {
+										render: /* @__PURE__ */ jsx("div", {}),
+										className: "text-[13px] font-medium text-foreground",
 										children: name || saved.name
-									}), /* @__PURE__ */ jsx("div", {
-										className: "truncate",
+									}), /* @__PURE__ */ jsx(TruncatedText, {
+										render: /* @__PURE__ */ jsx("div", {}),
 										children: saved.email
 									})]
 								})]

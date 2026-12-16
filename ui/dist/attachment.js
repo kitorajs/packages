@@ -3,6 +3,7 @@ import { cn } from "./utils.js";
 import { BUTTON_HIT_AREA_CLASS } from "./button.js";
 import { IconName } from "./icon-name.js";
 import { ProgressIndicator, ProgressRoot, ProgressTrack } from "./progress.js";
+import { TruncatedText } from "./truncate.js";
 import { useDefaultLocale } from "@kitora/primitives/react";
 import "react";
 import { FileText, ImageIcon, X } from "lucide-react";
@@ -47,9 +48,9 @@ function Attachment({ name, size, kind, icon, variant = "card", progress, onRemo
 				className: cn("grid shrink-0 place-items-center overflow-hidden rounded bg-muted text-muted-foreground [&>img]:size-full [&>img]:object-cover", chip ? "size-6 [&_svg]:size-3.5" : "size-9 [&_svg]:size-4"),
 				children: icon ?? (image ? /* @__PURE__ */ jsx(ImageIcon, { "aria-hidden": true }) : /* @__PURE__ */ jsx(FileText, { "aria-hidden": true }))
 			}),
-			chip ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+			chip ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(TruncatedText, {
 				"data-slot": "attachment-name",
-				className: "min-w-0 truncate font-medium",
+				className: "font-medium",
 				children: name
 			}), sizeText === void 0 ? null : /* @__PURE__ */ jsx("span", {
 				"data-slot": "attachment-size",
@@ -57,9 +58,9 @@ function Attachment({ name, size, kind, icon, variant = "card", progress, onRemo
 				children: /* @__PURE__ */ jsx("bdi", { children: sizeText })
 			})] }) : /* @__PURE__ */ jsxs("span", {
 				className: "min-w-0 flex-1",
-				children: [/* @__PURE__ */ jsx("span", {
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
 					"data-slot": "attachment-name",
-					className: "block truncate font-medium",
+					className: "block font-medium",
 					children: name
 				}), sizeText === void 0 ? null : /* @__PURE__ */ jsx("span", {
 					"data-slot": "attachment-size",

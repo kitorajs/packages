@@ -8,6 +8,7 @@ import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Button } from "@kitora/ui/button";
 import { Highlight } from "@kitora/ui/highlight";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/search-box.tsx
 const SearchBoxContext = /* @__PURE__ */ createContext(null);
 /** The controller the enclosing `SearchBox.Root` provides; throws outside one (a wiring mistake, not a runtime state). */
@@ -226,8 +227,9 @@ function SearchBoxPreset(props) {
 							className: classNames.option,
 							children: [
 								/* @__PURE__ */ jsx(ClockIcon, { className: "size-3.5 shrink-0 text-[color:var(--row-muted,var(--muted-foreground))]" }),
-								/* @__PURE__ */ jsx("span", {
-									className: "min-w-0 flex-1 truncate",
+								/* @__PURE__ */ jsx(TruncatedText, {
+									measure: "rest",
+									className: "flex-1",
 									children: option.query
 								}),
 								/* @__PURE__ */ jsx(Button, {
@@ -279,16 +281,22 @@ function SearchBoxPreset(props) {
 										}),
 										/* @__PURE__ */ jsxs("span", {
 											className: "flex min-w-0 flex-1 items-baseline gap-2",
-											children: [/* @__PURE__ */ jsx(Highlight, {
-												text: getLabel(item),
-												query: box.trimmed,
-												className: "truncate font-medium",
-												variant: "tint"
-											}), description ? /* @__PURE__ */ jsx(Highlight, {
-												text: description,
-												query: box.trimmed,
-												className: "truncate text-[12px] text-[color:var(--row-muted,var(--muted-foreground))]",
-												variant: "tint"
+											children: [/* @__PURE__ */ jsx(TruncatedText, {
+												measure: "rest",
+												className: "font-medium",
+												children: /* @__PURE__ */ jsx(Highlight, {
+													text: getLabel(item),
+													query: box.trimmed,
+													variant: "tint"
+												})
+											}), description ? /* @__PURE__ */ jsx(TruncatedText, {
+												measure: "rest",
+												className: "text-[12px] text-[color:var(--row-muted,var(--muted-foreground))]",
+												children: /* @__PURE__ */ jsx(Highlight, {
+													text: description,
+													query: box.trimmed,
+													variant: "tint"
+												})
 											}) : null]
 										}),
 										getMeta ? /* @__PURE__ */ jsx("span", {

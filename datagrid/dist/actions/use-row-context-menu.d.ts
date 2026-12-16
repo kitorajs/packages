@@ -24,7 +24,7 @@ interface Options<TRow> {
  *   - `triggerProps` — spread on the `<tr>` to capture contextmenu
  *   - `menu`         — portal'd to document.body
  */
-export declare function useRowContextMenu<TRow>({ row, rowId, actions, showCopyHelpers, leadActions, classNames }: Options<TRow>): {
+export declare function useRowContextMenu<TRow>({ row, rowId, actions, showCopyHelpers, leadActions, classNames: ownClassNames }: Options<TRow>): {
   triggerProps: {
     onContextMenu: (e: React.MouseEvent) => void;
   };

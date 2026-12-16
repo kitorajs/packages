@@ -7,6 +7,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDown, Copy, Eraser } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/terminal.tsx
 /** A dark theme close to VS Code's integrated terminal. */
 const TERMINAL_THEME_DARK = {
@@ -171,8 +172,8 @@ function TerminalHeader({ title, actions, dots, hideDefaultActions = false, clas
 					/* @__PURE__ */ jsx("span", { className: "size-2.5 rounded-full bg-[#28c840]" })
 				]
 			}) : dots,
-			/* @__PURE__ */ jsx("span", {
-				className: cn("min-w-0 flex-1 truncate text-center text-[11.5px] font-medium text-[var(--terminal-muted)]", classNames?.title),
+			/* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("flex-1 text-center text-[11.5px] font-medium text-[var(--terminal-muted)]", classNames?.title),
 				children: title ?? "Terminal"
 			}),
 			actions,

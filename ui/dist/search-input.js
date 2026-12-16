@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "./utils.js";
 import { useUIDefaults, withDefaults } from "./defaults.js";
+import { IconName } from "./icon-name.js";
 import { Input, useMergedRefs } from "@kitora/primitives/react";
 import * as React from "react";
 import { LoaderCircleIcon, Search, X } from "lucide-react";
@@ -80,18 +81,21 @@ function SearchInput(inProps) {
 				className: cn("flex-1 bg-transparent px-2 py-1.5 text-foreground placeholder:text-muted-foreground/70 focus:outline-none", "[&::-webkit-search-cancel-button]:hidden", className),
 				...props
 			}),
-			showClear && v ? /* @__PURE__ */ jsx("button", {
-				type: "button",
-				"data-slot": "search-input-clear",
-				onClick: () => {
-					clear();
-					ref.current?.focus();
-				},
-				"aria-label": text.clear,
-				className: "me-1 grid size-6 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-				children: /* @__PURE__ */ jsx(X, {
-					"aria-hidden": "true",
-					className: "size-3"
+			showClear && v ? /* @__PURE__ */ jsx(IconName, {
+				label: text.clear,
+				children: /* @__PURE__ */ jsx("button", {
+					type: "button",
+					"data-slot": "search-input-clear",
+					onClick: () => {
+						clear();
+						ref.current?.focus();
+					},
+					"aria-label": text.clear,
+					className: "me-1 grid size-6 place-items-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+					children: /* @__PURE__ */ jsx(X, {
+						"aria-hidden": "true",
+						className: "size-3"
+					})
 				})
 			}) : shortcut ? /* @__PURE__ */ jsx("kbd", {
 				className: "me-1.5 inline-flex h-5 items-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground",

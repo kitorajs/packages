@@ -38,9 +38,9 @@ declare function Indicator({ className, children }: {
   readonly children?: ReactNode;
 }): import("react/jsx-runtime").JSX.Element;
 /** The step's name, dimmed while upcoming or disabled and red on error. */
-declare function Title({ className, ...props }: ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
+declare function Title({ className, children, ...props }: ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 /** A smaller muted line under the step's title. */
-declare function Description({ className, ...props }: ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
+declare function Description({ className, children, ...props }: ComponentProps<"span">): import("react/jsx-runtime").JSX.Element;
 /** The line joining a step to the next, filled once the step is complete; nothing on the last step. */
 declare function Separator({ className }: {
   /** Classes on the line. */

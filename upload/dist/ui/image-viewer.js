@@ -4,6 +4,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { Maximize, RotateCw, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
 import { Button } from "@kitora/ui/button";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/image-viewer.tsx
 const MIN_SCALE = .1;
 const MAX_SCALE = 8;
@@ -209,14 +210,19 @@ function ImageViewer({ src, alt, className, hideToolbar }) {
 					onClick: () => zoomAt(view.scale / STEP),
 					children: /* @__PURE__ */ jsx(ZoomOut, {})
 				}),
-				/* @__PURE__ */ jsxs(Button, {
-					type: "button",
-					size: "xs",
-					variant: "ghost",
-					onClick: () => zoomAt(1),
-					className: "w-12 px-0 font-normal tabular-nums",
-					title: "Actual size (1)",
-					children: [Math.round(view.scale * 100), "%"]
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Actual size (1)",
+					hint: true,
+					children: /* @__PURE__ */ jsxs(Button, {
+						type: "button",
+						size: "xs",
+						variant: "ghost",
+						onClick: () => zoomAt(1),
+						"aria-label": `${Math.round(view.scale * 100)}%, actual size`,
+						"aria-keyshortcuts": "1",
+						className: "w-12 px-0 font-normal tabular-nums",
+						children: [Math.round(view.scale * 100), "%"]
+					})
 				}),
 				/* @__PURE__ */ jsx(Button, {
 					type: "button",
@@ -226,23 +232,27 @@ function ImageViewer({ src, alt, className, hideToolbar }) {
 					onClick: () => zoomAt(view.scale * STEP),
 					children: /* @__PURE__ */ jsx(ZoomIn, {})
 				}),
-				/* @__PURE__ */ jsx(Button, {
-					type: "button",
-					size: "icon-xs",
-					variant: "ghost",
-					"aria-label": "Fit (0)",
-					title: "Fit (0)",
-					onClick: toFit,
-					children: /* @__PURE__ */ jsx(Maximize, {})
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Fit (0)",
+					children: /* @__PURE__ */ jsx(Button, {
+						type: "button",
+						size: "icon-xs",
+						variant: "ghost",
+						"aria-label": "Fit (0)",
+						onClick: toFit,
+						children: /* @__PURE__ */ jsx(Maximize, {})
+					})
 				}),
-				/* @__PURE__ */ jsx(Button, {
-					type: "button",
-					size: "icon-xs",
-					variant: "ghost",
-					"aria-label": "Rotate (R)",
-					title: "Rotate (R)",
-					onClick: rotate,
-					children: /* @__PURE__ */ jsx(RotateCw, {})
+				/* @__PURE__ */ jsx(IconName, {
+					label: "Rotate (R)",
+					children: /* @__PURE__ */ jsx(Button, {
+						type: "button",
+						size: "icon-xs",
+						variant: "ghost",
+						"aria-label": "Rotate (R)",
+						onClick: rotate,
+						children: /* @__PURE__ */ jsx(RotateCw, {})
+					})
 				}),
 				natural ? /* @__PURE__ */ jsxs("span", {
 					className: "px-1.5 text-muted-foreground tabular-nums",

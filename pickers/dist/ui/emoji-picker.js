@@ -5,6 +5,7 @@ import { usePickersMessages } from "./messages.js";
 import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HiddenInputs, RequiredProxy, Toolbar, useFieldControl, useToolbarRootContext } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Clock, SmilePlus } from "lucide-react";
@@ -325,8 +326,9 @@ function EmojiPickerPreview({ className }) {
 		children: [/* @__PURE__ */ jsx("span", {
 			className: "text-2xl leading-none",
 			children: active ? glyphOf(active, skin) : ""
-		}), /* @__PURE__ */ jsx("span", {
-			className: "min-w-0 truncate text-[13px] text-muted-foreground",
+		}), /* @__PURE__ */ jsx(TruncatedText, {
+			focusable: false,
+			className: "text-[13px] text-muted-foreground",
 			children: active ? active.name : msg.pickAnEmoji
 		})]
 	});

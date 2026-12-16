@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Building2, Landmark, Loader2, MapPin, Navigation, Search, X } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/address-autocomplete.tsx
 const AutocompleteContext = /* @__PURE__ */ createContext(null);
 /** The enclosing `AddressAutocomplete.Root`'s bindings. Throws outside one: a part with no field is a wiring bug. */
@@ -101,11 +102,13 @@ function KindIcon({ kind }) {
 function PlaceOption({ place }) {
 	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(KindIcon, { kind: place.kind }), /* @__PURE__ */ jsxs("span", {
 		className: "min-w-0 flex-1",
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "block truncate text-[color:var(--row-ink,var(--foreground))]",
+		children: [/* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "block text-[color:var(--row-ink,var(--foreground))]",
 			children: place.label
-		}), place.secondary ? /* @__PURE__ */ jsx("span", {
-			className: "block truncate text-[11px] text-[color:var(--row-muted,var(--muted-foreground))]",
+		}), place.secondary ? /* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
+			className: "block text-[11px] text-[color:var(--row-muted,var(--muted-foreground))]",
 			children: place.secondary
 		}) : null]
 	})] });

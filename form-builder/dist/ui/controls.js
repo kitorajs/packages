@@ -4,10 +4,10 @@ import { useBuilder } from "../react/context.js";
 import { useId, useRef } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Textarea } from "@kitora/ui/textarea";
 import { Select } from "@kitora/collections/ui";
 import { Checkbox } from "@kitora/ui/checkbox";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { Input } from "@kitora/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@kitora/ui/toggle-group";
 //#region src/ui/controls.tsx

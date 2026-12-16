@@ -10,8 +10,9 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { interpolate } from "@kitora/i18n/core";
 import { useMessages } from "@kitora/i18n/react";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Checkbox } from "@kitora/ui/checkbox";
-import { Button } from "@kitora/ui/button";
+import { IconButton } from "@kitora/ui/icon-button";
 import { Input } from "@kitora/ui/input";
 //#region src/ui/transfer-list.tsx
 /** The two sides: `source` (available, inline-start) and `target` (chosen, inline-end). */
@@ -46,9 +47,9 @@ function Panel({ side, title, items, selected, onSelect, query, onQuery, props, 
 						"aria-label": interpolate(messages.selectAll, { title }),
 						"data-transfer-select-all": ""
 					}),
-					/* @__PURE__ */ jsx("span", {
+					/* @__PURE__ */ jsx(TruncatedText, {
 						id: titleId,
-						className: "min-w-0 flex-1 truncate text-[13px] font-medium",
+						className: "flex-1 text-[13px] font-medium",
 						children: title
 					}),
 					/* @__PURE__ */ jsx("span", {
@@ -95,12 +96,9 @@ function Panel({ side, title, items, selected, onSelect, query, onQuery, props, 
 }
 /** One move button: icon only, named by what it does, drawn as an arrow toward the side it moves to (mirrored in right-to-left text). */
 function MoveButton({ label, icon, disabled, onClick, move }) {
-	return /* @__PURE__ */ jsx(Button, {
-		type: "button",
-		size: "icon-sm",
+	return /* @__PURE__ */ jsx(IconButton, {
 		variant: "outline",
-		"aria-label": label,
-		title: label,
+		label,
 		disabled,
 		onClick,
 		"data-transfer-move": move,

@@ -1,3 +1,4 @@
+import { DataGridColumnHelp, DataGridColumnMeaning } from "./ui/column-help.js";
 import { ReactNode } from "react";
 //#region src/types.d.ts
 /**
@@ -63,9 +64,23 @@ export interface ColumnMeta<TRow = unknown> {
    * What the column means, a sentence or two ("Where the job keeps its files"). The header shows it in Kitora's tooltip on
    * pointer hover and on keyboard focus of its label (the sort button; a column that does not sort gets a focusable label),
    * names it in `aria-describedby` so a screen reader reads it with the header, and the column menu shows it at its top
-   * (the way to read it on touch). The columns panel shows it under the column's name. Text or a node.
+   * (the way to read it on touch). The columns panel shows it under the column's name. Text or a node. `meaning`
+   * (or the grid's `columnMeaning`, or `DataGridUIProvider columnMeaning`) shows it as a help popover instead.
    */
   description?: React.ReactNode;
+  /**
+   * The column's longer help, drawn as a "?" button beside the header's label that opens the ui kit's `ContextualHelp`:
+   * the same plain data a form field's `help` takes (`title`, `body`, `sections`, `links`, the button's `label`, how the
+   * panel sits), or a node, which becomes the panel's body. The title defaults to the header text, the body to
+   * `description`. The column menu shows the same at its top; the columns panel shows the body when there is no description.
+   */
+  help?: DataGridColumnHelp;
+  /**
+   * The form this column's `description` takes: `"tooltip"` (on the label), `"help"` (the help popover's body; no
+   * tooltip) or `"both"`.
+   * @default the grid's `columnMeaning`, else the provider's, else "tooltip" ("help" when the app turned tooltips off)
+   */
+  meaning?: DataGridColumnMeaning;
   sortFieldId?: string;
   filterFieldId?: string;
   hideable?: boolean;
@@ -144,6 +159,10 @@ export interface DataGridColumnGroup<Id extends string = string> {
   header: ColumnHeader;
   children: readonly (Id | DataGridColumnGroup<Id>)[];
   description?: string;
+  /** The group's longer help, a "?" beside its label (the same data as a column's `meta.help`). */
+  help?: DataGridColumnHelp;
+  /** The form the group's `description` takes, like a column's `meta.meaning`. @default the grid's `columnMeaning`, else the provider's, else "tooltip" */
+  meaning?: DataGridColumnMeaning;
   className?: string;
 }
 /** Renders one cell of a column from its row and the row's index on the page. */

@@ -60,8 +60,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261216-1bd4c38&path:/keyboard",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261216-1bd4c38&path:/ui"
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261216-0c42b19&path:/keyboard",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261216-0c42b19&path:/ui"
   },
   "peerDependencies": {
     "react": "^19.2.0",

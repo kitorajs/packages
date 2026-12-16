@@ -21,6 +21,7 @@ import { DateSegments } from "./date-segments.js";
 import { cloneElement, createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { HiddenInputs, RequiredProxy, useCurrentTime, useDefaultTimeZone, useFieldControl, useFieldRootContext } from "@kitora/primitives/react";
 import { Button } from "@kitora/ui/button";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { cn } from "@kitora/ui/utils";
 import { interpolate } from "@kitora/i18n/core";
 import { CalendarIcon, ChevronDown, ClockIcon, GlobeIcon, LockIcon, XIcon } from "lucide-react";
@@ -444,9 +445,9 @@ function DatePickerField({ className, end }) {
 		"data-disabled": picker.disabled || void 0,
 		className: cn(FIELD_SHELL, "min-w-36 data-[invalid]:border-destructive", className),
 		children: [
-			/* @__PURE__ */ jsx("span", {
+			/* @__PURE__ */ jsx(TruncatedText, {
 				"data-slot": "date-picker-value",
-				className: cn("min-w-0 flex-1 truncate", !text && "text-muted-foreground"),
+				className: cn("flex-1", !text && "text-muted-foreground"),
 				children: text || (field.placeholder ?? placeholderFor(picker, msg))
 			}),
 			end,
@@ -490,8 +491,8 @@ function TouchField({ className, end }) {
 				disabled: picker.disabled || picker.readOnly,
 				onClick: () => picker.setOpen(true),
 				className: "flex h-full min-w-0 flex-1 items-center gap-2 text-start outline-none",
-				children: [/* @__PURE__ */ jsx("span", {
-					className: cn("min-w-0 flex-1 truncate", !text && "text-muted-foreground"),
+				children: [/* @__PURE__ */ jsx(TruncatedText, {
+					className: cn("flex-1", !text && "text-muted-foreground"),
 					children: shown
 				}), picker.hasDate ? /* @__PURE__ */ jsx(CalendarIcon, {
 					size: 16,
@@ -1043,9 +1044,9 @@ function DatePickerTrigger({ variant = "icon", className, children, "aria-label"
 					size: 14,
 					className: "text-muted-foreground"
 				}),
-				/* @__PURE__ */ jsx("span", {
+				/* @__PURE__ */ jsx(TruncatedText, {
 					id: valueId,
-					className: cn("min-w-0 flex-1 truncate text-start", !text && "text-muted-foreground"),
+					className: cn("flex-1 text-start", !text && "text-muted-foreground"),
 					children: label
 				}),
 				/* @__PURE__ */ jsx(ChevronDown, {
@@ -1540,9 +1541,9 @@ function DatePickerFooter({ className, summary = true, children }) {
 	return /* @__PURE__ */ jsxs("div", {
 		"data-slot": "date-picker-footer",
 		className: cn("flex items-center gap-2 border-t px-2 py-1.5", className),
-		children: [summary ? /* @__PURE__ */ jsx("span", {
+		children: [summary ? /* @__PURE__ */ jsx(TruncatedText, {
 			"data-slot": "date-picker-summary",
-			className: "min-w-0 flex-1 truncate text-[12px] text-muted-foreground tabular-nums",
+			className: "flex-1 text-[12px] text-muted-foreground tabular-nums",
 			"aria-live": "polite",
 			children: draftSummary(picker, msg)
 		}) : null, children]

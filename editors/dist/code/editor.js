@@ -13,6 +13,7 @@ import { cn } from "@kitora/ui/utils";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { ChevronDown, Save, Wand2, WrapText } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
 import { bracketMatching, foldGutter, foldKeymap, indentOnInput } from "@codemirror/language";
@@ -346,8 +347,8 @@ function CodeEditorHeader({ className, children }) {
 /** The file name (nothing when the editor has none). */
 function CodeEditorFilename({ className }) {
 	const { filename } = useCodeEditorContext();
-	return filename ? /* @__PURE__ */ jsx("span", {
-		className: cn("truncate font-mono text-[12px] text-foreground", className),
+	return filename ? /* @__PURE__ */ jsx(TruncatedText, {
+		className: cn("font-mono text-[12px] text-foreground", className),
 		children: filename
 	}) : null;
 }

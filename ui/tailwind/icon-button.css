@@ -7,6 +7,5 @@
 @import "./button.css";
 @import "./defaults.css";
 @import "./icon-name.css";
-@import "./tooltip.css";
 @import "./utils.css";
 @source "../dist/icon-button.js";

@@ -2,8 +2,9 @@
 import { initials, splitOverflow } from "../core/people.js";
 import { useDisplayAdapters } from "../react/adapters.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Avatar, AvatarFallback, AvatarImage } from "@kitora/ui/avatar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 //#region src/ui/people.tsx
@@ -169,11 +170,11 @@ function PersonLabel({ person, secondary, size = "sm", className }) {
 			size
 		}), /* @__PURE__ */ jsxs("span", {
 			className: "min-w-0 leading-tight",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "block truncate font-medium",
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				className: "block font-medium",
 				children: person.name
-			}), secondary ? /* @__PURE__ */ jsx("span", {
-				className: "block truncate text-[11.5px] text-muted-foreground",
+			}), secondary ? /* @__PURE__ */ jsx(TruncatedText, {
+				className: "block text-[11.5px] text-muted-foreground",
 				children: secondary
 			}) : null]
 		})]
@@ -211,11 +212,11 @@ function PersonCard({ person, secondary, size = "md", trailing, onClick, classNa
 		}),
 		/* @__PURE__ */ jsxs("span", {
 			className: "min-w-0 flex-1 leading-tight",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: cn("block truncate font-medium text-foreground", s.name),
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("block font-medium text-foreground", s.name),
 				children: person.name
-			}), secondary ? /* @__PURE__ */ jsx("span", {
-				className: cn("block truncate text-muted-foreground", s.secondary),
+			}), secondary ? /* @__PURE__ */ jsx(TruncatedText, {
+				className: cn("block text-muted-foreground", s.secondary),
 				children: secondary
 			}) : null]
 		}),

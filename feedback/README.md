@@ -7,7 +7,7 @@ Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, ded
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/feedback" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/feedback" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/feedback` | 119.4 kB (+ 14.8 kB loaded on demand) |
+| `@kitora/feedback` | 119.4 kB (+ 18.1 kB loaded on demand) |
 | `@kitora/feedback/core` | 8.4 kB |
 | `@kitora/feedback/dom` | 0.8 kB |
 | `@kitora/feedback/react` | 26.4 kB |
-| `@kitora/feedback/ui` | 117.3 kB (+ 14.8 kB loaded on demand) |
+| `@kitora/feedback/ui` | 117.3 kB (+ 18.1 kB loaded on demand) |
 
 ## Example
 

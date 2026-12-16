@@ -1,6 +1,8 @@
+"use client";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { useTruncated } from "@kitora/primitives/react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 //#region src/ui/column-description.tsx
 /** Whether a description has something to show. */
@@ -59,19 +61,26 @@ const COLUMN_DESCRIPTION_LABEL_CLASS = "rounded-[2px] outline-none focus-visible
 * The header's label as the tooltip's trigger: `render` is the element that takes focus (the sort button, or a span made
 * focusable), the children its content. Without a description it renders `render` with the children as it was.
 */
-function ColumnDescriptionTip({ description, descriptionId, render, children, className }) {
+function ColumnDescriptionTip({ description, descriptionId, render, children, className, cut = false }) {
+	const measured = useTruncated({ disabled: !cut || !hasDescription(description) });
 	if (!hasDescription(description)) return React.cloneElement(render, void 0, children);
 	const element = React.cloneElement(render, { "aria-describedby": joinIds(render.props["aria-describedby"], descriptionId) });
 	return /* @__PURE__ */ jsxs(Tooltip, { children: [/* @__PURE__ */ jsx(TooltipTrigger, {
+		ref: cut ? measured.ref : void 0,
 		render: element,
+		"data-truncated": measured.truncated ? "" : void 0,
 		children
-	}), /* @__PURE__ */ jsx(TooltipContent, {
+	}), /* @__PURE__ */ jsxs(TooltipContent, {
 		side: "top",
 		align: "start",
 		"aria-hidden": "true",
 		"data-slot": "column-description-tooltip",
 		className: cn("max-w-xs whitespace-normal text-pretty", className),
-		children: description
+		children: [measured.truncated ? /* @__PURE__ */ jsx("span", {
+			"data-slot": "column-description-label",
+			className: "block font-medium [overflow-wrap:anywhere]",
+			children
+		}) : null, description]
 	})] });
 }
 //#endregion

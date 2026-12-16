@@ -2,13 +2,14 @@
 import { chipClass, cn } from "./styles.js";
 import { XIcon } from "./parts.js";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/chips.tsx
 /** One value as a chip with an × (out of the tab order: Backspace in the input removes the last one). */
 function Chip({ children, removeLabel, onRemove, className }) {
 	return /* @__PURE__ */ jsxs("span", {
 		className: cn(chipClass, className),
-		children: [/* @__PURE__ */ jsx("span", {
-			className: "truncate",
+		children: [/* @__PURE__ */ jsx(TruncatedText, {
+			measure: "rest",
 			children
 		}), onRemove ? /* @__PURE__ */ jsx("button", {
 			type: "button",

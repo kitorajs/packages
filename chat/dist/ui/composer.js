@@ -10,6 +10,7 @@ import { IconName } from "@kitora/ui/icon-name";
 import { cn } from "@kitora/ui/utils";
 import { Bold, Code, Italic, Paperclip, SendHorizontal, Strikethrough } from "lucide-react";
 import { FileTrigger } from "@kitora/upload/ui";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/composer.tsx
 /** Composer grows to at most this many pixels before it scrolls. */
 const COMPOSER_MAX_HEIGHT_PX = 160;
@@ -182,12 +183,14 @@ function Composer({ onSend, users = [], placeholder = "Message", initialText = "
 							size: 18,
 							presence: true
 						}),
-						/* @__PURE__ */ jsx("span", {
-							className: "truncate font-medium",
+						/* @__PURE__ */ jsx(TruncatedText, {
+							measure: "rest",
+							className: "font-medium",
 							children: u.name
 						}),
-						/* @__PURE__ */ jsxs("span", {
-							className: "truncate text-xs text-muted-foreground",
+						/* @__PURE__ */ jsxs(TruncatedText, {
+							measure: "rest",
+							className: "text-xs text-muted-foreground",
 							children: ["@", u.handle]
 						})
 					]

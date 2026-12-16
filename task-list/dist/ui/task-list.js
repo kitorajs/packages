@@ -10,6 +10,7 @@ import { IconName } from "@kitora/ui/icon-name";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@kitora/ui/context-menu";
 import { cn } from "@kitora/ui/utils";
 import { HANDLE_PROPS } from "@kitora/dnd";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/task-list.tsx
 const statusOrder = [
 	"todo",
@@ -405,8 +406,9 @@ function TaskRow({ task, hasSubs, expanded, onExpandClick, selected, anySelected
 		onBlur: commitEdit,
 		onClick: (e) => e.stopPropagation(),
 		className: "w-full bg-transparent text-foreground focus:outline-none"
-	}) : /* @__PURE__ */ jsx("span", {
-		className: cn("block truncate", checked && "text-muted-foreground line-through"),
+	}) : /* @__PURE__ */ jsx(TruncatedText, {
+		measure: "rest",
+		className: cn("block", checked && "text-muted-foreground line-through"),
 		children: task.title
 	});
 	const rowInner = /* @__PURE__ */ jsxs(Fragment, { children: [

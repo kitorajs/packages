@@ -8,7 +8,7 @@ export type SegmentedControlSemantics = "toggle" | "radio";
 export interface SegmentedControlOption<V extends string = string> {
   readonly value: V;
   readonly label: React.ReactNode;
-  /** The accessible name (and tooltip) when `label` is an icon. */
+  /** The accessible name when `label` is an icon, shown on hover and focus the app's way (`UIDefaultsProvider iconButton.name`); not shown when it repeats a text `label`. */
   readonly title?: string;
   readonly disabled?: boolean;
 }

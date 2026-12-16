@@ -9,5 +9,6 @@
 @import "@kitora/keyboard/tailwind.css";
 @import "@kitora/theme/tailwind.css";
 @import "@kitora/ui/tailwind/icon-name.css";
+@import "@kitora/ui/tailwind/truncate.css";
 @import "@kitora/ui/tailwind/utils.css";
 @source "./dist";

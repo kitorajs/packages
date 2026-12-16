@@ -1,5 +1,6 @@
 "use client";
 import { POPUP_ARROW_CLASS, POPUP_BACKDROP_CLASS, asChildProp, cn, splitPositionerProps } from "./utils.js";
+import { IconName } from "./icon-name.js";
 import { CONTEXT_MENU_CHOICE_ITEM_CLASS, CONTEXT_MENU_INDICATOR_CLASS, CONTEXT_MENU_ITEM_CLASS, CONTEXT_MENU_SHORTCUT_CLASS, CONTEXT_MENU_SUB_TRIGGER_CLASS, MENU_FILTER_CLEAR_CLASS, MENU_FILTER_EMPTY_CLASS, MENU_FILTER_INPUT_CLASS, MENU_FILTER_LAYOUT_CLASS, MENU_LABEL_CLASS, MENU_SEPARATOR_CLASS } from "./menu-styles.js";
 import { ContextMenu as ContextMenu$1 } from "@kitora/primitives/react";
 import "react";
@@ -191,13 +192,15 @@ function ContextMenuInput({ className, ...props }) {
 }
 /** Clears the text (shown only while there is text). `label` names it for assistive tech. */
 function ContextMenuClear({ className, children, label = "Clear search", ...props }) {
-	return /* @__PURE__ */ jsx(ContextMenu$1.Clear, {
-		"data-slot": "context-menu-clear",
-		"aria-label": label,
-		title: label,
-		className: cn(MENU_FILTER_CLEAR_CLASS, className),
-		...props,
-		children: children ?? /* @__PURE__ */ jsx(XIcon, { "aria-hidden": true })
+	return /* @__PURE__ */ jsx(IconName, {
+		label,
+		children: /* @__PURE__ */ jsx(ContextMenu$1.Clear, {
+			"data-slot": "context-menu-clear",
+			"aria-label": label,
+			className: cn(MENU_FILTER_CLEAR_CLASS, className),
+			...props,
+			children: children ?? /* @__PURE__ */ jsx(XIcon, { "aria-hidden": true })
+		})
 	});
 }
 /** The message while nothing matches, below the items. */

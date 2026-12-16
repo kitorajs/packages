@@ -7,7 +7,7 @@ Kitora's files and media kit: a dropzone with validation, an upload queue on a p
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-1bd4c38&path:/upload" "github:kitorajs/packages#snap-20261216-1bd4c38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/upload" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,11 +28,11 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/upload` | 173.0 kB (+ 14.6 kB loaded on demand) |
+| `@kitora/upload` | 173.0 kB (+ 17.9 kB loaded on demand) |
 | `@kitora/upload/core` | 5.6 kB |
 | `@kitora/upload/dom` | 2.5 kB |
 | `@kitora/upload/react` | 20.4 kB |
-| `@kitora/upload/ui` | 169.4 kB (+ 14.6 kB loaded on demand) |
+| `@kitora/upload/ui` | 169.4 kB (+ 17.9 kB loaded on demand) |
 
 ## Example
 

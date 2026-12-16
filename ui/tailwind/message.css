@@ -5,6 +5,8 @@
      @import "@kitora/ui/tailwind/message.css";
    Use it instead of @kitora/ui/tailwind.css (all of ui) when a host renders only some ui components. */
 @import "./button.css";
+@import "./icon-name.css";
 @import "./toolbar.css";
+@import "./truncate.css";
 @import "./utils.css";
 @source "../dist/message.js";

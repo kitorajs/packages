@@ -17,6 +17,7 @@ import { StepButtons, ToolbarFrame, ToolbarTitle, ViewSwitcher } from "./toolbar
 import { createContext, useContext, useMemo, useRef } from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { IconName } from "@kitora/ui/icon-name";
 //#region src/ui/calendar.tsx
 const EventCalendarContext = /* @__PURE__ */ createContext(null);
 /** The nearest `EventCalendar.Root`'s state, for a custom part. Throws outside a Root. */
@@ -147,12 +148,15 @@ function EventCalendarToolbarPart({ extra, children, className }) {
 /** The Today button of `EventCalendar`: moves the anchor to today. */
 function EventCalendarToday({ className, children }) {
 	const { calendar } = useEventCalendarContext();
-	return /* @__PURE__ */ jsx(CalendarButton, {
-		className,
-		onClick: calendar.today,
-		title: "Today (T)",
-		"data-sched-part": "today",
-		children: children ?? "Today"
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Today (T)",
+		hint: true,
+		children: /* @__PURE__ */ jsx(CalendarButton, {
+			className,
+			onClick: calendar.today,
+			"data-sched-part": "today",
+			children: children ?? "Today"
+		})
 	});
 }
 /** Previous and Next as one joined pair; use `EventCalendar.Prev` / `EventCalendar.Next` to place them apart. */
@@ -168,25 +172,29 @@ function EventCalendarStep({ className, classNames }) {
 /** The Previous button of `EventCalendar`, on its own; steps back one view length. */
 function EventCalendarPrev({ className, children }) {
 	const { calendar } = useEventCalendarContext();
-	return /* @__PURE__ */ jsx(CalendarButton, {
-		className,
-		onClick: calendar.prev,
-		"aria-label": "Previous",
-		title: "Previous (←)",
-		"data-sched-part": "prev",
-		children: children ?? "‹"
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Previous (←)",
+		children: /* @__PURE__ */ jsx(CalendarButton, {
+			className,
+			onClick: calendar.prev,
+			"aria-label": "Previous",
+			"data-sched-part": "prev",
+			children: children ?? "‹"
+		})
 	});
 }
 /** The Next button of `EventCalendar`, on its own; steps forward one view length. */
 function EventCalendarNext({ className, children }) {
 	const { calendar } = useEventCalendarContext();
-	return /* @__PURE__ */ jsx(CalendarButton, {
-		className,
-		onClick: calendar.next,
-		"aria-label": "Next",
-		title: "Next (→)",
-		"data-sched-part": "next",
-		children: children ?? "›"
+	return /* @__PURE__ */ jsx(IconName, {
+		label: "Next (→)",
+		children: /* @__PURE__ */ jsx(CalendarButton, {
+			className,
+			onClick: calendar.next,
+			"aria-label": "Next",
+			"data-sched-part": "next",
+			children: children ?? "›"
+		})
 	});
 }
 /** The `EventCalendar` toolbar title for the shown range ("October 2026"). */

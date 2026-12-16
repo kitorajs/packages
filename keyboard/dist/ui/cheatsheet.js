@@ -11,6 +11,7 @@ import { ICONS } from "./icons.js";
 import { useEffect, useMemo, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Dialog } from "@kitora/primitives/react";
 //#region src/ui/cheatsheet.tsx
 const NO_CATEGORY = "Other";
@@ -138,8 +139,8 @@ function CheatsheetPanel({ entries, className, autoFocus }) {
 						children: group.entries.map((entry) => /* @__PURE__ */ jsxs("li", {
 							"data-command": entry.id,
 							className: cn("flex h-7 items-center justify-between gap-3 border-b border-border/50 last:border-b-0", !entry.active && "opacity-45"),
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "truncate",
+							children: [/* @__PURE__ */ jsx(TruncatedText, {
+								measure: "rest",
 								children: entry.title
 							}), /* @__PURE__ */ jsx("span", {
 								className: "flex shrink-0 items-center gap-1.5",

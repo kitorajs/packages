@@ -3,8 +3,9 @@ import { contrastRatio } from "../core/contrast.js";
 import { SCALE_STEPS } from "../core/scales.js";
 import { COLOR_TOKENS } from "../core/theme.js";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { cn } from "@kitora/ui/utils";
 import { IconName } from "@kitora/ui/icon-name";
+import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/swatches.tsx
 const WHITE = {
 	l: 1,
@@ -49,8 +50,9 @@ function ScaleSwatches({ scale, name = "brand", className, classNames, marked = 
 						className: cn("mt-1 text-[11px] font-medium tabular-nums", classNames?.step),
 						children: step
 					}),
-					/* @__PURE__ */ jsx("div", {
-						className: cn("truncate font-mono text-[10px] text-muted-foreground", classNames?.value),
+					/* @__PURE__ */ jsx(TruncatedText, {
+						render: /* @__PURE__ */ jsx("div", {}),
+						className: cn("font-mono text-[10px] text-muted-foreground", classNames?.value),
 						children: formatHex(c)
 					})
 				]
@@ -68,11 +70,11 @@ function Swatch({ color, label, className }) {
 			style: { background: formatOklch(color) }
 		}), /* @__PURE__ */ jsxs("span", {
 			className: "min-w-0",
-			children: [/* @__PURE__ */ jsx("span", {
-				className: "block truncate text-[12px] font-medium",
+			children: [/* @__PURE__ */ jsx(TruncatedText, {
+				className: "block text-[12px] font-medium",
 				children: label
-			}), /* @__PURE__ */ jsx("span", {
-				className: "block truncate font-mono text-[10.5px] text-muted-foreground",
+			}), /* @__PURE__ */ jsx(TruncatedText, {
+				className: "block font-mono text-[10.5px] text-muted-foreground",
 				children: formatOklch(color)
 			})]
 		})]

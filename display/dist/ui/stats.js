@@ -4,6 +4,7 @@ import { useDisplayAdapters } from "../react/adapters.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@kitora/ui/utils";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Sparkline } from "@kitora/charts/ui";
 //#region src/ui/stats.tsx
 /** The sparkline colours: `auto` (positive or negative from the trend), `neutral`, `positive`, `negative` and `accent`. */
@@ -64,8 +65,8 @@ function TrendBadge({ current, previous, invert = false, suffix, format, classNa
 				className: "size-3 rtl:-scale-x-100",
 				"aria-hidden": true
 			}), (format ?? formatters.ratio)(trend.ratio)]
-		}), suffix ? /* @__PURE__ */ jsx("span", {
-			className: "truncate text-muted-foreground",
+		}), suffix ? /* @__PURE__ */ jsx(TruncatedText, {
+			className: "text-muted-foreground",
 			children: suffix
 		}) : null]
 	});
@@ -90,10 +91,7 @@ function StatCardLabel({ children, icon, className }) {
 		children: [icon ? /* @__PURE__ */ jsx("span", {
 			className: "[&_svg]:size-3.5",
 			children: icon
-		}) : null, /* @__PURE__ */ jsx("span", {
-			className: "truncate",
-			children
-		})]
+		}) : null, /* @__PURE__ */ jsx(TruncatedText, { children })]
 	});
 }
 /** The headline value, with an optional chart (a `Sparkline`) on its right. */
@@ -163,8 +161,9 @@ function KpiTile({ label, value, current, previous, invert, series, progress, ta
 		className: cn("flex min-w-0 flex-col gap-1 px-3 py-2.5 text-[13px]", className),
 		"data-kpi-tile": "",
 		children: [
-			/* @__PURE__ */ jsx("div", {
-				className: "truncate text-[11.5px] font-medium tracking-wide text-muted-foreground uppercase",
+			/* @__PURE__ */ jsx(TruncatedText, {
+				render: /* @__PURE__ */ jsx("div", {}),
+				className: "text-[11.5px] font-medium tracking-wide text-muted-foreground uppercase",
 				children: label
 			}),
 			/* @__PURE__ */ jsxs("div", {
