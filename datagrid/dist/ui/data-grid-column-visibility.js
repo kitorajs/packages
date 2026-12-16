@@ -3,10 +3,10 @@ import { useDataGridUI } from "../ui-provider.js";
 import { hasDescription } from "./column-description.js";
 import { columnMeaningLine } from "./column-help.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Columns3, EyeOff } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuItemDescription, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
-import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/data-grid-column-visibility.tsx
 /**
 * Column visibility menu — toggles which columns appear. Skips any column

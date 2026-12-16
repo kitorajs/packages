@@ -8,9 +8,9 @@ import { useListNavigation } from "../keyboard/use-list-navigation.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronUp, GripVertical, Plus, X } from "lucide-react";
 import { Button } from "@kitora/ui/button";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 //#region src/ui/data-grid-sort.tsx
 /**

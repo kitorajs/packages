@@ -1,6 +1,6 @@
 "use client";
 import { buildBarsListModel } from "../core/bars-list.js";
-import { useChartConfig } from "../react/config.js";
+import { useChartConfig, useChartText } from "../react/config.js";
 import { Chart } from "./frame.js";
 import { useMemo } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -110,6 +110,7 @@ function BarsList(props) {
 }
 /** One row: the decorative bar, then the name and the value as text; inside a link or a button when interactive. */
 function BarsListRowContent({ item, height, minBar, props }) {
+	const Text = useChartText();
 	const inner = /* @__PURE__ */ jsxs(Fragment, { children: [
 		/* @__PURE__ */ jsx("span", {
 			"aria-hidden": "true",
@@ -126,7 +127,10 @@ function BarsListRowContent({ item, height, minBar, props }) {
 			children: [props.renderLabel ? /* @__PURE__ */ jsx("span", {
 				className: "flex shrink-0 items-center",
 				children: props.renderLabel(item.row)
-			}) : null, /* @__PURE__ */ jsx("span", {
+			}) : null, Text ? /* @__PURE__ */ jsx(Text, {
+				className: "min-w-0",
+				children: item.label
+			}) : /* @__PURE__ */ jsx("span", {
 				className: "truncate",
 				title: item.label,
 				children: item.label

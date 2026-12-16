@@ -7,5 +7,6 @@
 @import "./defaults.css";
 @import "./hover-tip.css";
 @import "./icon-name-tooltip.css";
+@import "./truncate-reveal.css";
 @import "./utils.css";
 @source "../dist/truncate.js";

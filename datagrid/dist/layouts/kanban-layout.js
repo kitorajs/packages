@@ -6,9 +6,9 @@ import { isOpenRowKey, openRowKeys } from "../keyboard/open-key.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { DndProvider, ROVING_ATTR, stackedPreview, useDraggable, useDroppable, useRovingFocus } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
-import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/layouts/kanban-layout.tsx
 /**
 * Kanban layout — groups rows by an arbitrary key and lets the user drag

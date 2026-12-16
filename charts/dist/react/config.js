@@ -9,12 +9,13 @@ const ROOT_LAYER = {
 	formats: {},
 	palette: DEFAULT_ADAPTERS.palette,
 	measure: DEFAULT_ADAPTERS.measure,
+	text: void 0,
 	locale: void 0,
 	timeZone: void 0
 };
 const ChartConfigContext = /* @__PURE__ */ createContext(ROOT_LAYER);
 /** Supplies adapters to every chart inside; nests (an inner provider overrides an outer one per seam). */
-function ChartConfigProvider({ formats, palette, measure, locale, timeZone, children }) {
+function ChartConfigProvider({ formats, palette, measure, text, locale, timeZone, children }) {
 	const parent = useContext(ChartConfigContext);
 	const value = useMemo(() => ({
 		formats: formats ? {
@@ -23,12 +24,14 @@ function ChartConfigProvider({ formats, palette, measure, locale, timeZone, chil
 		} : parent.formats,
 		palette: palette ?? parent.palette,
 		measure: measure ?? parent.measure,
+		text: text ?? parent.text,
 		locale: locale ?? parent.locale,
 		timeZone: timeZone ?? parent.timeZone
 	}), [
 		formats,
 		palette,
 		measure,
+		text,
 		locale,
 		timeZone,
 		parent
@@ -52,6 +55,10 @@ function useChartConfig() {
 		timeZone
 	]);
 }
+/** The text component the providers above chose (`ChartConfig.text`), else undefined. */
+function useChartText() {
+	return useContext(ChartConfigContext).text;
+}
 /** The default formats per locale and time zone, built once each (every chart on a page shares them). */
 const defaultFormatsCache = /* @__PURE__ */ new Map();
 function defaultFormats(locale, timeZone) {
@@ -64,4 +71,4 @@ function defaultFormats(locale, timeZone) {
 	return formats;
 }
 //#endregion
-export { ChartConfigProvider, useChartConfig };
+export { ChartConfigProvider, useChartConfig, useChartText };

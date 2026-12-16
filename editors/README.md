@@ -7,7 +7,7 @@ Kitora's editors: a Tiptap rich-text editor (compact toolbar, bubble menu, slash
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/editors" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-5668add&path:/editors" "github:kitorajs/packages#snap-20261216-5668add&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -36,7 +36,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/editors/rich-text` | 322.4 kB (+ 24.4 kB loaded on demand) |
 | `@kitora/editors/rich-text/lazy` | 10.6 kB (+ 311.6 kB loaded on demand) |
 | `@kitora/editors/markdown` | 58.3 kB (+ 22.6 kB loaded on demand) |
-| `@kitora/editors/code` | 333.8 kB (+ 3.3 kB loaded on demand) |
+| `@kitora/editors/code` | 333.8 kB (+ 4.4 kB loaded on demand) |
 | `@kitora/editors/code/lazy` | 10.6 kB (+ 323.8 kB loaded on demand) |
 
 ## Example

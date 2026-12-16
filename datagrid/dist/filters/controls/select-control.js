@@ -4,8 +4,8 @@ import * as React from "react";
 import { Input } from "@kitora/ui/input";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { Check, Search } from "lucide-react";
 import { TruncatedText } from "@kitora/ui/truncate";
+import { Check, Search } from "lucide-react";
 //#region src/filters/controls/select-control.tsx
 /** A single-choice list for a filter value, with ↑/↓ and Enter; a pick commits at once. */
 function SelectControl({ value, onChange, onCommit, options, searchable }) {

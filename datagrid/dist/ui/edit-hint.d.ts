@@ -13,6 +13,13 @@ export declare const EDIT_HINT_ATTR = "data-dg-edit-hint";
 export declare const EditHintIdProvider: React.Provider<string | null>;
 /** The id an editable cell names in `aria-describedby`, or null when the grid's hint is off. */
 export declare function useEditHintId(): string | null;
+/** Gives the rows under it whether the grid's hint tooltip is on (`useDataGridEditHint().tip`). */
+export declare const EditHintTipProvider: React.Provider<boolean>;
+/**
+ * The attributes an editable cell's display takes: while the grid's hint shows in its tooltip, the display owns the
+ * whole text of a cut text inside it (`TRUNCATED_TEXT_OWNER_ATTR`), so the one bubble shows both.
+ */
+export declare function useEditHintDisplayProps(): Record<string, string> | null;
 /**
  * The edit hint in effect, as `useDataGridEditHint` takes it: the grid's `editHint`, else `DataGridUIProvider editHint`,
  * else `"description"` when the app turned tooltips off (`UIDefaultsProvider iconButton={{ name: "label" }}`), else `true`.
@@ -40,6 +47,7 @@ export declare function useDataGridEditHint({ root, enabled, tooltip, text }: {
   text: string;
 }): {
   id: string | null;
+  tip: boolean;
   node: React.ReactNode;
 };
 //#endregion

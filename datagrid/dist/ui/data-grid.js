@@ -4,7 +4,7 @@ import { resolveDataGridMessages } from "../messages.js";
 import { useDataGridUI } from "../ui-provider.js";
 import { useDataGrid } from "../provider.js";
 import { COLUMN_DESCRIPTION_LABEL_CLASS, ColumnDescriptionTip, ColumnDescriptions, columnDescriptionId, hasDescription, headerDescriptions } from "./column-description.js";
-import { BODY_TRUNCATED_TEXT, EditHintIdProvider, useDataGridEditHint, useDataGridEditHintSetting } from "./edit-hint.js";
+import { BODY_TRUNCATED_TEXT, EditHintIdProvider, EditHintTipProvider, useDataGridEditHint, useDataGridEditHintSetting } from "./edit-hint.js";
 import { EditableCell, canEditCell } from "./editable-cell.js";
 import { columnGroupRows, innermostGroupOf } from "./column-groups.js";
 import { COLUMN_ALIGN_CLASS, PIN_EDGE_CELL, PIN_EDGE_HEAD, isLeadingPin, isTrailingPin, pinInset } from "./pin.js";
@@ -28,12 +28,12 @@ import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { UIDefaultsProvider } from "@kitora/ui/defaults";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronsUpDown, EyeOff, Filter, GripVertical, Pencil } from "lucide-react";
 import { DragHandle, GripIcon } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
 import { directionOf } from "@kitora/keyboard/roving";
-import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/data-grid.tsx
 /**
 * <DataGrid> — the table-layout renderer.
@@ -536,129 +536,132 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 									truncatedText: BODY_TRUNCATED_TEXT,
 									children: /* @__PURE__ */ jsx(EditHintIdProvider, {
 										value: editHint.id,
-										children: isLoading ? loading ?? /* @__PURE__ */ jsx(SkeletonRows, {
-											rows: 5,
-											cols: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0)
-										}) : rows.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
-											colSpan: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0),
-											className: "px-6 py-10 text-center text-sm text-muted-foreground",
-											children: empty ?? "No rows"
-										}) }) : /* @__PURE__ */ jsx(Fragment, { children: (() => {
-											const renderRow = (row, rowIndex, depth = 0) => {
-												const id = getRowId(row);
-												const treeSupported = capabilities.loadChildren;
-												const expanded = treeSupported && isRowExpanded(id);
-												const cached = treeSupported ? childrenOf(id) : null;
-												const isLoading = expanded && cached === null;
-												const treeIsLeaf = adapter.hasChildren?.(row) === false || cached !== null && cached.length === 0;
-												const onToggleTree = treeSupported ? () => {
-													if (!isRowExpanded(id) && cached === null) loadChildrenFor(id);
-													toggleRowExpansion(id);
-												} : void 0;
-												const out = [/* @__PURE__ */ jsx(DataGridRow, {
-													row,
-													rowIndex,
-													rowId: id,
-													selected: isSelected(id),
-													onSelectChange: (v) => toggleRow(id, v, rowIndex),
-													onRowSelectClick: handleRowSelectClick,
-													selectable,
-													columns: visible,
-													rowPad,
-													cellText,
-													onRowClick,
-													rowClassName,
-													leftActions,
-													rightActions,
-													leftMenuActions,
-													rightMenuActions: effectiveRightMenu,
-													contextMenuActions: effectiveContextMenu,
-													rowMenuClassNames,
-													canUpdate: !!mutators.updateRow,
-													editHintId: editHint.id,
-													hideCopyHelpers,
-													reorderSupported: rowReorderSupported,
-													reorderDisabledReason: rowReorderDisabledReason,
-													reorderEnabled: rowReorderEnabled,
-													dragging: rowReorder.isDragSource(id),
-													dropSide: rowReorder.dropMark?.rowId === id ? rowReorder.dropMark.side : null,
-													dragLabel: rowLabel?.(row),
-													dragProps: reorderableRows.has(id) ? rowReorder.itemProps(id) : void 0,
-													dragHandleProps: rowReorder.handleProps(id),
-													cells: cellSelection ? cells : void 0,
-													cellMenuActions: cellSelection ? clipboard.menuActions : void 0,
-													pinnedLeftOffsets,
-													pinnedRightOffsets,
-													lastPinnedLeftId,
-													firstPinnedRightId,
-													treeSupported: !!treeSupported,
-													treeDepth: depth,
-													treeExpanded: expanded,
-													treeLoading: isLoading,
-													treeIsLeaf,
-													onToggleTree
-												}, id)];
-												if (expanded && Array.isArray(cached)) cached.forEach((child, ci) => {
-													out.push(...renderRow(child, ci, depth + 1));
-												});
-												return out;
-											};
-											const totalCols = visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0);
-											if (groups && groupCol) {
-												let i = 0;
-												return groups.order.map((key) => {
-													const groupRows = groups.buckets.get(key) ?? [];
-													const collapsed = isGroupCollapsed(key);
-													const groupIds = groupRows.map((r) => getRowId(r));
-													const allSel = groupIds.length > 0 && groupIds.every((gid) => isSelected(gid));
-													const someSel = !allSel && groupIds.some((gid) => isSelected(gid));
-													const label = groupCol.meta?.groupLabel ? groupCol.meta.groupLabel(key, groupRows) : key;
-													return /* @__PURE__ */ jsxs(React.Fragment, { children: [/* @__PURE__ */ jsx("tr", {
-														className: "cursor-pointer border-b border-border bg-surface-1 hover:bg-muted/40",
-														onClick: () => toggleGroup(key),
-														children: /* @__PURE__ */ jsx("td", {
-															colSpan: totalCols,
-															className: "px-3 py-1.5 text-[12px]",
-															children: /* @__PURE__ */ jsxs("div", {
-																className: "flex items-center gap-2",
-																children: [
-																	/* @__PURE__ */ jsx("span", {
-																		className: "inline-flex size-4 items-center justify-center text-muted-foreground",
-																		children: collapsed ? /* @__PURE__ */ jsx(ChevronRight, { className: "size-3.5 rtl:rotate-180" }) : /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
-																	}),
-																	selectable ? /* @__PURE__ */ jsx("span", {
-																		role: "presentation",
-																		onClick: (e) => e.stopPropagation(),
-																		children: /* @__PURE__ */ jsx(Checkbox, {
-																			checked: allSel,
-																			indeterminate: someSel,
-																			onCheckedChange: (v) => {
-																				if (v) setSelectedIds((prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...groupIds])));
-																				else setSelectedIds((prev) => prev.filter((pid) => !groupIds.includes(pid)));
-																			},
-																			"aria-label": `Select all in ${key}`
+										children: /* @__PURE__ */ jsx(EditHintTipProvider, {
+											value: editHint.tip,
+											children: isLoading ? loading ?? /* @__PURE__ */ jsx(SkeletonRows, {
+												rows: 5,
+												cols: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0)
+											}) : rows.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+												colSpan: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0),
+												className: "px-6 py-10 text-center text-sm text-muted-foreground",
+												children: empty ?? "No rows"
+											}) }) : /* @__PURE__ */ jsx(Fragment, { children: (() => {
+												const renderRow = (row, rowIndex, depth = 0) => {
+													const id = getRowId(row);
+													const treeSupported = capabilities.loadChildren;
+													const expanded = treeSupported && isRowExpanded(id);
+													const cached = treeSupported ? childrenOf(id) : null;
+													const isLoading = expanded && cached === null;
+													const treeIsLeaf = adapter.hasChildren?.(row) === false || cached !== null && cached.length === 0;
+													const onToggleTree = treeSupported ? () => {
+														if (!isRowExpanded(id) && cached === null) loadChildrenFor(id);
+														toggleRowExpansion(id);
+													} : void 0;
+													const out = [/* @__PURE__ */ jsx(DataGridRow, {
+														row,
+														rowIndex,
+														rowId: id,
+														selected: isSelected(id),
+														onSelectChange: (v) => toggleRow(id, v, rowIndex),
+														onRowSelectClick: handleRowSelectClick,
+														selectable,
+														columns: visible,
+														rowPad,
+														cellText,
+														onRowClick,
+														rowClassName,
+														leftActions,
+														rightActions,
+														leftMenuActions,
+														rightMenuActions: effectiveRightMenu,
+														contextMenuActions: effectiveContextMenu,
+														rowMenuClassNames,
+														canUpdate: !!mutators.updateRow,
+														editHintId: editHint.id,
+														hideCopyHelpers,
+														reorderSupported: rowReorderSupported,
+														reorderDisabledReason: rowReorderDisabledReason,
+														reorderEnabled: rowReorderEnabled,
+														dragging: rowReorder.isDragSource(id),
+														dropSide: rowReorder.dropMark?.rowId === id ? rowReorder.dropMark.side : null,
+														dragLabel: rowLabel?.(row),
+														dragProps: reorderableRows.has(id) ? rowReorder.itemProps(id) : void 0,
+														dragHandleProps: rowReorder.handleProps(id),
+														cells: cellSelection ? cells : void 0,
+														cellMenuActions: cellSelection ? clipboard.menuActions : void 0,
+														pinnedLeftOffsets,
+														pinnedRightOffsets,
+														lastPinnedLeftId,
+														firstPinnedRightId,
+														treeSupported: !!treeSupported,
+														treeDepth: depth,
+														treeExpanded: expanded,
+														treeLoading: isLoading,
+														treeIsLeaf,
+														onToggleTree
+													}, id)];
+													if (expanded && Array.isArray(cached)) cached.forEach((child, ci) => {
+														out.push(...renderRow(child, ci, depth + 1));
+													});
+													return out;
+												};
+												const totalCols = visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0);
+												if (groups && groupCol) {
+													let i = 0;
+													return groups.order.map((key) => {
+														const groupRows = groups.buckets.get(key) ?? [];
+														const collapsed = isGroupCollapsed(key);
+														const groupIds = groupRows.map((r) => getRowId(r));
+														const allSel = groupIds.length > 0 && groupIds.every((gid) => isSelected(gid));
+														const someSel = !allSel && groupIds.some((gid) => isSelected(gid));
+														const label = groupCol.meta?.groupLabel ? groupCol.meta.groupLabel(key, groupRows) : key;
+														return /* @__PURE__ */ jsxs(React.Fragment, { children: [/* @__PURE__ */ jsx("tr", {
+															className: "cursor-pointer border-b border-border bg-surface-1 hover:bg-muted/40",
+															onClick: () => toggleGroup(key),
+															children: /* @__PURE__ */ jsx("td", {
+																colSpan: totalCols,
+																className: "px-3 py-1.5 text-[12px]",
+																children: /* @__PURE__ */ jsxs("div", {
+																	className: "flex items-center gap-2",
+																	children: [
+																		/* @__PURE__ */ jsx("span", {
+																			className: "inline-flex size-4 items-center justify-center text-muted-foreground",
+																			children: collapsed ? /* @__PURE__ */ jsx(ChevronRight, { className: "size-3.5 rtl:rotate-180" }) : /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
+																		}),
+																		selectable ? /* @__PURE__ */ jsx("span", {
+																			role: "presentation",
+																			onClick: (e) => e.stopPropagation(),
+																			children: /* @__PURE__ */ jsx(Checkbox, {
+																				checked: allSel,
+																				indeterminate: someSel,
+																				onCheckedChange: (v) => {
+																					if (v) setSelectedIds((prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...groupIds])));
+																					else setSelectedIds((prev) => prev.filter((pid) => !groupIds.includes(pid)));
+																				},
+																				"aria-label": `Select all in ${key}`
+																			})
+																		}) : null,
+																		/* @__PURE__ */ jsx("span", {
+																			className: "font-mono text-[10px] uppercase tracking-wider text-muted-foreground",
+																			children: groupCol.meta?.label ?? (typeof groupCol.header === "string" ? groupCol.header : groupCol.id)
+																		}),
+																		/* @__PURE__ */ jsx("span", {
+																			className: "font-medium text-foreground",
+																			children: label
+																		}),
+																		/* @__PURE__ */ jsx("span", {
+																			className: "font-mono text-[10px] tabular-nums text-muted-foreground",
+																			children: groupRows.length
 																		})
-																	}) : null,
-																	/* @__PURE__ */ jsx("span", {
-																		className: "font-mono text-[10px] uppercase tracking-wider text-muted-foreground",
-																		children: groupCol.meta?.label ?? (typeof groupCol.header === "string" ? groupCol.header : groupCol.id)
-																	}),
-																	/* @__PURE__ */ jsx("span", {
-																		className: "font-medium text-foreground",
-																		children: label
-																	}),
-																	/* @__PURE__ */ jsx("span", {
-																		className: "font-mono text-[10px] tabular-nums text-muted-foreground",
-																		children: groupRows.length
-																	})
-																]
+																	]
+																})
 															})
-														})
-													}), collapsed ? null : groupRows.map((row) => renderRow(row, i++))] }, key);
-												});
-											}
-											return rows.map((row, rowIndex) => renderRow(row, rowIndex));
-										})() })
+														}), collapsed ? null : groupRows.map((row) => renderRow(row, i++))] }, key);
+													});
+												}
+												return rows.map((row, rowIndex) => renderRow(row, rowIndex));
+											})() })
+										})
 									})
 								})
 							}),

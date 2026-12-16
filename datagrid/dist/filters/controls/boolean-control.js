@@ -3,8 +3,8 @@ import { useListNavigation } from "../../keyboard/use-list-navigation.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { Check } from "lucide-react";
 import { TruncatedText } from "@kitora/ui/truncate";
+import { Check } from "lucide-react";
 //#region src/filters/controls/boolean-control.tsx
 /**
 * Vertical-list True/False picker — same nav pattern as Select/MultiSelect

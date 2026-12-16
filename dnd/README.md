@@ -7,7 +7,7 @@ Kitora's drag-and-drop kit: a framework-free engine, DOM sensors and presentatio
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/dnd" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-5668add&path:/dnd" "github:kitorajs/packages#snap-20261216-5668add&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,7 +28,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/dnd` | 88.5 kB (+ 3.3 kB loaded on demand) |
+| `@kitora/dnd` | 88.5 kB (+ 4.4 kB loaded on demand) |
 | `@kitora/dnd/html5` | 5.5 kB |
 | `@kitora/dnd/devtools` | 1.0 kB |
 

@@ -1,5 +1,6 @@
 "use client";
 import { chartFileName, downloadBlob, exportChartPng, exportChartSvg } from "../dom/export.js";
+import { useChartText } from "../react/config.js";
 import { useControllableState } from "../react/controllable.js";
 import { useWidth } from "../react/use-width.js";
 import { ChartStyles } from "./styles.js";
@@ -50,9 +51,19 @@ function Header({ className, children }) {
 /** The title (and an optional description under it); `hidden` keeps it for screen readers only. */
 function Title({ hidden, description, className }) {
 	const { titleId, title, classNames } = useChartFrame();
+	const Text = useChartText();
 	return /* @__PURE__ */ jsxs("div", {
 		className: hidden ? "sr-only" : "min-w-0 flex-1",
-		children: [/* @__PURE__ */ jsx("div", {
+		children: [Text ? /* @__PURE__ */ jsx("div", {
+			className: "flex min-w-0 items-center",
+			children: /* @__PURE__ */ jsx(Text, {
+				id: titleId,
+				lines: 1,
+				"data-part": "chart-title",
+				className: cx("block min-w-0 py-1 text-[13px] font-medium leading-5", classNames.title, className),
+				children: title
+			})
+		}) : /* @__PURE__ */ jsx("div", {
 			id: titleId,
 			"data-part": "chart-title",
 			className: cx("py-1 text-[13px] font-medium leading-5 [overflow-wrap:anywhere]", classNames.title, className),

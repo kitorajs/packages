@@ -7,7 +7,7 @@ Kitora's overlay stack: a headless core, React bindings, styled presets, a route
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/overlay" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" @tanstack/react-router react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-5668add&path:/overlay" "github:kitorajs/packages#snap-20261216-5668add&path:/primitives" @tanstack/react-router react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,7 +28,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/overlay` | 115.9 kB (+ 3.5 kB loaded on demand) |
+| `@kitora/overlay` | 115.9 kB (+ 4.7 kB loaded on demand) |
 
 ## Example
 

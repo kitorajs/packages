@@ -9,6 +9,8 @@ import { isTruncated } from "@kitora/primitives/dom";
 //#region src/truncate.tsx
 /** Kitora's tooltip anchored beside the text, loaded the first time a cut text shows one. */
 const TextTip = /* @__PURE__ */ React.lazy(() => import("./icon-name-tooltip.js"));
+/** The "show all" button and its bubble (`reveal="popover"`), loaded the first time a cut text draws one. */
+const RevealButton = /* @__PURE__ */ React.lazy(() => import("./truncate-reveal.js"));
 /** Literal class per line count, so Tailwind sees each class whole. */
 const CLAMP_CLASS = {
 	1: "truncate",
@@ -31,6 +33,19 @@ const TEXT_ATTR = "data-truncate";
 const TEXT_SELECTOR = `[${TEXT_ATTR}]`;
 /** Marks the element a `host` selector named, so the pointer resting on it finds the text inside. */
 const HOST_ATTR = "data-truncate-host";
+/**
+* Put on an element that shows the whole text of the cut texts inside it itself (a data grid's editable cell shows the
+* text and its edit hint in one bubble): those texts show no tooltip of their own. The owner reads them with
+* {@link readTruncatedText}.
+*/
+const TRUNCATED_TEXT_OWNER_ATTR = "data-truncate-owner";
+/**
+* Controls a "show all" button cannot sit inside (`reveal="popover"`): their children are presentational or a nested
+* control is invalid. A grid cell, a column header or a plain focusable container is not one of them.
+*/
+const NO_NESTED_CONTROL = "a[href],button,summary,label,[role=\"button\"],[role=\"link\"],[role=\"option\"],[role=\"menuitem\"],[role=\"menuitemcheckbox\"],[role=\"menuitemradio\"],[role=\"tab\"],[role=\"treeitem\"],[role=\"combobox\"],[role=\"switch\"],[role=\"checkbox\"],[role=\"radio\"]";
+/** The default words of the "show all" button. */
+const REVEAL_LABEL = "Show full text";
 const entries = /* @__PURE__ */ new WeakMap();
 const axisOf = (lines) => lines > 1 ? "block" : "inline";
 /** Whether `text` is cut: an observed text's last reading, a rest text measured now (and marked). */
@@ -40,30 +55,52 @@ function cutNow(text, entry) {
 	if (cut !== text.hasAttribute("data-truncated")) {
 		text.toggleAttribute("data-truncated", cut);
 		entry.notify?.(cut);
+		entry.cut?.(cut);
 	}
 	return cut;
 }
-/** The first text inside `root` that is cut, else the first one. */
-function textIn(root) {
-	const all = root.querySelectorAll(TEXT_SELECTOR);
-	for (const text of all) {
+/** Whether `text` shows its own tooltip: `reveal` is `"tooltip"` and no owner around it shows the text itself. */
+function tipsItself(text) {
+	return entries.get(text)?.current.reveal === "tooltip" && text.closest(`[data-truncate-owner]`) === null;
+}
+/** The first text inside `root` (that shows its own tooltip, unless `any`) that is cut, else the first such one. */
+function textIn(root, any = false) {
+	let first = null;
+	for (const text of root.querySelectorAll(TEXT_SELECTOR)) {
 		const entry = entries.get(text)?.current;
-		if (entry && cutNow(text, entry)) return text;
+		if (!entry || !any && !tipsItself(text)) continue;
+		if (cutNow(text, entry)) return text;
+		first ??= text;
 	}
-	return all[0] ?? null;
+	return first;
+}
+/**
+* The cut text in `root` (or `root` itself), measured now, with what its tooltip would show and how its rest is
+* reached; null when `root` holds no `TruncatedText` that is cut. For a part that shows the whole text in a bubble of
+* its own (with {@link TRUNCATED_TEXT_OWNER_ATTR} on `root`).
+*/
+function readTruncatedText(root) {
+	const text = root.matches(TEXT_SELECTOR) ? root : textIn(root, true);
+	const entry = text ? entries.get(text)?.current : void 0;
+	if (!text || !entry || !cutNow(text, entry)) return null;
+	return {
+		element: text,
+		content: entry.label,
+		reveal: entry.reveal
+	};
 }
 /** Cut texts as a hover-tip kind: the text itself, or the one in the control (a cell, a row) pointed at or focused. */
 const TEXTS = {
 	find(target, cause) {
 		const text = target.closest(TEXT_SELECTOR);
-		if (text) return text;
+		if (text) return tipsItself(text) ? text : null;
 		if (cause === "focus") return target.matches(CONTAINER_ROLES) ? null : textIn(target);
 		const control = target.closest(`[${HOST_ATTR}],${TRUNCATED_TEXT_FOCUS_HOST}`);
 		return control && !control.matches(CONTAINER_ROLES) ? textIn(control) : null;
 	},
 	show(text) {
 		const entry = entries.get(text)?.current;
-		if (!entry?.tooltip || !cutNow(text, entry)) return false;
+		if (!entry || !tipsItself(text) || !cutNow(text, entry)) return false;
 		entry.show(text);
 		return true;
 	},
@@ -80,9 +117,12 @@ function measureLoose() {
 		const entry = entries.get(text)?.current;
 		if (!entry || !text.isConnected) continue;
 		const cut = isTruncated(text, axisOf(entry.lines));
-		if (cut !== text.hasAttribute("data-truncated")) entry.notify?.(cut);
+		if (cut !== text.hasAttribute("data-truncated")) {
+			entry.notify?.(cut);
+			entry.cut?.(cut);
+		}
 		text.toggleAttribute("data-truncated", cut);
-		if (cut) text.tabIndex = 0;
+		if (cut && entry.reveal === "tooltip") text.tabIndex = 0;
 		else text.removeAttribute("tabindex");
 	}
 }
@@ -117,6 +157,29 @@ function assignRef(ref, node) {
 function hostOf(text, hostSelector) {
 	const control = text.parentElement?.closest(hostSelector ?? "a[href],button,summary,[tabindex],[role=\"treeitem\"],[role=\"option\"],[role=\"menuitem\"],[role=\"menuitemcheckbox\"],[role=\"menuitemradio\"],[role=\"tab\"],[role=\"columnheader\"],[role=\"gridcell\"]") ?? null;
 	return control && (hostSelector !== void 0 || !control.matches(CONTAINER_ROLES)) ? control : null;
+}
+/** Whether a "show all" button fits beside `text`: it sits inside no control (a grid cell or a column header is fine). */
+function revealFits(text) {
+	return text.parentElement?.closest(NO_NESTED_CONTROL) == null;
+}
+/** The "show all" button after a cut text (`reveal="popover"`), loaded the first time one is drawn. */
+function RevealAt({ show, label, content, side, align, tooltipClassName }) {
+	if (!show) return null;
+	return /* @__PURE__ */ jsx(React.Suspense, {
+		fallback: null,
+		children: /* @__PURE__ */ jsx(RevealButton, {
+			label,
+			side,
+			align,
+			className: tooltipClassName,
+			children: content
+		})
+	});
+}
+/** The way the rest of a text is reached: `tooltip={false}` is `"none"`, then the prop, the provider, `"tooltip"`. */
+function revealOf(props, d) {
+	if (props.tooltip === false) return "none";
+	return props.reveal ?? d.reveal ?? "tooltip";
 }
 /** The tooltip beside the text that shows one (mounted only then). */
 function TextTipAt({ anchor, label, side, align, tooltipClassName }) {
@@ -156,21 +219,37 @@ function draw(render, props, ref, children) {
 */
 function TruncatedText(props) {
 	const d = useUIDefaults("truncatedText");
-	return (props.measure ?? d.measure ?? "observe") === "rest" ? /* @__PURE__ */ jsx(RestText, { ...props }) : /* @__PURE__ */ jsx(ObservedText, { ...props });
+	const own = props;
+	const how = {
+		reveal: revealOf(own, d),
+		revealLabel: props.revealLabel ?? d.revealLabel ?? REVEAL_LABEL
+	};
+	return (props.measure ?? d.measure ?? "observe") === "rest" ? /* @__PURE__ */ jsx(RestText, {
+		...own,
+		...how
+	}) : /* @__PURE__ */ jsx(ObservedText, {
+		...own,
+		...how
+	});
 }
 /**
 * The rest way: no observer and no effect, for the rows of a long list. One state (the tooltip's anchor) and a ref
 * callback that registers the text, finds its control and, for a text in none, adds it to the idle measure.
 */
-function RestText({ children, lines = 1, tooltip = true, content, side = "top", align = "start", focusable = "auto", host: hostSelector, measure: _measure, onTruncatedChange, tooltipClassName, render, className, ref: refProp, ...rest }) {
+function RestText({ children, lines = 1, tooltip: _tooltip, reveal, revealLabel, content, side = "top", align = "start", focusable = "auto", host: hostSelector, measure: _measure, onTruncatedChange, tooltipClassName, render, className, ref: refProp, ...rest }) {
 	const [anchor, setAnchor] = React.useState(null);
+	const [revealed, setRevealed] = React.useState(false);
+	const fits = React.useRef(false);
 	const entry = React.useRef(null);
+	const label = content ?? children;
 	entry.current = {
 		measure: "rest",
 		lines,
-		tooltip,
+		reveal,
+		label,
 		show: setAnchor,
-		notify: onTruncatedChange
+		notify: onTruncatedChange,
+		cut: reveal === "popover" ? (cut) => setRevealed(cut && fits.current) : void 0
 	};
 	const outer = React.useRef(refProp);
 	outer.current = refProp;
@@ -181,7 +260,8 @@ function RestText({ children, lines = 1, tooltip = true, content, side = "top", 
 		const release = retainHoverTipKind(TEXTS);
 		const found = hostOf(node, hostSelector);
 		if (hostSelector !== void 0) found?.setAttribute(HOST_ATTR, "");
-		const dropLoose = !found && focusable !== false ? addLoose(node) : void 0;
+		fits.current = reveal === "popover" && revealFits(node);
+		const dropLoose = (reveal === "tooltip" ? !found && focusable !== false : fits.current) ? addLoose(node) : void 0;
 		return () => {
 			entries.delete(node);
 			assignRef(outer.current, null);
@@ -190,31 +270,49 @@ function RestText({ children, lines = 1, tooltip = true, content, side = "top", 
 			hideHoverTipFor(node);
 			release();
 		};
-	}, [hostSelector, focusable]);
+	}, [
+		hostSelector,
+		focusable,
+		reveal
+	]);
 	const props = {
 		"data-slot": "truncated-text",
 		...rest,
 		[TEXT_ATTR]: "rest",
-		className: cn(CLAMP_CLASS[lines], "min-w-0", focusable !== false && "rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50", className)
+		className: cn(CLAMP_CLASS[lines], "min-w-0", focusable !== false && reveal === "tooltip" && "rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50", className)
 	};
-	return /* @__PURE__ */ jsxs(Fragment, { children: [draw(render, props, ref, children), /* @__PURE__ */ jsx(TextTipAt, {
-		anchor,
-		label: content ?? children,
-		side,
-		align,
-		tooltipClassName
-	})] });
+	return /* @__PURE__ */ jsxs(Fragment, { children: [
+		draw(render, props, ref, children),
+		/* @__PURE__ */ jsx(TextTipAt, {
+			anchor,
+			label,
+			side,
+			align,
+			tooltipClassName
+		}),
+		/* @__PURE__ */ jsx(RevealAt, {
+			show: reveal === "popover" && revealed,
+			label: revealLabel,
+			content: label,
+			side,
+			align,
+			tooltipClassName
+		})
+	] });
 }
 /** The observe way: the text keeps itself measured (`useTruncated`), so its state and its own tab stop are always current. */
-function ObservedText({ children, lines = 1, tooltip = true, content, side = "top", align = "start", focusable = "auto", host: hostSelector, measure: _measure, onTruncatedChange, tooltipClassName, render, className, ref: refProp, ...rest }) {
+function ObservedText({ children, lines = 1, tooltip: _tooltip, reveal, revealLabel, content, side = "top", align = "start", focusable = "auto", host: hostSelector, measure: _measure, onTruncatedChange, tooltipClassName, render, className, ref: refProp, ...rest }) {
 	const observed = useTruncated({ axis: axisOf(lines) });
 	const [anchor, setAnchor] = React.useState(null);
 	const [hasHost, setHasHost] = React.useState(true);
+	const [fits, setFits] = React.useState(false);
 	const entry = React.useRef(null);
+	const label = content ?? children;
 	entry.current = {
 		measure: "observe",
 		lines,
-		tooltip,
+		reveal,
+		label,
 		show: setAnchor,
 		notify: onTruncatedChange
 	};
@@ -229,6 +327,7 @@ function ObservedText({ children, lines = 1, tooltip = true, content, side = "to
 		const release = retainHoverTipKind(TEXTS);
 		const found = hostOf(node, hostSelector);
 		setHasHost(found !== null);
+		setFits(revealFits(node));
 		if (hostSelector !== void 0) found?.setAttribute(HOST_ATTR, "");
 		return () => {
 			observedRef(null);
@@ -245,7 +344,7 @@ function ObservedText({ children, lines = 1, tooltip = true, content, side = "to
 	React.useEffect(() => {
 		notify.current?.(truncated);
 	}, [truncated]);
-	const ownFocus = tooltip && truncated && focusable === "auto" && !hasHost;
+	const ownFocus = reveal === "tooltip" && truncated && focusable === "auto" && !hasHost;
 	const props = {
 		"data-slot": "truncated-text",
 		...rest,
@@ -254,13 +353,24 @@ function ObservedText({ children, lines = 1, tooltip = true, content, side = "to
 		tabIndex: ownFocus ? 0 : rest.tabIndex,
 		className: cn(CLAMP_CLASS[lines], "min-w-0", ownFocus && "rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50", className)
 	};
-	return /* @__PURE__ */ jsxs(Fragment, { children: [draw(render, props, ref, children), /* @__PURE__ */ jsx(TextTipAt, {
-		anchor,
-		label: content ?? children,
-		side,
-		align,
-		tooltipClassName
-	})] });
+	return /* @__PURE__ */ jsxs(Fragment, { children: [
+		draw(render, props, ref, children),
+		/* @__PURE__ */ jsx(TextTipAt, {
+			anchor,
+			label,
+			side,
+			align,
+			tooltipClassName
+		}),
+		/* @__PURE__ */ jsx(RevealAt, {
+			show: reveal === "popover" && truncated && fits,
+			label: revealLabel,
+			content: label,
+			side,
+			align,
+			tooltipClassName
+		})
+	] });
 }
 //#endregion
-export { TRUNCATED_TEXT_FOCUS_HOST, TruncatedText };
+export { TRUNCATED_TEXT_FOCUS_HOST, TRUNCATED_TEXT_OWNER_ATTR, TruncatedText, readTruncatedText };

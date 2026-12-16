@@ -4,8 +4,8 @@ import { operatorArity, operatorLabel } from "./operators.js";
 import { FilterValuePopover } from "./filter-value-popover.js";
 import * as React from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { X } from "lucide-react";
 import { TruncatedText } from "@kitora/ui/truncate";
+import { X } from "lucide-react";
 //#region src/filters/filter-pill.tsx
 /** One active filter in the filter bar: field, operator and value, with a popover to edit it and a button to remove it. */
 function FilterPill({ field, condition, onUpdate, onRemove }) {

@@ -1,6 +1,6 @@
 import { ButtonProps } from "./button.js";
 import { IconNameShownContext } from "./icon-name-context.js";
-import { IconName, IconNameDisplay, IconNameProps, IconNameSide, isLabelOnly, useNameTooltip } from "./icon-name.js";
+import { IconName, IconNameDisplay, IconNameDisplayNone, IconNameProps, IconNameSide, isLabelOnly, useNameTooltip } from "./icon-name.js";
 import * as React from "react";
 //#region src/icon-button.d.ts
 /** The icon sizes, mapped onto `Button`'s icon sizes: xs 24px, sm 28px, default 32px, lg 36px. */
@@ -45,7 +45,8 @@ export interface IconButtonProps extends Omit<ButtonProps, 'size' | 'aria-label'
 export interface IconButtonDefaults {
   /**
    * How every icon-only control in the library shows its name: `"tooltip"` (Kitora's), `"title"` (the browser's) or
-   * `"label"` (nothing visible: no tooltip and no `title` anywhere, a kit's own hints included). @default "tooltip"
+   * `"label"` (nothing visible: no tooltip and no `title` anywhere, a kit's own hints included). `"none"` is deprecated
+   * (it still works: no name of the library's own, but a given `tooltip` shows); use `"label"`. @default "tooltip"
    */
   readonly name?: IconNameDisplay;
   /** The tooltip's side when the name shows in Kitora's tooltip. @default "top" */
@@ -54,4 +55,4 @@ export interface IconButtonDefaults {
 /** An icon-only `Button` (ghost by default) with a required accessible name, an optional pressed state that makes it a toggle, and its name in Kitora's tooltip (or a native title). */
 export declare function IconButton({ label, pressed, defaultPressed, onPressedChange, size, variant, tooltip: tooltipProp, tooltipSide: tooltipSideProp, display, type, disabled, focusableWhenDisabled, className, children, ...rest }: IconButtonProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
-export { IconName, type IconNameDisplay, type IconNameProps, IconNameShownContext, type IconNameSide, isLabelOnly, useNameTooltip };
+export { IconName, type IconNameDisplay, type IconNameDisplayNone, type IconNameProps, IconNameShownContext, type IconNameSide, isLabelOnly, useNameTooltip };

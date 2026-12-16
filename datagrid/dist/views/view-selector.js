@@ -8,10 +8,10 @@ import { useSavedViews } from "./use-saved-views.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Bookmark, BookmarkCheck, Check, ChevronDown, Pin, PinOff, Plus, Star, StarOff, Trash2 } from "lucide-react";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
-import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/views/view-selector.tsx
 const ALL_LABEL = "All";
 /**

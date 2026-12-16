@@ -9,6 +9,19 @@ export type TruncatedLines = 1 | 2 | 3 | 4 | 5 | 6;
  */
 export declare const TRUNCATED_TEXT_FOCUS_HOST = "a[href],button,summary,[tabindex],[role=\"treeitem\"],[role=\"option\"],[role=\"menuitem\"],[role=\"menuitemcheckbox\"],[role=\"menuitemradio\"],[role=\"tab\"],[role=\"columnheader\"],[role=\"gridcell\"]";
 /**
+ * Put on an element that shows the whole text of the cut texts inside it itself (a data grid's editable cell shows the
+ * text and its edit hint in one bubble): those texts show no tooltip of their own. The owner reads them with
+ * {@link readTruncatedText}.
+ */
+export declare const TRUNCATED_TEXT_OWNER_ATTR = "data-truncate-owner";
+/**
+ * How the rest of a cut text is reached. `"tooltip"`: Kitora's tooltip on pointer rest and keyboard focus. `"popover"`:
+ * a "show all" button after the text, only while it is cut, opens the whole text on click, Enter or Space (inside a
+ * link, a button, a menu item, an option, a tab or a tree row, where no second control fits, nothing shows). `"none"`:
+ * the cut is accepted; nothing shows, and the whole text stays the element's text for screen readers.
+ */
+export type TruncationReveal = "tooltip" | "popover" | "none";
+/**
  * How a `TruncatedText` knows it is cut. `observe`: it measures itself on mount and again on every resize or text
  * change (a resize and a mutation observer each), so `data-truncated`, `onTruncatedChange` and a cut text's own tab stop
  * are always current. `rest`: no observer; it is measured only when the pointer rests on it (or on its row) or its
@@ -19,6 +32,10 @@ export type TruncationMeasure = "observe" | "rest";
 export interface TruncatedTextDefaults {
   /** How texts inside measure themselves; a long list sets `"rest"` around its rows. @default "observe" */
   readonly measure?: TruncationMeasure;
+  /** How the rest of a cut text is reached: `"tooltip"`, `"popover"` (a "show all" button) or `"none"`. @default "tooltip" */
+  readonly reveal?: TruncationReveal;
+  /** The "show all" button's accessible name (`reveal="popover"`); pass a translated string. @default "Show full text" */
+  readonly revealLabel?: string;
 }
 export interface TruncatedTextProps<E extends HTMLElement = HTMLElement> extends Omit<React.HTMLAttributes<HTMLElement>, "children" | "content"> {
   /** The drawn element (merged with the text's own measuring ref). */
@@ -27,9 +44,17 @@ export interface TruncatedTextProps<E extends HTMLElement = HTMLElement> extends
   readonly children: React.ReactNode;
   /** How many lines show before the rest is cut: 1 cuts with an ellipsis on one line, 2 to 6 clamp. @default 1 */
   readonly lines?: TruncatedLines;
-  /** Show Kitora's tooltip with the whole text while it is cut. @default true */
+  /** `false` is `reveal="none"` for this text (it wins over the provider); `true` leaves the choice to `reveal`. @default true */
   readonly tooltip?: boolean;
-  /** What the tooltip shows. @default the children */
+  /**
+   * How the rest of the text is reached while it is cut: Kitora's tooltip, a "show all" button that opens it
+   * (`"popover"`; nothing inside another control), or nothing (`"none"`).
+   * @default the nearest `UIDefaultsProvider truncatedText.reveal`, else "tooltip"
+   */
+  readonly reveal?: TruncationReveal;
+  /** The "show all" button's accessible name. @default the provider's `revealLabel`, else "Show full text" */
+  readonly revealLabel?: string;
+  /** What the tooltip (or the popover) shows. @default the children */
   readonly content?: React.ReactNode;
   /** The tooltip's side. @default "top" */
   readonly side?: "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
@@ -64,6 +89,16 @@ export interface TruncatedTextProps<E extends HTMLElement = HTMLElement> extends
    */
   readonly render?: React.ReactElement | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactElement);
 }
+/**
+ * The cut text in `root` (or `root` itself), measured now, with what its tooltip would show and how its rest is
+ * reached; null when `root` holds no `TruncatedText` that is cut. For a part that shows the whole text in a bubble of
+ * its own (with {@link TRUNCATED_TEXT_OWNER_ATTR} on `root`).
+ */
+export declare function readTruncatedText(root: Element): {
+  readonly element: HTMLElement;
+  readonly content: React.ReactNode;
+  readonly reveal: TruncationReveal;
+} | null;
 /**
  * Text cut to one line (or clamped to `lines`) that shows its whole content in Kitora's tooltip on pointer rest and on
  * keyboard focus, only while part of it is hidden. Carries `data-truncated` while it is cut.

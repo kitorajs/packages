@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-0c42b19&path:/ui" "github:kitorajs/packages#snap-20261216-0c42b19&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-5668add&path:/ui" "github:kitorajs/packages#snap-20261216-5668add&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -47,7 +47,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/alert-dialog` | 29.2 kB |
 | `@kitora/ui/api-key-card` | 17.3 kB (+ 22.6 kB loaded on demand) |
 | `@kitora/ui/aspect-ratio` | 9.4 kB |
-| `@kitora/ui/attachment` | 17.3 kB (+ 25.6 kB loaded on demand) |
+| `@kitora/ui/attachment` | 19.2 kB (+ 25.6 kB loaded on demand) |
 | `@kitora/ui/autocomplete` | 53.7 kB |
 | `@kitora/ui/avatar` | 13.6 kB |
 | `@kitora/ui/badge` | 11.9 kB |
@@ -62,7 +62,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/close-button` | 41.2 kB (+ 22.5 kB loaded on demand) |
 | `@kitora/ui/collapsible` | 14.3 kB |
 | `@kitora/ui/combobox` | 56.4 kB |
-| `@kitora/ui/command` | 51.5 kB (+ 5.9 kB loaded on demand) |
+| `@kitora/ui/command` | 51.5 kB (+ 7.1 kB loaded on demand) |
 | `@kitora/ui/context-menu` | 46.7 kB (+ 3.3 kB loaded on demand) |
 | `@kitora/ui/contextual-help` | 44.5 kB |
 | `@kitora/ui/dialog` | 47.9 kB (+ 15.6 kB loaded on demand) |
@@ -126,7 +126,8 @@ Import from the entry you need. The budget is the most a page that imports the e
 | `@kitora/ui/toolbar` | 54.4 kB |
 | `@kitora/ui/tooltip` | 45.5 kB |
 | `@kitora/ui/truncate` | 37.6 kB (+ 23.6 kB loaded on demand) |
-| `@kitora/ui/typography` | 14.1 kB (+ 22.6 kB loaded on demand) |
+| `@kitora/ui/truncate-reveal` | 0.1 kB |
+| `@kitora/ui/typography` | 15.7 kB (+ 22.6 kB loaded on demand) |
 
 ## Example
 

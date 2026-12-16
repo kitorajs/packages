@@ -2,7 +2,7 @@
 import { historyLabel } from "../state/edit-history.js";
 import { useDataGrid } from "../provider.js";
 import { joinIds } from "./column-description.js";
-import { useEditHintId } from "./edit-hint.js";
+import { useEditHintDisplayProps, useEditHintId } from "./edit-hint.js";
 import * as React from "react";
 import { Input } from "@kitora/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kitora/ui/select";
@@ -67,6 +67,7 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 	const editConfig = col.meta?.edit;
 	const { mutators, history } = useDataGrid();
 	const hintId = useEditHintId();
+	const hintDisplay = useEditHintDisplayProps();
 	const [ownEditing, setOwnEditing] = React.useState(false);
 	const [typed, setTyped] = React.useState(null);
 	const [saving, setSaving] = React.useState(false);
@@ -128,6 +129,7 @@ function EditableCell({ row, rowIndex, rowId, col, editing: editingProp, onEditi
 		tabIndex,
 		"aria-describedby": joinIds(describedBy, tabIndex === -1 ? void 0 : hintId ?? void 0),
 		"data-dg-edit-display": "",
+		...hintDisplay,
 		className: cn("group/edit relative -mx-1 inline-flex w-full items-center rounded px-1 py-0.5 [text-transform:inherit]", align.box, align.text, "hover:ring-1 hover:ring-border-strong", saving && "opacity-60"),
 		children: col.cell(row, rowIndex)
 	});

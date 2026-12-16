@@ -4,8 +4,8 @@ import * as React from "react";
 import { Input } from "@kitora/ui/input";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
-import { Check, Loader2, Search } from "lucide-react";
 import { TruncatedText } from "@kitora/ui/truncate";
+import { Check, Loader2, Search } from "lucide-react";
 //#region src/filters/controls/relation-control.tsx
 /**
 * Server-side combobox shared between single + multi relation pickers.

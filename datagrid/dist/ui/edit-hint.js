@@ -3,8 +3,9 @@ import { useProviderEditHint } from "../ui-provider.js";
 import * as React from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { AnchoredTooltip } from "@kitora/ui/tooltip";
-import { isTruncated, matchesFocusVisible } from "@kitora/primitives/dom";
+import { matchesFocusVisible } from "@kitora/primitives/dom";
 import { useUIDefaults } from "@kitora/ui/defaults";
+import { TRUNCATED_TEXT_OWNER_ATTR, readTruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/edit-hint.tsx
 /** What a grid's body cells read for their cut texts (`UIDefaultsProvider truncatedText`): measured on rest, no observer per row. One object, so the provider's value never changes. */
 const BODY_TRUNCATED_TEXT = { measure: "rest" };
@@ -25,11 +26,26 @@ const EditHintIdProvider = EditHintIdContext.Provider;
 function useEditHintId() {
 	return React.useContext(EditHintIdContext);
 }
-/** Whether `display` holds a cut `TruncatedText`, whose own tooltip then shows instead of the hint. */
-function holdsCutText(display) {
-	if (display.querySelector("[data-truncated]")) return true;
-	for (const text of display.querySelectorAll("[data-truncate]")) if (isTruncated(text, "inline") || isTruncated(text, "block")) return true;
-	return false;
+/** Whether the grid's hint shows in its tooltip (so a cut text in an editable cell shares that bubble). */
+const EditHintTipContext = /* @__PURE__ */ React.createContext(false);
+/** Gives the rows under it whether the grid's hint tooltip is on (`useDataGridEditHint().tip`). */
+const EditHintTipProvider = EditHintTipContext.Provider;
+/**
+* The attributes an editable cell's display takes: while the grid's hint shows in its tooltip, the display owns the
+* whole text of a cut text inside it (`TRUNCATED_TEXT_OWNER_ATTR`), so the one bubble shows both.
+*/
+function useEditHintDisplayProps() {
+	return React.useContext(EditHintTipContext) ? { [TRUNCATED_TEXT_OWNER_ATTR]: "" } : null;
+}
+/**
+* What the bubble shows above the hint for `display`: the whole text of a cut text that reveals by tooltip (null when
+* nothing is cut or it reveals another way), or `false` when that text shows its own tooltip because the display does
+* not own it (a table of the app's own without `EditHintTipProvider`): then the hint stays hidden, never two bubbles.
+*/
+function wholeTextIn(display) {
+	const read = readTruncatedText(display);
+	if (read?.reveal !== "tooltip") return null;
+	return display.closest(`[${TRUNCATED_TEXT_OWNER_ATTR}]`) ? read.content : false;
 }
 /** The editable display a pointer over `target` means (the display itself, or the one in the cell it is over). */
 function displayAt(root, target) {
@@ -65,11 +81,12 @@ function useDataGridEditHintSetting(gridEditHint) {
 function useDataGridEditHint({ root, enabled, tooltip = true, text }) {
 	const autoId = React.useId();
 	const id = enabled ? `${autoId.replace(/[^\w-]/g, "_")}-edit-hint` : null;
-	const [anchor, setAnchor] = React.useState(null);
+	const [bubble, setBubble] = React.useState(null);
+	const anchor = bubble?.anchor ?? null;
 	const shows = enabled && tooltip;
 	React.useEffect(() => {
 		if (!root || !shows) {
-			setAnchor(null);
+			setBubble(null);
 			return;
 		}
 		let timer;
@@ -82,16 +99,20 @@ function useDataGridEditHint({ root, enabled, tooltip = true, text }) {
 			if (current === null) return;
 			current = null;
 			by = null;
-			setAnchor(null);
+			setBubble(null);
 		};
 		const show = (display, how) => {
-			if (!display.isConnected || holdsCutText(display)) {
+			const whole = display.isConnected ? wholeTextIn(display) : false;
+			if (whole === false) {
 				hide();
 				return;
 			}
 			current = display;
 			by = how;
-			setAnchor(display);
+			setBubble({
+				anchor: display,
+				whole
+			});
 		};
 		const onOver = (event) => {
 			if (event.pointerType === "touch" || !(event.target instanceof Element)) return;
@@ -144,11 +165,12 @@ function useDataGridEditHint({ root, enabled, tooltip = true, text }) {
 			root.removeEventListener("focusout", onFocusOut);
 			root.removeEventListener("keydown", onKey);
 			root.removeEventListener("scroll", hide, true);
-			setAnchor(null);
+			setBubble(null);
 		};
 	}, [root, shows]);
 	return {
 		id,
+		tip: shows,
 		node: id ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
 			hidden: true,
 			id,
@@ -158,9 +180,17 @@ function useDataGridEditHint({ root, enabled, tooltip = true, text }) {
 			anchor,
 			open: anchor !== null && anchor.isConnected,
 			[EDIT_HINT_ATTR]: "",
-			children: text
+			className: bubble?.whole != null ? "max-w-[min(32rem,calc(100vw-1rem))] flex-col items-start gap-0.5 [overflow-wrap:anywhere] whitespace-normal" : void 0,
+			children: bubble?.whole != null ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
+				"data-slot": "edit-hint-text",
+				children: bubble.whole
+			}), /* @__PURE__ */ jsx("span", {
+				"data-slot": "edit-hint-words",
+				className: "opacity-75",
+				children: text
+			})] }) : text
 		}) : null] }) : null
 	};
 }
 //#endregion
-export { BODY_TRUNCATED_TEXT, EDIT_DISPLAY_ATTR, EDIT_HINT_ATTR, EditHintIdProvider, useDataGridEditHint, useDataGridEditHintSetting, useEditHintId };
+export { BODY_TRUNCATED_TEXT, EDIT_DISPLAY_ATTR, EDIT_HINT_ATTR, EditHintIdProvider, EditHintTipProvider, useDataGridEditHint, useDataGridEditHintSetting, useEditHintDisplayProps, useEditHintId };

@@ -4,7 +4,7 @@ import { resolveDataGridMessages } from "../messages.js";
 import { useDataGridUI } from "../ui-provider.js";
 import { useDataGrid } from "../provider.js";
 import { COLUMN_DESCRIPTION_LABEL_CLASS, ColumnDescriptionTip, ColumnDescriptions, columnDescriptionId, hasDescription, headerDescriptions } from "./column-description.js";
-import { BODY_TRUNCATED_TEXT, EditHintIdProvider, useDataGridEditHint, useDataGridEditHintSetting } from "./edit-hint.js";
+import { BODY_TRUNCATED_TEXT, EditHintIdProvider, EditHintTipProvider, useDataGridEditHint, useDataGridEditHintSetting } from "./edit-hint.js";
 import { EditableCell, canEditCell } from "./editable-cell.js";
 import { columnGroupRows } from "./column-groups.js";
 import { COLUMN_ALIGN_CLASS } from "./pin.js";
@@ -27,9 +27,9 @@ import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { UIDefaultsProvider } from "@kitora/ui/defaults";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { ChevronDown, ChevronRight, GripVertical } from "lucide-react";
 import { Checkbox } from "@kitora/ui/checkbox";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { useVirtualizer } from "@tanstack/react-virtual";
 //#region src/ui/data-grid-virtual.tsx
 /**
@@ -422,110 +422,113 @@ function DataGridVirtual({ columns, height, rowHeight = 40, groupHeaderHeight = 
 						truncatedText: BODY_TRUNCATED_TEXT,
 						children: /* @__PURE__ */ jsx(EditHintIdProvider, {
 							value: editHint.id,
-							children: /* @__PURE__ */ jsx("div", {
-								ref: parentRef,
-								className: "overflow-auto",
-								style: { height },
+							children: /* @__PURE__ */ jsx(EditHintTipProvider, {
+								value: editHint.tip,
 								children: /* @__PURE__ */ jsx("div", {
-									style: {
-										height: virtualizer.getTotalSize(),
-										width: "100%",
-										position: "relative"
-									},
-									...cells.bodyProps,
-									children: virtualizer.getVirtualItems().map((vi) => {
-										const item = flat[vi.index];
-										if (!item) return null;
-										const common = {
-											position: "absolute",
-											top: 0,
-											left: 0,
+									ref: parentRef,
+									className: "overflow-auto",
+									style: { height },
+									children: /* @__PURE__ */ jsx("div", {
+										style: {
+											height: virtualizer.getTotalSize(),
 											width: "100%",
-											transform: `translateY(${vi.start}px)`,
-											height: vi.size
-										};
-										if (item.kind === "header") {
-											const collapsed = isGroupCollapsed(item.key);
-											const toggle = /* @__PURE__ */ jsxs("div", {
-												role: "button",
-												tabIndex: 0,
-												"aria-expanded": !collapsed,
-												style: common,
-												className: "flex items-center gap-2 border-b border-border bg-surface-1 px-3 outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-												onClick: () => toggleGroup(item.key),
-												onKeyDown: (e) => {
-													if (e.key !== "Enter" && e.key !== " ") return;
-													e.preventDefault();
-													toggleGroup(item.key);
-												},
-												children: [
-													/* @__PURE__ */ jsx("span", {
-														className: "inline-flex size-4 items-center justify-center text-muted-foreground",
-														children: collapsed ? /* @__PURE__ */ jsx(ChevronRight, { className: "size-3.5 rtl:rotate-180" }) : /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
-													}),
-													/* @__PURE__ */ jsx("span", {
-														className: "font-mono text-[10px] uppercase tracking-wider text-muted-foreground",
-														children: groupCol?.meta?.label ?? (typeof groupCol?.header === "string" ? groupCol.header : groupCol?.id) ?? "Group"
-													}),
-													/* @__PURE__ */ jsx("span", {
-														className: "font-medium text-foreground",
-														children: item.label
-													}),
-													/* @__PURE__ */ jsx("span", {
-														className: "font-mono text-[10px] tabular-nums text-muted-foreground",
-														children: item.count
+											position: "relative"
+										},
+										...cells.bodyProps,
+										children: virtualizer.getVirtualItems().map((vi) => {
+											const item = flat[vi.index];
+											if (!item) return null;
+											const common = {
+												position: "absolute",
+												top: 0,
+												left: 0,
+												width: "100%",
+												transform: `translateY(${vi.start}px)`,
+												height: vi.size
+											};
+											if (item.kind === "header") {
+												const collapsed = isGroupCollapsed(item.key);
+												const toggle = /* @__PURE__ */ jsxs("div", {
+													role: "button",
+													tabIndex: 0,
+													"aria-expanded": !collapsed,
+													style: common,
+													className: "flex items-center gap-2 border-b border-border bg-surface-1 px-3 outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+													onClick: () => toggleGroup(item.key),
+													onKeyDown: (e) => {
+														if (e.key !== "Enter" && e.key !== " ") return;
+														e.preventDefault();
+														toggleGroup(item.key);
+													},
+													children: [
+														/* @__PURE__ */ jsx("span", {
+															className: "inline-flex size-4 items-center justify-center text-muted-foreground",
+															children: collapsed ? /* @__PURE__ */ jsx(ChevronRight, { className: "size-3.5 rtl:rotate-180" }) : /* @__PURE__ */ jsx(ChevronDown, { className: "size-3.5" })
+														}),
+														/* @__PURE__ */ jsx("span", {
+															className: "font-mono text-[10px] uppercase tracking-wider text-muted-foreground",
+															children: groupCol?.meta?.label ?? (typeof groupCol?.header === "string" ? groupCol.header : groupCol?.id) ?? "Group"
+														}),
+														/* @__PURE__ */ jsx("span", {
+															className: "font-medium text-foreground",
+															children: item.label
+														}),
+														/* @__PURE__ */ jsx("span", {
+															className: "font-mono text-[10px] tabular-nums text-muted-foreground",
+															children: item.count
+														})
+													]
+												}, `h-${item.key}`);
+												return cellSelection ? /* @__PURE__ */ jsx("div", {
+													role: "row",
+													"aria-rowindex": headerRowCount + vi.index + 1,
+													style: common,
+													children: /* @__PURE__ */ jsx("div", {
+														role: "gridcell",
+														"aria-colindex": 1,
+														"aria-colspan": leadCount + visible.length,
+														className: "h-full",
+														children: React.cloneElement(toggle, {
+															key: void 0,
+															style: { height: "100%" }
+														})
 													})
-												]
-											}, `h-${item.key}`);
-											return cellSelection ? /* @__PURE__ */ jsx("div", {
-												role: "row",
-												"aria-rowindex": headerRowCount + vi.index + 1,
+												}, `h-${item.key}`) : toggle;
+											}
+											const rid = getRowId(item.row);
+											const mark = dropMark && dropMark.rowId === rid ? dropMark.side : null;
+											return /* @__PURE__ */ jsx(VirtualRow, {
+												row: item.row,
+												rowIndex: vi.index,
+												rowId: rid,
 												style: common,
-												children: /* @__PURE__ */ jsx("div", {
-													role: "gridcell",
-													"aria-colindex": 1,
-													"aria-colspan": leadCount + visible.length,
-													className: "h-full",
-													children: React.cloneElement(toggle, {
-														key: void 0,
-														style: { height: "100%" }
-													})
-												})
-											}, `h-${item.key}`) : toggle;
-										}
-										const rid = getRowId(item.row);
-										const mark = dropMark && dropMark.rowId === rid ? dropMark.side : null;
-										return /* @__PURE__ */ jsx(VirtualRow, {
-											row: item.row,
-											rowIndex: vi.index,
-											rowId: rid,
-											style: common,
-											cellText,
-											columns: visible,
-											selectable,
-											selected: isSelected(rid),
-											onSelectChange: (v) => toggleSelected(rid, v),
-											onRowClick,
-											left: leftActions?.(item.row),
-											right: rightActions?.(item.row),
-											rightMenu: effectiveRightMenu?.(item.row) ?? [],
-											contextActions: effectiveContextMenu?.(item.row) ?? [],
-											rowMenuClassNames,
-											canUpdate: !!mutators.updateRow,
-											editHintId: editHint.id,
-											accent: rowAccent?.(item.row),
-											dragProps: reorderAvailable ? reorderItemProps(rid) : void 0,
-											wholeRowDrag: reorderAvailable && dragHandle === "whole-row",
-											dropMark: mark,
-											isDragSource: reorderAvailable ? isReorderSource(rid) : false,
-											showHandle: reorderAvailable && dragHandle === "icon",
-											cells: cellSelection ? cells : void 0,
-											cellVersion,
-											ariaRowIndex: cellSelection ? headerRowCount + vi.index + 1 : void 0,
-											striped: vi.index % 2 === 1,
-											leadCount,
-											cellMenuActions: cellSelection ? clipboard.menuActions : void 0
-										}, `r-${rid}`);
+												cellText,
+												columns: visible,
+												selectable,
+												selected: isSelected(rid),
+												onSelectChange: (v) => toggleSelected(rid, v),
+												onRowClick,
+												left: leftActions?.(item.row),
+												right: rightActions?.(item.row),
+												rightMenu: effectiveRightMenu?.(item.row) ?? [],
+												contextActions: effectiveContextMenu?.(item.row) ?? [],
+												rowMenuClassNames,
+												canUpdate: !!mutators.updateRow,
+												editHintId: editHint.id,
+												accent: rowAccent?.(item.row),
+												dragProps: reorderAvailable ? reorderItemProps(rid) : void 0,
+												wholeRowDrag: reorderAvailable && dragHandle === "whole-row",
+												dropMark: mark,
+												isDragSource: reorderAvailable ? isReorderSource(rid) : false,
+												showHandle: reorderAvailable && dragHandle === "icon",
+												cells: cellSelection ? cells : void 0,
+												cellVersion,
+												ariaRowIndex: cellSelection ? headerRowCount + vi.index + 1 : void 0,
+												striped: vi.index % 2 === 1,
+												leadCount,
+												cellMenuActions: cellSelection ? clipboard.menuActions : void 0
+											}, `r-${rid}`);
+										})
 									})
 								})
 							})

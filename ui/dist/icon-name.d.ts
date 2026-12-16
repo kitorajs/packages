@@ -2,12 +2,18 @@ import { IconNameShownContext } from "./icon-name-context.js";
 import * as React from "react";
 //#region src/icon-name.d.ts
 /**
+ * The earlier, looser way to show no name: no name of the library's own, but a `tooltip` a control is given still shows.
+ * It keeps working as before.
+ * @deprecated Use `"label"`: nothing visible anywhere (no tooltip and no `title`, a kit's own tooltip hints included).
+ */
+export type IconNameDisplayNone = "none";
+/**
  * How an icon-only control shows its name: `"tooltip"` Kitora's tooltip on pointer rest and keyboard focus (the library
  * default), `"title"` the browser's `title`, `"label"` nothing visible (the accessible label only: no tooltip and no
- * `title` anywhere, a kit's own tooltip hints included). `"none"` is the earlier, looser choice: no name of the
- * library's own, but a `tooltip` a control is given still shows.
+ * `title` anywhere, a kit's own tooltip hints included). `"none"` is deprecated ({@link IconNameDisplayNone}): it still
+ * works as before (no name of the library's own, but a `tooltip` a control is given still shows); use `"label"`.
  */
-export type IconNameDisplay = "tooltip" | "title" | "label" | "none";
+export type IconNameDisplay = "tooltip" | "title" | "label" | IconNameDisplayNone;
 /** Whether a display shows no name of the library's own (`"label"` or `"none"`). */
 export declare function isLabelOnly(display: IconNameDisplay | undefined): boolean;
 /** The side of the control the name shows on. */

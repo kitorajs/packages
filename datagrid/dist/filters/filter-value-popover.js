@@ -4,9 +4,9 @@ import { operatorArity, operatorLabel, operatorsForField } from "./operators.js"
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { TruncatedText } from "@kitora/ui/truncate";
 import { Button } from "@kitora/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@kitora/ui/dropdown-menu";
-import { TruncatedText } from "@kitora/ui/truncate";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 //#region src/filters/filter-value-popover.tsx
 /**
