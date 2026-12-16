@@ -5,6 +5,7 @@ import { indexSource } from "../dom/roving-source.js";
 import { useControllable } from "./controllable.js";
 import { useVirtualList } from "./virtual.js";
 import { runKeyTable } from "./keys.js";
+import { isChildPress } from "@kitora/primitives/dom";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { directionOf, listIndex, useRoving } from "@kitora/keyboard/roving";
 //#region src/react/item-list.ts
@@ -14,8 +15,8 @@ const ITEM_LIST_SELECTION_BEHAVIORS = ["toggle", "replace"];
 const ITEM_LIST_ROW_HEIGHT = 56;
 /** Elements a row's Left/Right can land on. */
 const FOCUSABLE = "a[href], button, input:not([type=\"hidden\"]), select, textarea, summary, [tabindex], [contenteditable=\"\"], [contenteditable=\"true\"]";
-/** A click or key from one of these inside a row belongs to it, not to the row. */
-const OWN_CLICK = "a[href], button, input, select, textarea, label, summary, [role=\"checkbox\"], [role=\"switch\"], [role=\"menuitem\"], [role=\"combobox\"], [data-item-list-interactive]";
+/** The older marker of an app's own control inside a row; `data-press-own` (the shared rule's) is the documented one. */
+const LEGACY_OWN = "[data-item-list-interactive]";
 /** Keys that edit text: arrows inside these stay with the field. */
 const TEXT_ENTRY = "input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"button\"]):not([type=\"submit\"]), textarea, select, [contenteditable=\"\"], [contenteditable=\"true\"]";
 const sameKeys = (a, b) => a.length === b.length && a.every((key, i) => key === b[i]);
@@ -287,7 +288,8 @@ function useItemList({ items, getKey = defaultKey, getTextValue, selectionMode =
 		if (index >= 0 && roving && roving.active() !== index) roving.setActive(index);
 	};
 	const interactiveInside = (event) => {
-		const own = event.target instanceof Element ? event.target.closest(OWN_CLICK) : null;
+		if (isChildPress(event)) return true;
+		const own = event.target instanceof Element ? event.target.closest(LEGACY_OWN) : null;
 		return own !== null && own !== event.currentTarget && event.currentTarget.contains(own);
 	};
 	const rowState = (row) => ({

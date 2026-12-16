@@ -5,6 +5,7 @@ import { mergeProps, useRender } from "@kitora/primitives/react";
 import * as React from "react";
 import { jsx } from "react/jsx-runtime";
 import { cva } from "class-variance-authority";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/item.tsx
 /** The item row's class names for a variant and size. */
 const itemVariants = /* @__PURE__ */ cva([
@@ -55,9 +56,10 @@ const ItemGroupContext = /* @__PURE__ */ React.createContext(false);
 * `ItemFooter` spanning the row. `variant` is `default`, `outline` (an edge) or `muted` (a fill); `size` is `default`,
 * `sm` or `xs`. Presentational only: put inputs in a `Field`, not in the Item.
 */
-function Item({ className, variant = "default", size = "default", selected, disabled, interactive, render, ...props }) {
+function Item({ className, variant = "default", size = "default", selected, disabled, interactive, render, onClick, ...props }) {
 	const inGroup = React.useContext(ItemGroupContext);
 	const isInteractive = interactive ?? rendersControl(render);
+	const press = isInteractive && onClick ? (event) => isChildPress(event) ? void 0 : onClick(event) : onClick;
 	const asControl = isInteractive;
 	const element = useRender({
 		defaultTagName: "div",
@@ -68,7 +70,8 @@ function Item({ className, variant = "default", size = "default", selected, disa
 				size
 			}), className),
 			...inGroup && !asControl ? { role: "listitem" } : null,
-			...disabled ? { "aria-disabled": true } : null
+			...disabled ? { "aria-disabled": true } : null,
+			...press ? { onClick: press } : null
 		}, props),
 		state: {
 			slot: "item",

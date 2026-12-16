@@ -27,6 +27,7 @@ import { DataGridHighlight, DataGridHighlightProvider } from "./data-grid-highli
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 import { UIDefaultsProvider } from "@kitora/ui/defaults";
 import { TruncatedText } from "@kitora/ui/truncate";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ChevronsUpDown, EyeOff, Filter, GripVertical, Pencil } from "lucide-react";
@@ -734,6 +735,7 @@ function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSele
 		...reorderEnabled ? dragProps : void 0,
 		"data-dnd-label": reorderEnabled ? dragLabel : void 0,
 		onClick: (e) => {
+			if (isChildPress(e)) return;
 			if (cells?.consumeRowClick(e)) return;
 			if (onRowSelectClick?.(rowId, rowIndex, e)) return;
 			onRowClick?.(row);

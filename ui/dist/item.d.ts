@@ -10,7 +10,7 @@ declare const itemVariants: (props?: ({
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /** The item media's class names for a variant. */
 declare const itemMediaVariants: (props?: ({
-  variant?: "image" | "default" | "icon" | "avatar" | null | undefined;
+  variant?: "default" | "icon" | "image" | "avatar" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type ItemProps = useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants> & {
   /** Mark the row as the selected one (`data-selected`, the list slot's fill). A selectable list sets it for you. */
@@ -25,7 +25,7 @@ type ItemProps = useRender.ComponentProps<"div"> & VariantProps<typeof itemVaria
  * `ItemFooter` spanning the row. `variant` is `default`, `outline` (an edge) or `muted` (a fill); `size` is `default`,
  * `sm` or `xs`. Presentational only: put inputs in a `Field`, not in the Item.
  */
-declare function Item({ className, variant, size, selected, disabled, interactive, render, ...props }: ItemProps): import("react/jsx-runtime").JSX.Element;
+declare function Item({ className, variant, size, selected, disabled, interactive, render, onClick, ...props }: ItemProps): import("react/jsx-runtime").JSX.Element;
 /** A list of Items (`role="list"`, a column): each Item inside is a `role="listitem"`. Name it with `aria-label` when it stands alone. */
 declare function ItemGroup({ className, render, ...props }: useRender.ComponentProps<"div">): import("react/jsx-runtime").JSX.Element;
 /**

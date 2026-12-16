@@ -7,7 +7,7 @@ Kitora's drag-and-drop kit: a framework-free engine, DOM sensors and presentatio
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-5668add&path:/dnd" "github:kitorajs/packages#snap-20261216-5668add&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261216-e6a07f3&path:/dnd" "github:kitorajs/packages#snap-20261216-e6a07f3&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

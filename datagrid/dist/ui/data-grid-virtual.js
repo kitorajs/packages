@@ -26,6 +26,7 @@ import { isOpenRowKey, openRowKeys } from "../keyboard/open-key.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 import { UIDefaultsProvider } from "@kitora/ui/defaults";
 import { TruncatedText } from "@kitora/ui/truncate";
 import { ChevronDown, ChevronRight, GripVertical } from "lucide-react";
@@ -562,12 +563,12 @@ function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, select
 		tabIndex: onRowClick && !cells ? 0 : void 0,
 		"aria-keyshortcuts": onRowClick && !cells ? openRowKeys(dragProps) : void 0,
 		onClick: (e) => {
-			if (e.target instanceof Element && e.target.closest("[data-row-utility]")) return;
+			if (isChildPress(e)) return;
 			if (cells?.consumeRowClick(e)) return;
 			onRowClick?.(row);
 		},
 		onKeyDown: (e) => {
-			if (!onRowClick || e.target !== e.currentTarget || !isOpenRowKey(e, dragProps)) return;
+			if (!onRowClick || e.target !== e.currentTarget || isChildPress(e) || !isOpenRowKey(e, dragProps)) return;
 			e.preventDefault();
 			onRowClick(row);
 		},
@@ -575,7 +576,7 @@ function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, select
 		children: [
 			showHandle ? /* @__PURE__ */ jsx("div", {
 				role: utilityRole,
-				"data-row-utility": "",
+				"data-press-own": "",
 				className: "flex w-7 shrink-0 items-center justify-center text-muted-foreground",
 				children: /* @__PURE__ */ jsx(DataGridRowDragHandle, {
 					rowId,
@@ -586,7 +587,7 @@ function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, select
 			}) : null,
 			selectable ? /* @__PURE__ */ jsx("div", {
 				role: utilityRole,
-				"data-row-utility": "",
+				"data-press-own": "",
 				className: "flex w-9 shrink-0 items-center justify-center px-3",
 				children: /* @__PURE__ */ jsx(Checkbox, {
 					checked: selected,
@@ -628,7 +629,7 @@ function VirtualRowImpl({ row, rowIndex, rowId, style, cellText, columns, select
 			}),
 			left && left.length > 0 ? /* @__PURE__ */ jsx("div", {
 				role: utilityRole,
-				"data-row-utility": "",
+				"data-press-own": "",
 				className: "ms-2 shrink-0",
 				children: /* @__PURE__ */ jsx(RowActionButtons, { actions: left })
 			}) : null,

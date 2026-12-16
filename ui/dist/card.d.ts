@@ -20,7 +20,7 @@ type CardProps = useRender.ComponentProps<"div"> & {
   interactive?: boolean;
 };
 /** A bordered surface for grouped content, with header, content and footer parts; renders a `div`, or a link or button through `render`. */
-declare function Card({ className, size, variant, interactive, render, ...props }: CardProps): React.ReactElement<unknown, string | React.JSXElementConstructor<any>>;
+declare function Card({ className, size, variant, interactive, render, onClick, ...props }: CardProps): React.ReactElement<unknown, string | React.JSXElementConstructor<any>>;
 /** The card's top: title and description, with a `CardAction` in the end column when there is one. */
 declare function CardHeader({ className, ...props }: React.ComponentProps<"div">): import("react/jsx-runtime").JSX.Element;
 /** The card's title; a `<div>` by default, `render={<h3 />}` (or any level) gives it heading semantics. */

@@ -4,6 +4,7 @@ import { Avatar as Avatar$1, AvatarFallback, AvatarImage } from "./avatar.js";
 import { mergeProps, useRender } from "@kitora/primitives/react";
 import "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/kanban-card.tsx
 const toneClasses = {
 	default: "bg-muted text-muted-foreground",
@@ -116,7 +117,7 @@ function KanbanCard({ title, description, badges, assignee, due, count, href, on
 			"data-slot": "kanban-card",
 			...tag === "button" && !render ? { type: "button" } : {},
 			...href ? { href } : {},
-			...onClick ? { onClick } : {},
+			...onClick ? { onClick: (event) => isChildPress(event) ? void 0 : onClick(event) } : {},
 			...selected ? { "aria-current": "true" } : {},
 			className: cn("block w-full rounded-md border bg-card p-3 text-start transition-colors", "hover:bg-surface-2 hover:border-border-strong", selected ? "border-primary ring-2 ring-primary/30" : "border-border", className),
 			children: content

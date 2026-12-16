@@ -6,6 +6,7 @@ import { VirtualRange } from "../core/virtual.js";
 import "../core/index.js";
 import { TreeDragApi, TreeDragLabels, TreeDragOptions } from "./tree-drag.js";
 import { TreeRenameInputProps, TreeRenameLabels, TreeRenameOptions, TreeRenameState } from "./tree-rename.js";
+import { ChildPressEvent } from "@kitora/primitives/dom";
 import { KeyboardEvent } from "react";
 //#region src/react/tree-view.d.ts
 /** Where a branch's lazy load is. */
@@ -124,10 +125,12 @@ export interface TreeItemAttributes {
   readonly "aria-checked": boolean | "mixed" | undefined;
   readonly "aria-disabled": true | undefined;
   readonly "aria-busy": true | undefined;
+  /** Selects the row, unless the press is a child's (`isChildPress`: a control in the row, a popover opened from it, a text selection). */
   readonly onClick: (event: {
     readonly shiftKey: boolean;
-  }) => void;
-  readonly onDoubleClick: () => void;
+  } & ChildPressEvent) => void;
+  /** Opens a branch or runs `onAction`, unless the press is a child's. */
+  readonly onDoubleClick: (event: ChildPressEvent) => void;
 }
 /** What `useTreeView` returns: the display rows, prop getters and the branch actions. */
 export interface TreeViewApi<T extends CollectionItem<T>> {

@@ -10,6 +10,7 @@ import { isOpenRowKey, openRowKeys } from "../keyboard/open-key.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 import { GripVertical } from "lucide-react";
 import { Checkbox } from "@kitora/ui/checkbox";
 //#region src/layouts/cards-layout.tsx
@@ -115,9 +116,12 @@ function CardItem({ row, rowIndex, rowId, headlineCol, subheadCol, bodyCols, pad
 		role: "group",
 		tabIndex: onRowClick ? 0 : void 0,
 		"aria-keyshortcuts": onRowClick ? openRowKeys(dragProps) : void 0,
-		onClick: () => onRowClick?.(row),
+		onClick: (e) => {
+			if (isChildPress(e)) return;
+			onRowClick?.(row);
+		},
 		onKeyDown: (e) => {
-			if (!onRowClick || e.target !== e.currentTarget || !isOpenRowKey(e, dragProps)) return;
+			if (!onRowClick || e.target !== e.currentTarget || isChildPress(e) || !isOpenRowKey(e, dragProps)) return;
 			e.preventDefault();
 			onRowClick(row);
 		},

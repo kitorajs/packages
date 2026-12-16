@@ -6,6 +6,7 @@ import { isOpenRowKey, openRowKeys } from "../keyboard/open-key.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 import { TruncatedText } from "@kitora/ui/truncate";
 import { DndProvider, ROVING_ATTR, stackedPreview, useDraggable, useDroppable, useRovingFocus } from "@kitora/dnd";
 import { Checkbox } from "@kitora/ui/checkbox";
@@ -163,9 +164,12 @@ function KanbanCardImpl({ row, rowIndex, rowId, selected, onSelectChange, accent
 		[ROVING_ATTR]: rowId,
 		role: "group",
 		"aria-keyshortcuts": onRowClick ? openRowKeys(drag) : void 0,
-		onClick: () => onRowClick?.(row),
+		onClick: (e) => {
+			if (isChildPress(e)) return;
+			onRowClick?.(row);
+		},
 		onKeyDown: (e) => {
-			if (!onRowClick || e.target !== e.currentTarget || !isOpenRowKey(e, drag)) return;
+			if (!onRowClick || e.target !== e.currentTarget || isChildPress(e) || !isOpenRowKey(e, drag)) return;
 			e.preventDefault();
 			onRowClick(row);
 		},

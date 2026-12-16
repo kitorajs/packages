@@ -27,6 +27,13 @@ const DOTS = React.createElement("svg", {
 }));
 /** Marks the bubble, so a press inside it does not close it. */
 const BUBBLE_ATTR = "data-truncate-reveal-bubble";
+/**
+* Keeps a press inside the bubble out of the React parents (a portal's events bubble through the React tree, not the
+* DOM one), like `ContextualHelp`'s panel: reading the whole text never also presses the row or card it sits in.
+*/
+function stopPress(event) {
+	event.stopPropagation();
+}
 /** The "show all" button and its bubble with the whole text. */
 function TruncatedTextReveal({ label, side, align, className, children }) {
 	const [button, setButton] = React.useState(null);
@@ -66,6 +73,8 @@ function TruncatedTextReveal({ label, side, align, className, children }) {
 		"aria-hidden": false,
 		"aria-label": label,
 		[BUBBLE_ATTR]: "",
+		onClick: stopPress,
+		onDoubleClick: stopPress,
 		className: cn("max-w-[min(32rem,calc(100vw-1rem))] [overflow-wrap:anywhere] whitespace-normal", className)
 	}, React.createElement(ToggletipLiveRegion, null, children)) : null);
 }

@@ -3,6 +3,7 @@ import { cn } from "./utils.js";
 import { mergeProps, useRender } from "@kitora/primitives/react";
 import * as React from "react";
 import { jsx } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/card.tsx
 /**
 * Opt-in surfaces; `default` adds nothing, so today's card is untouched. `elevated` lifts the card with a soft
@@ -24,8 +25,9 @@ function rendersControl(render) {
 	return React.isValidElement(render) && (render.type === "a" || render.type === "button");
 }
 /** A bordered surface for grouped content, with header, content and footer parts; renders a `div`, or a link or button through `render`. */
-function Card({ className, size = "default", variant = "default", interactive, render, ...props }) {
+function Card({ className, size = "default", variant = "default", interactive, render, onClick, ...props }) {
 	const isInteractive = interactive ?? rendersControl(render);
+	const press = isInteractive && onClick ? (event) => isChildPress(event) ? void 0 : onClick(event) : onClick;
 	return useRender({
 		defaultTagName: "div",
 		render,
@@ -34,7 +36,8 @@ function Card({ className, size = "default", variant = "default", interactive, r
 			"data-size": size,
 			...variant !== "default" ? { "data-variant": variant } : null,
 			...isInteractive ? { "data-interactive": "" } : null,
-			className: cn("group/card flex flex-col gap-4 overflow-hidden rounded-[var(--dk-card-radius,calc(var(--radius)*1.25))] bg-[color:var(--dk-card-bg,var(--card))] py-4 text-sm text-card-foreground shadow-[shadow:var(--dk-card-shadow,0_0_#0000)] ring-1 ring-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-[var(--dk-card-radius,calc(var(--radius)*1.25))] *:[img:last-child]:rounded-b-[var(--dk-card-radius,calc(var(--radius)*1.25))]", CARD_VARIANT_CLASS[variant], isInteractive && CARD_INTERACTIVE_CLASS, className)
+			className: cn("group/card flex flex-col gap-4 overflow-hidden rounded-[var(--dk-card-radius,calc(var(--radius)*1.25))] bg-[color:var(--dk-card-bg,var(--card))] py-4 text-sm text-card-foreground shadow-[shadow:var(--dk-card-shadow,0_0_#0000)] ring-1 ring-[color:var(--dk-card-edge,color-mix(in_oklab,var(--foreground)_10%,transparent))] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-[var(--dk-card-radius,calc(var(--radius)*1.25))] *:[img:last-child]:rounded-b-[var(--dk-card-radius,calc(var(--radius)*1.25))]", CARD_VARIANT_CLASS[variant], isInteractive && CARD_INTERACTIVE_CLASS, className),
+			...press ? { onClick: press } : null
 		}, props)
 	});
 }

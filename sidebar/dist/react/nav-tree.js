@@ -11,6 +11,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { jsx, jsxs } from "react/jsx-runtime";
 import { DndProvider, projectTreeDrop, useDnd, useDndSelector, useSortable, withTreeDestination } from "@kitora/dnd";
 import { KEYBOARD_OWNS_ATTR, ROVING_ITEM_ATTR, ROVING_LABEL_ATTR, useRoving } from "@kitora/keyboard/roving";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/react/nav-tree.tsx
 /** Px per depth level: the row indent and the drag offset that changes depth by one. */
 const NAV_INDENT_PX = 14;
@@ -231,7 +232,7 @@ function RowShellView({ row, index, tree, line }) {
 				tree.toggleRow(row);
 				return;
 			}
-			if (target?.closest(`[data-nav-control],[data-nav-link],input`)) return;
+			if (isChildPress(event) || target?.closest(`[data-nav-control],[data-nav-link]`)) return;
 			tree.activate(row, event.currentTarget, event);
 		},
 		onKeyDown: (event) => {
@@ -240,7 +241,7 @@ function RowShellView({ row, index, tree, line }) {
 			tree.activate(row, event.currentTarget, event.nativeEvent);
 		},
 		onDoubleClick: (event) => {
-			if (event.target instanceof Element && event.target.closest(`[data-nav-control],input`)) return;
+			if (isChildPress(event) || event.target instanceof Element && event.target.closest(`[data-nav-control]`)) return;
 			state.startRename();
 		},
 		className: "relative outline-none",

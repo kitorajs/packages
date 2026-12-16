@@ -10,6 +10,7 @@ import { useSelection, useTreeState } from "../react/multi.js";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/ui/sortable-tree.tsx
 /** Left padding of a root row before any indent, px (matches `px-1` plus the toggle's gap). */
 const ROW_INSET_PX = 4;
@@ -248,6 +249,7 @@ function SortableTree(props) {
 			toggle(id);
 			return;
 		}
+		if (isChildPress(event)) return;
 		if (props.selectable) selection.select(id, {
 			ctrl: event.ctrlKey,
 			meta: event.metaKey,

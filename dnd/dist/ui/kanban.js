@@ -9,6 +9,7 @@ import { GAP_COLLISION } from "./sortable-list.js";
 import "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
+import { isChildPress } from "@kitora/primitives/dom";
 import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/kanban.tsx
 /** Where a card dropped outside every column goes: home (`revert`) or nowhere (`remove`). */
@@ -54,7 +55,7 @@ function Card({ item, column, index, accepts, board, template, roving }) {
 		meta: event.metaKey,
 		shift: event.shiftKey
 	}, board.order(column));
-	const onClick = selection ? select : void 0;
+	const onClick = selection ? (event) => isChildPress(event) ? void 0 : select(event) : void 0;
 	const onKeyDown = selection ? (event) => {
 		if (event.target !== event.currentTarget || event.defaultPrevented || event.altKey || event.key.toLowerCase() !== SELECT_KEY) return;
 		event.preventDefault();

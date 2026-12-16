@@ -8,7 +8,7 @@ type HeadingSize = "4xl" | "3xl" | "2xl" | "xl" | "lg" | "md" | "sm";
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 /** The heading classes by `size`, for a host that styles its own element as a heading. */
 declare const headingVariants: (props?: ({
-  size?: "sm" | "lg" | "4xl" | "3xl" | "2xl" | "xl" | "md" | null | undefined;
+  size?: "sm" | "lg" | "xl" | "md" | "4xl" | "3xl" | "2xl" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /**
  * A section heading. `level` (default 2) renders `<h1>`…`<h6>`; `size` sets the look independently of it (default

@@ -9,6 +9,7 @@ import { useVirtualWindow } from "./virtual.js";
 import { fromTextField, runKeyTable } from "./keys.js";
 import { useTreeDrag } from "./tree-drag.js";
 import { useTreeRename } from "./tree-rename.js";
+import { isChildPress } from "@kitora/primitives/dom";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { directionOf, useRoving } from "@kitora/keyboard/roving";
 //#region src/react/tree-view.ts
@@ -303,8 +304,14 @@ function useTreeView({ items, selectionMode = "single", value, defaultValue = []
 				"aria-checked": checkboxes ? state.check === "mixed" ? "mixed" : state.check === "checked" : void 0,
 				"aria-disabled": state.disabled || void 0,
 				"aria-busy": state.loading || state.renaming && rename.state?.pending || void 0,
-				onClick: (event) => select(row, event.shiftKey),
-				onDoubleClick: () => row.branch ? setOpen(row, !row.expanded) : onAction?.(row.item)
+				onClick: (event) => {
+					if (!isChildPress(event)) select(row, event.shiftKey);
+				},
+				onDoubleClick: (event) => {
+					if (isChildPress(event)) return;
+					if (row.branch) setOpen(row, !row.expanded);
+					else onAction?.(row.item);
+				}
 			};
 		},
 		itemState,

@@ -6,6 +6,7 @@ import { MediaGridMeta } from "./media-grid-meta.js";
 import * as React from "react";
 import { cn } from "@kitora/ui/utils";
 import { jsx, jsxs } from "react/jsx-runtime";
+import { isChildPress } from "@kitora/primitives/dom";
 //#region src/layouts/media-grid/media-grid-card.tsx
 /**
 * MediaGrid - Card.
@@ -44,6 +45,7 @@ function MediaGridCard({ row, rowId, selected, selectMode, options, onToggle, on
 	const actions = options.actions?.(row) ?? [];
 	const name = typeof title === "string" && title !== "" ? title : rowId;
 	const onClick = (e) => {
+		if (isChildPress(e)) return;
 		if (e.metaKey || e.ctrlKey) {
 			e.preventDefault();
 			onToggle(e);
@@ -66,7 +68,7 @@ function MediaGridCard({ row, rowId, selected, selectMode, options, onToggle, on
 		onMouseLeave: () => setHovered(false),
 		onClick,
 		onKeyDown: (e) => {
-			if (e.key === " " || e.key === "Enter") {
+			if ((e.key === " " || e.key === "Enter") && !isChildPress(e)) {
 				e.preventDefault();
 				if (e.key === " ") onToggle(e);
 				else onOpen();
