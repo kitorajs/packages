@@ -79,7 +79,10 @@ export interface ResultsPaginationProps {
   /** Classes merged onto the strip's root element. */
   readonly className?: string;
 }
-/** The page strip: "1–10 of 240", page size, and first / prev / numbered pages / next / last. */
+/**
+ * The page strip: "1–10 of 240", page size, and first / prev / numbered pages / next / last. Below 24rem (a phone) the
+ * First and Last buttons are left out so the strip fits: the numbered window always shows page 1 and the last page.
+ */
 export declare function ResultsPagination({ page, onPage, onPageSize, pageSizes, siblings, noun, formatNumber, className }: ResultsPaginationProps): import("react/jsx-runtime").JSX.Element;
 /** "Sort: Relevance ▾" over a list of sort options. */
 export declare function SortSelect({ value, options, onChange, className }: {

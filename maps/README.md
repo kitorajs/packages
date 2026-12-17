@@ -7,7 +7,7 @@ Kitora's maps and location kit: a framework-free geo core (bounds, distance, clu
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261217-926018e&path:/maps" "github:kitorajs/packages#snap-20261217-926018e&path:/primitives" maplibre-gl react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261217-03d61d0&path:/maps" "github:kitorajs/packages#snap-20261217-03d61d0&path:/primitives" maplibre-gl react react-dom tailwindcss
 ```
 
 ## CSS

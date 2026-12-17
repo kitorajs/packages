@@ -7,7 +7,7 @@ Kitora's styled components in the shadcn style, on @kitora/primitives and Tailwi
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261217-926018e&path:/ui" "github:kitorajs/packages#snap-20261217-926018e&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261217-03d61d0&path:/ui" "github:kitorajs/packages#snap-20261217-03d61d0&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

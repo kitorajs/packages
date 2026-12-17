@@ -164,7 +164,10 @@ const PAGE_SIZES = [
 */
 const pagerButton = "min-w-7 px-1.5 tabular-nums text-foreground/80 aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:font-medium aria-[current=page]:hover:bg-primary";
 const localeNumber = (value) => value.toLocaleString();
-/** The page strip: "1–10 of 240", page size, and first / prev / numbered pages / next / last. */
+/**
+* The page strip: "1–10 of 240", page size, and first / prev / numbered pages / next / last. Below 24rem (a phone) the
+* First and Last buttons are left out so the strip fits: the numbered window always shows page 1 and the last page.
+*/
 function ResultsPagination({ page, onPage, onPageSize, pageSizes = PAGE_SIZES, siblings = 1, noun = "results", formatNumber = localeNumber, className }) {
 	const tokens = pageWindow(page.page, page.pageCount, siblings);
 	const sizeOptions = pageSizes.map((size) => ({
@@ -172,7 +175,7 @@ function ResultsPagination({ page, onPage, onPageSize, pageSizes = PAGE_SIZES, s
 		label: `${size} / page`
 	}));
 	return /* @__PURE__ */ jsxs("div", {
-		className: cn("flex flex-wrap items-center justify-between gap-2 text-[13px]", className),
+		className: cn("@container/pager flex flex-wrap items-center justify-between gap-2 text-[13px]", className),
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "flex items-center gap-2 text-muted-foreground",
 			children: [/* @__PURE__ */ jsx("span", {
@@ -189,16 +192,19 @@ function ResultsPagination({ page, onPage, onPageSize, pageSizes = PAGE_SIZES, s
 			"aria-label": "Pagination",
 			className: "mx-0 w-auto",
 			children: /* @__PURE__ */ jsxs(PaginationContent, { children: [
-				/* @__PURE__ */ jsx(PaginationItem, { children: /* @__PURE__ */ jsx(Button, {
-					type: "button",
-					variant: "ghost",
-					size: "icon-sm",
-					className: pagerButton,
-					"aria-label": "First page",
-					disabled: page.page <= 1,
-					onClick: () => onPage(1),
-					children: /* @__PURE__ */ jsx(ChevronsLeftIcon, { className: "size-3.5" })
-				}) }),
+				/* @__PURE__ */ jsx(PaginationItem, {
+					className: "@max-sm/pager:hidden",
+					children: /* @__PURE__ */ jsx(Button, {
+						type: "button",
+						variant: "ghost",
+						size: "icon-sm",
+						className: pagerButton,
+						"aria-label": "First page",
+						disabled: page.page <= 1,
+						onClick: () => onPage(1),
+						children: /* @__PURE__ */ jsx(ChevronsLeftIcon, { className: "size-3.5" })
+					})
+				}),
 				/* @__PURE__ */ jsx(PaginationItem, { children: /* @__PURE__ */ jsx(Button, {
 					type: "button",
 					variant: "ghost",
@@ -229,16 +235,19 @@ function ResultsPagination({ page, onPage, onPageSize, pageSizes = PAGE_SIZES, s
 					onClick: () => onPage(page.page + 1),
 					children: /* @__PURE__ */ jsx(ChevronRightIcon, { className: "size-3.5" })
 				}) }),
-				/* @__PURE__ */ jsx(PaginationItem, { children: /* @__PURE__ */ jsx(Button, {
-					type: "button",
-					variant: "ghost",
-					size: "icon-sm",
-					className: pagerButton,
-					"aria-label": "Last page",
-					disabled: page.page >= page.pageCount,
-					onClick: () => onPage(page.pageCount),
-					children: /* @__PURE__ */ jsx(ChevronsRightIcon, { className: "size-3.5" })
-				}) })
+				/* @__PURE__ */ jsx(PaginationItem, {
+					className: "@max-sm/pager:hidden",
+					children: /* @__PURE__ */ jsx(Button, {
+						type: "button",
+						variant: "ghost",
+						size: "icon-sm",
+						className: pagerButton,
+						"aria-label": "Last page",
+						disabled: page.page >= page.pageCount,
+						onClick: () => onPage(page.pageCount),
+						children: /* @__PURE__ */ jsx(ChevronsRightIcon, { className: "size-3.5" })
+					})
+				})
 			] })
 		})]
 	});

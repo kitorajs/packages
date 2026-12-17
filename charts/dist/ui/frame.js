@@ -151,7 +151,7 @@ function Plot({ height, className, children }) {
 	return /* @__PURE__ */ jsx("div", {
 		ref,
 		"data-part": "chart-plot",
-		className: cx("relative min-w-0", classNames.plot, className),
+		className: cx("relative min-w-0 [&_svg]:max-w-full", classNames.plot, className),
 		style: showTable || height === void 0 ? void 0 : { height },
 		children: showTable ? /* @__PURE__ */ jsx("div", {
 			className: cx("overflow-auto rounded-md border", classNames.table),

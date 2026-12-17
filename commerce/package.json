@@ -70,10 +70,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/collections": "github:kitorajs/packages#snap-20261217-926018e&path:/collections",
-    "@kitora/pickers": "github:kitorajs/packages#snap-20261217-926018e&path:/pickers",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261217-926018e&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261217-926018e&path:/ui",
+    "@kitora/collections": "github:kitorajs/packages#snap-20261217-03d61d0&path:/collections",
+    "@kitora/pickers": "github:kitorajs/packages#snap-20261217-03d61d0&path:/pickers",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261217-03d61d0&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261217-03d61d0&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

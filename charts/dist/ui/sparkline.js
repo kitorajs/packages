@@ -54,7 +54,7 @@ function Sparkline(props) {
 				"aria-label": summary,
 				width,
 				height,
-				className: "block overflow-visible",
+				className: "block max-w-full overflow-visible",
 				onPointerMove,
 				onPointerLeave: () => setActive(null),
 				children: type === "bar" ? values.map((v, i) => {
