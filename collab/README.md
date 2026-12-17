@@ -7,7 +7,7 @@ Kitora's real-time collaboration primitives: presence with idle and away, live c
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-e6a07f3&path:/collab" "github:kitorajs/packages#snap-20261216-e6a07f3&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261217-926018e&path:/collab" "github:kitorajs/packages#snap-20261217-926018e&path:/primitives" react react-dom tailwindcss
 ```
 
 Optional peers, needed only by the entries that use them: `y-protocols`, `yjs`.

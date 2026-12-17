@@ -3,6 +3,7 @@ import { groupSections } from "../core/format.js";
 import { useControllableState } from "../react/controllable.js";
 import { useShellLink } from "../react/link.js";
 import { useKeepCurrentInView } from "./keep-current-in-view.js";
+import { useTitleMinStyle } from "./page.js";
 import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
@@ -86,10 +87,20 @@ function SectionRoot({ className, ...props }) {
 		...props
 	});
 }
-function SectionHeader({ className, ...props }) {
+/**
+* The header bar: its first child is the text (title and description), the rest its actions. Like the page heading, the
+* text keeps at least `titleMinWidth` (default 20rem, or the whole bar if narrower) beside the actions; when they would
+* leave it less, they wrap under it, at the start, and the text takes the whole bar.
+*/
+function SectionHeader({ className, style, titleMinWidth, ...props }) {
+	const min = useTitleMinStyle(titleMinWidth);
 	return /* @__PURE__ */ jsx("div", {
 		"data-slot": "settings-section-header",
-		className: cn("flex items-start justify-between gap-3 border-b px-4 py-3", className),
+		style: min ? {
+			...min,
+			...style
+		} : style,
+		className: cn("flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b px-4 py-3 [&>:first-child]:min-w-[min(100%,var(--page-title-min,20rem))] [&>:first-child]:flex-1 [&>:first-child]:basis-0", className),
 		...props
 	});
 }

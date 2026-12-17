@@ -117,7 +117,7 @@ function ApiKeyCardHeader({ name, createdAt, lastUsed, className, children, ...p
 	const { labels } = useApiKeyCard();
 	return /* @__PURE__ */ jsxs("div", {
 		"data-slot": "api-key-card-header",
-		className: cn("mb-3 flex items-baseline justify-between gap-3", className),
+		className: cn("mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1", className),
 		...props,
 		children: [/* @__PURE__ */ jsx("span", {
 			"data-slot": "api-key-card-name",

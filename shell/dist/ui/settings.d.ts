@@ -62,7 +62,15 @@ export interface SettingsSectionProps {
 /** A titled group of settings rows: the heading above a bordered, divided list of `SettingsRow`s. */
 declare function SettingsSectionPreset({ title, description, children, className }: SettingsSectionProps): import("react/jsx-runtime").JSX.Element;
 declare function SectionRoot({ className, ...props }: ComponentProps<"section">): import("react/jsx-runtime").JSX.Element;
-declare function SectionHeader({ className, ...props }: ComponentProps<"div">): import("react/jsx-runtime").JSX.Element;
+/**
+ * The header bar: its first child is the text (title and description), the rest its actions. Like the page heading, the
+ * text keeps at least `titleMinWidth` (default 20rem, or the whole bar if narrower) beside the actions; when they would
+ * leave it less, they wrap under it, at the start, and the text takes the whole bar.
+ */
+declare function SectionHeader({ className, style, titleMinWidth, ...props }: ComponentProps<"div"> & {
+  /** The narrowest the text gets beside the actions (a CSS length or pixels). Unset, `UIDefaultsProvider pageHeading`'s, else `"20rem"`. @default "20rem" */
+  readonly titleMinWidth?: string | number;
+}): import("react/jsx-runtime").JSX.Element;
 declare function SectionTitle({ className, children, ...props }: ComponentProps<"h2">): import("react/jsx-runtime").JSX.Element;
 declare function SectionDescription({ className, ...props }: ComponentProps<"p">): import("react/jsx-runtime").JSX.Element;
 declare function SectionBody({ className, ...props }: ComponentProps<"div">): import("react/jsx-runtime").JSX.Element;

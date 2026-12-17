@@ -13,7 +13,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { TruncatedText } from "@kitora/ui/truncate";
-import { Sheet } from "@kitora/overlay";
+import { EnsureOverlayUi, Sheet } from "@kitora/overlay";
 import { Popover, PopoverContent, PopoverTrigger } from "@kitora/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kitora/ui/tooltip";
 //#region src/ui/sidebar.tsx
@@ -74,7 +74,7 @@ function Sidebar(props) {
 		ref: anchor,
 		hidden: true,
 		"data-sidebar-anchor": ""
-	}), /* @__PURE__ */ jsx(Sheet, {
+	}), /* @__PURE__ */ jsx(EnsureOverlayUi, { children: /* @__PURE__ */ jsx(Sheet, {
 		open: api.mobileOpen,
 		onOpenChange: (open) => api.setMobileOpen(open),
 		side: side === "right" ? "end" : "start",
@@ -94,7 +94,7 @@ function Sidebar(props) {
 				children: /* @__PURE__ */ jsx(Panel, { ...props })
 			})
 		})
-	})] }) : null] });
+	}) })] }) : null] });
 }
 /** The toggle button (S21, S105): collapses the panel on desktops, opens the sheet on phones and tablets. */
 function SidebarTrigger({ className, label: given }) {

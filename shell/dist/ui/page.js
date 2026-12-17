@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@kitora/ui/utils";
 import { TruncatedText } from "@kitora/ui/truncate";
+import { useUIDefaults } from "@kitora/ui/defaults";
 //#region src/ui/page.tsx
 /** Width caps for the page header and body. */
 const PAGE_WIDTHS = [
@@ -54,14 +55,33 @@ function PageKicker({ children, className }) {
 		children
 	});
 }
-/** The title row: title (and description) on the left, actions on the right. */
-function PageHeading({ children, actions, className }) {
+/**
+* The row's `--page-title-min` from the part's own `titleMinWidth`, else `UIDefaultsProvider pageHeading`'s; no style when
+* neither is set, so the class's 20rem applies. Shared by `PageHeading` and `SettingsSection.Header`.
+*/
+function useTitleMinStyle(own) {
+	const app = useUIDefaults("pageHeading").titleMinWidth;
+	const value = own ?? app;
+	return value === void 0 ? void 0 : { "--page-title-min": typeof value === "number" ? `${value}px` : value };
+}
+/**
+* The title row: title (and description) at the start, actions at the end. The rule is measured on the row itself, not
+* the screen, so a page in a narrow pane, a sheet or a split view behaves like one on a phone: the title keeps at least
+* `titleMinWidth` (default 20rem, or the whole row if narrower) beside the actions; when the actions would leave it less,
+* they wrap onto their own line under the title, at the start, and the title takes the whole row. Pure CSS (flex
+* wrapping), so it is right on the first paint and on the server.
+*/
+function PageHeading({ children, actions, className, titleMinWidth }) {
+	const style = useTitleMinStyle(titleMinWidth);
 	return /* @__PURE__ */ jsxs("div", {
+		"data-page-heading": "",
+		style,
 		className: cn("flex flex-wrap items-start justify-between gap-x-4 gap-y-2", className),
 		children: [/* @__PURE__ */ jsx("div", {
-			className: "flex min-w-[min(100%,12rem)] flex-1 basis-0 flex-col gap-0.5",
+			className: "flex min-w-[min(100%,var(--page-title-min,20rem))] flex-1 basis-0 flex-col gap-0.5",
 			children
 		}), actions ? /* @__PURE__ */ jsx("div", {
+			"data-page-actions": "",
 			className: "flex max-w-full shrink-0 flex-wrap items-center gap-1.5",
 			children: actions
 		}) : null]
@@ -169,7 +189,7 @@ function PageTabs({ tabs, active, defaultActive, onSelect, renderLink, label, cl
 	});
 }
 /** The preset page: header and body. The title is the page's `h1`. */
-function ShellPage({ title, kicker, description, titleLines, actions, tabs, children, maxWidth = "full", flush = false, className, classNames = {} }) {
+function ShellPage({ title, kicker, description, titleLines, titleMinWidth, actions, tabs, children, maxWidth = "full", flush = false, className, classNames = {} }) {
 	return /* @__PURE__ */ jsxs(Page.Root, {
 		className: cn(className, classNames.root),
 		children: [/* @__PURE__ */ jsxs(Page.Header, {
@@ -183,6 +203,7 @@ function ShellPage({ title, kicker, description, titleLines, actions, tabs, chil
 				}) : null,
 				/* @__PURE__ */ jsxs(Page.Heading, {
 					actions,
+					titleMinWidth,
 					children: [/* @__PURE__ */ jsx(Page.Title, {
 						lines: titleLines,
 						className: classNames.title,
@@ -206,4 +227,4 @@ function ShellPage({ title, kicker, description, titleLines, actions, tabs, chil
 	});
 }
 //#endregion
-export { PAGE_WIDTHS, Page, PageTabs, ShellPage };
+export { PAGE_WIDTHS, Page, PageTabs, ShellPage, useTitleMinStyle };

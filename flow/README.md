@@ -7,7 +7,7 @@ Kitora's node and flow editor: a framework-free graph core (ports, edges, viewpo
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-e6a07f3&path:/flow" "github:kitorajs/packages#snap-20261216-e6a07f3&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261217-926018e&path:/flow" "github:kitorajs/packages#snap-20261217-926018e&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

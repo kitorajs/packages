@@ -24,10 +24,36 @@ declare function PageHeader({ children, className, maxWidth, tabs }: PartProps &
 }): import("react/jsx-runtime").JSX.Element;
 /** The small line above the title: breadcrumbs or a label. */
 declare function PageKicker({ children, className }: PartProps): import("react/jsx-runtime").JSX.Element;
-/** The title row: title (and description) on the left, actions on the right. */
-declare function PageHeading({ children, actions, className }: PartProps & {
-  /** Buttons on the right of the title. */
+/** The page heading's app-wide defaults, read from `UIDefaultsProvider`'s `pageHeading` key (@kitora/ui/defaults). */
+export interface PageHeadingDefaults {
+  /**
+   * The narrowest the title's column gets beside the actions: a CSS length, or a number of pixels. When the actions would
+   * leave the title less, they move to their own line under it and the title takes the whole row. @default "20rem"
+   */
+  readonly titleMinWidth?: string | number;
+}
+declare module "@kitora/ui/defaults" {
+  interface UIDefaults {
+    /** `PageHeading`, `ShellPage` and `SettingsSection.Header` (@kitora/shell): the title's minimum width beside the actions. */
+    pageHeading?: PageHeadingDefaults;
+  }
+}
+/**
+ * The title row: title (and description) at the start, actions at the end. The rule is measured on the row itself, not
+ * the screen, so a page in a narrow pane, a sheet or a split view behaves like one on a phone: the title keeps at least
+ * `titleMinWidth` (default 20rem, or the whole row if narrower) beside the actions; when the actions would leave it less,
+ * they wrap onto their own line under the title, at the start, and the title takes the whole row. Pure CSS (flex
+ * wrapping), so it is right on the first paint and on the server.
+ */
+declare function PageHeading({ children, actions, className, titleMinWidth }: PartProps & {
+  /** Buttons at the end of the title (under it when the row is too narrow for both). */
   readonly actions?: ReactNode;
+  /**
+   * The narrowest the title's column gets beside the actions: a CSS length (`"16rem"`, `"40%"`) or a number of pixels.
+   * When the actions would leave the title less, they move under it. Unset, `UIDefaultsProvider pageHeading`'s, else
+   * `"20rem"`. @default "20rem"
+   */
+  readonly titleMinWidth?: string | number;
 }): import("react/jsx-runtime").JSX.Element;
 /**
  * The page's `h1`. It wraps by default (a record's name a person typed can be long, and the page is often the only place
@@ -120,8 +146,13 @@ export interface ShellPageProps {
    * Unset, the title wraps onto as many lines as it needs. @default undefined
    */
   readonly titleLines?: TruncatedLines;
-  /** Buttons on the right of the title. */
+  /** Buttons at the end of the title (under it when the header is too narrow for both). */
   readonly actions?: ReactNode;
+  /**
+   * The narrowest the title's column gets beside the actions (a CSS length or pixels); when the actions would leave it
+   * less, they move under the title. Unset, `UIDefaultsProvider pageHeading`'s, else `"20rem"`. @default "20rem"
+   */
+  readonly titleMinWidth?: string | number;
   /** `PageTabs` under the title. */
   readonly tabs?: ReactNode;
   /** The page body. */
@@ -136,6 +167,6 @@ export interface ShellPageProps {
   readonly classNames?: Partial<Record<"root" | "header" | "kicker" | "title" | "description" | "body", string>>;
 }
 /** The preset page: header and body. The title is the page's `h1`. */
-export declare function ShellPage({ title, kicker, description, titleLines, actions, tabs, children, maxWidth, flush, className, classNames }: ShellPageProps): import("react/jsx-runtime").JSX.Element;
+export declare function ShellPage({ title, kicker, description, titleLines, titleMinWidth, actions, tabs, children, maxWidth, flush, className, classNames }: ShellPageProps): import("react/jsx-runtime").JSX.Element;
 //#endregion
 export {};

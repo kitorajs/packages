@@ -7,7 +7,7 @@ Kitora's application sidebar: a framework-free nav model (tree, sections, badges
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261216-e6a07f3&path:/sidebar" "github:kitorajs/packages#snap-20261216-e6a07f3&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261217-926018e&path:/sidebar" "github:kitorajs/packages#snap-20261217-926018e&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS
@@ -28,7 +28,7 @@ Import from the entry you need. The budget is the most a page that imports the e
 
 | Entry | Budget (gzip) |
 |---|---|
-| `@kitora/sidebar` | 133.8 kB (+ 1.1 kB loaded on demand) |
+| `@kitora/sidebar` | 133.8 kB (+ 14.4 kB loaded on demand) |
 | `@kitora/sidebar/keyboard` | 4.6 kB |
 | `@kitora/sidebar/devtools` | 2.9 kB |
 

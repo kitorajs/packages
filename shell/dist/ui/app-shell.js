@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Fragment as Fragment$1, jsx, jsxs } from "react/jsx-runtime";
 import { SidebarLayout, SidebarProvider, SidebarStyles, useSidebar, useSidebarContext } from "@kitora/sidebar";
 import { SplitView } from "@kitora/dock";
-import { Sheet } from "@kitora/overlay";
+import { EnsureOverlayUi, Sheet } from "@kitora/overlay";
 import { cn } from "@kitora/ui/utils";
 //#region src/ui/app-shell.tsx
 /** The px the inspector fractions are expressed against (the sidebar layout uses the same trick). */
@@ -147,7 +147,7 @@ function ShellFrame({ sidebar, rail, header, footer, inspector, bottomNav, inspe
 			className: cn("flex h-full w-full min-w-0 flex-col bg-background", classNames.inspector),
 			children: open ? inspector : null
 		}, "inspector")]
-	}) : /* @__PURE__ */ jsxs(Fragment$1, { children: [main, regions.inspector === "sheet" ? /* @__PURE__ */ jsx(Sheet, {
+	}) : /* @__PURE__ */ jsxs(Fragment$1, { children: [main, regions.inspector === "sheet" ? /* @__PURE__ */ jsx(EnsureOverlayUi, { children: /* @__PURE__ */ jsx(Sheet, {
 		open: sheetOpen,
 		onOpenChange: (next) => setInspectorOpen(next),
 		side: "end",
@@ -162,7 +162,7 @@ function ShellFrame({ sidebar, rail, header, footer, inspector, bottomNav, inspe
 			className: cn("flex h-full min-h-0 flex-col", classNames.inspector),
 			children: inspector
 		})
-	}) : null] });
+	}) }) : null] });
 	const content = /* @__PURE__ */ jsxs("div", {
 		"data-shell-content": "",
 		className: cn("flex h-full min-h-0 w-full min-w-0 flex-col", classNames.content),
