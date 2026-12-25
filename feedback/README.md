@@ -7,7 +7,7 @@ Kitora's feedback kit: toasts (queue, stacking, swipe, pause, undo, promise, ded
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261217-03d61d0&path:/feedback" "github:kitorajs/packages#snap-20261217-03d61d0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261225-b671470&path:/feedback" "github:kitorajs/packages#snap-20261225-b671470&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

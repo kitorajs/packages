@@ -7,7 +7,7 @@ Kitora's shared message catalog: typed per-kit namespaces with English defaults,
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261217-03d61d0&path:/i18n" "github:kitorajs/packages#snap-20261217-03d61d0&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261225-b671470&path:/i18n" "github:kitorajs/packages#snap-20261225-b671470&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

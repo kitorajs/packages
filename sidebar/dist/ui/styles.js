@@ -118,6 +118,7 @@ const SIDEBAR_CSS = `
 [data-kb-skip-links] a:focus { position: static; width: auto; height: auto; clip: auto; padding: 4px 10px; border-radius: 6px; background: var(--sbc-accent); color: white; font-size: 12.5px; font-weight: 500; outline: 2px solid var(--sbc-fg); outline-offset: 1px; }
 
 [data-nav-drop-line] { background: var(--sbc-accent); }
+[data-nav-drop-into] { box-shadow: inset 0 0 0 2px var(--sbc-accent); background: color-mix(in oklab, var(--sbc-accent) 10%, transparent); }
 [data-nav-row][data-dnd-pressing] { opacity: 0.9; }
 [data-dnd-preview] [data-nav-rowbox] { background: var(--sbc-bg); color: var(--sbc-fg); box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.3); border: 1px solid var(--sbc-border); }
 
@@ -134,6 +135,7 @@ const SIDEBAR_CSS = `
 @media (forced-colors: active) {
   [data-nav-row][aria-current="page"] [data-nav-rowbox] { outline: 2px solid Highlight; }
   [data-nav-drop-line] { background: Highlight; }
+  [data-nav-drop-into] { box-shadow: none; outline: 2px solid Highlight; outline-offset: -2px; }
   .sidebar-split > [data-dock-sash] { background: CanvasText; }
 }
 `;

@@ -13,6 +13,12 @@ import { DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, Dropdown
 import { Highlight } from "@kitora/ui/highlight";
 import { TruncatedText } from "@kitora/ui/truncate";
 //#region src/ui/nav-row.tsx
+/** Whether item `row` shows the create button under `createOn`. */
+function showsCreate(createOn, row, state) {
+	if (createOn === "all") return true;
+	if (typeof createOn === "function") return createOn(row, state);
+	return state.hasChildren;
+}
 const CONTROL = { [NAV_CONTROL_ATTR]: "" };
 /** The tree row a cut label belongs to: resting the pointer on it or focusing it shows the whole label. */
 const ROW_HOST = "[data-nav-row]";
@@ -311,7 +317,7 @@ function NavRowView({ row, state, options = {} }) {
 					children: [/* @__PURE__ */ jsx(MoreMenu, {
 						actions: state.actions,
 						label: item.label
-					}), options.onCreate && state.hasChildren ? /* @__PURE__ */ jsx("button", {
+					}), options.onCreate && showsCreate(options.createOn, row, state) ? /* @__PURE__ */ jsx("button", {
 						type: "button",
 						...CONTROL,
 						tabIndex: -1,

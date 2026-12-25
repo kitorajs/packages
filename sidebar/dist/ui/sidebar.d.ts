@@ -50,7 +50,7 @@ export declare function NavRailList<T>({ nav, onNavigate, activeId: given }: {
 }): import("react/jsx-runtime").JSX.Element;
 /** `SidebarNav` props: `NavTree`'s, minus `renderRow`, plus the row options. */
 export type SidebarNavProps<T> = Omit<NavTreeProps<T>, "renderRow"> & {
-  /** The create button on section headers and parent items, passed to each `NavRowView`. */
+  /** The create button on section headers and item rows (which ones: `createOn`), passed to each `NavRowView`. */
   readonly rowOptions?: NavRowOptions;
 };
 /** The nav for the current mode: tree rows in the panel and sheet, the icon rail when collapsed. */

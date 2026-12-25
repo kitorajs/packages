@@ -21,6 +21,11 @@ export declare const SECTION_GAP_PX = 8;
 export declare const VIRTUALIZE_THRESHOLD = 300;
 /** Rows rendered beyond each edge of the viewport while virtualised. */
 export declare const VIRTUAL_OVERSCAN = 8;
+/**
+ * The middle share of an item row that nests a dropped item into it when `NavTree`'s `insideBand` is `true`: 0.25 on
+ * each side of the row's middle, so the middle half nests and the top and bottom quarters place before and after.
+ */
+export declare const NAV_INSIDE_BAND = 0.25;
 /** One entry of an item's or a section's menu (hover "…" and right-click share it, S47, S48). */
 export interface NavAction {
   readonly id: string;
@@ -128,6 +133,17 @@ export interface NavTreeProps<T> {
   readonly renderLink?: (props: NavLinkProps) => ReactNode;
   /** Px per depth level: the row inset and the drag offset that changes depth by one; {@link NAV_INDENT_PX} unless given. */
   readonly indent?: number;
+  /**
+   * Drop onto an item row to nest (S136): a drag released over the middle of an item row makes the dragged items its
+   * last children (its first when it is open), whatever the horizontal offset; the row shows an "into" ring
+   * (`data-nav-drop-into`) instead of the drop line. The top and bottom of the row still place before and after it,
+   * with the depth from the horizontal offset as without it. `true` = {@link NAV_INSIDE_BAND} (the middle half nests);
+   * a number from 0 to 0.5 is the share on each side of the row's middle (0.5 = the whole row nests). A nest the move
+   * rules refuse (`rules`, a non-nestable section, `maxDepth`) falls back to before or after, by the half the pointer
+   * is in. Off by default: drag right to nest, as before.
+   * @default false
+   */
+  readonly insideBand?: boolean | number;
   /** Extra classes for the tree element. */
   readonly className?: string;
   /** Accessible name of the tree; default the provider's label. */

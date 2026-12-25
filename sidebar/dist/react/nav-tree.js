@@ -31,6 +31,11 @@ const SECTION_GAP_PX = 8;
 const VIRTUALIZE_THRESHOLD = 300;
 /** Rows rendered beyond each edge of the viewport while virtualised. */
 const VIRTUAL_OVERSCAN = 8;
+/**
+* The middle share of an item row that nests a dropped item into it when `NavTree`'s `insideBand` is `true`: 0.25 on
+* each side of the row's middle, so the middle half nests and the top and bottom quarters place before and after.
+*/
+const NAV_INSIDE_BAND = .25;
 /** Fallback row height, px, when `--sb-row-h` cannot be read (the compact 28 px row). */
 const FALLBACK_ROW_PX = 28;
 /** `value` escaped for a double-quoted attribute selector (no `CSS.escape` in every test DOM). */
@@ -100,7 +105,7 @@ function moveFor(ids, p, firstSection) {
 		position: p.position
 	};
 }
-/** What the drop line draws for one drag state (a string so the selector compares by value), or null. */
+/** What the drop mark draws for one drag state (a string so the selector compares by value), or null. */
 function lineKey(state, rows, project) {
 	const { source, over, pointer, origin } = state;
 	if (state.phase !== "dragging" || !source || !over || !pointer || !origin) return null;
@@ -111,6 +116,7 @@ function lineKey(state, rows, project) {
 		origin
 	});
 	if (!p) return null;
+	if (over.position === "inside" && p.parentId === over.id) return `${over.id}\u0000inside\u0000${p.depth}`;
 	const anchor = p.after >= 0 ? rows[p.after] : rows[0];
 	return anchor ? `${anchor.id}\u0000${p.after >= 0 ? "bottom" : "top"}\u0000${p.depth}` : null;
 }
@@ -135,7 +141,7 @@ function sameShell(a, b) {
 	const sectionOf = (row) => row.kind === "section" ? row.id : row.sectionId;
 	const t = a.tree;
 	const u = b.tree;
-	return t.activeId === id === (u.activeId === id) && t.renaming === id === (u.renaming === id) && t.ranges.get(id) === u.ranges.get(id) && t.filtering === u.filtering && t.draggable === u.draggable && t.indent === u.indent && t.nestedSections.has(sectionOf(a.row)) === u.nestedSections.has(sectionOf(b.row));
+	return t.activeId === id === (u.activeId === id) && t.renaming === id === (u.renaming === id) && t.ranges.get(id) === u.ranges.get(id) && t.filtering === u.filtering && t.draggable === u.draggable && t.insideBand === u.insideBand && t.indent === u.indent && t.nestedSections.has(sectionOf(a.row)) === u.nestedSections.has(sectionOf(b.row));
 }
 function RowShellView({ row, index, tree, line }) {
 	const { props, indent } = tree;
@@ -151,6 +157,7 @@ function RowShellView({ row, index, tree, line }) {
 		disabled: !sortable,
 		dropDisabled: !(isItem || isSection) || !tree.draggable,
 		axis: "y",
+		insideBand: isItem && tree.insideBand > 0 ? tree.insideBand : void 0,
 		accept: (source) => !tree.refuses(row.id, source.ids)
 	});
 	const active = isItem && row.id === tree.activeId;
@@ -226,6 +233,7 @@ function RowShellView({ row, index, tree, line }) {
 		"data-depth": row.depth,
 		"data-active": active ? "" : void 0,
 		"data-dragging": isDragging ? "" : void 0,
+		"data-nav-drop": line ? line.edge === "inside" ? "inside" : line.edge === "top" ? "before" : "after" : void 0,
 		onClick: (event) => {
 			const target = event.target instanceof Element ? event.target : null;
 			if (target?.closest(`[data-nav-toggle]`)) {
@@ -245,7 +253,11 @@ function RowShellView({ row, index, tree, line }) {
 			state.startRename();
 		},
 		className: "relative outline-none",
-		children: [props.renderRow(row, state), line ? /* @__PURE__ */ jsx("span", {
+		children: [props.renderRow(row, state), line?.edge === "inside" ? /* @__PURE__ */ jsx("span", {
+			"aria-hidden": "true",
+			"data-nav-drop-into": "",
+			className: "pointer-events-none absolute inset-0 rounded-[var(--sb-radius,6px)]"
+		}) : line ? /* @__PURE__ */ jsx("span", {
 			"aria-hidden": "true",
 			"data-nav-drop-line": "",
 			className: "pointer-events-none absolute end-1 h-0.5 rounded-full",
@@ -379,7 +391,7 @@ function TreeBody({ tree, rows, flat, project, label, virtual, onKeyDownCapture 
 				tree,
 				line: row.id === lineRow ? {
 					depth: Number(depth),
-					edge: edge === "top" ? "top" : "bottom"
+					edge: edge === "top" || edge === "inside" ? edge : "bottom"
 				} : null
 			}, row.id)),
 			win && win.after > 0 ? /* @__PURE__ */ jsx("div", {
@@ -556,16 +568,25 @@ function NavTree(props) {
 	/** The projection, refused (null) when the core drop rules would not accept the move. */
 	const project = useCallback((input) => {
 		const { flat: f, props: p } = latest.current;
-		const proj = projectTreeDrop({
-			rows: f,
-			ids: input.source.ids,
-			over: input.over,
-			offsetX: input.pointer.x - input.origin.x,
-			indent
+		const resolve = (over) => {
+			const proj = projectTreeDrop({
+				rows: f,
+				ids: input.source.ids,
+				over,
+				offsetX: input.pointer.x - input.origin.x,
+				indent
+			});
+			if (!proj) return null;
+			const move = moveFor(input.source.ids, proj, p.nav[0]?.id);
+			return move && canDropAt(p.nav, move, p.rules) ? proj : null;
+		};
+		const proj = resolve(input.over);
+		if (proj || input.over.position !== "inside") return proj;
+		const { rect } = input.over;
+		return resolve({
+			...input.over,
+			position: input.pointer.y < rect.top + rect.height / 2 ? "before" : "after"
 		});
-		if (!proj) return null;
-		const move = moveFor(input.source.ids, proj, p.nav[0]?.id);
-		return move && canDropAt(p.nav, move, p.rules) ? proj : null;
 	}, [indent]);
 	const onMove = useCallback((op) => {
 		const { props: p } = latest.current;
@@ -655,6 +676,23 @@ function NavTree(props) {
 			}));
 		}
 	};
+	const tree = {
+		props,
+		container,
+		indent,
+		activeId,
+		ranges,
+		filtering,
+		renaming,
+		nestedSections,
+		draggable,
+		insideBand: props.insideBand === true ? NAV_INSIDE_BAND : typeof props.insideBand === "number" ? Math.min(.5, Math.max(0, props.insideBand)) : 0,
+		refuses,
+		toggleRow,
+		setRenaming,
+		activate,
+		epoch: props
+	};
 	return /* @__PURE__ */ jsxs(DndProvider, {
 		a11y: { policy: "menu" },
 		presentation: { indicator: "none" },
@@ -664,22 +702,7 @@ function NavTree(props) {
 		},
 		onMove,
 		children: [/* @__PURE__ */ jsx(TreeBody, {
-			tree: {
-				props,
-				container,
-				indent,
-				activeId,
-				ranges,
-				filtering,
-				renaming,
-				nestedSections,
-				draggable,
-				refuses,
-				toggleRow,
-				setRenaming,
-				activate,
-				epoch: props
-			},
+			tree,
 			rows,
 			flat,
 			project,
@@ -717,4 +740,4 @@ function findChildren(nav, id) {
 	return found;
 }
 //#endregion
-export { NAV_CONTROL_ATTR, NAV_INDENT_PX, NAV_INDEX_ATTR, NAV_LINK_ATTR, NAV_MENU_TRIGGER_ATTR, NAV_TOGGLE_ATTR, NavTree, SECTION_GAP_PX, VIRTUALIZE_THRESHOLD, VIRTUAL_OVERSCAN, useNavRows };
+export { NAV_CONTROL_ATTR, NAV_INDENT_PX, NAV_INDEX_ATTR, NAV_INSIDE_BAND, NAV_LINK_ATTR, NAV_MENU_TRIGGER_ATTR, NAV_TOGGLE_ATTR, NavTree, SECTION_GAP_PX, VIRTUALIZE_THRESHOLD, VIRTUAL_OVERSCAN, useNavRows };
