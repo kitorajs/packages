@@ -26,8 +26,8 @@ export interface UseCheckoutOptions {
 export declare function useCheckout(options: UseCheckoutOptions): {
   readonly state: CheckoutState;
   readonly cart: CartState;
-  readonly step: "address" | "shipping" | "payment" | "review" | "confirmation";
-  readonly steps: readonly ("address" | "shipping" | "payment" | "review" | "confirmation")[];
+  readonly step: "shipping" | "address" | "payment" | "review" | "confirmation";
+  readonly steps: readonly ("shipping" | "address" | "payment" | "review" | "confirmation")[];
   readonly canEnter: (step: CheckoutStep) => boolean;
   readonly isComplete: (step: CheckoutStep) => boolean;
   readonly go: (step: CheckoutStep) => void;

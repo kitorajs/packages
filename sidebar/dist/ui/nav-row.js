@@ -19,6 +19,11 @@ function showsCreate(createOn, row, state) {
 	if (typeof createOn === "function") return createOn(row, state);
 	return state.hasChildren;
 }
+/** Whether section header `row` shows the create button under `createOnSections`. */
+function showsSectionCreate(createOnSections, row, state) {
+	if (typeof createOnSections === "function") return createOnSections(row, state);
+	return createOnSections ?? true;
+}
 const CONTROL = { [NAV_CONTROL_ATTR]: "" };
 /** The tree row a cut label belongs to: resting the pointer on it or focusing it shows the whole label. */
 const ROW_HOST = "[data-nav-row]";
@@ -153,7 +158,7 @@ function NavRowView({ row, state, options = {} }) {
 					!state.expanded ? /* @__PURE__ */ jsx(NavBadgeView, { badge: state.badge }) : null,
 					/* @__PURE__ */ jsxs("span", {
 						className: cn("ms-auto flex items-center gap-0.5 opacity-0 group-hover/row:opacity-100 [[data-nav-row]:focus-visible_&]:opacity-100 has-[[data-popup-open]]:opacity-100"),
-						children: [options.onCreate ? /* @__PURE__ */ jsx("button", {
+						children: [options.onCreate && showsSectionCreate(options.createOnSections, row, state) ? /* @__PURE__ */ jsx("button", {
 							type: "button",
 							...CONTROL,
 							tabIndex: -1,

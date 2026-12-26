@@ -12,8 +12,8 @@ import { VariantProps } from "class-variance-authority";
 declare const BUTTON_HIT_AREA_CLASS = "pointer-coarse:after:absolute pointer-coarse:after:inset-x-[min(0px,calc((100%-44px)/2))] pointer-coarse:after:inset-y-[min(0px,calc((100%-44px)/2))]";
 /** The button's class names for a variant and size, for an element that should look like a button. */
 declare const buttonVariants: (props?: ({
-  variant?: "link" | "default" | "ghost" | "outline" | "secondary" | "soft" | "destructive" | "destructive-soft" | null | undefined;
-  size?: "default" | "sm" | "xs" | "icon-xs" | "icon-sm" | "lg" | "icon" | "xl" | "icon-lg" | null | undefined;
+  variant?: "link" | "default" | "outline" | "destructive" | "ghost" | "secondary" | "soft" | "destructive-soft" | null | undefined;
+  size?: "xs" | "sm" | "icon-xs" | "icon-sm" | "default" | "lg" | "icon" | "xl" | "icon-lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   /**
