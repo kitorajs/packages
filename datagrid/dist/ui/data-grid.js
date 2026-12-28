@@ -62,6 +62,10 @@ import { directionOf } from "@kitora/keyboard/roving";
 *
 * The datagrid docs pages (/kits/datagrid/docs/*) cover each feature in turn.
 */
+/** The row actions column sticks to the inline end in both reading directions (`pinInset('end', 0)`). */
+const ROW_ACTIONS_INSET = pinInset("end", 0);
+/** Its header cells: sticky over the scrolling headers, like a pinned column's header. */
+const ROW_ACTIONS_HEAD = "sticky z-20 bg-surface-1";
 /** The `aria-sort` value for a sortable header: its active direction, or `none` when unsorted. */
 function ariaSortOf(direction) {
 	if (direction === "asc") return "ascending";
@@ -173,6 +177,22 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 			document.body.style.userSelect = "";
 		};
 	}, [resizingId, setColumnSize]);
+	const hasRightSlot = !!rightActions || !!effectiveRightMenu;
+	const rightSlotRef = React.useRef(null);
+	const [rightSlotWidth, setRightSlotWidth] = React.useState(0);
+	React.useLayoutEffect(() => {
+		const el = rightSlotRef.current;
+		if (!el) {
+			setRightSlotWidth(0);
+			return;
+		}
+		const measure = () => setRightSlotWidth(Math.round(el.getBoundingClientRect().width));
+		measure();
+		if (typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [hasRightSlot]);
 	const { visible, pinnedLeftOffsets, pinnedRightOffsets, lastPinnedLeftId, firstPinnedRightId } = React.useMemo(() => {
 		const filtered = (columnOrder.length ? columns.toSorted((a, b) => {
 			const ai = columnOrder.indexOf(a.id);
@@ -198,7 +218,7 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 			acc += widthOf(c);
 		}
 		const pinnedRightOffsets = /* @__PURE__ */ new Map();
-		acc = 0;
+		acc = hasRightSlot ? rightSlotWidth : 0;
 		for (const c of right.toReversed()) {
 			pinnedRightOffsets.set(c.id, acc);
 			acc += widthOf(c);
@@ -214,7 +234,9 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 		columns,
 		columnOrder,
 		hiddenColumns,
-		columnSizes
+		columnSizes,
+		hasRightSlot,
+		rightSlotWidth
 	]);
 	const draggableColumnIds = React.useMemo(() => enableColumnReorder ? visible.filter((c) => c.meta?.draggable !== false && !c.meta?.pin).map((c) => c.id) : [], [visible, enableColumnReorder]);
 	const groupRows = React.useMemo(() => columnGroups?.length ? columnGroupRows(columnGroups, visible.map((c) => ({
@@ -311,7 +333,6 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 	const rowPad = density === "compact" ? "py-1.5" : "py-2.5";
 	const cellText = density === "compact" ? "text-[12.5px]" : "text-[13px]";
 	const hasLeftSlot = !!leftActions || !!leftMenuActions;
-	const hasRightSlot = !!rightActions || !!effectiveRightMenu;
 	const allVisibleIds = rows.map((r) => getRowId(r));
 	const { allSelected, someSelected, toggleAll, toggleRow, onRowSelectClick: handleRowSelectClick } = useDataGridPageSelection(allVisibleIds);
 	const onHeaderSort = (col) => {
@@ -404,7 +425,9 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 										}),
 										level === 0 && hasRightSlot ? /* @__PURE__ */ jsx("th", {
 											rowSpan: groupRows.length,
-											"aria-hidden": true
+											"aria-hidden": true,
+											className: ROW_ACTIONS_HEAD,
+											style: ROW_ACTIONS_INSET
 										}) : null
 									]
 								}, `group-${level}`)), /* @__PURE__ */ jsxs("tr", {
@@ -524,7 +547,10 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 											}, col.id);
 										}),
 										hasRightSlot ? /* @__PURE__ */ jsx("th", {
-											className: cn("w-px border-b", HEAD_RULE),
+											ref: rightSlotRef,
+											"data-slot": "row-actions-head",
+											className: cn("w-px border-b", HEAD_RULE, ROW_ACTIONS_HEAD, !firstPinnedRightId && PIN_EDGE_HEAD.end),
+											style: ROW_ACTIONS_INSET,
 											"aria-hidden": true
 										}) : null
 									]
@@ -699,7 +725,8 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 										}, col.id);
 									}),
 									hasRightSlot ? /* @__PURE__ */ jsx("td", {
-										className: "w-px",
+										className: "sticky z-10 w-px bg-surface-1",
+										style: ROW_ACTIONS_INSET,
 										"aria-hidden": true
 									}) : null
 								] })
@@ -837,7 +864,9 @@ function DataGridRow({ row, rowIndex, rowId, selected, onSelectChange, onRowSele
 				}, col.id);
 			}),
 			hasRightSlot ? /* @__PURE__ */ jsx("td", {
-				className: "px-2 py-1 align-middle",
+				"data-slot": "row-actions",
+				className: cn("sticky z-10 px-2 py-1 align-middle", !selected && "bg-card", selected && "bg-[var(--dk-table-kit-selected-pinned,color-mix(in_oklab,var(--color-primary)_8%,var(--color-card)))]", !firstPinnedRightId && PIN_EDGE_CELL.end),
+				style: ROW_ACTIONS_INSET,
 				onClick: (e) => e.stopPropagation(),
 				children: /* @__PURE__ */ jsxs("div", {
 					className: "flex items-center justify-end gap-0.5",
