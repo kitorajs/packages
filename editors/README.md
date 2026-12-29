@@ -7,7 +7,7 @@ Kitora's editors: a Tiptap rich-text editor (compact toolbar, bubble menu, slash
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261228-a48ad38&path:/editors" "github:kitorajs/packages#snap-20261228-a48ad38&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261229-29ff84d&path:/editors" "github:kitorajs/packages#snap-20261229-29ff84d&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

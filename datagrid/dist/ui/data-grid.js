@@ -293,6 +293,18 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 	const navColumnIds = React.useMemo(() => visible.map((c) => c.id), [visible]);
 	const tableRef = React.useRef(null);
 	const scrollerRef = React.useRef(null);
+	const isEmpty = !isLoading && rows.length === 0;
+	const [emptyWidth, setEmptyWidth] = React.useState(0);
+	React.useLayoutEffect(() => {
+		const el = scrollerRef.current;
+		if (!isEmpty || !el) return;
+		const measure = () => setEmptyWidth(el.clientWidth);
+		measure();
+		if (typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [isEmpty]);
 	const cells = useDataGridCellRange({
 		enabled: cellSelection,
 		rowIds: navRowIds,
@@ -570,8 +582,13 @@ function DataGrid({ columns, selectable = true, stickyHeader = true, empty, load
 												cols: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0)
 											}) : rows.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
 												colSpan: visible.length + (selectable ? 1 : 0) + (hasLeftSlot ? 1 : 0) + (hasRightSlot ? 1 : 0) + (rowReorderSupported ? 1 : 0) + (capabilities.loadChildren ? 1 : 0),
-												className: "px-6 py-10 text-center text-sm text-muted-foreground",
-												children: empty ?? "No rows"
+												className: "p-0",
+												children: /* @__PURE__ */ jsx("div", {
+													"data-slot": "empty",
+													className: "sticky start-0 px-6 py-10 text-center text-sm text-muted-foreground",
+													style: emptyWidth > 0 ? { width: emptyWidth } : void 0,
+													children: empty ?? "No rows"
+												})
 											}) }) : /* @__PURE__ */ jsx(Fragment, { children: (() => {
 												const renderRow = (row, rowIndex, depth = 0) => {
 													const id = getRowId(row);
