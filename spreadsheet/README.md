@@ -7,7 +7,7 @@ Kitora's spreadsheet grid in layers: a framework-free sheet model (addresses, a 
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261229-29ff84d&path:/spreadsheet" "github:kitorajs/packages#snap-20261229-29ff84d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261231-9d8fd59&path:/spreadsheet" "github:kitorajs/packages#snap-20261231-9d8fd59&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

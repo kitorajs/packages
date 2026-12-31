@@ -76,9 +76,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/display": "github:kitorajs/packages#snap-20261229-29ff84d&path:/display",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20261229-29ff84d&path:/keyboard",
-    "@kitora/ui": "github:kitorajs/packages#snap-20261229-29ff84d&path:/ui",
+    "@kitora/display": "github:kitorajs/packages#snap-20261231-9d8fd59&path:/display",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20261231-9d8fd59&path:/keyboard",
+    "@kitora/ui": "github:kitorajs/packages#snap-20261231-9d8fd59&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

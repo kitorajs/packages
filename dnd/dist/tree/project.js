@@ -43,11 +43,20 @@ function projectTreeDrop(input) {
 	}
 	const prev = rest[gap - 1];
 	const next = rest[gap];
-	const sign = input.direction === "rtl" ? -1 : 1;
-	const wanted = leadRow.depth + Math.round(sign * input.offsetX / indent);
+	const steps = (input.direction === "rtl" ? -1 : 1) * input.offsetX / indent;
+	const rounded = leadRow.depth + Math.round(steps);
+	const wanted = prev && rounded > prev.depth && leadRow.depth + steps < prev.depth + 1 ? prev.depth : rounded;
 	const deepest = Math.min(prev ? prev.depth + 1 : 0, input.maxDepth ?? Number.POSITIVE_INFINITY);
-	const depth = over.position === "inside" && over.id !== lead && prev ? clamp(prev.depth + 1, 0, deepest) : clamp(wanted, Math.min(next ? next.depth : 0, deepest), deepest);
+	const insideRow = over.position === "inside" && over.id !== lead ? prev : void 0;
+	const depth = insideRow ? clamp(insideRow.depth + 1, 0, deepest) : clamp(wanted, Math.min(next ? next.depth : 0, deepest), deepest);
 	const after = prev ? rows.indexOf(prev) : -1;
+	if (insideRow && depth === insideRow.depth + 1) return {
+		depth,
+		parentId: insideRow.id,
+		target: insideRow.id,
+		position: "inside",
+		after
+	};
 	let parentId = null;
 	if (depth > 0) for (let i = gap - 1; i >= 0; i--) {
 		const row = rest[i];

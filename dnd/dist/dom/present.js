@@ -53,6 +53,19 @@ function attachPresentation(dnd, options = {}) {
 	let settling = null;
 	let lastSettle = Promise.resolve();
 	const flashTimers = /* @__PURE__ */ new Set();
+	/** How far the preview sits from where it was grabbed: `previewOffset` plus the press point in the source's box (the transform alone keeps that grab point under the pointer). */
+	const previewShift = (state, origin) => {
+		const wanted = options.previewOffset;
+		if (wanted === void 0 || state.origin === null || state.source?.kind === "keyboard") return {
+			x: 0,
+			y: 0
+		};
+		const at = typeof wanted === "function" ? wanted(origin) : wanted;
+		return {
+			x: at.x + state.origin.x - origin.left,
+			y: at.y + state.origin.y - origin.top
+		};
+	};
 	const start = (state) => {
 		settling?.finish();
 		const source = state.source;
@@ -86,7 +99,8 @@ function attachPresentation(dnd, options = {}) {
 				width: origin.width,
 				height: origin.height
 			},
-			scale
+			scale,
+			shift: previewShift(state, origin)
 		};
 		if (gaps) listOf(session, source.container);
 		update(state);
@@ -169,7 +183,10 @@ function attachPresentation(dnd, options = {}) {
 	const update = (state) => {
 		const s = session;
 		if (!s || state.phase !== "dragging") return;
-		s.preview?.moveBy(state.transform);
+		s.preview?.moveBy(s.shift.x === 0 && s.shift.y === 0 ? state.transform : {
+			x: state.transform.x + s.shift.x,
+			y: state.transform.y + s.shift.y
+		});
 		if (feedback === "move") setTranslate(s.el, localOffset(state.transform, s.scale));
 		if (gaps) {
 			const frame = frameFor(s, state.projection);

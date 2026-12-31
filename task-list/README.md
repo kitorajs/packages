@@ -7,7 +7,7 @@ Kitora's headless, adapter-driven task lists: provider, list and kanban boards w
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20261229-29ff84d&path:/task-list" "github:kitorajs/packages#snap-20261229-29ff84d&path:/primitives" react react-dom tailwindcss
+pnpm add "github:kitorajs/packages#snap-20261231-9d8fd59&path:/task-list" "github:kitorajs/packages#snap-20261231-9d8fd59&path:/primitives" react react-dom tailwindcss
 ```
 
 ## CSS

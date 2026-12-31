@@ -16,7 +16,7 @@ export declare function useDroppableRef<TData>(dnd: DomDnd<TData> | null, spec: 
 /**
  * The presentation layer (preview, shifts, indicators, drop animation) on a
  * `useDomDnd` instance, re-attached only when a field that changes the drawing
- * model changes; `renderPreview` is read through a ref so a new closure per
+ * model changes; `renderPreview` and `previewOffset` are read through a ref so a new closure per
  * render never restarts it. `false` attaches nothing (the app draws the drag
  * itself). Null until mounted.
  */

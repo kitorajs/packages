@@ -100,10 +100,18 @@ function useDroppableRef(dnd, spec) {
 		itemContainer
 	]);
 }
+/** `previewOffset` as a point for the source's box `box` (zero once the option is gone). */
+function resolveOffset(offset, box) {
+	if (offset === void 0) return {
+		x: 0,
+		y: 0
+	};
+	return typeof offset === "function" ? offset(box) : offset;
+}
 /**
 * The presentation layer (preview, shifts, indicators, drop animation) on a
 * `useDomDnd` instance, re-attached only when a field that changes the drawing
-* model changes; `renderPreview` is read through a ref so a new closure per
+* model changes; `renderPreview` and `previewOffset` are read through a ref so a new closure per
 * render never restarts it. `false` attaches nothing (the app draws the drag
 * itself). Null until mounted.
 */
@@ -115,6 +123,7 @@ function usePresentation(dnd, options = {}) {
 	const [presentation, setPresentation] = useState(null);
 	const { feedback, indicator, motion, dropAnimation, flash, anchor, topLayer } = opts;
 	const custom = opts.renderPreview !== void 0;
+	const offset = opts.previewOffset !== void 0;
 	useEffect(() => {
 		if (!dnd || !enabled) return void 0;
 		const instance = attachPresentation(dnd, {
@@ -125,7 +134,8 @@ function usePresentation(dnd, options = {}) {
 			flash,
 			anchor,
 			topLayer,
-			renderPreview: custom ? (container, source) => latest.current.renderPreview?.(container, source) : void 0
+			renderPreview: custom ? (container, source) => latest.current.renderPreview?.(container, source) : void 0,
+			previewOffset: offset ? (box) => resolveOffset(latest.current.previewOffset, box) : void 0
 		});
 		startTransition(() => setPresentation(instance));
 		return () => {
@@ -142,7 +152,8 @@ function usePresentation(dnd, options = {}) {
 		flash,
 		anchor,
 		topLayer,
-		custom
+		custom,
+		offset
 	]);
 	return presentation;
 }

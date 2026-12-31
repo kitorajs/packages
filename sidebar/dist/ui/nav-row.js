@@ -283,19 +283,27 @@ function NavRowView({ row, state, options = {} }) {
 					className: cn("flex min-w-0 flex-1 flex-col justify-center", unread && !item.muted && "font-semibold"),
 					children: [state.link({
 						className: "pointer-events-none flex min-w-0 outline-none",
-						children: /* @__PURE__ */ jsxs(TruncatedText, {
+						children: /* @__PURE__ */ jsx(TruncatedText, {
 							host: ROW_HOST,
 							side: "inline-end",
 							content: item.label,
-							children: [/* @__PURE__ */ jsx(Highlight, {
+							children: words ? /* @__PURE__ */ jsxs(Fragment$1, { children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								children: /* @__PURE__ */ jsx(Highlight, {
+									text: item.label,
+									ranges: state.ranges,
+									variant: "none",
+									markClassName: SIDEBAR_MARK_CLASS
+								})
+							}), /* @__PURE__ */ jsx("span", {
+								className: "sr-only",
+								children: `${item.label}, ${words}`
+							})] }) : /* @__PURE__ */ jsx(Highlight, {
 								text: item.label,
 								ranges: state.ranges,
 								variant: "none",
 								markClassName: SIDEBAR_MARK_CLASS
-							}), words ? /* @__PURE__ */ jsxs("span", {
-								className: "sr-only",
-								children: [", ", words]
-							}) : null]
+							})
 						})
 					}), item.description ? /* @__PURE__ */ jsx(TruncatedText, {
 						host: ROW_HOST,

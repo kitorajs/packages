@@ -108,7 +108,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/primitives": "github:kitorajs/packages#snap-20261229-29ff84d&path:/primitives",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20261231-9d8fd59&path:/primitives",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0 || ^1.0.0",

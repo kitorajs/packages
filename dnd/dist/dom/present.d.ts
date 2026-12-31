@@ -1,4 +1,5 @@
 import { FeedbackMode } from "../core/vocabulary.js";
+import { Point, Rect } from "../core/geometry.js";
 import { DragSource } from "../core/types.js";
 import { FrameScheduler } from "./pointer-sensor.js";
 import { DomDnd } from "./dom-dnd.js";
@@ -12,12 +13,24 @@ export declare const INDICATOR_KINDS: readonly ["gap", "line", "none"];
 export type IndicatorKind = (typeof INDICATOR_KINDS)[number];
 /** How long the landing highlight stays (D74), in ms; the CSS animation reads `--dnd-flash-duration` and should match. */
 export declare const FLASH_MS = 700;
+/**
+ * Where a pointer drag's preview sits: its top-left corner this far from the pointer (viewport px), or a function of the
+ * source's box at pickup that returns that distance. See {@link PresentationOptions.previewOffset}.
+ */
+export type PreviewOffset = Point | ((box: Rect) => Point);
 /** `attachPresentation` options; every field is optional (feedback defaults to `clone`). */
 export interface PresentationOptions<TData> {
   /** Default `clone`. */
   readonly feedback?: FeedbackMode;
   /** App-rendered preview content (D19) for `clone` feedback; default a sanitized clone of the source. */
   readonly renderPreview?: PreviewRenderer<DragSource<TData>>;
+  /**
+   * Draw a pointer drag's preview with its top-left corner this far from the pointer instead of where the source was
+   * grabbed, so it never hides what is under the pointer (a drop line a surface draws itself, as the sidebar tree
+   * does). A function gets the source's box at pickup, for an offset in rows: `(box) => ({ x: 8, y: box.height + 4 })`
+   * keeps the preview below the hovered row. A keyboard drag keeps the preview on the source. Default: as grabbed.
+   */
+  readonly previewOffset?: PreviewOffset;
   /** Default `gap`. */
   readonly indicator?: IndicatorKind;
   /** Default `auto` (follows `prefers-reduced-motion`). */

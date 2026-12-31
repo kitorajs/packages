@@ -103,17 +103,22 @@ function rendersNativeButton(render) {
 	if (render == null || typeof render === "function") return true;
 	return typeof render.type !== "string" || render.type === "button";
 }
+/** A render element that is an `<a>`: a link styled as a button keeps its own role, keys and tab stop. */
+function rendersLink(render) {
+	return render != null && typeof render !== "function" && render.type === "a";
+}
 /** A button with Kitora's variants and sizes, plus `asChild` / `render`, `loading` and `focusableWhenDisabled`; built on the primitives' `useButton`. */
 function Button({ className, variant = "default", size = "default", asChild = false, render, focusableWhenDisabled = false, nativeButton, loading = false, loadingText, children, ref, ...props }) {
 	const child = asChild && React.isValidElement(children) ? children : null;
 	const renderProp = child ?? render;
-	const behaves = focusableWhenDisabled || loading;
+	const native = nativeButton ?? rendersNativeButton(renderProp);
+	const behaves = focusableWhenDisabled || loading || !native && !rendersLink(renderProp);
 	const { disabled, tabIndex, ...rest } = props;
 	const { getButtonProps, buttonRef } = useButton({
 		disabled: Boolean(disabled) || loading,
-		focusableWhenDisabled: true,
+		focusableWhenDisabled: focusableWhenDisabled || loading,
 		tabIndex,
-		native: nativeButton ?? rendersNativeButton(renderProp)
+		native
 	});
 	let content = children;
 	if (loading && !child) content = loadingText != null ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Spinner, {}), loadingText] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
@@ -129,7 +134,7 @@ function Button({ className, variant = "default", size = "default", asChild = fa
 	const classes = cn(buttonVariants({
 		variant,
 		size
-	}), behaves && (loading ? LOADING_CLASS : FOCUSABLE_DISABLED_CLASS), className);
+	}), behaves && (loading ? LOADING_CLASS : focusableWhenDisabled || disabled ? FOCUSABLE_DISABLED_CLASS : void 0), className);
 	const elementProps = behaves ? getButtonProps({
 		"data-slot": "button",
 		"data-variant": variant,

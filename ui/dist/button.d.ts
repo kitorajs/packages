@@ -13,7 +13,7 @@ declare const BUTTON_HIT_AREA_CLASS = "pointer-coarse:after:absolute pointer-coa
 /** The button's class names for a variant and size, for an element that should look like a button. */
 declare const buttonVariants: (props?: ({
   variant?: "link" | "default" | "destructive" | "secondary" | "outline" | "ghost" | "soft" | "destructive-soft" | null | undefined;
-  size?: "default" | "icon" | "sm" | "lg" | "xs" | "xl" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
+  size?: "default" | "icon" | "xs" | "sm" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   /**
@@ -36,9 +36,10 @@ interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeo
    */
   focusableWhenDisabled?: boolean | undefined;
   /**
-   * Whether the rendered element is a native `<button>`. Only read with `focusableWhenDisabled` or
-   * `loading` (it decides `aria-disabled` vs `role="button"` handling). Defaults to true unless
-   * `render`/`asChild` gives an element other than `<button>`.
+   * Whether the rendered element is a native `<button>`. Defaults to true unless `render`/`asChild` gives an
+   * element other than `<button>`. A non-native element (a `<span>`, a `<div>`) always gets the button's
+   * behaviour: `role="button"`, a tab stop, Enter and Space activate it, and `disabled` becomes `aria-disabled`
+   * with clicks and keys blocked and no tab stop. A link (`<a>`) stays a link.
    */
   nativeButton?: boolean | undefined;
   /**

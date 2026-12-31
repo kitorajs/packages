@@ -36,6 +36,15 @@ const VIRTUAL_OVERSCAN = 8;
 * each side of the row's middle, so the middle half nests and the top and bottom quarters place before and after.
 */
 const NAV_INSIDE_BAND = .25;
+/**
+* Where a pointer drag's preview sits: its top-left corner 8 px right of the pointer and a row plus 4 px below it, so it
+* never covers the row under the pointer, the drop line on that row's edge or the "into" mark (the line is drawn by the
+* tree, not the dnd kit's top-layer indicator, so a preview over the pointer would hide it).
+*/
+const NAV_PREVIEW_OFFSET = (box) => ({
+	x: 8,
+	y: box.height + 4
+});
 /** Fallback row height, px, when `--sb-row-h` cannot be read (the compact 28 px row). */
 const FALLBACK_ROW_PX = 28;
 /** `value` escaped for a double-quoted attribute selector (no `CSS.escape` in every test DOM). */
@@ -260,7 +269,7 @@ function RowShellView({ row, index, tree, line }) {
 		}) : line ? /* @__PURE__ */ jsx("span", {
 			"aria-hidden": "true",
 			"data-nav-drop-line": "",
-			className: "pointer-events-none absolute end-1 h-0.5 rounded-full",
+			className: "pointer-events-none absolute end-1 z-20 h-0.5 rounded-full",
 			style: {
 				insetInlineStart: 6 + line.depth * indent,
 				[line.edge === "top" ? "top" : "bottom"]: -1
@@ -695,7 +704,10 @@ function NavTree(props) {
 	};
 	return /* @__PURE__ */ jsxs(DndProvider, {
 		a11y: { policy: "menu" },
-		presentation: { indicator: "none" },
+		presentation: {
+			indicator: "none",
+			previewOffset: NAV_PREVIEW_OFFSET
+		},
 		project: (op, input) => {
 			const p = project(input);
 			return p ? withTreeDestination(op, p) : null;
