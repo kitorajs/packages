@@ -14,7 +14,7 @@ export declare function getOTPFieldInputProps(model: OTPFieldModel, index: numbe
   id: string | undefined;
   value: string;
   type: string;
-  inputMode: "none" | "numeric" | "search" | "text" | "tel" | "url" | "email" | "decimal" | undefined;
+  inputMode: "none" | "search" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | undefined;
   autoComplete: string;
   autoCorrect: string;
   spellCheck: boolean;

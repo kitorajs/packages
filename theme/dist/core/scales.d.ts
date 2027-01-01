@@ -92,7 +92,7 @@ export declare const TYPE_SCALE: {
 /** One type step name, `2xs` … `6xl`. */
 export type TypeStep = keyof typeof TYPE_SCALE;
 /** The type steps in order, smallest first. */
-export declare const TYPE_STEPS: ("xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "2xs" | "base" | "3xl" | "4xl" | "5xl" | "6xl")[];
+export declare const TYPE_STEPS: ("xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "base" | "3xl" | "4xl" | "2xs" | "5xl" | "6xl")[];
 /** A modular type scale: `base` rem at step `base`, multiplied by `ratio` per step (1.125 = major second). */
 export declare function modularTypeScale(base: number, ratio: number): { readonly [S in TypeStep]: number; };
 //#endregion

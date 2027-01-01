@@ -1,12 +1,13 @@
 import { composedParent, hasDom } from "./env.js";
 import { documentScroller, isScrollContainer, toRect } from "./measure.js";
 //#region src/dom/autoscroll.ts
-/** Defaults: a 56 px band, 1200 px/s at the edge, half a second of ramp, 96 px of overflow. */
+/** Defaults: a 56 px band, 1200 px/s at the edge, half a second of ramp, 96 px of overflow, any direction that can move. */
 const DEFAULT_AUTO_SCROLL = {
 	threshold: 56,
 	maxSpeed: 1200,
 	rampMs: 500,
-	overflow: 96
+	overflow: 96,
+	towardTargets: false
 };
 /** A band is at most this share of the scroller, so the start and end bands never overlap. */
 const MAX_BAND_SHARE = 1 / 3;
@@ -118,6 +119,16 @@ function canScroll(el, axis, dir) {
 	const high = rtl ? 0 : max;
 	return dir > 0 ? el.scrollLeft < high - LIMIT_EPSILON_PX : el.scrollLeft > low + LIMIT_EPSILON_PX;
 }
+/**
+* True when one of `targets` (viewport rects) reaches past the scroller box `r` on `axis` in direction `dir`: scrolling
+* that way would bring a hidden target into sight (`towardTargets`).
+*/
+function targetBeyond(targets, r, axis, dir) {
+	return targets.some((t) => {
+		if (axis === "y") return dir > 0 ? t.top + t.height > r.top + r.height + LIMIT_EPSILON_PX : t.top < r.top - LIMIT_EPSILON_PX;
+		return dir > 0 ? t.left + t.width > r.left + r.width + LIMIT_EPSILON_PX : t.left < r.left - LIMIT_EPSILON_PX;
+	});
+}
 /** The DOM driver; see the file header. */
 function createAutoScroller(source, options = {}) {
 	const o = {
@@ -150,6 +161,11 @@ function createAutoScroller(source, options = {}) {
 			add(scrollAncestors(deepElementFromPoint(p)));
 			for (const el of source.related()) add(scrollAncestors(el));
 			add([root]);
+			const targetBoxes = o.towardTargets ? (source.targets?.() ?? []).map((t) => ({
+				el: t,
+				rect: toRect(t.getBoundingClientRect())
+			})) : [];
+			const hides = (el, r, axis, dir) => !o.towardTargets || targetBeyond(targetBoxes.filter((t) => el === root || el.contains(t.el)).map((t) => t.rect), r, axis, dir);
 			let moved = false;
 			const done = {
 				x: false,
@@ -170,7 +186,7 @@ function createAutoScroller(source, options = {}) {
 				const sx = stepAxis(prev.x, done.x || !inY ? 0 : edgeFraction(p.x, r.left, r.width, o), now, o);
 				let carryY = sy.state.dir === 0 ? 0 : prev.carryY;
 				let carryX = sx.state.dir === 0 ? 0 : prev.carryX;
-				if (sy.state.dir !== 0 && canScroll(el, "y", sy.state.dir)) {
+				if (sy.state.dir !== 0 && canScroll(el, "y", sy.state.dir) && hides(el, r, "y", sy.state.dir)) {
 					done.y = true;
 					carryY += sy.speed * dt / MS_PER_SECOND;
 					const whole = Math.trunc(carryY);
@@ -180,7 +196,7 @@ function createAutoScroller(source, options = {}) {
 						moved = true;
 					}
 				}
-				if (sx.state.dir !== 0 && canScroll(el, "x", sx.state.dir)) {
+				if (sx.state.dir !== 0 && canScroll(el, "x", sx.state.dir) && hides(el, r, "x", sx.state.dir)) {
 					done.x = true;
 					carryX += sx.speed * dt / MS_PER_SECOND;
 					const whole = Math.trunc(carryX);
@@ -203,4 +219,4 @@ function createAutoScroller(source, options = {}) {
 	};
 }
 //#endregion
-export { DEFAULT_AUTO_SCROLL, IDLE_AXIS, canScroll, createAutoScroller, deepElementFromPoint, edgeFraction, scrollAncestors, stepAxis };
+export { DEFAULT_AUTO_SCROLL, IDLE_AXIS, canScroll, createAutoScroller, deepElementFromPoint, edgeFraction, scrollAncestors, stepAxis, targetBeyond };

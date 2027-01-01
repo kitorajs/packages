@@ -1,4 +1,4 @@
-import { Point } from "../core/geometry.js";
+import { Point, Rect } from "../core/geometry.js";
 //#region src/dom/autoscroll.d.ts
 /** Tuning. Every field is optional where it is taken; these are the defaults. */
 export interface AutoScrollOptions {
@@ -10,8 +10,15 @@ export interface AutoScrollOptions {
   readonly rampMs: number;
   /** How far past a scroller's edge the pointer may be and still scroll it at full speed, px (D68). */
   readonly overflow: number;
+  /**
+   * Scroll a scroller only toward a drop target it still hides: one that reaches past its visible edge in that
+   * direction. A list whose every target is already in sight (a sidebar tree near the window's bottom) then never
+   * scrolls the page away from under the pointer when the pointer nears the edge to drop on its last row. A virtual
+   * list keeps scrolling while its overscan renders rows past the edge. @default false
+   */
+  readonly towardTargets: boolean;
 }
-/** Defaults: a 56 px band, 1200 px/s at the edge, half a second of ramp, 96 px of overflow. */
+/** Defaults: a 56 px band, 1200 px/s at the edge, half a second of ramp, 96 px of overflow, any direction that can move. */
 export declare const DEFAULT_AUTO_SCROLL: AutoScrollOptions;
 /**
  * Signed depth in [-1, 1] of `pos` in the start (-) or end (+) band of the
@@ -50,12 +57,19 @@ export declare function scrollAncestors(el: Element | null): Element[];
  * right-to-left scroller's `scrollLeft` runs from 0 down to -max.
  */
 export declare function canScroll(el: Element, axis: "x" | "y", dir: -1 | 1): boolean;
+/**
+ * True when one of `targets` (viewport rects) reaches past the scroller box `r` on `axis` in direction `dir`: scrolling
+ * that way would bring a hidden target into sight (`towardTargets`).
+ */
+export declare function targetBeyond(targets: readonly Rect[], r: Rect, axis: "x" | "y", dir: -1 | 1): boolean;
 /** What the driver needs from its host each frame. */
 export interface AutoScrollerSource {
   /** The pointer, viewport px; null when there is none (keyboard drags scroll by focus instead). */
   pointer(): Point | null;
   /** Extra elements whose scrollers count even when the pointer is outside them (the source, the current target): D68. */
   related(): readonly Element[];
+  /** The drop targets' elements, read only with `towardTargets`. */
+  targets?(): readonly Element[];
 }
 /** The running auto-scroller of one drag. */
 export interface AutoScroller {

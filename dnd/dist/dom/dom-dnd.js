@@ -80,6 +80,11 @@ function createDomDnd(options = {}) {
 			const over = s.over ? targets.get(s.over.id)?.el : void 0;
 			if (over) out.push(over);
 			return out;
+		},
+		targets() {
+			const out = [];
+			for (const t of targets.values()) if (!t.spec.disabled) out.push(t.el);
+			return out;
 		}
 	}, autoScroll);
 	let phase = engine.getState().phase;

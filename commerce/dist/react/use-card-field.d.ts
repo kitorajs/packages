@@ -27,9 +27,9 @@ export interface UseCardFieldOptions {
 export declare function useCardField(options: UseCardFieldOptions): {
   readonly values: {
     readonly number: string;
-    readonly name: string;
     readonly expiry: string;
     readonly cvc: string;
+    readonly name: string;
   };
   readonly brand: "unknown" | "visa" | "mastercard" | "amex" | "discover";
   readonly setField: (field: CardFieldName, raw: string) => void;

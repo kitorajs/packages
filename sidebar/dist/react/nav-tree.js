@@ -45,6 +45,12 @@ const NAV_PREVIEW_OFFSET = (box) => ({
 	x: 8,
 	y: box.height + 4
 });
+/**
+* The tree's auto-scroll: only toward a row still out of sight. A tree whose rows all show (a sidebar near the window's
+* bottom) never scrolls the page while the pointer nears the edge to drop on the last row, so the drop lands where the
+* line showed instead of on empty space below the moved rows.
+*/
+const NAV_AUTO_SCROLL = { towardTargets: true };
 /** Fallback row height, px, when `--sb-row-h` cannot be read (the compact 28 px row). */
 const FALLBACK_ROW_PX = 28;
 /** `value` escaped for a double-quoted attribute selector (no `CSS.escape` in every test DOM). */
@@ -708,6 +714,7 @@ function NavTree(props) {
 			indicator: "none",
 			previewOffset: NAV_PREVIEW_OFFSET
 		},
+		autoScroll: NAV_AUTO_SCROLL,
 		project: (op, input) => {
 			const p = project(input);
 			return p ? withTreeDestination(op, p) : null;
