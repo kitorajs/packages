@@ -12,8 +12,8 @@ import { VariantProps } from "class-variance-authority";
 declare const BUTTON_HIT_AREA_CLASS = "pointer-coarse:after:absolute pointer-coarse:after:inset-x-[min(0px,calc((100%-44px)/2))] pointer-coarse:after:inset-y-[min(0px,calc((100%-44px)/2))]";
 /** The button's class names for a variant and size, for an element that should look like a button. */
 declare const buttonVariants: (props?: ({
-  variant?: "link" | "default" | "secondary" | "destructive" | "outline" | "ghost" | "soft" | "destructive-soft" | null | undefined;
-  size?: "default" | "icon" | "xs" | "sm" | "lg" | "icon-xs" | "icon-sm" | "xl" | "icon-lg" | null | undefined;
+  variant?: "link" | "default" | "secondary" | "outline" | "ghost" | "soft" | "destructive" | "destructive-soft" | null | undefined;
+  size?: "xs" | "sm" | "lg" | "icon-xs" | "icon-sm" | "default" | "xl" | "icon" | "icon-lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   /**
@@ -39,7 +39,9 @@ interface ButtonProps extends React.ComponentProps<'button'>, VariantProps<typeo
    * Whether the rendered element is a native `<button>`. Defaults to true unless `render`/`asChild` gives an
    * element other than `<button>`. A non-native element (a `<span>`, a `<div>`) always gets the button's
    * behaviour: `role="button"`, a tab stop, Enter and Space activate it, and `disabled` becomes `aria-disabled`
-   * with clicks and keys blocked and no tab stop. A link (`<a>`) stays a link.
+   * with clicks and keys blocked and no tab stop. A link (`<a>`) stays a link, and a component (a router's
+   * `<Link>`) keeps the role, keys and tab stop of what it draws, with `nativeButton={false}` too; only
+   * `disabled` then blocks it in the same way.
    */
   nativeButton?: boolean | undefined;
   /**

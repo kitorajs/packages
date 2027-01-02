@@ -4,7 +4,7 @@ import { VariantProps } from "class-variance-authority";
 //#region src/link.d.ts
 /** The link's class names for an underline mode, for an element that should look like a link. */
 declare const linkVariants: (props?: ({
-  underline?: "none" | "always" | "hover" | null | undefined;
+  underline?: "none" | "hover" | "always" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /**
  * An inline link. `underline` is `hover` (default), `always` or `none`; `external` opens in a new tab with a safe

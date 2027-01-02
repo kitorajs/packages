@@ -6,7 +6,7 @@ import { VariantProps } from "class-variance-authority";
 /** The item row's class names for a variant and size. */
 declare const itemVariants: (props?: ({
   variant?: "default" | "outline" | "muted" | null | undefined;
-  size?: "default" | "xs" | "sm" | null | undefined;
+  size?: "xs" | "sm" | "default" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 /** The item media's class names for a variant. */
 declare const itemMediaVariants: (props?: ({

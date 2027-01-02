@@ -103,17 +103,25 @@ function rendersNativeButton(render) {
 	if (render == null || typeof render === "function") return true;
 	return typeof render.type !== "string" || render.type === "button";
 }
-/** A render element that is an `<a>`: a link styled as a button keeps its own role, keys and tab stop. */
-function rendersLink(render) {
+/** A render element that is a plain `<a>`. */
+function rendersAnchor(render) {
 	return render != null && typeof render !== "function" && render.type === "a";
+}
+/**
+* A render element that brings its own role, keys and tab stop: an `<a>`, or a component (a router's `<Link>`), whose
+* element is its own business and is a link nearly always. Giving it the button's role would announce a link as a button.
+*/
+function keepsOwnRole(render) {
+	return rendersAnchor(render) || render != null && typeof render !== "function" && typeof render.type !== "string";
 }
 /** A button with Kitora's variants and sizes, plus `asChild` / `render`, `loading` and `focusableWhenDisabled`; built on the primitives' `useButton`. */
 function Button({ className, variant = "default", size = "default", asChild = false, render, focusableWhenDisabled = false, nativeButton, loading = false, loadingText, children, ref, ...props }) {
 	const child = asChild && React.isValidElement(children) ? children : null;
 	const renderProp = child ?? render;
 	const native = nativeButton ?? rendersNativeButton(renderProp);
-	const behaves = focusableWhenDisabled || loading || !native && !rendersLink(renderProp);
 	const { disabled, tabIndex, ...rest } = props;
+	const disabledLink = Boolean(disabled) && nativeButton === false && keepsOwnRole(renderProp) && !rendersAnchor(renderProp) && !focusableWhenDisabled && !loading;
+	const behaves = focusableWhenDisabled || loading || !native && !keepsOwnRole(renderProp) || disabledLink;
 	const { getButtonProps, buttonRef } = useButton({
 		disabled: Boolean(disabled) || loading,
 		focusableWhenDisabled: focusableWhenDisabled || loading,
@@ -140,6 +148,7 @@ function Button({ className, variant = "default", size = "default", asChild = fa
 		"data-variant": variant,
 		"data-size": size,
 		className: classes,
+		...disabledLink ? { role: void 0 } : {},
 		...rest,
 		...loading ? {
 			"aria-busy": true,
