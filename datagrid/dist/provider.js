@@ -68,6 +68,9 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 	const [fetching, setFetching] = React.useState(false);
 	/** True until the first page has been applied (see `refresh`). */
 	const firstLoadRef = React.useRef(true);
+	const questionRef = React.useRef(null);
+	const askedRef = React.useRef(0);
+	const settledRef = React.useRef(0);
 	const [topCursor, setTopCursor] = React.useState(null);
 	const [bottomCursor, setBottomCursor] = React.useState(null);
 	const [hasPrev, setHasPrev] = React.useState(false);
@@ -112,6 +115,7 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 		}));
 	}, [ui.sort]);
 	const refresh = React.useCallback(async () => {
+		if (questionRef.current && questionRef.current !== refresh) return questionRef.current();
 		const where = buildCurrentWhere();
 		const orderBy = buildCurrentOrderBy();
 		const baseQ = {
@@ -147,14 +151,23 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 			before: ui.pagination.direction === "backward" ? ui.pagination.cursor : null
 		};
 		setFetching(true);
+		const asked = ++askedRef.current;
+		/** Whether the grid asks something else by now, or a later ask has settled; claims the grid for this one if not. */
+		const isOutdated = () => {
+			if (questionRef.current !== refresh || asked < settledRef.current) return true;
+			settledRef.current = asked;
+			return false;
+		};
 		let result;
 		try {
 			result = await Promise.resolve(adapter.load(q));
 		} catch (error) {
+			if (isOutdated()) return;
 			setLoading(false);
 			setFetching(false);
 			throw error;
 		}
+		if (isOutdated()) return;
 		const apply = () => {
 			setRows(result.rows);
 			setPageInfo(result.pageInfo ?? {});
@@ -198,6 +211,7 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 		totalCount
 	};
 	React.useEffect(() => {
+		questionRef.current = refresh;
 		refresh();
 	}, [refresh]);
 	const loadMore = React.useCallback(async (direction) => {
@@ -221,8 +235,11 @@ function DataGridProviderInner({ adapter, optimistic = true, paginationMode = "p
 		};
 		if (direction === "up") setLoadingUp(true);
 		else setLoadingDown(true);
+		const question = questionRef.current;
+		const settled = settledRef.current;
 		try {
 			const result = await Promise.resolve(adapter.load(q));
+			if (questionRef.current !== question || settledRef.current !== settled) return;
 			const incoming = result.rows;
 			setRows((prev) => {
 				const seen = new Set(prev.map((r) => getRowId(r)));

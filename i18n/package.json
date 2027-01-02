@@ -70,8 +70,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/theme": "github:kitorajs/packages#snap-20270102-bf483cb&path:/theme",
-    "@kitora/ui": "github:kitorajs/packages#snap-20270102-bf483cb&path:/ui"
+    "@kitora/theme": "github:kitorajs/packages#snap-20270102-4d81e36&path:/theme",
+    "@kitora/ui": "github:kitorajs/packages#snap-20270102-4d81e36&path:/ui"
   },
   "peerDependencies": {
     "react": "^19.2.0",

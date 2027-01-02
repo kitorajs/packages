@@ -60,9 +60,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20270102-bf483cb&path:/keyboard",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20270102-bf483cb&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20270102-bf483cb&path:/ui"
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20270102-4d81e36&path:/keyboard",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20270102-4d81e36&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20270102-4d81e36&path:/ui"
   },
   "peerDependencies": {
     "react": "^19.2.0",

@@ -51,9 +51,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/i18n": "github:kitorajs/packages#snap-20270102-bf483cb&path:/i18n",
-    "@kitora/primitives": "github:kitorajs/packages#snap-20270102-bf483cb&path:/primitives",
-    "@kitora/ui": "github:kitorajs/packages#snap-20270102-bf483cb&path:/ui",
+    "@kitora/i18n": "github:kitorajs/packages#snap-20270102-4d81e36&path:/i18n",
+    "@kitora/primitives": "github:kitorajs/packages#snap-20270102-4d81e36&path:/primitives",
+    "@kitora/ui": "github:kitorajs/packages#snap-20270102-4d81e36&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {
