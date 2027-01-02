@@ -22,7 +22,7 @@ declare function Heading({ level, size, className, render, ...props }: useRender
 }): React.ReactElement<unknown, string | React.JSXElementConstructor<any>>;
 /** The body-text classes by `size`, `tone` and `weight`, for a host that styles its own element as text. */
 declare const textVariants: (props?: ({
-  size?: "xs" | "sm" | "md" | "lg" | null | undefined;
+  size?: "sm" | "md" | "xs" | "lg" | null | undefined;
   tone?: "destructive" | "muted" | "foreground" | null | undefined;
   weight?: "normal" | "medium" | "semibold" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;

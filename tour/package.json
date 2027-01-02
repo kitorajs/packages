@@ -70,10 +70,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@kitora/feedback": "github:kitorajs/packages#snap-20270102-77139d2&path:/feedback",
-    "@kitora/keyboard": "github:kitorajs/packages#snap-20270102-77139d2&path:/keyboard",
-    "@kitora/overlay": "github:kitorajs/packages#snap-20270102-77139d2&path:/overlay",
-    "@kitora/ui": "github:kitorajs/packages#snap-20270102-77139d2&path:/ui",
+    "@kitora/feedback": "github:kitorajs/packages#snap-20270102-3d4a500&path:/feedback",
+    "@kitora/keyboard": "github:kitorajs/packages#snap-20270102-3d4a500&path:/keyboard",
+    "@kitora/overlay": "github:kitorajs/packages#snap-20270102-3d4a500&path:/overlay",
+    "@kitora/ui": "github:kitorajs/packages#snap-20270102-3d4a500&path:/ui",
     "lucide-react": "^0.545.0 || ^1.0.0"
   },
   "peerDependencies": {

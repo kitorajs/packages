@@ -50,7 +50,8 @@ function cssLength(v) {
 }
 const ContextualHelpContext = /* @__PURE__ */ React.createContext({
 	setOpen: () => {},
-	labels: CONTEXTUAL_HELP_LABELS
+	labels: CONTEXTUAL_HELP_LABELS,
+	givingBack: { current: false }
 });
 /** The root: holds the open state (controlled or not) and the words; a non-modal popover. */
 function ContextualHelpRoot({ open: openProp, defaultOpen = false, onOpenChange, labels, children, ...rest }) {
@@ -72,9 +73,11 @@ function ContextualHelpRoot({ open: openProp, defaultOpen = false, onOpenChange,
 		...defaults.labels,
 		...labels
 	}), [defaults.labels, labels]);
+	const givingBack = React.useRef(false);
 	const ctx = React.useMemo(() => ({
 		setOpen,
-		labels: words
+		labels: words,
+		givingBack
 	}), [setOpen, words]);
 	return /* @__PURE__ */ jsx(ContextualHelpContext.Provider, {
 		value: ctx,
@@ -105,14 +108,15 @@ function hasOwnText(el, children) {
 /** The button that opens the panel: the "?" icon button, or your own element through `render`. */
 function ContextualHelpTrigger(props) {
 	const d = useUIDefaults("contextualHelp");
-	const { label, icon, size = "xs", render, openOnHover = false, delay = 300, closeDelay = 0, className, children, onClick, onFocus, ...rest } = withDefaults({
+	const { label, icon, size = "xs", render, openOnHover = false, delay = 300, closeDelay = 0, className, children, onClick, onFocus, onBlur, ...rest } = withDefaults({
 		icon: d.icon,
 		size: d.size,
 		openOnHover: d.openOnHover,
 		delay: d.delay,
 		closeDelay: d.closeDelay
 	}, props);
-	const { setOpen } = React.useContext(ContextualHelpContext);
+	const { setOpen, givingBack } = React.useContext(ContextualHelpContext);
+	const windowLeft = React.useRef(false);
 	const named = render === void 0 || !hasOwnText(render, children) ? label : void 0;
 	return /* @__PURE__ */ jsx(Popover.Trigger, {
 		"data-slot": "contextual-help-trigger",
@@ -127,8 +131,13 @@ function ContextualHelpTrigger(props) {
 			onClick?.(event);
 		},
 		onFocus: (event) => {
-			if (openOnHover && isFocusVisible(event.currentTarget)) setOpen(true);
+			if (openOnHover && !givingBack.current && !(windowLeft.current && event.relatedTarget === null) && isFocusVisible(event.currentTarget)) setOpen(true);
+			windowLeft.current = false;
 			onFocus?.(event);
+		},
+		onBlur: (event) => {
+			windowLeft.current = event.currentTarget.ownerDocument.activeElement === event.currentTarget;
+			onBlur?.(event);
 		},
 		render: render ?? /* @__PURE__ */ jsx(Button, {
 			variant: "ghost",
@@ -172,7 +181,7 @@ function Deferred({ render }) {
 /** The panel: the popover panel with the help's width, height limit, placement and the optional arrow and close button. */
 function ContextualHelpPanel(props) {
 	const d = useUIDefaults("contextualHelp");
-	const { side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, initialFocus, ref, ...rest } = withDefaults({
+	const { side = "top", align = "start", sideOffset = 4, alignOffset = 0, width = CONTEXTUAL_HELP_WIDTH, maxHeight = CONTEXTUAL_HELP_MAX_HEIGHT, arrow = false, closeButton = false, container, className, closeClassName, style, children, onKeyDown, initialFocus, finalFocus, ref, ...rest } = withDefaults({
 		side: d.side,
 		align: d.align,
 		sideOffset: d.sideOffset,
@@ -183,14 +192,23 @@ function ContextualHelpPanel(props) {
 		closeButton: d.closeButton,
 		container: d.container
 	}, props);
-	const { labels } = React.useContext(ContextualHelpContext);
+	const { labels, givingBack } = React.useContext(ContextualHelpContext);
 	const [positionerProps, popupProps] = splitPositionerProps(rest);
 	const panelRef = React.useRef(null);
 	const mergedRef = useMergedRefs(panelRef, ref);
 	const focusPanel = React.useCallback(() => panelRef.current ?? true, []);
+	const giveBack = (closeMethod) => {
+		givingBack.current = true;
+		queueMicrotask(() => {
+			givingBack.current = false;
+		});
+		if (typeof finalFocus === "function") return finalFocus(closeMethod);
+		return typeof finalFocus === "object" ? finalFocus.current ?? true : true;
+	};
 	return /* @__PURE__ */ jsxs(PopoverContent, {
 		ref: mergedRef,
 		initialFocus: initialFocus ?? focusPanel,
+		finalFocus: finalFocus === false ? false : giveBack,
 		"data-slot": "contextual-help-content",
 		"data-close-button": closeButton ? "" : void 0,
 		side,

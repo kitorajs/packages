@@ -23,6 +23,7 @@ import { useButton } from "../useButton.js";
 import { useControlled } from "../useControlled.js";
 import { useItemRegistry } from "../useItemRegistry.js";
 import { useRovingItem } from "../rovingGroup.js";
+import "../separator.js";
 import { Shield } from "../shield.js";
 import { PopupHandle, renderPayloadChildren, usePublishPopupHost, useResolvedTrigger, useTriggerRegistration } from "../popup/handle.js";
 import { resolveFinalFocus } from "../focus-props.js";
