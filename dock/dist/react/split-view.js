@@ -16,6 +16,29 @@ const RESIZING_ATTR = "data-dock-resizing";
 function fractionsFor(given, n) {
 	return given && given.length === n ? normalizeFractions(given) : Array.from({ length: n }, () => 1 / Math.max(1, n));
 }
+/**
+* Pane `flex` values before the container is measured (and on the server), or null for plain
+* percentages. Panes the solver holds at a fixed px, a collapsed pane at its `collapsedPx` and, with a
+* basis, a `low`-priority pane at its committed px (DK9), paint at that px already, and the other
+* panes share what is left by their fractions. These equal the solved sizes, so the measure that
+* lands after hydration changes nothing on screen: percentages of the basis painted a sidebar at a
+* fraction of its width, then animated it out once measured.
+*/
+function unmeasuredFlex(fractions, flags, panes, basisPx) {
+	const low = fractions.map((_, i) => basisPx !== void 0 && !flags[i] && panes[i]?.priority === "low");
+	const rest = fractions.map((_, i) => !flags[i] && !low[i]);
+	if (!rest.some(Boolean) || !fractions.some((_, i) => flags[i] || low[i])) return null;
+	const fixed = fractions.map((f, i) => {
+		const pane = panes[i] ?? {};
+		if (flags[i]) return pane.collapsedPx ?? 0;
+		if (!low[i]) return 0;
+		return Math.min(pane.maxPx ?? Number.POSITIVE_INFINITY, Math.max(pane.minPx ?? 0, f * (basisPx ?? 0)));
+	});
+	const fixedPx = fixed.reduce((a, b) => a + b, 0) + 1 * Math.max(0, fractions.length - 1);
+	const restSum = fractions.reduce((a, f, i) => a + (rest[i] ? f : 0), 0);
+	const restCount = rest.filter(Boolean).length;
+	return fractions.map((f, i) => rest[i] ? `0 0 calc((100% - ${fixedPx}px) * ${restSum > 0 ? f / restSum : 1 / restCount})` : `0 0 ${fixed[i]}px`);
+}
 /** A resizable row or column of panes with keyboard-operable sashes, min / max and collapse; the dock lays out its splits with it, and it works on its own. */
 function SplitView({ orientation, children, sizes, defaultSizes, collapsed, defaultCollapsed, panes = [], basisPx, onSizesChange, paneLabels = [], paneIds, only, className, style }) {
 	const items = Children.toArray(children);
@@ -175,6 +198,7 @@ function SplitView({ orientation, children, sizes, defaultSizes, collapsed, defa
 		commit(next.px, next.collapsed);
 	};
 	const row = orientation === "horizontal";
+	const firstPaint = px ? null : unmeasuredFlex(fractions, flags, panes, basisPx);
 	return /* @__PURE__ */ jsx("div", {
 		ref: containerRef,
 		"data-dock-split": "",
@@ -194,7 +218,7 @@ function SplitView({ orientation, children, sizes, defaultSizes, collapsed, defa
 			const lead = panes[i] ?? {};
 			const basisCss = px ? `${px[i] ?? 0}px` : flags[i] ? `${lead.collapsedPx ?? 0}px` : `${(fractions[i] ?? 0) * 100}%`;
 			const maximised = only !== void 0;
-			const paneFlex = maximised ? i === only ? "1 1 100%" : "0 0 0px" : `0 0 ${basisCss}`;
+			const paneFlex = maximised ? i === only ? "1 1 100%" : "0 0 0px" : firstPaint?.[i] ?? `0 0 ${basisCss}`;
 			const sashLabel = paneLabels[i] ? `Resize ${paneLabels[i]}` : "Resize pane";
 			return [/* @__PURE__ */ jsx("div", {
 				id: ids[i],

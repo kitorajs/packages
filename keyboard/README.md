@@ -7,7 +7,7 @@ Kitora's keyboard kit: a framework-free command registry, keybinding layers with
 ## Install
 
 ```bash
-pnpm add "github:kitorajs/packages#snap-20270101-f0db219&path:/keyboard" "github:kitorajs/packages#snap-20270101-f0db219&path:/primitives"
+pnpm add "github:kitorajs/packages#snap-20270102-bf483cb&path:/keyboard" "github:kitorajs/packages#snap-20270102-bf483cb&path:/primitives"
 ```
 
 Optional peers, needed only by the entries that use them: `react`, `react-dom`, `tailwindcss`.
